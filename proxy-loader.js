@@ -107,8 +107,26 @@
         { scope: CONFIG.scope }
       );
 
-      await navigator.serviceWorker.ready;
+await navigator.serviceWorker.ready;
 
+if (!navigator.serviceWorker.controller) {
+  await new Promise((resolve, reject) => {
+    const timeout = setTimeout(() => {
+      reject(new Error(
+        "Service worker is active but this page is not controlled. Reload the page."
+      ));
+    }, 10000);
+
+    navigator.serviceWorker.addEventListener(
+      "controllerchange",
+      () => {
+        clearTimeout(timeout);
+        resolve();
+      },
+      { once: true }
+    );
+  });
+}
       connection = new window._0zzl94._ak44v7(
         CONFIG.muxWorker
       );
