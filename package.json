@@ -1,3 +1,4 @@
+
 {
   "name": "scramjet-static",
   "version": "2.0.0",
@@ -10,7 +11,7 @@
     "type": "git",
     "url": "git+https://github.com/hahahah67-pixel/scramjet-static.git"
   },
-  "keywords": ["math", "read"]
-  "author": hahahah67-pixel,
-  "license": "APGL 3.0"
+  "keywords": ["math", "read"],
+  "author": "hahahah67-pixel",
+  "license": "AGPL-3.0"
 }
