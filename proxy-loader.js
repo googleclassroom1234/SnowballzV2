@@ -115,6 +115,13 @@ await navigator.serviceWorker.register(
 await navigator.serviceWorker.ready;
 
 if (!navigator.serviceWorker.controller) {
+  location.reload();
+  await new Promise(() => {});
+}
+
+await navigator.serviceWorker.ready;
+
+if (!navigator.serviceWorker.controller) {
   await new Promise((resolve, reject) => {
     const timeout = setTimeout(() => {
       reject(new Error(
