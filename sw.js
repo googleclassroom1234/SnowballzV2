@@ -1,7 +1,3 @@
-
-// Snowballz V2 — Scramjet Service Worker
-// Scramjet v1.1.0
-
 importScripts("./scramjet-engine/scramjet-all.js");
 
 const { ScramjetServiceWorker } = $scramjetLoadWorker();
@@ -12,7 +8,11 @@ self.addEventListener("install", event => {
 });
 
 self.addEventListener("activate", event => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(
+    (async () => {
+      await self.clients.claim();
+    })()
+  );
 });
 
 async function handleRequest(event) {
