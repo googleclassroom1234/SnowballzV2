@@ -79,25 +79,117 @@
     }
   }
 
-  async function initialize() {
-    if (ready) return window.SnowballzProxy;
-    if (initialization) return initialization;
+  
+async function initialize() {
+  if (ready) return window.SnowballzProxy;
+  if (initialization) return initialization;
 
-    initialization = (async () => {
-      report("initializing");
+  initialization = (async () => {
+    report("initializing");
 
-      await loadBareMux();
+    await loadBareMux();
+    await import(CONFIG.engine);
 
-      await import(CONFIG.engine);
+    const { ScramjetController } =
+      window.$scramjetLoadController();
 
-      const { ScramjetController } =
-        window.$scramjetLoadController();
+    controller = new ScramjetController({
+      prefix: CONFIG.prefix,
+      files: CONFIG.files
+    });
 
-      controller = new ScramjetController({
-        prefix: CONFIG.prefix,
-        files: CONFIG.files
+    await controller.init();
+
+    report("registering-service-worker");
+
+    await navigator.serviceWorker.register(
+      CONFIG.worker,
+      { scope: CONFIG.scope }
+    );
+
+    const registration = await navigator.serviceWorker.ready;
+
+    if (!navigator.serviceWorker.controller) {
+      await new Promise((resolve, reject) => {
+        const timeout = setTimeout(() => {
+          reject(new Error(
+            "Service worker did not take control. Reload Snowballz."
+          ));
+        }, 15000);
+
+        navigator.serviceWorker.addEventListener(
+          "controllerchange",
+          () => {
+            clearTimeout(timeout);
+            resolve();
+          },
+          { once: true }
+        );
+
+        if (navigator.serviceWorker.controller) {
+          clearTimeout(timeout);
+          resolve();
+        }
       });
+    }
 
+    if (!navigator.serviceWorker.controller) {
+      throw new Error("Page is not controlled by the service worker.");
+    }
+
+    console.log(
+      "[Snowballz Proxy] Worker controlling page:",
+      navigator.serviceWorker.controller.scriptURL
+    );
+
+    connection = new window._0zzl94._ak44v7(
+      CONFIG.muxWorker
+    );
+
+    let lastError;
+
+    for (const server of CONFIG.wispServers) {
+      try {
+        report("connecting", { server });
+
+        await connection.setTransport(
+          PATH("transport/" + CONFIG.transport + ".mjs"),
+          [{ wisp: server }]
+        );
+
+        activeWisp = server;
+        break;
+      } catch (error) {
+        lastError = error;
+        report("server-failed", {
+          server,
+          error: error.message
+        });
+      }
+    }
+
+    if (!activeWisp) {
+      throw lastError || new Error("All WISP servers failed");
+    }
+
+    ready = true;
+    document.documentElement.dataset.proxyReady = "true";
+
+    report("ready", { server: activeWisp });
+
+    return window.SnowballzProxy;
+  })();
+
+  try {
+    return await initialization;
+  } catch (error) {
+    initialization = null;
+    ready = false;
+    report("error", { message: error.message });
+    console.error("[Snowballz Proxy]", error);
+    throw error;
+  }
+}
       await controller.init();
 
       report("registering-service-worker");
