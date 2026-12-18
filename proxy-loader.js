@@ -107,15 +107,20 @@
         { scope: CONFIG.scope }
       );
 
+await navigator.serviceWorker.register(
+  CONFIG.worker,
+  { scope: CONFIG.scope }
+);
+
 await navigator.serviceWorker.ready;
 
 if (!navigator.serviceWorker.controller) {
   await new Promise((resolve, reject) => {
     const timeout = setTimeout(() => {
       reject(new Error(
-        "Service worker is active but this page is not controlled. Reload the page."
+        "Service worker has not taken control. Reload this page and try again."
       ));
-    }, 10000);
+    }, 15000);
 
     navigator.serviceWorker.addEventListener(
       "controllerchange",
@@ -125,6 +130,11 @@ if (!navigator.serviceWorker.controller) {
       },
       { once: true }
     );
+
+    if (navigator.serviceWorker.controller) {
+      clearTimeout(timeout);
+      resolve();
+    }
   });
 }
       connection = new window._0zzl94._ak44v7(
