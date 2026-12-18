@@ -41,12 +41,7 @@
   const listeners = new Set();
 
   function report(state, detail = {}) {
-    const status = {
-      state,
-      detail,
-      activeWisp,
-      ready
-    };
+    const status = { state, detail, activeWisp, ready };
 
     console.info("[Snowballz Proxy]", status);
 
@@ -79,117 +74,24 @@
     }
   }
 
-  
-async function initialize() {
-  if (ready) return window.SnowballzProxy;
-  if (initialization) return initialization;
+  async function initialize() {
+    if (ready) return window.SnowballzProxy;
+    if (initialization) return initialization;
 
-  initialization = (async () => {
-    report("initializing");
+    initialization = (async () => {
+      report("initializing");
 
-    await loadBareMux();
-    await import(CONFIG.engine);
+      await loadBareMux();
+      await import(CONFIG.engine);
 
-    const { ScramjetController } =
-      window.$scramjetLoadController();
+      const { ScramjetController } =
+        window.$scramjetLoadController();
 
-    controller = new ScramjetController({
-      prefix: CONFIG.prefix,
-      files: CONFIG.files
-    });
-
-    await controller.init();
-
-    report("registering-service-worker");
-
-    await navigator.serviceWorker.register(
-      CONFIG.worker,
-      { scope: CONFIG.scope }
-    );
-
-    const registration = await navigator.serviceWorker.ready;
-
-    if (!navigator.serviceWorker.controller) {
-      await new Promise((resolve, reject) => {
-        const timeout = setTimeout(() => {
-          reject(new Error(
-            "Service worker did not take control. Reload Snowballz."
-          ));
-        }, 15000);
-
-        navigator.serviceWorker.addEventListener(
-          "controllerchange",
-          () => {
-            clearTimeout(timeout);
-            resolve();
-          },
-          { once: true }
-        );
-
-        if (navigator.serviceWorker.controller) {
-          clearTimeout(timeout);
-          resolve();
-        }
+      controller = new ScramjetController({
+        prefix: CONFIG.prefix,
+        files: CONFIG.files
       });
-    }
 
-    if (!navigator.serviceWorker.controller) {
-      throw new Error("Page is not controlled by the service worker.");
-    }
-
-    console.log(
-      "[Snowballz Proxy] Worker controlling page:",
-      navigator.serviceWorker.controller.scriptURL
-    );
-
-    connection = new window._0zzl94._ak44v7(
-      CONFIG.muxWorker
-    );
-
-    let lastError;
-
-    for (const server of CONFIG.wispServers) {
-      try {
-        report("connecting", { server });
-
-        await connection.setTransport(
-          PATH("transport/" + CONFIG.transport + ".mjs"),
-          [{ wisp: server }]
-        );
-
-        activeWisp = server;
-        break;
-      } catch (error) {
-        lastError = error;
-        report("server-failed", {
-          server,
-          error: error.message
-        });
-      }
-    }
-
-    if (!activeWisp) {
-      throw lastError || new Error("All WISP servers failed");
-    }
-
-    ready = true;
-    document.documentElement.dataset.proxyReady = "true";
-
-    report("ready", { server: activeWisp });
-
-    return window.SnowballzProxy;
-  })();
-
-  try {
-    return await initialization;
-  } catch (error) {
-    initialization = null;
-    ready = false;
-    report("error", { message: error.message });
-    console.error("[Snowballz Proxy]", error);
-    throw error;
-  }
-}
       await controller.init();
 
       report("registering-service-worker");
@@ -199,43 +101,44 @@ async function initialize() {
         { scope: CONFIG.scope }
       );
 
-await navigator.serviceWorker.register(
-  CONFIG.worker,
-  { scope: CONFIG.scope }
-);
+      await navigator.serviceWorker.ready;
 
-await navigator.serviceWorker.ready;
+      if (!navigator.serviceWorker.controller) {
+        await new Promise((resolve, reject) => {
+          const timeout = setTimeout(() => {
+            reject(new Error(
+              "Service worker did not take control. Reload Snowballz."
+            ));
+          }, 15000);
 
-if (!navigator.serviceWorker.controller) {
-  location.reload();
-  await new Promise(() => {});
-}
+          const onChange = () => {
+            if (!navigator.serviceWorker.controller) return;
 
-await navigator.serviceWorker.ready;
+            clearTimeout(timeout);
+            resolve();
+          };
 
-if (!navigator.serviceWorker.controller) {
-  await new Promise((resolve, reject) => {
-    const timeout = setTimeout(() => {
-      reject(new Error(
-        "Service worker has not taken control. Reload this page and try again."
-      ));
-    }, 15000);
+          navigator.serviceWorker.addEventListener(
+            "controllerchange",
+            onChange,
+            { once: true }
+          );
 
-    navigator.serviceWorker.addEventListener(
-      "controllerchange",
-      () => {
-        clearTimeout(timeout);
-        resolve();
-      },
-      { once: true }
-    );
+          onChange();
+        });
+      }
 
-    if (navigator.serviceWorker.controller) {
-      clearTimeout(timeout);
-      resolve();
-    }
-  });
-}
+      if (!navigator.serviceWorker.controller) {
+        throw new Error(
+          "Page is not controlled by the service worker."
+        );
+      }
+
+      console.log(
+        "[Snowballz Proxy] Worker controlling page:",
+        navigator.serviceWorker.controller.scriptURL
+      );
+
       connection = new window._0zzl94._ak44v7(
         CONFIG.muxWorker
       );
@@ -255,6 +158,7 @@ if (!navigator.serviceWorker.controller) {
           break;
         } catch (error) {
           lastError = error;
+
           report("server-failed", {
             server,
             error: error.message
@@ -267,7 +171,6 @@ if (!navigator.serviceWorker.controller) {
       }
 
       ready = true;
-
       document.documentElement.dataset.proxyReady = "true";
 
       report("ready", { server: activeWisp });
@@ -280,8 +183,10 @@ if (!navigator.serviceWorker.controller) {
     } catch (error) {
       initialization = null;
       ready = false;
+
       report("error", { message: error.message });
       console.error("[Snowballz Proxy]", error);
+
       throw error;
     }
   }
