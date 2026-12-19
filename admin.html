@@ -53,9 +53,46 @@ th,td{border-bottom-color:#1b2130}th{font-size:10px;letter-spacing:.1em}td{color
 @keyframes adminToastIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:640px){.shell{width:calc(100% - 22px);padding-top:16px}.top{align-items:flex-start}.admin-tools .tool-note{width:100%;margin-left:0}}
 
+
+/* Christmas sky, snow and Santa */
+:root{--bg:#060b09;--panel:#0e1914;--panel2:#13231a;--line:#273b31;--text:#ecf3ed;--muted:#9cb0a3;--blue:#c9454e;--green:#75c99a;--red:#e8757d;--gold:#ebb173}
+html,body{background:#060b09!important}
+body{background:radial-gradient(ellipse 70% 55% at 50% 0%,rgba(34,91,61,.28),transparent 70%),linear-gradient(180deg,#07120d 0%,#060b09 70%,#09130e 100%)!important}
+#admin-winter-sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.9}
+#admin-winter-glow{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 100%,rgba(24,69,46,.2),transparent 58%)}
+.shell{position:relative;z-index:2}
+.brand:after{content:'✦  MERRY CHRISTMAS';display:block;margin-left:2px;color:#d8b77d;font-size:9px;letter-spacing:.18em;font-weight:700}
+.panel{background:linear-gradient(145deg,rgba(14,25,20,.96),rgba(8,16,12,.96));border-color:rgba(157,190,163,.19)}
+.primary{background:linear-gradient(135deg,#d64a55,#a92535);color:#fff;border:1px solid #e16a70}
+.secondary{background:#14251b;border-color:#30483a}.danger{background:#351a20;border-color:#71313b}
+.field input,textarea,.admin-tools input{background:#08120d;border-color:#2a4032}
+.permission{background:#0a1710;border-color:#294032}
+th,td,.message{border-bottom-color:#263a2d}.stat em{color:#d9b77a}
+#admin-sleigh{position:fixed;top:11%;left:-330px;width:290px;height:auto;z-index:1;pointer-events:none;filter:drop-shadow(0 5px 12px #0008);animation:adminSleighFlight 34s linear infinite}
+@keyframes adminSleighFlight{0%{transform:translateX(0) translateY(0)}45%{transform:translateX(calc(50vw + 160px)) translateY(-18px)}100%{transform:translateX(calc(100vw + 650px)) translateY(8px)}}
+#admin-winter-ground{position:fixed;left:0;right:0;bottom:0;height:90px;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(7,18,12,.6)),radial-gradient(ellipse at 50% 120%,#dcebe0 0%,#b9d0c2 28%,transparent 29%);opacity:.13}
+@media(prefers-reduced-motion:reduce){#admin-sleigh{animation:none;left:auto;right:5%;top:7%}}
+@media(max-width:640px){.brand:after{display:none}#admin-sleigh{width:190px;top:7%;opacity:.6}}
+
 </style>
 </head>
 <body>
+<canvas id="admin-winter-sky" aria-hidden="true"></canvas>
+<div id="admin-winter-glow" aria-hidden="true"></div>
+<div id="admin-winter-ground" aria-hidden="true"></div>
+<svg id="admin-sleigh" viewBox="0 0 360 112" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M36 70 C18 48 6 49 7 34 C8 22 22 19 30 29 C35 35 31 43 25 43 M49 70 C38 47 27 49 28 35 C29 25 42 22 49 31" stroke="#dcebe0" stroke-width="3"/>
+  <path d="M18 47l-7-8m17 7 7-9M39 49l-7-8" stroke="#b83b47" stroke-width="2"/>
+  <path d="M48 73 Q94 98 164 76 L190 62 Q170 89 122 91 L67 86Z" fill="#b52c3c" stroke="#e8bd83" stroke-width="3"/>
+  <path d="M70 71 Q92 28 154 39 Q184 42 195 64 L178 77 Q112 89 70 71Z" fill="#c9454e" stroke="#e8bd83" stroke-width="2.5"/>
+  <path d="M91 52 Q116 24 149 43 M165 38q18-18 27-5q7 12-8 17" stroke="#f5e5c5" stroke-width="5"/>
+  <path d="M76 72l-16 17m16-17-4 20m104-17 18 15" stroke="#e8bd83" stroke-width="3"/>
+  <path d="M98 39q-9-12-2-20q9-8 17 2q7-10 17-3q8 9-3 21" fill="#f5f0e7" stroke="#d7e4dc" stroke-width="2"/>
+  <path d="M105 21q2-14 14-14q13 1 13 15" fill="#c9454e" stroke="#e8bd83" stroke-width="2"/><path d="M102 34h29" stroke="#f5f0e7" stroke-width="7"/>
+  <path d="M211 66q23-28 43 0q20-28 42 0q19-25 38 0" stroke="#e5eee7" stroke-width="2"/>
+ </g><g fill="#e8bd83"><circle cx="73" cy="92" r="3"/><circle cx="185" cy="91" r="3"/><circle cx="207" cy="63" r="2.5"/></g>
+</svg>
 <div class="shell">
   <header class="top"><div class="brand"><span class="mark">S</span> SNOWBALLZ <span class="pill">ADMIN CONSOLE</span></div><a href="./" class="pill" style="text-decoration:none">← Back to site</a></header>
   <section id="login-view" class="panel login">
@@ -262,6 +299,12 @@ th,td{border-bottom-color:#1b2130}th{font-size:10px;letter-spacing:.1em}td{color
   client.auth.getSession().then(async function(r){if(r.error)throw r.error;var session=r.data&&r.data.session;window.__snowballzAdminUserId=session&&session.user&&session.user.id;await verifyAndOpen(session);}).catch(function(err){showStatus('login-status',err.message||'Could not verify session. Run admin-setup.sql first.',true);show('login');});
   client.auth.onAuthStateChange(function(event,session){if(event==='SIGNED_OUT')show('login');});
 })();
+</script>
+<script>
+(function(){var c=document.getElementById('admin-winter-sky');if(!c)return;var x=c.getContext('2d');if(!x)return;var f=[],w=0,h=0,d=1;
+function resize(){d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;c.style.width=w+'px';c.style.height=h+'px';x.setTransform(d,0,0,d,0,0);f=Array.from({length:Math.min(150,Math.round(w/9))},function(){return{a:Math.random()*w,b:Math.random()*h,r:.7+Math.random()*2.3,v:.45+Math.random()*1.45,dx:(Math.random()-.5)*.55,o:.25+Math.random()*.65};});}
+function draw(){x.clearRect(0,0,w,h);f.forEach(function(p){p.b+=p.v;p.a+=p.dx;if(p.b>h+5){p.b=-5;p.a=Math.random()*w;}if(p.a>w+5)p.a=-5;if(p.a<-5)p.a=w+5;x.beginPath();x.arc(p.a,p.b,p.r,0,Math.PI*2);x.fillStyle='rgba(238,248,240,'+p.o+')';x.fill();});requestAnimationFrame(draw);}
+resize();addEventListener('resize',resize,{passive:true});draw();})();
 </script>
 <script src="./snowballz-admin-broadcasts.js"></script>
 <script src="./snowballz-analytics.js"></script>
