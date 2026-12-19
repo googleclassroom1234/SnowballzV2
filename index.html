@@ -16892,7 +16892,7 @@ var STATUS_NOTICE = '';
     }, 140);
   }
 
-  function launchAboutBlankClone(isAuto, windowFeatures) {
+  function launchAboutBlankClone(isAuto, windowFeatures, launchUrl, launchTitle) {
     if (isAuto && isFramedSession()) return false;
     var win = null;
     try { win = windowFeatures ? window.open('about:blank', '_blank', windowFeatures) : window.open('about:blank', '_blank'); } catch (e) { win = null; }
@@ -16926,8 +16926,8 @@ var STATUS_NOTICE = '';
 
       while (doc.body.firstChild) doc.body.removeChild(doc.body.firstChild);
       var frame = doc.createElement('iframe');
-      frame.src = workspaceEntryUrl();
-      frame.title = meta.title;
+      frame.src = launchUrl ? String(launchUrl) : workspaceEntryUrl();
+      frame.title = launchTitle || meta.title;
       frame.allow = 'fullscreen; autoplay; clipboard-read; clipboard-write; microphone; camera; picture-in-picture';
       frame.allowFullscreen = true;
       doc.body.appendChild(frame);
@@ -16941,6 +16941,23 @@ var STATUS_NOTICE = '';
       return false;
     }
   }
+
+  // Shared launcher used by game pop-outs and the proxy's Open in new tab action.
+  // It wraps the exact active iframe URL in a fresh about:blank document.
+  window.snowballzOpenInAboutBlank = function (url, title) {
+    if (!url || typeof url !== 'string') {
+      setAboutBlankStatus('There is no active iframe to open.', 'warn');
+      return false;
+    }
+    try {
+      var parsed = new URL(url, location.href);
+      if (!/^(https?:|blob:)$/.test(parsed.protocol)) throw new Error('Unsupported iframe URL');
+      return launchAboutBlankClone(false, null, parsed.href, title || 'Snowballz');
+    } catch (e) {
+      setAboutBlankStatus('Could not open that iframe in about:blank.', 'warn');
+      return false;
+    }
+  };
 
   function launchBlobCloak() {
     var meta = currentDisguiseMeta();
@@ -18285,7 +18302,9 @@ var snowballzCurrentGnm = { id: '', title: 'G@mes', url: '', domain: 'gn-math', 
 
   var popoutBtn = $('gnm-popout-btn');
   if (popoutBtn) popoutBtn.addEventListener('click', function () {
-    if (activePlayUrl) window.open(activePlayUrl, '_blank', 'noopener,noreferrer');
+    var gameFrame = $('nite-gnm-frame');
+    var frameUrl = gameFrame && gameFrame.src && gameFrame.src !== 'about:blank' ? gameFrame.src : activePlayUrl;
+    if (frameUrl && window.snowballzOpenInAboutBlank) window.snowballzOpenInAboutBlank(frameUrl, snowballzCurrentGnm.title || 'Game');
   });
 
   var fsBtn = $('gnm-fullscreen-btn');
@@ -22044,9 +22063,8 @@ document.addEventListener('keydown', function (ev) {
       if (opt) {
         var gtaUrl = opt.getAttribute('data-gta-url');
         gtaModalEl.hidden = true;
-        // Launch GTA mirrors in a real browser tab so they are not trapped inside the proxy iframe.
-        // The destination URL stays unchanged; branding the address itself requires a snowballz-hosted proxy route.
-        window.open(gtaUrl, '_blank', 'noopener,noreferrer');
+        if (window.snowballzOpenInAboutBlank) window.snowballzOpenInAboutBlank(gtaUrl, 'Grand Theft Auto');
+        else window.open(gtaUrl, '_blank');
       }
     });
   }
@@ -22915,13 +22933,18 @@ document.addEventListener('keydown', function (ev) {
   window.snowballzOpenUrl = openUrl;
 
   function openTab() {
-    var url = current || '';
-    var target = new URL('./', location.href);
-    target.search = '';
-    target.hash = '';
-    if (url) target.searchParams.set('go', url);
-    var opened = window.open(target.href, '_blank');
-    if (!opened) showDiag('Pop-up blocked', 'Allow pop-ups for Snowballz, then click Open in new tab again.');
+    var activeTab = getActiveTab();
+    var activeFrame = activeTab && activeTab.viewEl ? activeTab.viewEl.querySelector('iframe') : null;
+    var frameUrl = activeFrame && activeFrame.getAttribute('src') ? activeFrame.src : '';
+    if (!frameUrl || frameUrl === 'about:blank') {
+      showDiag('No active proxy iframe', 'Load a page first, then use Open in new tab so Snowballz can open the proxied iframe itself.');
+      return;
+    }
+    if (window.snowballzOpenInAboutBlank) {
+      window.snowballzOpenInAboutBlank(frameUrl, getCleanTitle(current || frameUrl));
+    } else {
+      showDiag('Cloak launcher unavailable', 'Refresh Snowballz and try again.');
+    }
   }
 
   var stopLoadingBtn = $('btn-stop');
