@@ -19700,25 +19700,26 @@ document.addEventListener('keydown', function (ev) {
       if (saveBtn) saveBtn.disabled = true;
       setInlineStatus(statusEl, '', false);
 
-      var tasks = [api('/api/users/me/bio', 'PUT', { bio: newBio })];
-      if (activeProfile && activeProfile.id) {
-        tasks.push(api('/api/profiles/' + activeProfile.id, 'PUT', { name: newName, themeColor: newColor, bio: newBio }));
-      }
+      var saveRequest = activeProfile && activeProfile.id
+        ? api('/api/profiles/' + activeProfile.id, 'PUT', { name: newName, themeColor: newColor, bio: newBio })
+        : api('/api/users/me/bio', 'PUT', { bio: newBio });
 
-      Promise.all(tasks).then(function (results) {
-        var bioRes = results[0];
-        if (!bioRes || !bioRes.success) throw new Error((bioRes && bioRes.error) || 'Failed to save bio.');
+      saveRequest.then(function (saved) {
+        if (!saved || !saved.success) throw new Error((saved && saved.error) || 'Failed to save your profile.');
+        var savedProfile = saved.profile || {};
+        var savedBio = typeof savedProfile.bio === 'string' ? savedProfile.bio : (typeof saved.bio === 'string' ? saved.bio : newBio);
         if (activeProfile) {
-          activeProfile.name = newName;
-          activeProfile.themeColor = newColor;
-          activeProfile.bio = bioRes.bio;
+          activeProfile.name = savedProfile.name || newName;
+          activeProfile.themeColor = savedProfile.themeColor || newColor;
+          activeProfile.bio = savedBio;
+          if (savedProfile.preferences) activeProfile.preferences = savedProfile.preferences;
         }
-        if (bioArea && typeof bioRes.bio === 'string') {
-          bioArea.value = bioRes.bio;
+        if (bioArea) {
+          bioArea.value = savedBio;
           updateBioCounter();
         }
         var cardBio = $('member-card-bio-display');
-        if (cardBio) cardBio.textContent = (bioRes.bio && bioRes.bio.trim()) ? bioRes.bio : 'No bio yet.';
+        if (cardBio) cardBio.textContent = savedBio.trim() ? savedBio : 'No bio yet.';
         updateAuthUI();
         setInlineStatus(statusEl, '✓ Profile saved', false);
       }).catch(function (err) {
