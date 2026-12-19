@@ -716,7 +716,7 @@
 
   window.snowballzCloudChat = {
     handles: function (endpoint) {
-      return typeof endpoint === 'string' && (endpoint.indexOf('/api/public-messages') === 0 || endpoint.indexOf('/api/friends') === 0 || endpoint.indexOf('/api/messages/') === 0 || endpoint.indexOf('/api/chat/notifications') === 0 || endpoint.indexOf('/api/chat/media') === 0 || endpoint.indexOf('/api/chat/reactions/') === 0 || endpoint.indexOf('/api/leaderboards/') === 0 || /^\\/api\\/users\\/\\d+\\/profile(?:\\?|$)/.test(endpoint));
+      return typeof endpoint === 'string' && (endpoint.indexOf('/api/public-messages') === 0 || endpoint.indexOf('/api/friends') === 0 || endpoint.indexOf('/api/messages/') === 0 || endpoint.indexOf('/api/chat/notifications') === 0 || endpoint.indexOf('/api/chat/media') === 0 || endpoint.indexOf('/api/chat/reactions/') === 0 || endpoint.indexOf('/api/leaderboards/') === 0 || /^\/api\/users\/\d+\/profile(?:\?|$)/.test(endpoint));
     },
     getMemberId: function () { return snowballzChatMemberId; },
     startPlaySession: startPlaySession,
