@@ -1,8 +1,7 @@
 
 /*
  * Snowballz Scramjet Proxy Loader
- * Primary: Render
- * Backup: Anura
+ * Fallback order: Anura first, Snowballz Render (own server) last
  * Compatible with Snowballz browser tabs and homepage UI.
  */
 
@@ -14,8 +13,8 @@
     prefix: BASE.pathname + "scramjet/",
 
     wispServers: [
-      "wss://snowballzv2.onrender.com/",
-      "wss://anura.pro/wisp/"
+      "wss://anura.pro/wisp/",
+      "wss://snowballzv2.onrender.com/"
     ],
 
     transport: "libcurl",
