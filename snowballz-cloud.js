@@ -412,12 +412,25 @@
 
 
   var snowballzChatMemberId = null;
+  var snowballzSocialRealtimeChannel = null;
+  function startSnowballzSocialRealtime(memberId) {
+    if (snowballzSocialRealtimeChannel || !memberId) return;
+    snowballzSocialRealtimeChannel = client.channel('snowballz-social-live-' + memberId)
+      .on('postgres_changes', {event:'INSERT',schema:'public',table:'snowballz_dm_messages',filter:'recipient_id=eq.'+memberId}, function(payload) {
+        try { window.dispatchEvent(new CustomEvent('snowballz-chat-notification', {detail:payload.new||{}})); } catch(e) {}
+      })
+      .on('postgres_changes', {event:'INSERT',schema:'public',table:'snowballz_friend_requests',filter:'recipient_id=eq.'+memberId}, function(payload) {
+        try { window.dispatchEvent(new CustomEvent('snowballz-friend-request-notification', {detail:payload.new||{}})); } catch(e) {}
+      })
+      .subscribe();
+  }
   async function ensureSnowballzChatMember() {
     await ensureSignedInCloudUser();
     var result = await client.rpc('snowballz_ensure_chat_member');
     if (result.error) throw result.error;
     snowballzChatMemberId = Number(result.data);
     window.snowballzChatMemberId = snowballzChatMemberId;
+    startSnowballzSocialRealtime(snowballzChatMemberId);
     return snowballzChatMemberId;
   }
   async function memberForUserId(userId) {
@@ -794,5 +807,16 @@
         console.error('[Snowballz] Could not load account profile:', e.message || e);
       });
     }
+  });
+  // Refresh last_seen_at while an authenticated tab is active so friend presence stays accurate.
+  async function pulseSnowballzPresence() {
+    if (!user || document.visibilityState === 'hidden') return;
+    try { await ensureSnowballzChatMember(); } catch (e) {
+      console.warn('[Snowballz] Presence heartbeat unavailable:', e && e.message || e);
+    }
+  }
+  window.setInterval(pulseSnowballzPresence, 45000);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') pulseSnowballzPresence();
   });
 })();
