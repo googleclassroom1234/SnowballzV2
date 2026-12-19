@@ -335,8 +335,8 @@ th,td,.message{border-bottom-color:#263a2d}.stat em{color:#d9b77a}
 /* Deep-dive analytics: isolated, read-only metrics using existing Snowballz tables. */
 (function(){
  'use strict';
- var URL='https://ltmdfhcbldhyahmranzy.supabase.co',KEY='sb_publishable_9winJmIn8HtwCNBmMgr8IA__5kGpc-e';
- var db=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ var SUPABASE_URL='https://ltmdfhcbldhyahmranzy.supabase.co',KEY='sb_publishable_9winJmIn8HtwCNBmMgr8IA__5kGpc-e';
+ var db=window.supabase.createClient(SUPABASE_URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
  var root=document.getElementById('dashboard');if(!root)return;
  var range=7,cache={},timer=null;
  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(x){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x];});}
@@ -381,7 +381,7 @@ th,td,.message{border-bottom-color:#263a2d}.stat em{color:#d9b77a}
    var lines=[['metric','value'],['pageviews',rv.length],['unique_browsers',unique],['new_accounts',rp.length],['new_public_messages',rch.length],['new_private_messages',rdm.length],['banned_accounts',banned],['chat_members',activeMembers],['playtime_hours',hours.toFixed(2)],['pending_friend_requests',fr.filter(x=>x.status==='pending').length],[],['top_pages','views']];
    pages.forEach(x=>lines.push([x.label,x.count]));lines.push([],['referrer_host','visits']);refs.forEach(x=>lines.push([x.label,x.count]));
    var csv=lines.map(row=>row.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
-   var a=document.createElement('a'),u=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.href=u;a.download='snowballz-admin-report-'+new Date().toISOString().slice(0,10)+'.csv';a.click();URL.revokeObjectURL(u);
+   var a=document.createElement('a'),u=window.URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.href=u;a.download='snowballz-admin-report-'+new Date().toISOString().slice(0,10)+'.csv';a.click();window.URL.revokeObjectURL(u);
   });
  }
  async function safe(q){try{var r=await q;if(r.error)throw r.error;return {data:r.data||[],count:r.count,error:null};}catch(e){return {data:[],count:0,error:e.message||String(e)};}}
@@ -407,8 +407,8 @@ th,td,.message{border-bottom-color:#263a2d}.stat em{color:#d9b77a}
   var p=await db.from('profiles').select('username').eq('id',r.data.session.user.id).maybeSingle();
   if(p.error||!p.data||String(p.data.username).toLowerCase()!=='king')return;
   var a=await db.rpc('snowballz_is_admin');if(a.error||a.data!==true)return;
-  if(!document.getElementById('dashboard').classList.contains('hidden'))load();
-  else db.auth.onAuthStateChange(function(ev,s){if(ev==='SIGNED_IN'&&s)setTimeout(load,500);});
+  setTimeout(function(){if(!document.getElementById('dashboard').classList.contains('hidden'))load();},900);
+  db.auth.onAuthStateChange(function(ev,s){if(ev==='SIGNED_IN'&&s)setTimeout(load,500);});
  });
 })();
 </script>
