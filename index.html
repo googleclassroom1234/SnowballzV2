@@ -16867,7 +16867,7 @@ var STATUS_NOTICE = '';
   }
 
   function workspaceEntryUrl() {
-    return location.origin + '/';
+    var base = new URL('./', location.href); base.search = ''; base.hash = ''; return base.href;
   }
 
   function buildThinShellHtml(meta) {
@@ -16948,7 +16948,7 @@ var STATUS_NOTICE = '';
     var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
     var blobUrl = URL.createObjectURL(blob);
     var win = null;
-    try { win = window.open(blobUrl, '_blank', 'noopener'); } catch (e) { win = null; }
+    try { win = window.open(blobUrl, '_blank'); } catch (e) { win = null; }
     setTimeout(function () { try { URL.revokeObjectURL(blobUrl); } catch (e) {} }, 60000);
     if (!win) {
       setAboutBlankStatus('Pop-up blocked — allow pop-ups for this site and click Open in blob: tab.', 'warn');
@@ -17207,6 +17207,18 @@ var STATUS_NOTICE = '';
   }
   if ($('set-np-cover')) {
     $('set-np-cover').addEventListener('change', function () { put('numberpathCover', this.checked); });
+  }
+
+  // Auto-cloak once per browser tab session to avoid popup loops on reload.
+  if (cfg.aboutBlankAuto && !isFramedSession()) {
+    try {
+      if (!sessionStorage.getItem('snowballz.aboutblank.autolaunched')) {
+        sessionStorage.setItem('snowballz.aboutblank.autolaunched', '1');
+        setTimeout(function () { launchAboutBlankClone(true); }, 700);
+      }
+    } catch (e) {
+      setTimeout(function () { launchAboutBlankClone(true); }, 700);
+    }
   }
 
   if (ov) {
@@ -22903,7 +22915,13 @@ document.addEventListener('keydown', function (ev) {
   window.snowballzOpenUrl = openUrl;
 
   function openTab() {
-    createNewTab();
+    var url = current || '';
+    var target = new URL('./', location.href);
+    target.search = '';
+    target.hash = '';
+    if (url) target.searchParams.set('go', url);
+    var opened = window.open(target.href, '_blank');
+    if (!opened) showDiag('Pop-up blocked', 'Allow pop-ups for Snowballz, then click Open in new tab again.');
   }
 
   var stopLoadingBtn = $('btn-stop');
