@@ -459,7 +459,7 @@
       if (publicLb.error) throw publicLb.error;
       return {success:true,entries:(publicLb.data||[]).map(function(x){return {rank:Number(x.rank),username:x.username,displayName:x.display_name,totalSeconds:Number(x.total_seconds),gamesPlayed:Number(x.games_played)};})};
     }
-    var gameLbMatch = path.match(/^\\/api\\/leaderboards\\/game\\/(.+)$/);
+    var gameLbMatch = path.match(/^\/api\/leaderboards\/game\/(.+)$/);
     if (gameLbMatch && verb === 'GET') {
       var gameId = decodeURIComponent(gameLbMatch[1]).slice(0,120);
       if (!gameId) throw new Error('Choose a game first.');
