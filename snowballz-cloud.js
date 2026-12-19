@@ -468,13 +468,14 @@
       var target=String(body&&body.username||'').trim().replace(/^@/,'').toLowerCase();
       if(!target)throw new Error('Enter a username.');
       if(target.toLowerCase()===String(user.username||'').toLowerCase())throw new Error('You cannot add yourself.');
-      var profileResult=await client.from('profiles').select('id,username').ilike('username',target).maybeSingle();
+      var profileResult=await client.rpc('snowballz_find_chat_member_by_username',{p_username:target});
       if(profileResult.error)throw profileResult.error;
-      if(!profileResult.data)throw new Error('No account found with that username.');
-      var otherId=await memberForUserId(profileResult.data.id);
+      var foundProfile=profileResult.data && profileResult.data[0];
+      if(!foundProfile)throw new Error('No account found with that username.');
+      var otherId=Number(foundProfile.member_id);
       var existing=await client.from('snowballz_friendships').select('id').or('and(member_low.eq.'+Math.min(me,otherId)+',member_high.eq.'+Math.max(me,otherId)+')').maybeSingle();
       if(existing.error)throw existing.error;
-      if(existing.data)return {success:true,status:'accepted',friend:{friendId:otherId,username:profileResult.data.username,status:'accepted'}};
+      if(existing.data)return {success:true,status:'accepted',friend:{friendId:otherId,username:foundProfile.username,status:'accepted'}};
       var reverse=await client.from('snowballz_friend_requests').select('id').eq('requester_id',otherId).eq('recipient_id',me).eq('status','pending').maybeSingle();
       if(reverse.error)throw reverse.error;
       if(reverse.data){
@@ -596,6 +597,19 @@
         return { success: true, message: mapCloudChatMessage(inserted.data) };
       }
       throw new Error('This chat action is not supported by the Supabase chat setup yet.');
+    }
+  };
+
+  window.snowballzCloudAi = {
+    request: async function(provider, model, prompt, imageDataUrl, history) {
+      if (imageDataUrl) throw new Error('Image understanding is not enabled for these providers yet. Remove the image and try again.');
+      var messages = [{role:'system',content:'You are Snowballz AI, a helpful, accurate assistant. Be clear, practical, and honest about uncertainty.'}];
+      (Array.isArray(history)?history.slice(-10):[]).forEach(function(item){if(item&&(item.role==='user'||item.role==='assistant')&&typeof item.content==='string')messages.push({role:item.role,content:item.content.slice(0,12000)});});
+      if(prompt)messages.push({role:'user',content:String(prompt).slice(0,12000)});
+      var result=await client.functions.invoke('snowballz-ai',{body:{provider:provider,model:model,messages:messages}});
+      if(result.error)throw new Error(result.error.message||'AI function request failed.');
+      if(!result.data||!result.data.success)throw new Error(result.data&&result.data.error||'AI request failed.');
+      return result.data;
     }
   };
 
