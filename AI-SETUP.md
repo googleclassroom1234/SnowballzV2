@@ -5,6 +5,8 @@ The AI page keeps Pollinations as the no-key fallback. Optional providers are ro
 ## Providers wired in
 
 - Groq — `GROQ_API_KEY`
+- Google Gemini — `GEMINI_API_KEY`
+- Mistral — `MISTRAL_API_KEY`
 - OpenRouter — `OPENROUTER_API_KEY`
 - DeepSeek — `DEEPSEEK_API_KEY`
 - OpenAI — `OPENAI_API_KEY`
