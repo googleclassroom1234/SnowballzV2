@@ -34,7 +34,7 @@ create policy "Players update their own play sessions" on public.play_sessions
 -- Rebuild the public ranking RPCs without depending on the optional show_on_lb column.
 create or replace function public.snowballz_leaderboard_playtime()
 returns table(rank bigint, username text, display_name text, total_seconds bigint, games_played bigint)
-language sql stable security definer set search_path=public as $
+language sql stable security definer set search_path=public as $$
   select row_number() over(order by sum(greatest(0,extract(epoch from
     (least(coalesce(ps.ended_at,now()),ps.started_at+interval '4 hours')-ps.started_at)))) desc),
     p.username,p.display_name,
@@ -47,12 +47,12 @@ language sql stable security definer set search_path=public as $
   group by p.id,p.username,p.display_name
   order by 4 desc
   limit 100
-$;
+$$;
 grant execute on function public.snowballz_leaderboard_playtime() to anon,authenticated;
 
 create or replace function public.snowballz_leaderboard_weekly_playtime()
 returns table(rank bigint, username text, display_name text, total_seconds bigint, games_played bigint)
-language sql stable security definer set search_path=public as $
+language sql stable security definer set search_path=public as $$
   select row_number() over(order by sum(greatest(0,extract(epoch from
     (least(coalesce(ps.ended_at,now()),ps.started_at+interval '4 hours')-ps.started_at)))) desc),
     p.username,p.display_name,
@@ -65,7 +65,7 @@ language sql stable security definer set search_path=public as $
   group by p.id,p.username,p.display_name
   order by 4 desc
   limit 100
-$;
+$$;
 grant execute on function public.snowballz_leaderboard_weekly_playtime() to anon,authenticated;
 
 -- Run this in the Supabase SQL Editor AFTER supabase-chat-complete-setup.sql.
