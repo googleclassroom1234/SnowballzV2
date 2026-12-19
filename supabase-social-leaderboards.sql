@@ -39,7 +39,7 @@ begin
   on conflict(user_id) do update set username=excluded.username,avatar_url=excluded.avatar_url
   returning id into v_id;
   return v_id;
-end $;
+end $$;
 
 create or replace function public.snowballz_find_chat_member_by_username(p_username text)
 returns table(member_id bigint,username text,avatar_url text)
@@ -55,7 +55,7 @@ begin
   on conflict(user_id) do update set username=excluded.username,avatar_url=excluded.avatar_url
   returning id into v_id;
   return query select v_id,v_name,v_avatar;
-end $;
+end $$;
 
 revoke all on function public.snowballz_get_or_create_chat_member(uuid) from public;
 revoke all on function public.snowballz_find_chat_member_by_username(text) from public;
