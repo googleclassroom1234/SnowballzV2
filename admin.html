@@ -104,6 +104,28 @@ th,td,.message{border-bottom-color:#263a2d}.stat em{color:#d9b77a}
 @media(max-width:850px){.intel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.intel-columns{grid-template-columns:1fr}}
 @media(max-width:480px){.intel-grid{gap:7px}.intel-card{padding:11px}.intel-card strong{font-size:21px}.intel-bar-row{grid-template-columns:90px minmax(50px,1fr) 35px}}
 
+
+/* Operations suite */
+.suite-nav{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 18px}
+.suite-tab{background:#0a1710;border:1px solid var(--line);color:var(--muted);border-radius:9px;padding:9px 12px;font-size:12px;font-weight:650}
+.suite-tab.active{background:#263a2d;border-color:#66846d;color:#fff}
+.suite-page{display:grid;gap:13px}.suite-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.suite-stat,.suite-box{background:#08120d;border:1px solid var(--line);border-radius:11px;padding:14px;min-width:0}
+.suite-stat small,.suite-label{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em}
+.suite-stat b{display:block;font-size:24px;margin-top:5px}
+.suite-split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.suite-box h3{font-size:14px;margin:0 0 10px}.suite-box p{color:#aeb8ca;font-size:12px}
+.suite-list{display:grid;gap:8px;font-size:12px;color:#cbd7ce}
+.suite-item{padding:9px 0;border-bottom:1px solid #263a2d;overflow-wrap:anywhere}.suite-item:last-child{border:0}
+.suite-note{font-size:11px;color:var(--muted);margin:8px 0}
+.suite-toolbar{display:flex;gap:8px;flex-wrap:wrap}.suite-toolbar input,.suite-box input:not([type=color]){min-width:180px;flex:1;padding:10px 12px;background:#060d09;border:1px solid var(--line);border-radius:9px;color:var(--text)}
+.suite-game-list{display:grid;gap:7px;max-height:460px;overflow:auto}
+.suite-game{display:grid;grid-template-columns:minmax(0,1fr) 100px 90px 75px;align-items:center;gap:9px;padding:9px 10px;background:#08120d;border:1px solid var(--line);border-radius:9px;font-size:12px}
+.suite-game small{color:var(--muted)}.suite-game input[type=number]{width:70px;background:#060d09;border:1px solid var(--line);color:var(--text);padding:6px;border-radius:6px}
+.suite-game label{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:11px}
+.suite-banner{margin:12px 0;padding:15px;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:9px;background:#101b14;color:var(--text)}
+@media(max-width:760px){.suite-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.suite-split{grid-template-columns:1fr}.suite-game{grid-template-columns:minmax(0,1fr) 75px 70px}.suite-game .suite-game-hidden{grid-column:2}}
+
 </style>
 </head>
 <body>
@@ -191,6 +213,38 @@ th,td,.message{border-bottom-color:#263a2d}.stat em{color:#d9b77a}
     </div>
     <section class="panel" style="margin-top:16px"><div class="section-head"><h2>Direct message moderation</h2><span>Latest 50 private messages</span></div><div id="dm-messages-list"><div class="empty">Loading private messages…</div></div></section>
     <section class="panel" style="margin-top:16px"><div class="section-head"><h2>Recent visits</h2><span>Latest 20 recorded pageviews</span></div><div class="table-wrap"><table><thead><tr><th>PAGE</th><th>REFERRER HOST</th><th>TIME</th></tr></thead><tbody id="visits-body"><tr><td colspan="3" class="muted">Loading visits…</td></tr></tbody></table></div></section>
+
+    <section class="panel" id="admin-suite" style="margin-top:16px">
+      <div class="section-head"><h2>Snowballz operations suite</h2><span>CONTROL · MANAGE · MODERATE</span></div>
+      <nav class="suite-nav" aria-label="Admin sections">
+        <button class="suite-tab active" data-suite="control">◈ Control center</button>
+        <button class="suite-tab" data-suite="games">🎮 Game management</button>
+        <button class="suite-tab" data-suite="accounts">♙ Account intelligence</button>
+        <button class="suite-tab" data-suite="moderation">⚑ Moderation</button>
+        <button class="suite-tab" data-suite="custom">✦ Site customization</button>
+      </nav>
+      <div class="suite-page" id="suite-control">
+        <div class="suite-stats" id="suite-live-stats"><div class="suite-stat"><small>Recent visitors · 5 min</small><b>—</b></div><div class="suite-stat"><small>Recent page loads · 5 min</small><b>—</b></div><div class="suite-stat"><small>Accounts loaded</small><b>—</b></div><div class="suite-stat"><small>Messages in review</small><b>—</b></div></div>
+        <div class="suite-split"><div class="suite-box"><h3>Live activity feed</h3><div id="suite-activity" class="suite-list">Loading recent activity…</div></div><div class="suite-box"><h3>System health</h3><div id="suite-health" class="suite-list">Checking connections…</div><p class="suite-note">Online counts are based on recorded pageviews in the last five minutes. This is not a persistent presence heartbeat.</p></div></div>
+      </div>
+      <div class="suite-page hidden" id="suite-games">
+        <div class="suite-toolbar"><input id="suite-game-search" placeholder="Search the game catalog…" type="search"><button class="secondary" id="suite-game-reload">Reload catalog</button><button class="primary" id="suite-game-export">Export edited games.json</button></div>
+        <p class="suite-note">Edit featured/hidden flags and ranking in this browser, then export the updated catalog and replace games.json in GitHub to publish it.</p>
+        <div id="suite-game-count" class="suite-note">Loading catalog…</div><div id="suite-game-list" class="suite-game-list"></div>
+      </div>
+      <div class="suite-page hidden" id="suite-accounts">
+        <div class="suite-toolbar"><input id="suite-account-query" placeholder="Enter an exact username…" autocomplete="off"><button class="primary" id="suite-account-find">Look up account</button></div>
+        <div id="suite-account-result" class="suite-box">Search for a username to inspect profile and playtime details.</div>
+      </div>
+      <div class="suite-page hidden" id="suite-moderation">
+        <div class="suite-split"><div class="suite-box"><h3>Public chat</h3><p>Review the latest public messages and remove content using the moderation controls below.</p><button class="secondary" data-jump="messages-list">Open public chat queue ↓</button></div><div class="suite-box"><h3>Private messages</h3><p>Review private-message records and remove content when necessary.</p><button class="secondary" data-jump="dm-messages-list">Open private message queue ↓</button></div><div class="suite-box"><h3>Account enforcement</h3><p>Find accounts, inspect status, and use the existing Ban / Unban controls.</p><button class="secondary" data-jump="users-body">Open account list ↓</button></div><div class="suite-box"><h3>Server announcements</h3><p>Send a server-wide notice or schedule an event with the existing broadcast tools.</p><button class="secondary" data-jump="announcement-form">Open announcements ↓</button></div></div>
+      </div>
+      <div class="suite-page hidden" id="suite-custom">
+        <div class="suite-split"><div class="suite-box"><h3>Announcement banner preview</h3><label class="suite-label">BANNER TEXT</label><input id="suite-banner-text" placeholder="e.g. Double XP weekend is live!"><label class="suite-label">ACCENT COLOR</label><input id="suite-accent" type="color" value="#c9454e"><div id="suite-banner-preview" class="suite-banner">Your announcement preview will appear here.</div><button class="primary" id="suite-custom-export">Export site theme settings</button></div><div class="suite-box"><h3>Publishing guide</h3><p>Use the announcement tool above to publish a message immediately. Theme and banner settings can be exported as JSON; they are not applied site-wide until the homepage reads that configuration.</p><p class="suite-note">This editor never changes the live homepage by itself, so a preview cannot accidentally overwrite your site.</p></div></div>
+      </div>
+      <div class="status" id="suite-status" role="status"></div>
+    </section>
+
     <div class="status" id="dashboard-status"></div>
   </main>
 </div>
@@ -419,6 +473,80 @@ function resize(){d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c
 function draw(){x.clearRect(0,0,w,h);f.forEach(function(p){p.b+=p.v;p.a+=p.dx;if(p.b>h+5){p.b=-5;p.a=Math.random()*w;}if(p.a>w+5)p.a=-5;if(p.a<-5)p.a=w+5;x.beginPath();x.arc(p.a,p.b,p.r,0,Math.PI*2);x.fillStyle='rgba(238,248,240,'+p.o+')';x.fill();});requestAnimationFrame(draw);}
 resize();addEventListener('resize',resize,{passive:true});draw();})();
 </script>
+
+<script>
+/* Snowballz operations suite — uses the existing V2 Supabase project and catalog. */
+(function(){
+'use strict';
+var URL='https://ltmdfhcbldhyahmranzy.supabase.co',KEY='sb_publishable_9winJmIn8HtwCNBmMgr8IA__5kGpc-e';
+var db=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+var $=function(id){return document.getElementById(id)},catalog=[],filtered=[];
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function status(s,bad){$('suite-status').textContent=s||'';$('suite-status').classList.toggle('error',!!bad);}
+function showTab(name){document.querySelectorAll('.suite-tab').forEach(function(b){b.classList.toggle('active',b.dataset.suite===name)});document.querySelectorAll('.suite-page').forEach(function(p){p.classList.toggle('hidden',p.id!=='suite-'+name)});}
+document.querySelectorAll('.suite-tab').forEach(function(b){b.addEventListener('click',function(){showTab(b.dataset.suite);if(b.dataset.suite==='control')loadControl();if(b.dataset.suite==='games')loadGames();});});
+document.querySelectorAll('[data-jump]').forEach(function(b){b.addEventListener('click',function(){var el=$(b.dataset.jump);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.style.outline='2px solid #d9b77a';setTimeout(function(){el.style.outline='';},1400);}})});
+async function loadControl(){
+ try{
+  var since=new Date(Date.now()-300000).toISOString();
+  var r=await Promise.all([
+   db.from('snowballz_visits').select('visitor_id,path,referrer_host,visited_at').gte('visited_at',since).order('visited_at',{ascending:false}).limit(100),
+   db.from('profiles').select('id,username').limit(1000),
+   db.from('snowballz_chat_messages').select('id,username,content,created_at').order('created_at',{ascending:false}).limit(8)
+  ]);
+  var errors=r.map(x=>x.error);var visits=r[0].data||[],profiles=r[1].data||[],msgs=r[2].data||[];
+  var unique=new Set(visits.map(x=>x.visitor_id).filter(Boolean)).size;
+  $('suite-live-stats').innerHTML='<div class="suite-stat"><small>Recent visitors · 5 min</small><b>'+unique+'</b></div><div class="suite-stat"><small>Page loads · 5 min</small><b>'+visits.length+'</b></div><div class="suite-stat"><small>Profiles loaded</small><b>'+profiles.length+'</b></div><div class="suite-stat"><small>Latest public messages</small><b>'+msgs.length+'</b></div>';
+  $('suite-activity').innerHTML=visits.length?visits.slice(0,12).map(v=>'<div class="suite-item"><b>'+esc(v.path)+'</b><br><span class="suite-note">'+esc(v.referrer_host||'Direct / unknown')+' · '+esc(new Date(v.visited_at).toLocaleTimeString())+'</span></div>').join(''):'No pageviews in the last five minutes.';
+  $('suite-health').innerHTML=['Visitor analytics: '+(errors[0]?'unavailable':'connected'),'Profiles: '+(errors[1]?'unavailable':'connected'),'Public chat: '+(errors[2]?'unavailable':'connected'),'Game presence: not currently tracked'].map(x=>'<div class="suite-item">'+esc(x)+'</div>').join('');
+ }catch(e){status(e.message||'Could not load control center.',true)}
+}
+async function loadGames(){
+ $('suite-game-list').textContent='Loading games.json…';
+ try{var r=await fetch('./games.json?admin='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('games.json returned HTTP '+r.status);var data=await r.json();catalog=Array.isArray(data)?data:(data.games||[]);catalog.forEach(g=>{if(g.featured==null)g.featured=false;if(g.hidden==null)g.hidden=false;});renderGames();}
+ catch(e){$('suite-game-list').textContent=e.message;status('Could not load the catalog. '+e.message,true)}
+}
+function renderGames(){
+ var q=($('suite-game-search').value||'').toLowerCase();
+ filtered=catalog.filter(g=>(g.name||g.id||'').toLowerCase().includes(q)||(g.categories||[]).join(' ').toLowerCase().includes(q));
+ $('suite-game-count').textContent=filtered.length+' of '+catalog.length+' games';
+ $('suite-game-list').innerHTML=filtered.map(g=>'<div class="suite-game"><div><b>'+esc(g.name||g.id)+'</b><br><small>'+esc(g.file||g.id)+' · '+esc((g.categories||[]).join(', '))+'</small></div><label>Rank <input type="number" min="1" max="9999" data-rank="'+esc(g.id)+'" value="'+Number(g.ranking||999)+'"></label><label><input type="checkbox" data-feature="'+esc(g.id)+'" '+(g.featured?'checked':'')+'> Featured</label><label class="suite-game-hidden"><input type="checkbox" data-hidden="'+esc(g.id)+'" '+(g.hidden?'checked':'')+'> Hidden</label></div>').join('')||'<div class="empty">No games match that search.</div>';
+ $('suite-game-list').querySelectorAll('[data-rank]').forEach(el=>el.addEventListener('change',()=>{var g=catalog.find(x=>String(x.id)===el.dataset.rank);if(g)g.ranking=Math.max(1,Number(el.value)||1);}));
+ $('suite-game-list').querySelectorAll('[data-feature]').forEach(el=>el.addEventListener('change',()=>{var g=catalog.find(x=>String(x.id)===el.dataset.feature);if(g)g.featured=el.checked;}));
+ $('suite-game-list').querySelectorAll('[data-hidden]').forEach(el=>el.addEventListener('change',()=>{var g=catalog.find(x=>String(x.id)===el.dataset.hidden);if(g)g.hidden=el.checked;}));
+}
+$('suite-game-search').addEventListener('input',renderGames);$('suite-game-reload').addEventListener('click',loadGames);
+$('suite-game-export').addEventListener('click',function(){
+ var blob=new Blob([JSON.stringify(catalog,null,2)],{type:'application/json'}),a=document.createElement('a'),u=window.URL.createObjectURL(blob);
+ a.href=u;a.download='games.json';a.click();window.URL.revokeObjectURL(u);status('Catalog exported. Replace the repository games.json file to publish these edits.');
+});
+$('suite-account-find').addEventListener('click',async function(){
+ var q=$('suite-account-query').value.trim().replace(/^@/,'').toLowerCase();if(!q){status('Enter a username first.',true);return}
+ $('suite-account-result').textContent='Searching…';
+ try{
+  var r=await db.from('profiles').select('id,username,display_name,bio,created_at,is_banned').ilike('username',q).limit(2);
+  if(r.error)throw r.error;if(!r.data.length){$('suite-account-result').textContent='No matching account found.';return}
+  var p=r.data[0],sessions=await db.from('play_sessions').select('started_at,ended_at').eq('user_id',p.id).limit(5000);
+  var hours=(sessions.data||[]).reduce((s,x)=>s+Math.max(0,Math.min(14400000,new Date(x.ended_at||Date.now())-new Date(x.started_at))),0)/3600000;
+  $('suite-account-result').innerHTML='<h3>@'+esc(p.username)+'</h3><p>'+esc(p.display_name||'')+'</p><p>'+esc(p.bio||'No bio')+'</p><div class="suite-stats"><div class="suite-stat"><small>Account created</small><b style="font-size:14px">'+esc(p.created_at?new Date(p.created_at).toLocaleDateString():'—')+'</b></div><div class="suite-stat"><small>Status</small><b style="font-size:14px">'+(p.is_banned?'Banned':'Active')+'</b></div><div class="suite-stat"><small>Sessions loaded</small><b>'+((sessions.data||[]).length)+'</b></div><div class="suite-stat"><small>Tracked playtime</small><b>'+hours.toFixed(1)+'h</b></div></div>'+(sessions.error?'<p class="suite-note">Playtime data unavailable: '+esc(sessions.error.message)+'</p>':'');
+ }catch(e){$('suite-account-result').textContent=e.message||'Account lookup failed.'}
+});
+$('suite-banner-text').addEventListener('input',function(){var el=$('suite-banner-preview');el.textContent=this.value||'Your announcement preview will appear here.';el.style.borderLeftColor=$('suite-accent').value;});
+$('suite-accent').addEventListener('input',function(){$('suite-banner-preview').style.borderLeftColor=this.value;});
+$('suite-custom-export').addEventListener('click',function(){
+ var cfg={bannerText:$('suite-banner-text').value,accent:$('suite-accent').value,updatedAt:new Date().toISOString()};
+ var blob=new Blob([JSON.stringify(cfg,null,2)],{type:'application/json'}),a=document.createElement('a'),u=window.URL.createObjectURL(blob);a.href=u;a.download='snowballz-site-theme.json';a.click();window.URL.revokeObjectURL(u);status('Theme settings exported. The homepage must be wired to this file before they appear to visitors.');
+});
+db.auth.getSession().then(async function(r){
+ if(!r.data||!r.data.session)return;
+ var p=await db.from('profiles').select('username').eq('id',r.data.session.user.id).maybeSingle();
+ if(p.error||!p.data||String(p.data.username).toLowerCase()!=='king')return;
+ var a=await db.rpc('snowballz_is_admin');if(a.error||a.data!==true)return;
+ loadControl();setInterval(function(){if(!$('dashboard').classList.contains('hidden')&&$('suite-control')&&!$('suite-control').classList.contains('hidden'))loadControl();},30000);
+});
+})();
+</script>
+
 <script src="./snowballz-admin-broadcasts.js"></script>
 <script src="./snowballz-analytics.js"></script>
 </body>
