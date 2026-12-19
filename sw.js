@@ -41,5 +41,17 @@ self.addEventListener("fetch", event => {
 
   if (url.origin !== self.location.origin) return;
 
+  // Temporary service-worker interception test
+  if (url.pathname.endsWith("/__sw_test__")) {
+    event.respondWith(
+      new Response("SNOWBALLZ_SERVICE_WORKER_WORKS", {
+        headers: {
+          "Content-Type": "text/plain"
+        }
+      })
+    );
+    return;
+  }
+
   event.respondWith(handleRequest(event));
 });
