@@ -290,6 +290,24 @@ language sql stable security definer set search_path=public as $$
 $$;
 grant execute on function public.snowballz_leaderboard_playtime() to anon,authenticated;
 
+create or replace function public.snowballz_leaderboard_weekly_playtime()
+returns table(rank bigint,username text,display_name text,total_seconds bigint,games_played bigint)
+language sql stable security definer set search_path=public as $
+  select row_number() over(order by sum(greatest(0,extract(epoch from
+    (least(coalesce(ps.ended_at,now()),ps.started_at+interval '4 hours')-ps.started_at)))) desc) as rank,
+    p.username,p.display_name,
+    sum(greatest(0,extract(epoch from
+    (least(coalesce(ps.ended_at,now()),ps.started_at+interval '4 hours')-ps.started_at))))::bigint,
+    count(distinct ps.game_id)::bigint
+  from public.play_sessions ps
+  join public.profiles p on p.id=ps.user_id
+  where ps.started_at is not null and ps.started_at >= date_trunc('week',now())
+  group by p.id,p.username,p.display_name
+  order by 4 desc
+  limit 100
+$;
+grant execute on function public.snowballz_leaderboard_weekly_playtime() to anon,authenticated;
+
 drop policy if exists "King can view all Snowballz friend requests" on public.snowballz_friend_requests;
 create policy "King can view all Snowballz friend requests" on public.snowballz_friend_requests
 for select to authenticated using(public.snowballz_is_admin());
