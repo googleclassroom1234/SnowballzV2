@@ -456,7 +456,7 @@
         if (dm.error) throw dm.error;
         if (unread.error) throw unread.error;
         var last = dm.data && dm.data[0];
-        return {friendId:Number(m.id),username:m.username,profilePicture:m.avatar_url||'',isOnline:false,lastSeen:m.last_seen_at||null,lastMessage:last?last.content:'',lastMessageTime:last?last.created_at:'',unreadCount:unread.count||0,unread:(unread.count||0)>0};
+        return {friendId:Number(m.id),username:m.username,profilePicture:m.avatar_url||'',isOnline:!!(m.last_seen_at && Date.now()-new Date(m.last_seen_at).getTime()<90000),lastSeen:m.last_seen_at||null,lastMessage:last?last.content:'',lastMessageTime:last?last.created_at:'',unreadCount:unread.count||0,unread:(unread.count||0)>0};
       }));
       friends.sort(function(a,b){return new Date(b.lastMessageTime||0)-new Date(a.lastMessageTime||0);});
       return {success:true,friends:friends};
