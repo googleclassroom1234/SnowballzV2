@@ -1,0 +1,385 @@
+/* Snowballz Supabase accounts + game cloud saves
+ * Uses Supabase Auth with an internal username alias; no real email is collected.
+ * Cloud saves support same-origin games that store progress in localStorage.
+ */
+(function () {
+  'use strict';
+  var CFG = {
+    url: 'https://ltmdfhcbldhyahmranzy.supabase.co',
+    key: 'sb_publishable_9winJmIn8HtwCNBmMgr8IA__5kGpc-e',
+    aliasDomain: 'snowballzv2.local',
+    saveSlot: 'default',
+    saveEveryMs: 12000
+  };
+  if (!window.supabase || !window.supabase.createClient) {
+    console.error('[Snowballz] Supabase SDK did not load.');
+    return;
+  }
+  var client = window.supabase.createClient(CFG.url, CFG.key, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+  });
+  window.snowballzSupabase = client;
+
+  var user = null;
+  var profile = null;
+  var activeGame = null;
+  var baseline = null;
+  var saveTimer = null;
+  var saveBusy = false;
+  var lastSaveSignature = '';
+  var localProfileKey = 'snowballz.cloud_profile_extras.v1';
+
+  function usernameAlias(name) {
+    return String(name || '').trim().toLowerCase() + '@' + CFG.aliasDomain;
+  }
+  function validUsername(name) {
+    return /^[a-zA-Z0-9_]{3,32}$/.test(name);
+  }
+  function extrasFor(id) {
+    try {
+      var all = JSON.parse(localStorage.getItem(localProfileKey) || '{}');
+      return all[id] && typeof all[id] === 'object' ? all[id] : {};
+    } catch (e) { return {}; }
+  }
+  function saveExtras(id, value) {
+    try {
+      var all = JSON.parse(localStorage.getItem(localProfileKey) || '{}');
+      all[id] = value;
+      localStorage.setItem(localProfileKey, JSON.stringify(all));
+    } catch (e) {}
+  }
+  function makeProfile(row) {
+    var extra = extrasFor(row.id);
+    return {
+      id: row.id,
+      name: row.display_name || row.username,
+      username: row.username,
+      bio: row.bio || '',
+      themeColor: extra.themeColor || '#5aa2ff',
+      preferences: JSON.stringify(extra.preferences || {}),
+      shortcuts: JSON.stringify(extra.shortcuts || []),
+      isDefault: true
+    };
+  }
+  function setUser(row) {
+    user = row || null;
+    profile = row ? makeProfile(row) : null;
+    window.snowballzCloudUser = user;
+    window.snowballzCloudProfile = profile;
+    var signedOut = document.getElementById('view-signed-out');
+    var signedIn = document.getElementById('view-signed-in');
+    var name = document.getElementById('member-display-name');
+    var uname = document.getElementById('member-username');
+    var buttonName = document.getElementById('prof-btn-name');
+    var avatar = document.getElementById('member-avatar');
+    if (signedOut) signedOut.hidden = !!user;
+    if (signedIn) signedIn.hidden = !user;
+    if (name) name.textContent = user ? (row.display_name || row.username) : '';
+    if (uname) uname.textContent = user ? '@' + row.username : '';
+    if (buttonName) buttonName.textContent = user ? (row.display_name || row.username) : 'Sign In';
+    if (avatar) avatar.textContent = user ? row.username.charAt(0).toUpperCase() : '';
+    try {
+      window.dispatchEvent(new CustomEvent('snowballz-auth-changed', { detail: { user: user } }));
+    } catch (e) {}
+  }
+  async function fetchProfile(authUser) {
+    var result = await client.from('profiles')
+      .select('id,username,display_name,avatar_url,bio,created_at,updated_at,is_banned')
+      .eq('id', authUser.id).maybeSingle();
+    if (result.error) throw result.error;
+    if (!result.data) throw new Error('Your account profile was not created. Run the Snowballz Supabase setup SQL first.');
+    if (result.data.is_banned) throw new Error('This account is unavailable.');
+    setUser(result.data);
+    return result.data;
+  }
+  function setStatus(message, isError) {
+    var el = document.getElementById('auth-err');
+    if (el) {
+      el.textContent = message || '';
+      el.style.color = isError ? '#ff6b78' : '#78dba1';
+    }
+  }
+  function setBusy(busy, label) {
+    var btn = document.getElementById('auth-submit-btn');
+    if (btn) {
+      btn.disabled = !!busy;
+      btn.textContent = label || (busy ? 'Please wait…' : 'Sign In');
+    }
+  }
+  function setMode(mode) {
+    var signup = mode === 'signup';
+    var wrap = document.getElementById('auth-email-wrap');
+    var label = document.getElementById('auth-user-label');
+    var input = document.getElementById('auth-username');
+    var password = document.getElementById('auth-password');
+    if (wrap) wrap.hidden = true;
+    var email = document.getElementById('auth-email');
+    if (email) { email.required = false; email.disabled = true; }
+    if (label) label.textContent = signup ? 'Choose Username' : 'Username';
+    if (input) input.placeholder = signup ? 'Choose a username (3–32 characters)' : 'Enter your username';
+    if (password) {
+      password.placeholder = signup ? 'Create a password (6+ characters)' : 'Enter your password';
+      password.autocomplete = signup ? 'new-password' : 'current-password';
+      password.minLength = 6;
+    }
+    var login = document.getElementById('tab-login-btn');
+    var create = document.getElementById('tab-signup-btn');
+    if (login) login.classList.toggle('on', !signup);
+    if (create) create.classList.toggle('on', signup);
+    var btn = document.getElementById('auth-submit-btn');
+    if (btn) btn.textContent = signup ? 'Create Account & Save Data' : 'Sign In';
+    setStatus('', false);
+  }
+  async function submitAuth(ev) {
+    ev.preventDefault();
+    ev.stopImmediatePropagation();
+    var usernameEl = document.getElementById('auth-username');
+    var passwordEl = document.getElementById('auth-password');
+    var username = (usernameEl && usernameEl.value || '').trim();
+    var password = passwordEl && passwordEl.value || '';
+    var signup = !!(document.getElementById('tab-signup-btn') && document.getElementById('tab-signup-btn').classList.contains('on'));
+    if (!validUsername(username)) {
+      setStatus('Use 3–32 letters, numbers, or underscores for your username.', true);
+      if (usernameEl) usernameEl.focus();
+      return;
+    }
+    if (password.length < 6) {
+      setStatus('Password must be at least 6 characters.', true);
+      if (passwordEl) passwordEl.focus();
+      return;
+    }
+    setBusy(true, signup ? 'Creating account…' : 'Signing in…');
+    setStatus('', false);
+    try {
+      var authResult;
+      if (signup) {
+        authResult = await client.auth.signUp({
+          email: usernameAlias(username),
+          password: password,
+          options: { data: { username: username.toLowerCase(), display_name: username } }
+        });
+      } else {
+        authResult = await client.auth.signInWithPassword({
+          email: usernameAlias(username),
+          password: password
+        });
+      }
+      if (authResult.error) throw authResult.error;
+      if (!authResult.data || !authResult.data.user) throw new Error('Supabase did not return an account.');
+      if (!authResult.data.session) {
+        throw new Error('Account created, but Supabase is still requiring email confirmation. Turn off Confirm email in Supabase Auth settings, then sign in.');
+      }
+      await fetchProfile(authResult.data.user);
+      if (usernameEl) usernameEl.value = '';
+      if (passwordEl) passwordEl.value = '';
+      var modal = document.getElementById('profiles-modal');
+      if (modal) modal.hidden = true;
+      if (signup) {
+        var welcome = document.getElementById('welcome-modal');
+        if (welcome) welcome.hidden = false;
+      }
+      setStatus('', false);
+      await loadCloudSaveIfGameOpen();
+    } catch (err) {
+      setStatus(err && err.message ? err.message : 'Could not sign in. Please try again.', true);
+    } finally {
+      setBusy(false, signup ? 'Create Account & Save Data' : 'Sign In');
+    }
+  }
+  async function refreshAuth() {
+    var result = await client.auth.getSession();
+    if (result.error) throw result.error;
+    var authUser = result.data && result.data.session && result.data.session.user;
+    if (!authUser) { setUser(null); return null; }
+    return await fetchProfile(authUser);
+  }
+  async function signOut() {
+    await client.auth.signOut();
+    setUser(null);
+    stopSaveLoop();
+  }
+  var form = document.getElementById('auth-form');
+  if (form) form.addEventListener('submit', submitAuth, true);
+  var loginTab = document.getElementById('tab-login-btn');
+  var signupTab = document.getElementById('tab-signup-btn');
+  if (loginTab) loginTab.addEventListener('click', function () { setMode('login'); });
+  if (signupTab) signupTab.addEventListener('click', function () { setMode('signup'); });
+  var logout = document.getElementById('auth-logout-btn');
+  if (logout) logout.addEventListener('click', function (ev) {
+    ev.preventDefault();
+    signOut().catch(function (e) { console.error('[Snowballz] Sign out failed', e); });
+  }, true);
+
+  function localSnapshot() {
+    var values = {};
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var key = localStorage.key(i);
+        if (!key || key.indexOf('snowballz.') === 0 || key.indexOf('sz.') === 0) continue;
+        values[key] = localStorage.getItem(key);
+      }
+    } catch (e) {}
+    return values;
+  }
+  function diffSnapshot() {
+    var now = localSnapshot();
+    var values = {};
+    var removed = [];
+    Object.keys(now).forEach(function (key) {
+      if (!baseline || baseline[key] !== now[key]) values[key] = now[key];
+    });
+    Object.keys(baseline || {}).forEach(function (key) {
+      if (!Object.prototype.hasOwnProperty.call(now, key)) removed.push(key);
+    });
+    return { values: values, removed: removed };
+  }
+  async function loadCloudSave(gameId) {
+    if (!user || !gameId) return null;
+    var result = await client.from('game_saves').select('save_data,updated_at')
+      .eq('user_id', user.id).eq('game_id', String(gameId)).eq('save_slot', CFG.saveSlot).maybeSingle();
+    if (result.error) throw result.error;
+    return result.data || null;
+  }
+  async function restoreCloudSave(gameId) {
+    try {
+      var row = await loadCloudSave(gameId);
+      var data = row && row.save_data;
+      if (!data || data.version !== 1 || !data.values) return;
+      Object.keys(data.values).forEach(function (key) {
+        if (key.indexOf('snowballz.') !== 0 && key.indexOf('sz.') !== 0) {
+          try { localStorage.setItem(key, data.values[key]); } catch (e) {}
+        }
+      });
+      (data.removed || []).forEach(function (key) {
+        if (key.indexOf('snowballz.') !== 0 && key.indexOf('sz.') !== 0) {
+          try { localStorage.removeItem(key); } catch (e) {}
+        }
+      });
+      console.info('[Snowballz saves] Restored cloud progress for', gameId);
+    } catch (e) {
+      console.warn('[Snowballz saves] Could not restore cloud save:', e.message || e);
+    }
+  }
+  async function saveCloudProgress() {
+    if (!user || !activeGame || !baseline || saveBusy) return;
+    var delta = diffSnapshot();
+    if (!Object.keys(delta.values).length && !delta.removed.length) return;
+    var signature;
+    try { signature = JSON.stringify(delta); } catch (e) { return; }
+    if (signature === lastSaveSignature) return;
+    saveBusy = true;
+    try {
+      var result = await client.from('game_saves').upsert({
+        user_id: user.id,
+        game_id: String(activeGame.id),
+        save_slot: CFG.saveSlot,
+        save_data: { version: 1, values: delta.values, removed: delta.removed },
+        updated_at: new Date().toISOString()
+      }, { onConflict: 'user_id,game_id,save_slot' });
+      if (result.error) throw result.error;
+      lastSaveSignature = signature;
+      baseline = localSnapshot();
+      console.info('[Snowballz saves] Cloud progress saved for', activeGame.id);
+    } catch (e) {
+      console.warn('[Snowballz saves] Save failed:', e.message || e);
+    } finally { saveBusy = false; }
+  }
+  function stopSaveLoop() {
+    if (saveTimer) clearInterval(saveTimer);
+    saveTimer = null;
+    if (activeGame && user) saveCloudProgress();
+    activeGame = null;
+    baseline = null;
+    lastSaveSignature = '';
+  }
+  function startSaveLoop(game) {
+    if (saveTimer) clearInterval(saveTimer);
+    activeGame = game;
+    baseline = localSnapshot();
+    lastSaveSignature = '';
+    saveTimer = setInterval(saveCloudProgress, CFG.saveEveryMs);
+    window.addEventListener('pagehide', saveCloudProgress);
+  }
+  async function loadCloudSaveIfGameOpen() {
+    if (!user || !window.snowballzCurrentGnm || !window.snowballzCurrentGnm.id) return;
+    await restoreCloudSave(window.snowballzCurrentGnm.id);
+  }
+  if (typeof window.openEmbeddedGnm === 'function') {
+    var originalOpenGame = window.openEmbeddedGnm;
+    window.openEmbeddedGnm = async function (title, url, domain, file, gnmId) {
+      var gameId = gnmId ? String(gnmId) : '';
+      if (!gameId && Array.isArray(window.snowballzGnmCatalog)) {
+        var match = window.snowballzGnmCatalog.find(function (g) { return g.url === url || g.file === file; });
+        if (match) gameId = String(match.id);
+      }
+      stopSaveLoop();
+      if (user && gameId) await restoreCloudSave(gameId);
+      var result = originalOpenGame.apply(this, arguments);
+      startSaveLoop({ id: gameId || url || title, title: title || 'Game' });
+      var frame = document.getElementById('nite-gnm-frame');
+      if (frame) frame.addEventListener('load', function () {
+        try {
+          if (frame.contentWindow.location.origin === location.origin) baseline = localSnapshot();
+        } catch (e) {
+          console.info('[Snowballz saves] This game is cross-origin; automatic browser-storage saves are unavailable.');
+        }
+      }, { once: true });
+      return result;
+    };
+  }
+  window.snowballzGameSaves = {
+    saveNow: saveCloudProgress,
+    load: loadCloudSave,
+    getActiveGame: function () { return activeGame; }
+  };
+
+  window.snowballzProfiles = {
+    load: refreshAuth,
+    switch: function () { return Promise.resolve(); },
+    getActive: function () { return profile; },
+    getUser: function () { return user; },
+    getToken: function () { return null; },
+    api: async function (endpoint, method, body) {
+      var m = (method || 'GET').toUpperCase();
+      if (endpoint === '/api/auth/me') {
+        await refreshAuth();
+        return { success: true, authenticated: !!user, user: user, profiles: profile ? [profile] : [] };
+      }
+      if (endpoint === '/api/profiles') return { success: true, profiles: profile ? [profile] : [] };
+      if (endpoint === '/api/users/me/bio' && m === 'PUT' && user) {
+        var upd = await client.from('profiles').update({ bio: String(body && body.bio || '').slice(0, 300) }).eq('id', user.id).select().single();
+        if (upd.error) throw upd.error;
+        user = upd.data; profile = makeProfile(user); window.snowballzCloudUser = user; window.snowballzCloudProfile = profile;
+        return { success: true, bio: user.bio };
+      }
+      throw new Error('This account action is not connected to Supabase yet.');
+    },
+    renderLetterAvatar: function (name) {
+      var letter = (name || '?').charAt(0).toUpperCase();
+      return '<div class="letter-av" aria-hidden="true">' + letter + '</div>';
+    },
+    syncSettings: function () {},
+    checkAuth: refreshAuth,
+    openAuth: function (mode) {
+      var modal = document.getElementById('profiles-modal');
+      if (modal) modal.hidden = false;
+      setMode(mode || 'login');
+    },
+    getClientId: function () { return ''; }
+  };
+  setMode('login');
+  refreshAuth().catch(function (e) {
+    console.warn('[Snowballz] Auth initialization failed:', e.message || e);
+    setUser(null);
+  });
+  client.auth.onAuthStateChange(function (event, session) {
+    if (event === 'SIGNED_OUT' || !session) {
+      setUser(null);
+      stopSaveLoop();
+    } else if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'USER_UPDATED') {
+      fetchProfile(session.user).catch(function (e) {
+        console.error('[Snowballz] Could not load account profile:', e.message || e);
+      });
+    }
+  });
+})();
