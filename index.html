@@ -17997,7 +17997,7 @@ var snowballzCurrentGnm = { id: '', title: 'G@mes', url: '', domain: 'gn-math', 
     } else if (activeCat === 'featured') {
       filteredGnmItems.sort(function (a, b) {
         var bs = (FEATURED_BOOST[String(b.id)] || 0) - (FEATURED_BOOST[String(a.id)] || 0);
-        return bs || (a.id - b.id);
+        return bs || ((Number(a.ranking) || 0) - (Number(b.ranking) || 0));
       });
     }
 
