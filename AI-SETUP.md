@@ -30,4 +30,4 @@ The function uses JWT verification, so optional paid providers require a signed-
 
 ## Social features and leaderboard database
 
-Run `supabase-social-leaderboards.sql` in the Supabase SQL Editor after the existing chat and admin setup scripts. It creates the numeric chat-member mapping, friend requests, friendships, private messages, and the public playtime leaderboard RPC. The leaderboard reads the existing `play_sessions` table and applies the four-hour session cap.
+Run `supabase-social-leaderboards.sql` in the Supabase SQL Editor after the existing chat and admin setup scripts. It creates the numeric chat-member mapping, friend requests, friendships, private messages, and the public playtime leaderboard RPC. The leaderboard reads the existing `play_sessions` table and applies the four-hour session cap. The migration also enables public-channel image uploads through a separate Supabase Storage bucket. Optional AI image analysis is currently supported through the ChatGPT provider; other providers are text-only.
