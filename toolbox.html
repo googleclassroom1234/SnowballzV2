@@ -75,7 +75,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 24px 28px;color:#737d88;font-siz
   function saveNote(){try{localStorage.setItem('snowballz.toolbox.title',$('notes-title').value);localStorage.setItem('snowballz.toolbox.note',$('notes-body').value);$('notes-status').textContent='Saved locally';}catch(e){$('notes-status').textContent='Could not save in this browser';}}
   $('notes-title').addEventListener('input',saveNote);$('notes-body').addEventListener('input',saveNote);
   $('notes-clear').addEventListener('click',()=>{if(!confirm('Clear this note?'))return;$('notes-title').value='';$('notes-body').value='';saveNote();});
-  function jsonAction(minify){try{const val=JSON.parse($('json-input').value);$('json-input').value=JSON.stringify(val,nullify?null:2);$('json-status').textContent='Valid JSON';$('json-status').style.color='var(--good)';}catch(e){$('json-status').textContent=e.message;$('json-status').style.color='#ff8791';}}
+  function jsonAction(minify){try{const val=JSON.parse($('json-input').value);$('json-input').value=JSON.stringify(val,minify?null:2);$('json-status').textContent='Valid JSON';$('json-status').style.color='var(--good)';}catch(e){$('json-status').textContent=e.message;$('json-status').style.color='#ff8791';}}
   $('json-format').addEventListener('click',()=>jsonAction(false));$('json-minify').addEventListener('click',()=>jsonAction(true));
 })();
 </script>
