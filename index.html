@@ -19136,7 +19136,8 @@ document.addEventListener('keydown', function (ev) {
       applyLoadedProfiles(bootList);
       return Promise.resolve();
     }
-    if (!authToken) {
+    var cloudSignedIn = !!(window.snowballzProfiles && window.snowballzProfiles.getUser && window.snowballzProfiles.getUser());
+    if (!authToken && !cloudSignedIn) {
       var localGuest = readGuestLocalProfiles();
       if (!localGuest || !localGuest.length) {
         localGuest = [{
@@ -19163,6 +19164,26 @@ document.addEventListener('keydown', function (ev) {
       console.error('Failed to load profiles:', err);
     });
   }
+
+  // Bridge Supabase Auth into the legacy profile UI so profile editing uses the
+  // authenticated Supabase profile instead of the guest-only local profile.
+  window.addEventListener('snowballz-auth-changed', function (ev) {
+    var cloudUser = ev && ev.detail && ev.detail.user;
+    currentUser = cloudUser || null;
+    if (cloudUser) {
+      loadProfiles(true).then(function () {
+        updateAuthUI();
+        if (window.snowballzChat && window.snowballzChat.refresh) window.snowballzChat.refresh();
+      }).catch(function (err) {
+        console.error('[Snowballz] Could not sync Supabase profile into account UI:', err);
+      });
+    } else {
+      profiles = [];
+      activeProfile = null;
+      loadProfiles(true);
+      updateAuthUI();
+    }
+  });
 
   function switchProfile(id) {
     invalidateGuestProfileCache();
