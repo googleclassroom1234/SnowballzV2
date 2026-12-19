@@ -21,6 +21,7 @@ alter table public.snowballz_visits enable row level security;
 grant insert on public.snowballz_visits to anon, authenticated;
 grant usage, select on sequence public.snowballz_visits_id_seq to anon, authenticated;
 grant select on public.snowballz_visits to authenticated;
+grant delete on public.snowballz_chat_messages to authenticated;
 
 drop policy if exists "Visitors can record Snowballz pageviews" on public.snowballz_visits;
 create policy "Visitors can record Snowballz pageviews"
