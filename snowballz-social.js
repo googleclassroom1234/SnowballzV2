@@ -7,15 +7,19 @@
   if (!sidebar) return;
   var style = document.createElement('style');
   style.textContent = `
-    .sz-community-wrap{position:relative;margin-bottom:.2rem}
-    .sz-community-trigger{display:flex;align-items:center;gap:.55rem;width:100%;padding:.46rem .62rem;border:1px solid rgba(255,255,255,.07);border-radius:10px;background:rgba(255,255,255,.035);color:#cbd5e1;font:inherit;font-size:.84rem;text-align:left;cursor:pointer}
-    .sz-community-trigger:hover,.sz-community-trigger[aria-expanded=true]{background:rgba(255,255,255,.085);color:#fff;border-color:rgba(90,162,255,.3)}
-    .sz-community-trigger .sz-label{flex:1}.sz-community-trigger svg{width:17px;height:17px;flex:none}
-    .sz-community-menu{display:none;flex-direction:column;gap:3px;margin:5px 0 0 10px;padding:5px;border-left:2px solid rgba(90,162,255,.25)}
+    .sz-community-wrap{position:relative;margin:.35rem 0 .55rem;width:100%}
+    .sz-community-trigger{display:flex;align-items:center;gap:.7rem;width:100%;min-height:42px;padding:.62rem .78rem;border:1px solid rgba(255,255,255,.08);border-radius:11px;background:rgba(255,255,255,.035);color:#cbd5e1;font:inherit;font-size:.88rem;text-align:left;cursor:pointer;transition:background .16s ease,border-color .16s ease,color .16s ease}
+    .sz-community-trigger:hover,.sz-community-trigger[aria-expanded=true]{background:rgba(255,255,255,.085);color:#fff;border-color:rgba(90,162,255,.32)}
+    .sz-community-trigger .sz-label{flex:1}.sz-community-trigger svg{width:18px;height:18px;flex:none}
+    .sz-community-trigger .sz-chevron{width:14px;height:14px;transition:transform .18s ease;color:#8292a8}
+    .sz-community-wrap.open .sz-community-trigger .sz-chevron{transform:rotate(180deg)}
+    .sz-community-menu{display:none;flex-direction:column;gap:6px;margin:7px 0 0 9px;padding:7px 6px 7px 10px;border-left:1px solid rgba(90,162,255,.25)}
     .sz-community-wrap.open .sz-community-menu{display:flex}
-    .sz-community-item{display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;border:0;border-radius:8px;background:transparent;color:#9ba9bd;text-align:left;font:inherit;font-size:.8rem;cursor:pointer}
-    .sz-community-item:hover{background:rgba(90,162,255,.12);color:#fff}
-    body.sidebar-collapsed .sz-community-trigger{width:2.4rem;height:2.4rem;margin:auto;padding:0;justify-content:center}
+    .sz-community-item{display:flex;align-items:center;gap:11px;width:100%;min-height:42px;padding:9px 12px;border:1px solid transparent;border-radius:9px;background:rgba(255,255,255,.018);color:#aab7c9;text-align:left;font:inherit;font-size:.84rem;cursor:pointer;transition:background .16s ease,border-color .16s ease,color .16s ease}
+    .sz-community-item:hover,.sz-community-item:focus-visible{background:rgba(90,162,255,.12);border-color:rgba(90,162,255,.18);color:#fff;outline:none}
+    .sz-community-icon{display:grid;place-items:center;flex:none;width:25px;height:25px;border-radius:7px;background:rgba(90,162,255,.1);color:#9bcaff}
+    .sz-community-icon svg{display:block;width:16px;height:16px}
+    body.sidebar-collapsed .sz-community-trigger{width:2.5rem;height:2.5rem;min-height:2.5rem;margin:auto;padding:0;justify-content:center}
     body.sidebar-collapsed .sz-community-trigger .sz-label,body.sidebar-collapsed .sz-community-trigger .sz-chevron,body.sidebar-collapsed .sz-community-menu{display:none}
     #sz-leaderboard-overlay{position:fixed;inset:0;z-index:10050;background:rgba(1,4,10,.78);backdrop-filter:blur(10px);display:grid;place-items:center;padding:18px}
     #sz-leaderboard-overlay[hidden]{display:none}
@@ -38,18 +42,18 @@
   document.head.appendChild(style);
   var loader=document.createElement('div');loader.id='sz-site-loader';document.body.appendChild(loader);
   var menu=document.createElement('div');menu.className='sz-community-wrap';
-  menu.innerHTML='<button class="sz-community-trigger" type="button" aria-expanded="false" aria-controls="sz-community-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c.4-3.4 2.4-5.2 6-5.2s5.7 1.8 6 5.2M15 15c3.5-.3 5.3 1.4 5.8 4.4"/></svg><span class="sz-label">Community</span><svg class="sz-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 10 5 5 5-5"/></svg></button><div class="sz-community-menu" id="sz-community-menu"><button class="sz-community-item" data-community="chat">☷ <span>Friends &amp; Chat</span></button><button class="sz-community-item" data-community="leaderboard">♛ <span>Leaderboards</span></button><button class="sz-community-item" data-community="ai">✦ <span>Snowballz AI</span></button></div>';
+  menu.innerHTML='<button class="sz-community-trigger" type="button" aria-expanded="false" aria-controls="sz-community-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c.4-3.4 2.4-5.2 6-5.2s5.7 1.4 6 5.2M15 15c3.5-.3 5.3 1.4 5.8 4.4"/></svg><span class="sz-label">Community</span><svg class="sz-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 10 5 5 5-5"/></svg></button><div class="sz-community-menu" id="sz-community-menu"><button class="sz-community-item" type="button" data-community="chat"><span class="sz-community-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 11h8M8 14.5h5"/></svg></span><span>Friends &amp; Chat</span></button><button class="sz-community-item" type="button" data-community="leaderboard"><span class="sz-community-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v2a4 4 0 0 0 4 4M17 6h3v2a4 4 0 0 1-4 4"/></svg></span><span>Leaderboards</span></button><button class="sz-community-item" type="button" data-community="ai"><span class="sz-community-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Z"/><path d="m19 16 .9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16Z"/></svg></span><span>Snowballz AI</span></button></div>';
   var oldChat=$('sb-chat-btn'),oldAi=$('ai-coming-soon-btn');
   var menuAnchor=oldChat||$('sb-music-btn');
   if(menuAnchor&&menuAnchor.parentNode)menuAnchor.parentNode.insertBefore(menu,menuAnchor);
-  if(oldChat)oldChat.style.display='';
+  if(oldChat)oldChat.style.display='none';
   if(oldAi)oldAi.style.display='none';
   var trigger=menu.querySelector('.sz-community-trigger');
   trigger.addEventListener('click',function(){var open=menu.classList.toggle('open');trigger.setAttribute('aria-expanded',open?'true':'false');});
   menu.addEventListener('click',function(ev){
     var item=ev.target.closest('[data-community]');if(!item)return;
     var action=item.getAttribute('data-community');menu.classList.remove('open');trigger.setAttribute('aria-expanded','false');
-    if(action==='chat'&&oldChat){oldChat.click();setTimeout(function(){var dm=$('chat-tab-dms');if(dm)dm.click();},80);}
+    if(action==='chat'&&oldChat){oldChat.click();var channels=$('chat-tab-public');if(channels)channels.click();}
     if(action==='ai'&&oldAi)oldAi.click();
     if(action==='leaderboard')openLeaderboard();
   });
