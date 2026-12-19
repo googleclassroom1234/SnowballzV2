@@ -532,7 +532,7 @@
       if(frProfile.error)throw frProfile.error;
       var msgs=await client.from('snowballz_dm_messages').select('id,sender_id,recipient_id,content,created_at,edited_at,read_at').or('and(sender_id.eq.'+me+',recipient_id.eq.'+friendId+'),and(sender_id.eq.'+friendId+',recipient_id.eq.'+me+')').order('created_at',{ascending:true}).limit(200);
       if(msgs.error)throw msgs.error;
-      await client.from('snowballz_dm_messages').update({read_at:new Date().toISOString()}).eq('sender_id',friendId).eq('recipient_id',me).is('read_at',null);
+      var readResult=await client.rpc('snowballz_mark_dms_read',{p_sender_id:friendId});\n      if(readResult.error)throw readResult.error;
       return {success:true,messages:(msgs.data||[]).map(function(row){return mapDmRow(row,frProfile.data);})};
     }
     var dmPost=path.match(/^\/api\/messages\/(\d+)$/);
@@ -608,6 +608,17 @@
         }).select('id,user_id,member_id,username,channel,content,reply_to_id,created_at').single();
         if (inserted.error) throw inserted.error;
         return { success: true, message: mapCloudChatMessage(inserted.data) };
+      }
+      var publicMessageMatch=channel.match(/^\/(\d+)$/);
+      if(publicMessageMatch && verb==='PUT'){
+        var edited=await client.from('snowballz_chat_messages').update({content:String(body&&body.content||'').trim().slice(0,1000)}).eq('id',Number(publicMessageMatch[1])).eq('user_id',user.id).select('id').maybeSingle();
+        if(edited.error)throw edited.error;
+        return {success:true,content:String(body&&body.content||'').trim().slice(0,1000)};
+      }
+      if(publicMessageMatch && verb==='DELETE'){
+        var removed=await client.from('snowballz_chat_messages').delete().eq('id',Number(publicMessageMatch[1]));
+        if(removed.error)throw removed.error;
+        return {success:true};
       }
       throw new Error('This chat action is not supported by the Supabase chat setup yet.');
     }
