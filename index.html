@@ -21024,6 +21024,9 @@ document.addEventListener('keydown', function (ev) {
   }
 
   async function requestSnowballzAi(provider, version, prompt, imageDataUrl, history) {
+    if (provider && provider.id !== 'pollinations' && window.snowballzCloudAi && window.snowballzCloudAi.request) {
+      return await window.snowballzCloudAi.request(provider.id, version ? version.id : '', prompt, imageDataUrl, history);
+    }
     if (provider && provider.id === 'pollinations') {
       if (imageDataUrl) throw new Error('Free AI currently supports text only. Turn off screen sharing or remove the image, then send your question again.');
       var mode = version ? version.id : 'general';
@@ -23339,7 +23342,9 @@ document.addEventListener('keydown', function (ev) {
   }
 
   function getCurrentUser() {
-    return window.snowballzProfiles ? window.snowballzProfiles.getUser() : null;
+    var current = window.snowballzProfiles ? window.snowballzProfiles.getUser() : null;
+    var chatId = window.snowballzCloudChat && window.snowballzCloudChat.getMemberId ? window.snowballzCloudChat.getMemberId() : null;
+    return current && chatId ? Object.assign({}, current, { id: chatId }) : current;
   }
 
   function api(endpoint, method, body) {
@@ -33885,4 +33890,5 @@ document.addEventListener('keydown', function (ev) {
 <!-- Snowballz Supabase username accounts + cloud game saves -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./snowballz-cloud.js"></script>
+<script src="./snowballz-social.js"></script>
 </body><iframe id="google_esf" name="google_esf" src="https://googleads.g.doubleclick.net/pagead/html/r20261217/r20190131/zrt_lookup_fy2021.html" style="display: none;"></iframe></html>
