@@ -276,7 +276,7 @@ create or replace function public.snowballz_leaderboard_playtime()
 returns table(rank bigint,username text,display_name text,total_seconds bigint,games_played bigint)
 language sql stable security definer set search_path=public as $$
   select row_number() over(order by sum(greatest(0,extract(epoch from
-    (least(coalesce(ps.ended_at,now()),ps.started_at+interval '4 hours')-ps.started_at))) desc) as rank,
+    (least(coalesce(ps.ended_at,now()),ps.started_at+interval '4 hours')-ps.started_at)))) desc) as rank,
     p.username,p.display_name,
     sum(greatest(0,extract(epoch from
     (least(coalesce(ps.ended_at,now()),ps.started_at+interval '4 hours')-ps.started_at))))::bigint,
