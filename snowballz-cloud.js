@@ -611,6 +611,7 @@
       }
       var publicMessageMatch=channel.match(/^\/(\d+)$/);
       if(publicMessageMatch && verb==='PUT'){
+        await ensureSignedInCloudUser();
         var edited=await client.from('snowballz_chat_messages').update({content:String(body&&body.content||'').trim().slice(0,1000)}).eq('id',Number(publicMessageMatch[1])).eq('user_id',user.id).select('id').maybeSingle();
         if(edited.error)throw edited.error;
         return {success:true,content:String(body&&body.content||'').trim().slice(0,1000)};
