@@ -20,9 +20,9 @@
     transport: "libcurl",
 
     files: {
-      wasm: PATH("scramjet-engine/scramjet.wasm"),
-      all: PATH("scramjet-engine/scramjet-all.js"),
-      sync: PATH("scramjet-engine/scramjet-sync.js")
+      wasm: BASE.pathname + "scramjet-engine/scramjet.wasm",
+      all: BASE.pathname + "scramjet-engine/scramjet-all.js",
+      sync: BASE.pathname + "scramjet-engine/scramjet-sync.js"
     },
 
     engine: PATH("scramjet-engine/scramjet.js"),
