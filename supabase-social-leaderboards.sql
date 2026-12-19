@@ -246,6 +246,31 @@ create policy "Users edit own Snowballz chat messages" on public.snowballz_chat_
 for update to authenticated using(user_id=auth.uid())
 with check(user_id=auth.uid());
 
+create table if not exists public.snowballz_chat_media (
+  id text primary key check(char_length(id) between 12 and 64),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  storage_path text not null,
+  public_url text not null,
+  content_type text not null check(content_type in ('image/png','image/jpeg','image/webp','image/gif')),
+  byte_size integer not null check(byte_size between 1 and 4194304),
+  created_at timestamptz not null default now()
+);
+alter table public.snowballz_chat_media enable row level security;
+grant select,insert,delete on public.snowballz_chat_media to authenticated;
+drop policy if exists "Users manage their own Snowballz chat media metadata" on public.snowballz_chat_media;
+create policy "Users manage their own Snowballz chat media metadata" on public.snowballz_chat_media
+for all to authenticated using(user_id=auth.uid()) with check(user_id=auth.uid());
+
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
+values('snowballz-chat-media','snowballz-chat-media',true,4194304,array['image/png','image/jpeg','image/webp','image/gif'])
+on conflict(id) do update set public=true,file_size_limit=4194304,allowed_mime_types=excluded.allowed_mime_types;
+drop policy if exists "Users upload own Snowballz chat media" on storage.objects;
+create policy "Users upload own Snowballz chat media" on storage.objects
+for insert to authenticated with check(bucket_id='snowballz-chat-media' and (storage.foldername(name))[1]=auth.uid()::text);
+drop policy if exists "Users delete own Snowballz chat media" on storage.objects;
+create policy "Users delete own Snowballz chat media" on storage.objects
+for delete to authenticated using(bucket_id='snowballz-chat-media' and (storage.foldername(name))[1]=auth.uid()::text);
+
 -- Public playtime leaderboard. Sessions are capped at four hours to match Snowballz tracking.
 create or replace function public.snowballz_leaderboard_playtime()
 returns table(rank bigint,username text,display_name text,total_seconds bigint,games_played bigint)
