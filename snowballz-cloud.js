@@ -360,7 +360,8 @@
       var verb = (method || 'GET').toUpperCase();
       var path = String(endpoint || '').split('?')[0];
       var base = '/api/public-messages';
-      var channel = path.slice(base.length).replace(/^\\//, '');
+      var channel = path.slice(base.length);
+      if (channel.charAt(0) === '/') channel = channel.slice(1);
       if (verb === 'GET') {
         var query = client.from('snowballz_chat_messages')
           .select('id,user_id,username,channel,content,reply_to_id,created_at')
