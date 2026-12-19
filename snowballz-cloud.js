@@ -379,7 +379,7 @@
   function mapCloudChatMessage(row) {
     return {
       id: row.id,
-      userId: row.user_id,
+      userId: row.member_id || row.user_id,
       username: row.username || 'member',
       content: row.content || '',
       createdAt: row.created_at,
@@ -406,6 +406,155 @@
     })
     .subscribe();
 
+
+  var snowballzChatMemberId = null;
+  async function ensureSnowballzChatMember() {
+    await ensureSignedInCloudUser();
+    var result = await client.rpc('snowballz_ensure_chat_member');
+    if (result.error) throw result.error;
+    snowballzChatMemberId = Number(result.data);
+    window.snowballzChatMemberId = snowballzChatMemberId;
+    return snowballzChatMemberId;
+  }
+  async function memberForUserId(userId) {
+    var result = await client.rpc('snowballz_get_or_create_chat_member', { p_user_id: userId });
+    if (result.error) throw result.error;
+    return Number(result.data);
+  }
+  function socialError(message) { return { success: false, error: message || 'This social action failed.' }; }
+  function mapDmRow(row, friend) {
+    return {
+      id: row.id,
+      senderId: Number(row.sender_id),
+      recipientId: Number(row.recipient_id),
+      username: Number(row.sender_id) === Number(snowballzChatMemberId) ? (user && user.username || 'You') : (friend && friend.username || 'Friend'),
+      content: row.content || '',
+      createdAt: row.created_at,
+      isEdited: !!row.edited_at,
+      reactions: []
+    };
+  }
+  async function socialApi(endpoint, method, body) {
+    var verb = (method || 'GET').toUpperCase();
+    var path = String(endpoint || '').split('?')[0];
+    var me = await ensureSnowballzChatMember();
+    if (path === '/api/friends' && verb === 'GET') {
+      var fr = await client.from('snowballz_friendships').select('member_low,member_high').or('member_low.eq.'+me+',member_high.eq.'+me);
+      if (fr.error) throw fr.error;
+      var ids = (fr.data || []).map(function(x){return Number(x.member_low)===me?Number(x.member_high):Number(x.member_low);});
+      if (!ids.length) return {success:true,friends:[]};
+      var mr = await client.from('snowballz_chat_members').select('id,username,avatar_url,last_seen_at').in('id',ids);
+      if (mr.error) throw mr.error;
+      var friends = await Promise.all((mr.data || []).map(async function(m){
+        var dm = await client.from('snowballz_dm_messages').select('content,created_at,sender_id,read_at').or('and(sender_id.eq.'+me+',recipient_id.eq.'+m.id+'),and(sender_id.eq.'+m.id+',recipient_id.eq.'+me+')').order('created_at',{ascending:false}).limit(1);
+        var unread = await client.from('snowballz_dm_messages').select('id',{count:'exact',head:true}).eq('sender_id',m.id).eq('recipient_id',me).is('read_at',null);
+        if (dm.error) throw dm.error;
+        if (unread.error) throw unread.error;
+        var last = dm.data && dm.data[0];
+        return {friendId:Number(m.id),username:m.username,profilePicture:m.avatar_url||'',isOnline:false,lastSeen:m.last_seen_at||null,lastMessage:last?last.content:'',lastMessageTime:last?last.created_at:'',unreadCount:unread.count||0,unread:(unread.count||0)>0};
+      }));
+      friends.sort(function(a,b){return new Date(b.lastMessageTime||0)-new Date(a.lastMessageTime||0);});
+      return {success:true,friends:friends};
+    }
+    if (path === '/api/friends/requests' && verb === 'GET') {
+      var rq = await client.from('snowballz_friend_requests').select('requester_id,created_at').eq('recipient_id',me).eq('status','pending').order('created_at',{ascending:false});
+      if (rq.error) throw rq.error;
+      var requestIds=(rq.data||[]).map(function(x){return Number(x.requester_id);});
+      var requestMembers=requestIds.length?await client.from('snowballz_chat_members').select('id,username').in('id',requestIds):{data:[],error:null};
+      if(requestMembers.error)throw requestMembers.error;
+      return {success:true,requests:(requestMembers.data||[]).map(function(x){return {requesterId:Number(x.id),username:x.username};})};
+    }
+    if (path === '/api/friends' && verb === 'POST') {
+      var target=String(body&&body.username||'').trim().replace(/^@/,'').toLowerCase();
+      if(!target)throw new Error('Enter a username.');
+      if(target.toLowerCase()===String(user.username||'').toLowerCase())throw new Error('You cannot add yourself.');
+      var profileResult=await client.from('profiles').select('id,username').ilike('username',target).maybeSingle();
+      if(profileResult.error)throw profileResult.error;
+      if(!profileResult.data)throw new Error('No account found with that username.');
+      var otherId=await memberForUserId(profileResult.data.id);
+      var existing=await client.from('snowballz_friendships').select('id').or('and(member_low.eq.'+Math.min(me,otherId)+',member_high.eq.'+Math.max(me,otherId)+')').maybeSingle();
+      if(existing.error)throw existing.error;
+      if(existing.data)return {success:true,status:'accepted',friend:{friendId:otherId,username:profileResult.data.username,status:'accepted'}};
+      var reverse=await client.from('snowballz_friend_requests').select('id').eq('requester_id',otherId).eq('recipient_id',me).eq('status','pending').maybeSingle();
+      if(reverse.error)throw reverse.error;
+      if(reverse.data){
+        var accept=await client.from('snowballz_friend_requests').update({status:'accepted',updated_at:new Date().toISOString()}).eq('id',reverse.data.id);
+        if(accept.error)throw accept.error;
+        var low=Math.min(me,otherId),high=Math.max(me,otherId);
+        var ins=await client.from('snowballz_friendships').upsert({member_low:low,member_high:high},{onConflict:'member_low,member_high'});
+        if(ins.error)throw ins.error;
+        return {success:true,status:'accepted',friend:{friendId:otherId,username:profileResult.data.username,status:'accepted'}};
+      }
+      var sent=await client.from('snowballz_friend_requests').insert({requester_id:me,recipient_id:otherId,status:'pending'});
+      if(sent.error)throw sent.error;
+      return {success:true,status:'pending',friend:{friendId:otherId,username:profileResult.data.username,status:'pending'}};
+    }
+    var acceptMatch=path.match(/^\\/api\\/friends\\/accept\\/(\\d+)$/);
+    if(acceptMatch && verb==='POST'){
+      var requester=Number(acceptMatch[1]);
+      var upd=await client.from('snowballz_friend_requests').update({status:'accepted',updated_at:new Date().toISOString()}).eq('requester_id',requester).eq('recipient_id',me).eq('status','pending');
+      if(upd.error)throw upd.error;
+      var pair=await client.from('snowballz_friendships').upsert({member_low:Math.min(me,requester),member_high:Math.max(me,requester)},{onConflict:'member_low,member_high'});
+      if(pair.error)throw pair.error;
+      return {success:true};
+    }
+    var declineMatch=path.match(/^\\/api\\/friends\\/decline\\/(\\d+)$/);
+    if(declineMatch && verb==='POST'){
+      var declined=await client.from('snowballz_friend_requests').update({status:'declined',updated_at:new Date().toISOString()}).eq('requester_id',Number(declineMatch[1])).eq('recipient_id',me).eq('status','pending');
+      if(declined.error)throw declined.error;
+      return {success:true};
+    }
+    var removeMatch=path.match(/^\\/api\\/friends\\/(\\d+)$/);
+    if(removeMatch && verb==='DELETE'){
+      var removeId=Number(removeMatch[1]);
+      var removed=await client.from('snowballz_friendships').delete().eq('member_low',Math.min(me,removeId)).eq('member_high',Math.max(me,removeId));
+      if(removed.error)throw removed.error;
+      return {success:true};
+    }
+    var dmGet=path.match(/^\\/api\\/messages\\/(\\d+)$/);
+    if(dmGet && verb==='GET'){
+      var friendId=Number(dmGet[1]);
+      var frProfile=await client.from('snowballz_chat_members').select('id,username').eq('id',friendId).maybeSingle();
+      if(frProfile.error)throw frProfile.error;
+      var msgs=await client.from('snowballz_dm_messages').select('id,sender_id,recipient_id,content,created_at,edited_at,read_at').or('and(sender_id.eq.'+me+',recipient_id.eq.'+friendId+'),and(sender_id.eq.'+friendId+',recipient_id.eq.'+me+')').order('created_at',{ascending:true}).limit(200);
+      if(msgs.error)throw msgs.error;
+      await client.from('snowballz_dm_messages').update({read_at:new Date().toISOString()}).eq('sender_id',friendId).eq('recipient_id',me).is('read_at',null);
+      return {success:true,messages:(msgs.data||[]).map(function(row){return mapDmRow(row,frProfile.data);})};
+    }
+    var dmPost=path.match(/^\\/api\\/messages\\/(\\d+)$/);
+    if(dmPost && verb==='POST'){
+      var to=Number(dmPost[1]),content=String(body&&body.content||'').trim().slice(0,1000);
+      if(!content)throw new Error('Write a message first.');
+      var inserted=await client.from('snowballz_dm_messages').insert({sender_id:me,recipient_id:to,content:content}).select('id,sender_id,recipient_id,content,created_at,edited_at,read_at').single();
+      if(inserted.error)throw inserted.error;
+      var recipient=await client.from('snowballz_chat_members').select('id,username').eq('id',to).maybeSingle();
+      return {success:true,message:mapDmRow(inserted.data,recipient.data)};
+    }
+    var dmItem=path.match(/^\\/api\\/messages\\/(\\d+)$/);
+    if(dmItem && verb==='PUT'){
+      var edit=await client.from('snowballz_dm_messages').update({content:String(body&&body.content||'').trim().slice(0,1000),edited_at:new Date().toISOString()}).eq('id',Number(dmItem[1])).eq('sender_id',me).select('id').maybeSingle();
+      if(edit.error)throw edit.error;
+      return {success:true};
+    }
+    if(dmItem && verb==='DELETE'){
+      var del=await client.from('snowballz_dm_messages').delete().eq('id',Number(dmItem[1]));
+      if(del.error)throw del.error;
+      return {success:true};
+    }
+    if(path==='/api/chat/notifications' && verb==='GET'){
+      var unreadRows=await client.from('snowballz_dm_messages').select('sender_id').eq('recipient_id',me).is('read_at',null);
+      if(unreadRows.error)throw unreadRows.error;
+      var bySender={};(unreadRows.data||[]).forEach(function(x){bySender[x.sender_id]=(bySender[x.sender_id]||0)+1;});
+      return {success:true,totalUnread:(unreadRows.data||[]).length,bySender:bySender};
+    }
+    if(path==='/api/leaderboards/playtime' && verb==='GET'){
+      var lb=await client.rpc('snowballz_leaderboard_playtime');
+      if(lb.error)throw lb.error;
+      return {success:true,entries:(lb.data||[]).map(function(x){return {rank:Number(x.rank),username:x.username,displayName:x.display_name,totalSeconds:Number(x.total_seconds),gamesPlayed:Number(x.games_played)};})};
+    }
+    throw new Error('This Snowballz social action is not supported yet.');
+  }
+
   window.snowballzCloudChat = {
     handles: function (endpoint) {
       return typeof endpoint === 'string' && endpoint.indexOf('/api/public-messages') === 0;
@@ -418,7 +567,7 @@
       if (channel.charAt(0) === '/') channel = channel.slice(1);
       if (verb === 'GET') {
         var query = client.from('snowballz_chat_messages')
-          .select('id,user_id,username,channel,content,reply_to_id,created_at')
+          .select('id,user_id,member_id,username,channel,content,reply_to_id,created_at')
           .order('created_at', { ascending: true }).limit(200);
         if (channel) query = query.eq('channel', channel);
         var result = await query;
