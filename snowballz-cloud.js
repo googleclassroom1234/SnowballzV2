@@ -453,7 +453,7 @@
     }
     if(path==='/api/chat/media' && verb==='POST'){
       var dataUrl=String(body&&body.dataUrl||'');
-      var match=dataUrl.match(/^data:(image\\/(?:png|jpeg|webp|gif));base64,([A-Za-z0-9+/=]+)$/);
+      var match=dataUrl.match(/^data:(image\/(?:png|jpeg|webp|gif));base64,([A-Za-z0-9+/=]+)$/);
       if(!match)throw new Error('Choose a PNG, JPEG, GIF, or WebP image.');
       var raw=atob(match[2]),bytes=new Uint8Array(raw.length);
       for(var bi=0;bi<raw.length;bi++)bytes[bi]=raw.charCodeAt(bi);
@@ -623,7 +623,7 @@
           var mediaRow=await client.from('snowballz_chat_media').select('public_url').eq('id',String(body.mediaId)).eq('user_id',user.id).maybeSingle();
           if(mediaRow.error)throw mediaRow.error;
           if(!mediaRow.data)throw new Error('That uploaded image is unavailable.');
-          content=(content?content+'\\n':'')+'[[img:'+mediaRow.data.public_url+']]';
+          content=(content?content+'\n':'')+'[[img:'+mediaRow.data.public_url+']]';
         }
         if (!content) throw new Error('Write a message first.');
         var inserted = await client.from('snowballz_chat_messages').insert({
