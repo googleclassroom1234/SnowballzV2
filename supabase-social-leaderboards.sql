@@ -260,7 +260,7 @@ language sql stable security definer set search_path=public as $$
   join public.profiles p on p.id=ps.user_id
   where ps.started_at is not null
   group by p.id,p.username,p.display_name
-  order by 5 desc
+  order by 4 desc
   limit 100
 $$;
 grant execute on function public.snowballz_leaderboard_playtime() to anon,authenticated;
