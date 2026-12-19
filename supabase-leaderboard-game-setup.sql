@@ -27,3 +27,21 @@ as $$
 $$;
 
 grant execute on function public.snowballz_leaderboard_game_playtime(text) to anon, authenticated;
+
+ 
+-- Enable realtime delivery for direct messages and friend requests.
+-- Existing public chat realtime setup remains unchanged.
+do $$
+begin
+  if exists (select 1 from pg_publication where pubname = 'supabase_realtime') then
+    if not exists (select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='snowballz_dm_messages') then
+      alter publication supabase_realtime add table public.snowballz_dm_messages;
+    end if;
+    if not exists (select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='snowballz_friend_requests') then
+      alter publication supabase_realtime add table public.snowballz_friend_requests;
+    end if;
+  else
+    raise notice 'supabase_realtime publication is unavailable; realtime notifications are disabled.';
+  end if;
+end;
+$$;
