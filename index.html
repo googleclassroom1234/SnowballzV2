@@ -16910,39 +16910,7 @@ var STATUS_NOTICE = '';
     return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
       '<title>' + titleEsc + '</title><link rel="icon" href="' + iconEsc + '">' +
       '<style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#05070f}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}</style>' +
-      '</head><body><iframe src="' + srcEsc + '" title="' + titleEsc + '" allow="fullscreen;autoplay;clipboard-read;clipboard-write;microphone;camera;picture-in-picture" allowfullscreen></iframe><script id="snowballz-proxy-settings">
-(function(){
-  var root=document.getElementById('settings');
-  if(!root||root.dataset.proxySettingsReady)return;
-  root.dataset.proxySettingsReady='1';
-  var engineSelect=document.getElementById('set-proxy-engine');
-  var serverSelect=document.getElementById('set-proxy-server');
-  var status=document.getElementById('set-proxy-status');
-  var reconnect=document.getElementById('set-proxy-reconnect');
-  var key='snowballz.proxy.server';
-  if(engineSelect)engineSelect.addEventListener('change',function(){engineSelect.value='scramjet';if(status)status.textContent='Ultraviolet is coming soon. Scramjet remains active.';});
-  function render(){
-    var p=window.SnowballzProxy,s=p&&p.getStatus?p.getStatus():null;
-    if(status)status.textContent=s&&s.ready?'Connected · '+(s.activeWisp||'WISP server'):'Proxy is initializing or disconnected. Current server: '+((s&&s.activeWisp)||'not connected yet');
-  }
-  try{var saved=localStorage.getItem(key)||'auto';if(serverSelect&&Array.from(serverSelect.options).some(function(o){return o.value===saved;}))serverSelect.value=saved;}catch(e){}
-  if(serverSelect)serverSelect.addEventListener('change',async function(){
-    var p=window.SnowballzProxy,choice=serverSelect.value;
-    if(!p||!p.setServer){if(status)status.textContent='Proxy controls are not ready yet. Try again shortly.';return;}
-    serverSelect.disabled=true;if(status)status.textContent=choice==='auto'?'Restoring automatic fallback…':'Switching WISP server…';
-    try{await p.setServer(choice);try{localStorage.setItem(key,choice);}catch(e){}render();}
-    catch(e){if(status)status.textContent='Could not switch server: '+(e&&e.message?e.message:'connection failed');}
-    finally{serverSelect.disabled=false;}
-  });
-  if(reconnect)reconnect.addEventListener('click',async function(){
-    var p=window.SnowballzProxy;if(!p)return;reconnect.disabled=true;if(status)status.textContent='Reconnecting…';
-    try{await p.reconnect();render();}catch(e){if(status)status.textContent='Reconnect failed: '+(e&&e.message?e.message:'unknown error');}
-    finally{reconnect.disabled=false;}
-  });
-  function bind(){var p=window.SnowballzProxy;if(p&&p.onStatus)p.onStatus(render);render();}
-  bind();var tries=0,wait=setInterval(function(){if(window.SnowballzProxy||++tries>30){clearInterval(wait);bind();}},500);
-})();
-</script>
+      '</head><body><iframe src="' + srcEsc + '" title="' + titleEsc + '" allow="fullscreen;autoplay;clipboard-read;clipboard-write;microphone;camera;picture-in-picture" allowfullscreen></iframe>
 
 </body></html>';
   }
@@ -34021,4 +33989,45 @@ document.addEventListener('keydown', function (ev) {
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./snowballz-cloud.js"></script>
 <script src="./snowballz-social.js"></script>
+<script id="snowballz-proxy-settings">
+(function(){
+  function setup(){
+    var root=document.getElementById('settings');
+    if(!root||root.dataset.proxySettingsReady)return;
+    root.dataset.proxySettingsReady='1';
+    var engine=document.getElementById('set-proxy-engine');
+    var server=document.getElementById('set-proxy-server');
+    var status=document.getElementById('set-proxy-status');
+    var reconnect=document.getElementById('set-proxy-reconnect');
+    var key='snowballz.proxy.server';
+    if(engine)engine.addEventListener('change',function(){engine.value='scramjet';if(status)status.textContent='Ultraviolet is coming soon. Scramjet remains active.';});
+    function render(){
+      var api=window.SnowballzProxy,info=api&&api.getStatus?api.getStatus():null;
+      if(status)status.textContent=info&&info.ready?'Connected · '+(info.activeWisp||'WISP server'):'Proxy is initializing or disconnected. '+((info&&info.activeWisp)||'No active server yet');
+    }
+    try{var saved=localStorage.getItem(key)||'auto';if(server&&Array.from(server.options).some(function(o){return o.value===saved;}))server.value=saved;}catch(e){}
+    if(server)server.addEventListener('change',async function(){
+      var api=window.SnowballzProxy,choice=server.value;
+      if(!api||typeof api.setServer!=='function'){if(status)status.textContent='Proxy controls are not ready yet. Try again shortly.';return;}
+      server.disabled=true;if(status)status.textContent='Switching server…';
+      try{await api.setServer(choice);try{localStorage.setItem(key,choice);}catch(e){}render();}
+      catch(e){if(status)status.textContent='Could not switch server: '+(e&&e.message?e.message:'connection failed');}
+      finally{server.disabled=false;}
+    });
+    if(reconnect)reconnect.addEventListener('click',async function(){
+      var api=window.SnowballzProxy;if(!api)return;
+      reconnect.disabled=true;if(status)status.textContent='Reconnecting…';
+      try{await api.reconnect();render();}
+      catch(e){if(status)status.textContent='Reconnect failed: '+(e&&e.message?e.message:'unknown error');}
+      finally{reconnect.disabled=false;}
+    });
+    function bind(){var api=window.SnowballzProxy;if(api&&api.onStatus)api.onStatus(render);render();}
+    bind();
+    var attempts=0;
+    var timer=setInterval(function(){attempts++;if(window.SnowballzProxy||attempts>=30){clearInterval(timer);bind();}},500);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
+})();
+</script>
+
 </body><iframe id="google_esf" name="google_esf" src="https://googleads.g.doubleclick.net/pagead/html/r20261217/r20190131/zrt_lookup_fy2021.html" style="display: none;"></iframe></html>
