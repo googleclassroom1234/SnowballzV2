@@ -666,7 +666,7 @@
       var bar=document.getElementById('sz-site-loader');
       if(bar){bar.classList.remove('done');bar.classList.add('active');}
       try {
-        if (imageDataUrl && provider !== 'chatgpt') throw new Error('Image understanding is currently available through the ChatGPT provider. Select ChatGPT or remove the image.');
+        if (imageDataUrl && provider !== 'chatgpt' && provider !== 'gemini') throw new Error('Image understanding is currently available through the ChatGPT provider. Select ChatGPT or remove the image.');
         if (imageDataUrl && imageDataUrl.length > 5 * 1024 * 1024) throw new Error('That image is too large. Choose a smaller screenshot.');
         var messages = [{role:'system',content:'You are Snowballz AI, a helpful, accurate assistant. Be clear, practical, and honest about uncertainty.'}];
         (Array.isArray(history)?history.slice(-10):[]).forEach(function(item){if(item&&(item.role==='user'||item.role==='assistant')&&typeof item.content==='string')messages.push({role:item.role,content:item.content.slice(0,12000)});});
