@@ -20955,6 +20955,31 @@ document.addEventListener('keydown', function (ev) {
       ]
     },
     {
+      id: 'gemini',
+      label: 'Google Gemini',
+      external: true,
+      envKeyName: 'GEMINI_API_KEY',
+      noticeName: 'Google AI Studio',
+      available: false,
+      versions: [
+        { id: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash', badge: 'Fast', isDefault: true },
+        { id: 'gemini-2.5-pro', label: 'Gemini 2.5 Pro', badge: 'Reasoning' }
+      ]
+    },
+    {
+      id: 'mistral',
+      label: 'Mistral AI',
+      external: true,
+      envKeyName: 'MISTRAL_API_KEY',
+      noticeName: 'Mistral',
+      available: false,
+      versions: [
+        { id: 'mistral-small-latest', label: 'Mistral Small', badge: 'Fast', isDefault: true },
+        { id: 'mistral-large-latest', label: 'Mistral Large', badge: 'Advanced' },
+        { id: 'codestral-latest', label: 'Codestral', badge: 'Coding' }
+      ]
+    },
+    {
       id: 'openrouter',
       label: 'OpenRouter',
       external: true,
