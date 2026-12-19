@@ -26,6 +26,6 @@
   for(let i=sparks.length-1;i>=0;i--){const p=sparks[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.988;p.vy*=.988;p.life--;const a=Math.max(0,p.life/p.max);ctx.globalAlpha=a;ctx.fillStyle='hsl('+p.hue+' 90% '+(p.hue===0?68:75)+'%)';ctx.shadowBlur=9;ctx.shadowColor=ctx.fillStyle;ctx.beginPath();ctx.arc(p.x,p.y,p.size*a,0,Math.PI*2);ctx.fill();if(p.life<=0)sparks.splice(i,1)}
   ctx.globalAlpha=1;ctx.shadowBlur=0;raf=requestAnimationFrame(frame)
  }
- function sync(){if(active()){decor();size();if(!reduce&&!document.hidden&&!raf)raf=requestAnimationFrame(frame)}else{if(raf)cancelAnimationFrame(raf);raf=0;if(ctx)ctx.clearRect(0,0,w,h);document.querySelectorAll('.usa250-bunting,.usa250-eagle').forEach(x=>x.remove())}}
+ function sync(){if(active()){root.dataset.theme='usa250';decor();size();if(!reduce&&!document.hidden&&!raf)raf=requestAnimationFrame(frame)}else{if(raf)cancelAnimationFrame(raf);raf=0;if(ctx)ctx.clearRect(0,0,w,h);document.querySelectorAll('.usa250-bunting,.usa250-eagle').forEach(x=>x.remove())}}
  addEventListener('resize',size,{passive:true});document.addEventListener('visibilitychange',sync);new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-theme']});sync();
 })();
