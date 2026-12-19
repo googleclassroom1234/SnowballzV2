@@ -11140,7 +11140,7 @@ body:not(.sidebar-collapsed) #leaderboard-app{left:236px}
 .lb-games-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;max-height:calc(100dvh - 330px);min-height:180px;overflow-y:auto;overscroll-behavior:contain;align-content:start;padding:3px 7px 18px 3px;scrollbar-width:thin;scrollbar-color:var(--blue-dim) transparent}.lb-games-grid::-webkit-scrollbar{width:9px}.lb-games-grid::-webkit-scrollbar-thumb{background:var(--blue-dim);border:2px solid transparent;border-radius:9px;background-clip:padding-box}.lb-games-grid::-webkit-scrollbar-track{background:transparent}@media(max-width:650px){.lb-games-grid{max-height:calc(100dvh - 290px);grid-template-columns:1fr}}
 .lb-game-card{width:100%;display:flex;align-items:center;gap:13px;text-align:left;padding:16px;border:1px solid var(--edge);border-radius:13px;background:rgba(11,14,23,.76);color:var(--ink);cursor:pointer;transition:border-color .16s,transform .16s,background .16s}
 .lb-game-card:hover{border-color:var(--blue-dim);background:rgba(90,162,255,.07);transform:translateY(-2px)}
-.lb-game-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:11px;background:rgba(90,162,255,.12);color:var(--blue-hi);font-size:1.05rem;font-weight:800}
+.lb-game-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:11px;background:rgba(90,162,255,.12);color:var(--blue-hi);font-size:1.05rem;font-weight:800}.lb-game-icon img{width:100%;height:100%;display:block;object-fit:cover;border-radius:inherit}
 .lb-game-main{min-width:0;flex:1}
 .lb-game-name{font-size:.84rem;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lb-game-meta{margin-top:4px;color:var(--steel);font-size:.68rem}
@@ -11441,9 +11441,9 @@ html.reduced-motion .cl-bulb,html.reduced-motion .cl-shift,html.reduced-motion .
   var rows=games.map(function(g){var s=byId[String(g.id)]||{};return {id:String(g.id),name:g.name||g.id,totalSeconds:Number(s.totalSeconds||0),playersCount:Number(s.playersCount||0),sessionsCount:Number(s.sessionsCount||0)};});
   rows.sort(function(a,b){return b.totalSeconds-a.totalSeconds||a.name.localeCompare(b.name);});
   $('game-list').innerHTML=rows.length?rows.map(function(g){
-   return '<button class="lb-game-card" type="button" data-game-id="'+esc(g.id)+'"><span class="lb-game-icon">'+esc((g.name||'?').trim().charAt(0).toUpperCase())+'</span><span class="lb-game-main"><span class="lb-game-name">'+esc(g.name)+'</span><span class="lb-game-meta">'+g.playersCount+' players · '+g.sessionsCount+' sessions</span></span><span class="lb-game-time">'+duration(g.totalSeconds)+'</span></button>';
+   var fallback=(g.name||'?').trim().charAt(0).toUpperCase();var art=g.image?'<img src="./'+esc(g.image)+'" alt="" loading="lazy">':esc(fallback);\n   return '<button class="lb-game-card" type="button" data-game-id="'+esc(g.id)+'"><span class="lb-game-icon" data-fallback="'+esc(fallback)+'">'+art+'</span><span class="lb-game-main"><span class="lb-game-name">'+esc(g.name)+'</span><span class="lb-game-meta">'+g.playersCount+' players · '+g.sessionsCount+' sessions</span></span><span class="lb-game-time">'+duration(g.totalSeconds)+'</span></button>';
   }).join(''):'<div class="lb-state lb-game-empty">No games were found in the catalog.</div>';
-  $('game-list').querySelectorAll('[data-game-id]').forEach(function(button){button.addEventListener('click',function(){selectedGame=button.getAttribute('data-game-id');load();});});
+  $('game-list').querySelectorAll('.lb-game-icon img').forEach(function(img){img.addEventListener('error',function(){var box=img.parentNode;box.textContent=box.getAttribute('data-fallback')||'?';});});\n  $('game-list').querySelectorAll('[data-game-id]').forEach(function(button){button.addEventListener('click',function(){selectedGame=button.getAttribute('data-game-id');load();});});
  }
  async function loadGames(){
   showGamesPanel();$('table-caption').textContent='Every Snowballz game, ranked by total playtime';$('period-status').textContent='All games · Most playtime';
