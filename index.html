@@ -24257,6 +24257,15 @@ document.addEventListener('keydown', function (ev) {
     });
   }
 
+  window.addEventListener('snowballz-public-chat-updated', function (ev) {
+    var changed = ev && ev.detail;
+    if (!changed || !changed.channel) return;
+    var changedChannel = normalizePublicChannel(changed.channel);
+    if (changedChannel === activePublicChannel && currentMode === 'public') {
+      loadPublicMessages(changedChannel, false);
+    }
+  });
+
   if (sidebarPublic) {
     sidebarPublic.addEventListener('click', function (ev) {
       var item = ev.target.closest('.public-channel-item');
