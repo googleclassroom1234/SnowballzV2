@@ -455,24 +455,31 @@
     var verb = (method || 'GET').toUpperCase();
     var path = String(endpoint || '').split('?')[0];
     if (path === '/api/leaderboards/playtime' && verb === 'GET') {
-      var legacyAll = await client.rpc('sz_leaderboard_all');
-      if (legacyAll.error) throw legacyAll.error;
-      var allData = legacyAll.data || {};
-      return {success:true,entries:(allData.players || []).map(function(x){return {rank:Number(x.rank),username:x.username,displayName:x.display_name || x.username,totalSeconds:Number(x.sec),gamesPlayed:Number(x.games || 1)};})};
+      var allRows = await client.rpc('snowballz_leaderboard_playtime');
+      if (allRows.error) throw new Error('All-time leaderboard: ' + allRows.error.message);
+      return {success:true,entries:(allRows.data || []).map(function(x){return {
+        rank:Number(x.rank),username:x.username,displayName:x.display_name || x.username,
+        totalSeconds:Number(x.total_seconds),gamesPlayed:Number(x.games_played || 1)
+      };})};
     }
     if (path === '/api/leaderboards/weekly' && verb === 'GET') {
-      var legacyWeek = await client.rpc('sz_leaderboard_all');
-      if (legacyWeek.error) throw legacyWeek.error;
-      var weekData = legacyWeek.data || {};
-      return {success:true,entries:(weekData.week || []).map(function(x){return {rank:Number(x.rank),username:x.username,displayName:x.display_name || x.username,totalSeconds:Number(x.sec),gamesPlayed:Number(x.games || 1)};})};
+      var weeklyRows = await client.rpc('snowballz_leaderboard_weekly_playtime');
+      if (weeklyRows.error) throw new Error('Weekly leaderboard: ' + weeklyRows.error.message);
+      return {success:true,entries:(weeklyRows.data || []).map(function(x){return {
+        rank:Number(x.rank),username:x.username,displayName:x.display_name || x.username,
+        totalSeconds:Number(x.total_seconds),gamesPlayed:Number(x.games_played || 1)
+      };})};
     }
     var gameLbMatch = path.match(/^\/api\/leaderboards\/game\/(.+)$/);
     if (gameLbMatch && verb === 'GET') {
       var gameId = decodeURIComponent(gameLbMatch[1]).slice(0,120);
       if (!gameId) throw new Error('Choose a game first.');
-      var gameLb = await client.rpc('sz_leaderboard_game', {p_game:gameId});
-      if (gameLb.error) throw gameLb.error;
-      return {success:true,entries:(gameLb.data || []).map(function(x){return {rank:Number(x.rank),username:x.username,displayName:x.username,totalSeconds:Number(x.sec),gamesPlayed:1};})};
+      var gameLb = await client.rpc('snowballz_leaderboard_game_playtime', {p_game_id:gameId});
+      if (gameLb.error) throw new Error('Game leaderboard: ' + gameLb.error.message);
+      return {success:true,entries:(gameLb.data || []).map(function(x){return {
+        rank:Number(x.rank),username:x.username,displayName:x.display_name || x.username,
+        totalSeconds:Number(x.total_seconds),gamesPlayed:1
+      };})};
     }
     var me = await ensureSnowballzChatMember();
     var memberProfileMatch=path.match(/^\/api\/users\/(\d+)\/profile$/);
