@@ -10,7 +10,7 @@
   const PATH = value => new URL(value, BASE).href;
 
   const CONFIG = {
-    prefix: PATH("scramjet/"),
+    prefix: BASE.pathname + "scramjet/",
 
     wispServers: [
       "wss://snowballzv2.onrender.com/",
