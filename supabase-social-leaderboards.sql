@@ -228,6 +228,11 @@ $;
 revoke all on function public.snowballz_public_chat_profile(bigint) from public;
 grant execute on function public.snowballz_public_chat_profile(bigint) to authenticated;
 
+drop policy if exists "Users edit own Snowballz chat messages" on public.snowballz_chat_messages;
+create policy "Users edit own Snowballz chat messages" on public.snowballz_chat_messages
+for update to authenticated using(user_id=auth.uid())
+with check(user_id=auth.uid());
+
 -- Public playtime leaderboard. Sessions are capped at four hours to match Snowballz tracking.
 create or replace function public.snowballz_leaderboard_playtime()
 returns table(rank bigint,user_id uuid,username text,display_name text,total_seconds bigint,games_played bigint)
