@@ -12,13 +12,9 @@
 <script src="https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js" fetchpriority="high"></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"NumberPath","description":"K-12 math learning modules, algebra practice, geometry lessons, and scientific calculation tools."}</script>
 <meta name="google-adsense-account" content="ca-pub-2213947555561870">
 <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2213947555561870" crossorigin="anonymous" data-checked-head="true"></script>
-<link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#020308">
-<link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="icon" id="fav" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1.5l12.5 7.25v14.5L16 30.5 3.5 23.25V8.75z' fill='%233367d6'/%3E%3Crect x='10.5' y='12.2' width='11' height='2.6' rx='1.1' fill='%23fff'/%3E%3Crect x='10.5' y='17.2' width='11' height='2.6' rx='1.1' fill='%23fff'/%3E%3C/svg%3E">
 <script src="./bare-mux/bare-mux.js"></script>
-<link rel="preload" href="/app/boot.js" as="script">
-<link rel="preload" href="/app/runtime.js" as="script">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <script type="module" src="./proxy-loader.js"></script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -7155,8 +7151,7 @@ html[data-theme="light"] #settings .setting-control input[type="password"],html[
 .ck-offline-btn{height:2.2rem;padding:0 1.15rem;border:0;border-radius:6px;background:#1a73e8;color:#ffffff;font-size:.84rem;font-weight:550;cursor:pointer}
 .ck-offline-btn:hover{background:#1765cc}
 </style>
-  <script src="/privacy-cloak.js" defer=""></script>
-<script src="/lib/core/scramjet.js"></script><script src="/files/ctrl/controller.api.js"></script><script src="/files/utils/scramjet-utils.js"></script><style>#np-privacy-cover{position:fixed;inset:0;z-index:2147483647;display:none;overflow:auto;background:#f4f5f7;color:#202936;font:14px/1.45 Arial,Helvetica,sans-serif;isolation:isolate}
+<style>#np-privacy-cover{position:fixed;inset:0;z-index:2147483647;display:none;overflow:auto;background:#f4f5f7;color:#202936;font:14px/1.45 Arial,Helvetica,sans-serif;isolation:isolate}
 #np-privacy-cover.np-visible{display:block}#np-privacy-cover *{box-sizing:border-box}
 #np-privacy-cover .np-top{height:58px;background:#fff;border-bottom:1px solid #e2e5e9;display:flex;align-items:center;justify-content:space-between;padding:0 25px}
 #np-privacy-cover .np-brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;color:#26354a;letter-spacing:-.4px}
@@ -14406,7 +14401,7 @@ html.reduced-motion *::after {
           <div class="gnm-spinner"></div>
           <span id="gnmath-player-loader-text">Loading G@me…</span>
         </div>
-        <iframe id="nite-gnm-frame" src="about:blank" title="G@me Player" allow="fullscreen; autoplay; clipboard-read; clipboard-write; pointer-lock; picture-in-picture" allowfullscreen=""></iframe>
+        <iframe id="nite-gnm-frame" src="about:blank" title="G@me Player" allow="fullscreen; autoplay; clipboard-read; clipboard-write; picture-in-picture" allowfullscreen=""></iframe>
       </div>
     </div>
   </div>
@@ -16531,22 +16526,11 @@ var STATUS_NOTICE = '';
 
   /* Asks the server for one of its own files, so cold/loading pages do not count as "up". */
   function check() {
-    var ctl = new AbortController(), t = setTimeout(function () { ctl.abort(); }, 9000), t0 = performance.now();
-    return fetch('/app/boot.js', { cache: 'default', signal: ctl.signal })
-      .then(function (r) {
-        if (r.status === 429) {
-          if (window.snowballzTriggerRateBackoff) window.snowballzTriggerRateBackoff(r.headers.get('retry-after'), 429);
-          return Promise.reject(new Error('Rate limited'));
-        }
-        return r.ok ? r.text() : Promise.reject(new Error('Proxy assets unavailable'));
-      })
-      .then(function (txt) {
-        clearTimeout(t);
-        lastMs = Math.round(performance.now() - t0);
-        if (txt.indexOf('registerSW') === -1) return false;
-        return probeStreamWs(8000);
-      })
-      .catch(function () { clearTimeout(t); return false; });
+    var t0 = performance.now();
+    if (!window.snowballzEngine || typeof window.snowballzEngine.ensureReady !== 'function') return Promise.resolve(false);
+    return Promise.resolve().then(function () { return window.snowballzEngine.ensureReady(); })
+      .then(function () { lastMs = Math.round(performance.now() - t0); return true; })
+      .catch(function () { return false; });
   }
   /* ---- history of checks, kept in this browser only ---- */
   var lastMs = 0, HKEY = 'snowballz.hist', lastRec = 0, lastOk = null;
@@ -16707,51 +16691,28 @@ var STATUS_NOTICE = '';
   }
   function measure() {
     if (busy) return;
-    if (window.snowballzIsRateLimited && window.snowballzIsRateLimited()) {
-      $('i-status').textContent = $('status-text').textContent + ' (cooldown)';
-      return;
-    }
     busy = true;
-    $('i-status').textContent = $('status-text').textContent;
-    ['i-rtt', 'i-ping', 'i-up'].forEach(function (id) { var el = $(id); if (el) el.textContent = 'Measuring...'; });
-    var best = null, info = null;
+    var statusEl = $('i-status');
+    if (statusEl) statusEl.textContent = 'Checking proxy…';
+    ['i-rtt','i-ping','i-up'].forEach(function(id){var el=$(id);if(el)el.textContent='Measuring…';});
     var t0 = performance.now();
-    fetch('/api/info', { cache: 'no-store' }).then(function (r) {
-      best = performance.now() - t0;
-      if (r.status === 429 && window.snowballzTriggerRateBackoff) {
-        window.snowballzTriggerRateBackoff(r.headers.get('retry-after'), 429);
-      }
-      if (!r.ok) throw new Error('missing');
-      return r.json().then(function (j) { info = j; });
-    }).catch(function () {
-      info = null;
-      var t1 = performance.now();
-      return fetch('/app/boot.js', { cache: 'default' }).then(function () { best = performance.now() - t1; }, function () { best = null; });
-    }).then(function () {
-      $('i-rtt').textContent = fmt(best);
-      $('i-up').textContent = info && typeof info.uptime === 'number' ? dur(info.uptime) : 'Not available yet';
-      return streamPing();
-    }).then(function (ms) {
-      $('i-ping').textContent = fmt(ms);
-      if (best !== null && ms !== null) {
-        if (window.snowballzEngine && typeof window.snowballzEngine.ensureReady === 'function') {
-          Promise.resolve(window.snowballzEngine.ensureReady()).then(function () {
-            if (window.snowballzReportProxySuccess) window.snowballzReportProxySuccess(best);
-            $('i-status').textContent = $('status-text').textContent;
-          }, function (err) {
-            var reason = (err && err.message) ? (' — ' + err.message) : '';
-            $('i-status').textContent = $('status-text').textContent + reason;
-          });
-        } else if (window.snowballzReportProxySuccess) {
-          window.snowballzReportProxySuccess(best);
-        }
-      } else if (best === null && ms === null && window.snowballzRefreshStatus) {
-        window.snowballzRefreshStatus(false);
-      }
-      var lastErr = window.snowballzEngine && window.snowballzEngine.lastError;
-      $('i-status').textContent = $('status-text').textContent + (lastErr && lastErr.message ? (' — ' + lastErr.message) : '');
-      busy = false;
-    });
+    if (!window.snowballzEngine || typeof window.snowballzEngine.ensureReady !== 'function') {
+      ['i-rtt','i-ping','i-up'].forEach(function(id){var el=$(id);if(el)el.textContent='Unavailable';});
+      if(statusEl)statusEl.textContent='Proxy engine unavailable';
+      busy=false; return;
+    }
+    Promise.resolve().then(function(){return window.snowballzEngine.ensureReady();}).then(function(){
+      var ms=Math.round(performance.now()-t0), rtt=$('i-rtt'), ping=$('i-ping'), up=$('i-up');
+      if(rtt)rtt.textContent=fmt(ms); if(ping)ping.textContent='Connected';
+      if(up)up.textContent='Not available on static hosting';
+      if(window.snowballzReportProxySuccess)window.snowballzReportProxySuccess(ms);
+      if(statusEl)statusEl.textContent=$('status-text')?$('status-text').textContent:'Proxy ready';
+    }).catch(function(err){
+      var reason=err&&err.message?' — '+err.message:'';
+      ['i-rtt','i-ping','i-up'].forEach(function(id){var el=$(id);if(el)el.textContent='Unavailable';});
+      if(statusEl)statusEl.textContent='Proxy unavailable'+reason;
+      if(window.snowballzRefreshStatus)window.snowballzRefreshStatus(false);
+    }).finally(function(){busy=false;});
   }
   function show() { ov.hidden = false; measure(); if (window.snowballzRenderHistory) window.snowballzRenderHistory(); }
   pill.addEventListener('click', show);
@@ -17474,7 +17435,7 @@ var snowballzCurrentGnm = { id: '', title: 'G@mes', url: '', domain: 'gn-math', 
 
 (function () {
   var PKG_BASE = 'https://cdn.jsdelivr.net/npm/gn-math.github.io-main@1.0.5';
-  var COVER_BASE = 'https://raw.githubusercontent.com/gn-math/covers/main';
+  var COVER_BASE = new URL('./', document.baseURI).href.replace(/\/$/, '');
   var RECENT_KEY = 'snowballz.recent_gnm';
   var RECENT_META_KEY = 'snowballz.recent_gnm_meta';
   var FAV_KEY = 'snowballz.favorite_gnm';
@@ -17590,7 +17551,7 @@ var snowballzCurrentGnm = { id: '', title: 'G@mes', url: '', domain: 'gn-math', 
 
   function coverUrlFor(item) {
     if (!item || !item.coverFile) return '';
-    return COVER_BASE + '/' + encodeURIComponent(item.coverFile).replace(/%2F/gi, '/');
+    return new URL(String(item.coverFile).replace(/^\/+/, ''), COVER_BASE + '/').href;
   }
 
   function formatCategoryTag(item) {
@@ -17844,12 +17805,10 @@ var snowballzCurrentGnm = { id: '', title: 'G@mes', url: '', domain: 'gn-math', 
   }
 
   function launchGnmEntry(item) {
-    if (!item) return;
-    var playUrl = item.file ? ('/api/gnm/play/' + encodeURIComponent(item.file)) : item.url;
-    if (!playUrl) return;
+    if (!item || !item.url) return;
     var gid = (item.id !== undefined && item.id !== null) ? String(item.id) : '';
     if (gid) recordRecentId(gid);
-    openEmbeddedGnm(item.name || 'G@me', playUrl, item.author || 'gn-math', item.file || '', gid);
+    openEmbeddedGnm(item.name || 'G@me', item.url, item.author || 'Snowballz', '', gid);
   }
 
   function createCardNode(item, recentMeta) {
@@ -18065,72 +18024,45 @@ var snowballzCurrentGnm = { id: '', title: 'G@mes', url: '', domain: 'gn-math', 
     if (catalogLoading) return;
     if (catalogLoaded && !force) return;
     if (!force && window.snowballzReadCache) {
-      var cachedCatalog = window.snowballzReadCache('snowballz.gnm_catalog_v1', 3600000, true);
-      if (Array.isArray(cachedCatalog) && cachedCatalog.length) {
-        catalogLoaded = true;
-        allGnmItems = cachedCatalog;
-        buildSpotlightPool();
-        syncHeaderState();
-        applyFilter();
-        return;
+      var cached = window.snowballzReadCache('snowballz.games_json_catalog_v2', 3600000, true);
+      if (Array.isArray(cached) && cached.length) {
+        catalogLoaded = true; allGnmItems = cached; buildSpotlightPool(); syncHeaderState(); applyFilter(); return;
       }
     }
     catalogLoading = true;
-    var metaEl = $('gnmath-result-meta');
-    var stateBox = $('gnmath-state-box');
+    var metaEl = $('gnmath-result-meta'), stateBox = $('gnmath-state-box');
     if (metaEl) metaEl.textContent = 'Loading catalog…';
-    if (!allGnmItems.length) {
-      if (stateBox) stateBox.hidden = true;
-      renderSkeletonGrid();
-    }
-
-    fetch('/api/gnm/catalog')
-      .then(function (r) {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r.json();
-      })
+    if (!allGnmItems.length) { if (stateBox) stateBox.hidden = true; renderSkeletonGrid(); }
+    fetch(new URL('./games.json', document.baseURI).href, { cache: force ? 'reload' : 'default' })
+      .then(function (r) { if (!r.ok) throw new Error('games.json returned HTTP ' + r.status); return r.json(); })
       .then(function (data) {
-        if (data && Array.isArray(data.items) && data.items.length) {
-          return data.items;
-        }
-        throw new Error('Empty catalog');
-      })
-      .catch(function () {
-        return fetch(PKG_BASE + '/zones.json').then(function (r) {
-          if (!r.ok) throw new Error('HTTP ' + r.status);
-          return r.json();
-        }).then(function (raw) {
-          return (Array.isArray(raw) ? raw : [])
-            .filter(function (x) { return x && typeof x.id === 'number' && x.id >= 0 && typeof x.url === 'string' && !x.url.starsnowballzith('http'); })
-            .map(function (x) {
-              return {
-                id: x.id,
-                name: String(x.name || ('G@me ' + x.id)).trim(),
-                file: String(x.url || '').replace('{HTML_URL}/', '').replace(/^\/+/, ''),
-                coverFile: String(x.cover || '').replace('{COVER_URL}/', '').replace(/^\/+/, ''),
-                author: String(x.author || '').trim(),
-                featured: Boolean(x.featured),
-                special: Array.isArray(x.special) ? x.special : []
-              };
-            });
-        });
+        if (!data || !Array.isArray(data.games) || !data.games.length) throw new Error('games.json has no games array');
+        return data.games.map(function (game, index) {
+          var folder = String(game.file || game.id || '').trim();
+          var id = String(game.id || folder || index);
+          return {
+            id: id,
+            name: String(game.name || folder || ('G@me ' + (index + 1))).trim(),
+            file: folder,
+            url: new URL('./Games/' + encodeURIComponent(folder) + '/index.html', document.baseURI).href,
+            coverFile: String(game.image || '').trim(),
+            author: 'Snowballz',
+            featured: Number(game.ranking) <= 12,
+            ranking: Number(game.ranking) || index + 1,
+            special: Array.isArray(game.categories) ? game.categories : [],
+            added: game.added || ''
+          };
+        }).filter(function (game) { return !!game.file; });
       })
       .then(function (items) {
-        catalogLoading = false;
-        catalogLoaded = true;
-        allGnmItems = items;
-        if (window.snowballzWriteCache && items && items.length) {
-          window.snowballzWriteCache('snowballz.gnm_catalog_v1', items, true);
-        }
-        buildSpotlightPool();
-        syncHeaderState();
-        applyFilter();
+        catalogLoading = false; catalogLoaded = true; allGnmItems = items;
+        if (window.snowballzWriteCache && items.length) window.snowballzWriteCache('snowballz.games_json_catalog_v2', items, true);
+        buildSpotlightPool(); syncHeaderState(); applyFilter();
       })
-      .catch(function () {
-        catalogLoading = false;
+      .catch(function (error) {
+        catalogLoading = false; console.error('[Snowballz G@mes] Catalog load failed:', error);
         if (metaEl) metaEl.textContent = 'Catalog unavailable';
-        var grid = $('gnmath-grid');
-        if (grid) grid.textContent = '';
+        var grid = $('gnmath-grid'); if (grid) grid.textContent = '';
         if (stateBox) {
           stateBox.hidden = false;
           stateBox.innerHTML = 'Could not load the G@mes catalog right now.<br><button type="button" id="gnmath-retry-btn">Try again</button>';
@@ -18184,7 +18116,7 @@ var snowballzCurrentGnm = { id: '', title: 'G@mes', url: '', domain: 'gn-math', 
       var newFrame = document.createElement('iframe');
       newFrame.id = 'nite-gnm-frame';
       newFrame.title = snowballzCurrentGnm.title;
-      newFrame.allow = 'fullscreen; autoplay; ' + 'g' + 'amepad; clipboard-read; clipboard-write; pointer-lock; picture-in-picture';
+      newFrame.allow = 'fullscreen; autoplay; gamepad; clipboard-read; clipboard-write; picture-in-picture';
       newFrame.allowFullscreen = true;
       newFrame.addEventListener('load', function () {
         if (loaderEl) loaderEl.hidden = true;
@@ -22163,7 +22095,7 @@ document.addEventListener('keydown', function (ev) {
     }
     if (window.snowballzIsRateLimited && window.snowballzIsRateLimited()) return;
     if (window.snowballzCrossTabLease && !window.snowballzCrossTabLease('snowballz.geo_lease', 60000)) return;
-    fetch('/api/geo')
+    (location.hostname.endsWith('github.io') ? Promise.reject(new Error('IP geolocation API is not configured on static hosting')) : fetch('/api/geo'))
       .then(function (r) {
         if (r.status === 429 && window.snowballzTriggerRateBackoff) {
           window.snowballzTriggerRateBackoff(r.headers.get('retry-after'), 429);
@@ -27970,7 +27902,9 @@ document.addEventListener('keydown', function (ev) {
   try{miniCompact=localStorage.getItem(compactKey)==='1'}catch(e){}
   var currentPlaylistIndex=-1,currentView='browse',currentQueue=[],queueIndex=-1,pendingSeekTime=0;
   var sleepMode=null,sleepEndsAt=0,sleepTickTimer=null,lastPosSaveAt=0;
-  var audio=document.getElementById('mh-audio'),apiBase='https://api.audius.co/v1',searchTimer=null,trackCache={},statusTimer=null,toastTimer=null;
+  var audio=document.getElementById('mh-audio');
+  if(!audio){audio=document.createElement('audio');audio.id='mh-audio';audio.preload='none';document.body.appendChild(audio);}
+  var apiBase='https://api.audius.co/v1',searchTimer=null,trackCache={},statusTimer=null,toastTimer=null;
   var fallbackNoteSvg='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
   var heartSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
   var queueAddSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12H3M16 6H3M10 18H3M19 15v6M16 18h6"/></svg>';
