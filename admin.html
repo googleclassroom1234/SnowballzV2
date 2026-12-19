@@ -74,6 +74,36 @@ th,td,.message{border-bottom-color:#263a2d}.stat em{color:#d9b77a}
 @media(prefers-reduced-motion:reduce){#admin-sleigh{animation:none;left:auto;right:5%;top:7%}}
 @media(max-width:640px){.brand:after{display:none}#admin-sleigh{width:190px;top:7%;opacity:.6}}
 
+
+/* Advanced admin intelligence */
+.admin-intel{margin-top:18px;display:grid;gap:14px}
+.intel-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.intel-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.intel-tabs button{border:1px solid var(--line);background:#0a1710;color:var(--muted);padding:8px 12px;border-radius:9px;font-size:12px}
+.intel-tabs button[aria-pressed=true]{background:#263a2d;color:#f2f7f2;border-color:#66846d}
+.intel-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.intel-card{background:linear-gradient(145deg,#0b1711,#0a110d);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+.intel-card small{color:var(--muted);font-size:10px;letter-spacing:.09em;text-transform:uppercase}
+.intel-card strong{display:block;font-size:25px;letter-spacing:-.04em;margin:5px 0 2px;font-weight:650}
+.intel-card span{font-size:11px;color:var(--muted)}
+.intel-columns{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+.intel-bars{display:grid;gap:10px}
+.intel-bar-row{display:grid;grid-template-columns:minmax(80px,1fr) minmax(70px,2fr) 44px;align-items:center;gap:9px;font-size:11px}
+.intel-bar-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#cbd7ce}
+.intel-bar-track{height:8px;border-radius:99px;background:#1a2b20;overflow:hidden}
+.intel-bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#75c99a,#d9b77a);min-width:2px}
+.intel-table{width:100%;min-width:360px}
+.intel-table td,.intel-table th{font-size:11px}
+.intel-chart{width:100%;height:170px;display:block}
+.intel-health{display:flex;gap:8px;flex-wrap:wrap}
+.intel-health span{font-size:11px;padding:6px 9px;border-radius:99px;border:1px solid var(--line);background:#0a1710;color:var(--muted)}
+.intel-health .ok{color:#8bd7a9;border-color:#31583d}.intel-health .warn{color:#e8bd75;border-color:#69532f}
+.intel-actions{display:flex;gap:8px;flex-wrap:wrap}
+.intel-actions button{font-size:11px}
+.intel-foot{font-size:11px;color:var(--muted);margin-top:10px}
+@media(max-width:850px){.intel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.intel-columns{grid-template-columns:1fr}}
+@media(max-width:480px){.intel-grid{gap:7px}.intel-card{padding:11px}.intel-card strong{font-size:21px}.intel-bar-row{grid-template-columns:90px minmax(50px,1fr) 35px}}
+
 </style>
 </head>
 <body>
@@ -300,6 +330,89 @@ th,td,.message{border-bottom-color:#263a2d}.stat em{color:#d9b77a}
   client.auth.onAuthStateChange(function(event,session){if(event==='SIGNED_OUT')show('login');});
 })();
 </script>
+
+<script>
+/* Deep-dive analytics: isolated, read-only metrics using existing Snowballz tables. */
+(function(){
+ 'use strict';
+ var URL='https://ltmdfhcbldhyahmranzy.supabase.co',KEY='sb_publishable_9winJmIn8HtwCNBmMgr8IA__5kGpc-e';
+ var db=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ var root=document.getElementById('dashboard');if(!root)return;
+ var range=7,cache={},timer=null;
+ function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(x){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x];});}
+ function n(v){return Number(v||0).toLocaleString();}
+ function ago(days){return new Date(Date.now()-days*86400000).toISOString();}
+ function card(label,value,note){return '<div class="intel-card"><small>'+label+'</small><strong>'+value+'</strong><span>'+note+'</span></div>';}
+ function bars(rows,labelKey,valueKey){
+  if(!rows.length)return '<div class="empty">No data in this period.</div>';
+  var max=Math.max(1,...rows.map(x=>Number(x[valueKey]||0)));
+  return '<div class="intel-bars">'+rows.map(x=>'<div class="intel-bar-row"><span class="intel-bar-label" title="'+esc(x[labelKey])+'">'+esc(x[labelKey])+'</span><div class="intel-bar-track"><div class="intel-bar-fill" style="width:'+Math.max(1,Number(x[valueKey]||0)/max*100)+'%"></div></div><b>'+n(x[valueKey])+'</b></div>').join('')+'</div>';
+ }
+ function aggregate(rows,key){var m={};rows.forEach(x=>{var k=x[key]||'Direct / unknown';m[k]=(m[k]||0)+1;});return Object.keys(m).map(k=>({label:k,count:m[k]})).sort((a,b)=>b.count-a.count);}
+ function drawTrend(rows){
+  var days=Array.from({length:range},(_,i)=>{var d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(range-1-i));return d;});
+  var counts=days.map(d=>({day:d.toLocaleDateString(undefined,{month:'short',day:'numeric'}),count:rows.filter(x=>{var t=new Date(x.visited_at);return t.toDateString()===d.toDateString();}).length}));
+  var max=Math.max(1,...counts.map(x=>x.count)),w=700,h=170,p=22,step=(w-p*2)/Math.max(1,counts.length-1);
+  var pts=counts.map((x,i)=>[p+i*step,h-p-(x.count/max)*(h-p*2)]);
+  var path=pts.map((v,i)=>(i?'L':'M')+v[0]+','+v[1]).join(' ');
+  return '<svg class="intel-chart" viewBox="0 0 700 170" preserveAspectRatio="none"><path d="M22 148H678" stroke="#293b30" fill="none"/><path d="'+path+'" stroke="#75c99a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+pts.map((v,i)=>'<circle cx="'+v[0]+'" cy="'+v[1]+'" r="3.5" fill="#e4c58b"><title>'+esc(counts[i].day)+': '+counts[i].count+'</title></circle>').join('')+'</svg><div style="display:flex;justify-content:space-between;color:var(--muted);font-size:10px"><span>'+esc(counts[0].day)+'</span><span>'+esc(counts[counts.length-1].day)+'</span></div>';
+ }
+ function panel(title,sub,body){return '<section class="panel"><div class="section-head"><h2>'+title+'</h2><span>'+sub+'</span></div>'+body+'</section>';}
+ function render(data){
+  var v=data.visits||[],p=data.profiles||[],ch=data.chat||[],dm=data.dms||[],fr=data.friends||[],mem=data.members||[],ps=data.sessions||[];
+  var since=Date.now()-range*86400000,rv=v.filter(x=>new Date(x.visited_at).getTime()>=since),rp=p.filter(x=>x.created_at&&new Date(x.created_at).getTime()>=since),rch=ch.filter(x=>x.created_at&&new Date(x.created_at).getTime()>=since),rdm=dm.filter(x=>x.created_at&&new Date(x.created_at).getTime()>=since);
+  var unique=new Set(rv.map(x=>x.visitor_id).filter(Boolean)).size;
+  var pages=aggregate(rv,'path').slice(0,7),refs=aggregate(rv,'referrer_host').slice(0,7);
+  var banned=p.filter(x=>x.is_banned).length,activeMembers=new Set(mem.map(x=>x.id)).size;
+  var hours=ps.reduce((s,x)=>{var a=new Date(x.started_at).getTime(),b=new Date(x.ended_at||Date.now()).getTime();return s+(Number.isFinite(a)&&Number.isFinite(b)?Math.max(0,Math.min(b-a,4*3600000)):0);},0)/3600000;
+  var health=['Traffic records '+(data.errors.visits?'unavailable':'connected'),'Profiles '+(data.errors.profiles?'unavailable':'connected'),'Chat '+(data.errors.chat?'unavailable':'connected'),'Playtime '+(data.errors.sessions?'not configured':'connected')];
+  var html='<div class="admin-intel" id="admin-intel"><section class="panel"><div class="intel-toolbar"><div><div class="section-head" style="margin:0"><h2>Command center · deep analytics</h2><span id="intel-updated">Loading…</span></div><div class="intel-foot">Live calculations from Snowballz database records. No estimates are substituted for missing data.</div></div><div class="intel-actions"><button class="secondary" id="intel-export">Export report CSV</button><button class="secondary" id="intel-refresh">Refresh intelligence</button></div></div><div class="intel-tabs" style="margin-top:14px"><button data-range="1" aria-pressed="'+(range===1)+'">24 hours</button><button data-range="7" aria-pressed="'+(range===7)+'">7 days</button><button data-range="30" aria-pressed="'+(range===30)+'">30 days</button></div></section>';
+  html+='<div class="intel-grid">'+card('Pageviews · selected range',n(rv.length),'Recorded page loads')+card('Unique browsers',n(unique),'Distinct browser IDs')+card('New accounts',n(rp.length),'Created in selected range')+card('New chat messages',n(rch.length),'Public messages')+card('New direct messages',n(rdm.length),'Private messages')+card('Banned accounts',n(banned),'Among loaded profiles')+card('Community members',n(activeMembers),'Known chat-member records')+card('Tracked playtime',ps.length?n(hours.toFixed(1))+'h':'—',ps.length?n(ps.length)+' sessions loaded':'Playtime table unavailable or empty')+'</div>';
+  html+= '<div class="intel-columns">'+panel('Traffic over time','DAILY PAGEVIEWS',drawTrend(rv))+panel('Most visited pages','TOP PATHS',bars(pages,'label','count'))+'</div>';
+  html+= '<div class="intel-columns">'+panel('Traffic sources','REFERRING HOSTS',bars(refs,'label','count'))+panel('Community pulse','SELECTED RANGE','<div class="intel-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">'+card('Friend requests',n(fr.length),'All visible requests')+card('Pending requests',n(fr.filter(x=>x.status==='pending').length),'Awaiting response')+card('Public messages',n(rch.length),'In selected range')+card('Private messages',n(rdm.length),'In selected range')+'</div>')+'</div>';
+  html+=panel('Account intelligence','ACCOUNT HEALTH','<div class="intel-grid">'+card('Profiles loaded',n(p.length),'Latest 1,000 profiles')+card('Banned',n(banned),'Current ban status')+card('Unbanned',n(p.length-banned),'Current active status')+card('New this range',n(rp.length),'Based on created_at')+'</div>');
+  html+=panel('Data connection health','LIVE TABLE CHECKS','<div class="intel-health">'+health.map(x=>'<span class="'+(x.indexOf('unavailable')>=0||x.indexOf('not configured')>=0?'warn':'ok')+'">'+esc(x)+'</span>').join('')+'</div><div class="intel-foot">Some tables may be restricted by RLS or not installed. Missing data is shown as unavailable rather than fabricated.</div>');
+  html+='</div>';
+  var old=document.getElementById('admin-intel');if(old)old.outerHTML=html;else root.insertAdjacentHTML('beforeend',html);
+  document.getElementById('intel-updated').textContent='Updated '+new Date().toLocaleTimeString();
+  document.querySelectorAll('[data-range]').forEach(b=>b.addEventListener('click',function(){range=Number(this.dataset.range);render(cache);}));
+  document.getElementById('intel-refresh').addEventListener('click',load);
+  document.getElementById('intel-export').addEventListener('click',function(){
+   var lines=[['metric','value'],['pageviews',rv.length],['unique_browsers',unique],['new_accounts',rp.length],['new_public_messages',rch.length],['new_private_messages',rdm.length],['banned_accounts',banned],['chat_members',activeMembers],['playtime_hours',hours.toFixed(2)],['pending_friend_requests',fr.filter(x=>x.status==='pending').length],[],['top_pages','views']];
+   pages.forEach(x=>lines.push([x.label,x.count]));lines.push([],['referrer_host','visits']);refs.forEach(x=>lines.push([x.label,x.count]));
+   var csv=lines.map(row=>row.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+   var a=document.createElement('a'),u=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.href=u;a.download='snowballz-admin-report-'+new Date().toISOString().slice(0,10)+'.csv';a.click();URL.revokeObjectURL(u);
+  });
+ }
+ async function safe(q){try{var r=await q;if(r.error)throw r.error;return {data:r.data||[],count:r.count,error:null};}catch(e){return {data:[],count:0,error:e.message||String(e)};}}
+ async function load(){
+  var b=document.getElementById('intel-refresh');if(b){b.disabled=true;b.textContent='Refreshing…';}
+  try{
+   var results=await Promise.all([
+    safe(db.from('snowballz_visits').select('visitor_id,path,referrer_host,visited_at').gte('visited_at',ago(30)).order('visited_at',{ascending:false}).limit(10000)),
+    safe(db.from('profiles').select('id,username,created_at,is_banned').order('created_at',{ascending:false}).limit(1000)),
+    safe(db.from('snowballz_chat_messages').select('id,created_at').gte('created_at',ago(30)).limit(10000)),
+    safe(db.from('snowballz_dm_messages').select('id,created_at').gte('created_at',ago(30)).limit(10000)),
+    safe(db.from('snowballz_friend_requests').select('id,status').limit(5000)),
+    safe(db.from('snowballz_chat_members').select('id').limit(5000)),
+    safe(db.from('play_sessions').select('id,started_at,ended_at').gte('started_at',ago(30)).limit(10000))
+   ]);
+   cache={visits:results[0].data,profiles:results[1].data,chat:results[2].data,dms:results[3].data,friends:results[4].data,members:results[5].data,sessions:results[6].data,errors:{visits:results[0].error,profiles:results[1].error,chat:results[2].error,dms:results[3].error,friends:results[4].error,members:results[5].error,sessions:results[6].error}};
+   render(cache);
+  }catch(e){console.warn('[Snowballz admin intelligence]',e);}
+  finally{var x=document.getElementById('intel-refresh');if(x){x.disabled=false;x.textContent='Refresh intelligence';}}
+ }
+ db.auth.getSession().then(async r=>{
+  if(r.error||!r.data.session)return;
+  var p=await db.from('profiles').select('username').eq('id',r.data.session.user.id).maybeSingle();
+  if(p.error||!p.data||String(p.data.username).toLowerCase()!=='king')return;
+  var a=await db.rpc('snowballz_is_admin');if(a.error||a.data!==true)return;
+  if(!document.getElementById('dashboard').classList.contains('hidden'))load();
+  else db.auth.onAuthStateChange(function(ev,s){if(ev==='SIGNED_IN'&&s)setTimeout(load,500);});
+ });
+})();
+</script>
+
 <script>
 (function(){var c=document.getElementById('admin-winter-sky');if(!c)return;var x=c.getContext('2d');if(!x)return;var f=[],w=0,h=0,d=1;
 function resize(){d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;c.style.width=w+'px';c.style.height=h+'px';x.setTransform(d,0,0,d,0,0);f=Array.from({length:Math.min(150,Math.round(w/9))},function(){return{a:Math.random()*w,b:Math.random()*h,r:.7+Math.random()*2.3,v:.45+Math.random()*1.45,dx:(Math.random()-.5)*.55,o:.25+Math.random()*.65};});}
