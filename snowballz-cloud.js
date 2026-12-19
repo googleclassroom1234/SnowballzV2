@@ -56,6 +56,7 @@
       id: row.id,
       name: row.display_name || row.username,
       username: row.username,
+      avatar: cloudExtra.avatar || extra.avatar || 'letter',
       bio: row.bio || '',
       themeColor: cloudExtra.themeColor || extra.themeColor || '#5aa2ff',
       preferences: JSON.stringify(cloudExtra.preferences || extra.preferences || {}),
@@ -792,6 +793,12 @@
     getToken: function () { return null; },
     api: async function (endpoint, method, body) {
       var m = (method || 'GET').toUpperCase();
+      // Snowballz V2 has one customizable account profile per auth user. Map the
+      // legacy create-profile action to the signed-in user's profile update.
+      if (endpoint === '/api/profiles' && m === 'POST' && user) {
+        endpoint = '/api/profiles/' + user.id;
+        m = 'PUT';
+      }
       if (endpoint === '/api/auth/me') {
         await refreshAuth();
         return { success: true, authenticated: !!user, user: user, profiles: profile ? [profile] : [] };
