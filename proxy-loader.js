@@ -1,7 +1,7 @@
 
 /*
  * Snowballz Scramjet Proxy Loader
- * Fallback order: Anura first, Snowballz Render (own server) last
+ * Fallback order: public WISP servers first, Anura next, Snowballz Render (own server) last
  * Compatible with Snowballz browser tabs and homepage UI.
  */
 
@@ -13,6 +13,13 @@
     prefix: BASE.pathname + "scramjet/",
 
     wispServers: [
+      "wss://webmc.xyz/api/wisp",
+      "wss://holyunblocker.org/wisp/",
+      "wss://fern.best/wisp/",
+      "wss://eu-central.wisp.q13x.com/",
+      "wss://se-asia.wisp.q13x.com/",
+      "wss://us-east.wisp.q13x.com/",
+      "wss://wisp.webmc.xyz/",
       "wss://anura.pro/wisp/",
       "wss://snowballzv2.onrender.com/"
     ],
