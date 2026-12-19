@@ -352,6 +352,20 @@
       themeColor: null
     };
   }
+  var snowballzPublicChatRealtime = client.channel('snowballz-public-chat-live')
+    .on('postgres_changes', {
+      event: '*',
+      schema: 'public',
+      table: 'snowballz_chat_messages'
+    }, function (payload) {
+      try {
+        window.dispatchEvent(new CustomEvent('snowballz-public-chat-updated', {
+          detail: payload && payload.new ? payload.new : payload && payload.old || null
+        }));
+      } catch (e) {}
+    })
+    .subscribe();
+
   window.snowballzCloudChat = {
     handles: function (endpoint) {
       return typeof endpoint === 'string' && endpoint.indexOf('/api/public-messages') === 0;
