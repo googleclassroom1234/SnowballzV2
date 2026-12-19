@@ -557,9 +557,11 @@
 
   window.snowballzCloudChat = {
     handles: function (endpoint) {
-      return typeof endpoint === 'string' && endpoint.indexOf('/api/public-messages') === 0;
+      return typeof endpoint === 'string' && (endpoint.indexOf('/api/public-messages') === 0 || endpoint.indexOf('/api/friends') === 0 || endpoint.indexOf('/api/messages/') === 0 || endpoint.indexOf('/api/chat/notifications') === 0 || endpoint.indexOf('/api/leaderboards/') === 0);
     },
+    getMemberId: function () { return snowballzChatMemberId; },
     api: async function (endpoint, method, body) {
+      if (String(endpoint || '').indexOf('/api/public-messages') !== 0) return socialApi(endpoint, method, body);
       var verb = (method || 'GET').toUpperCase();
       var path = String(endpoint || '').split('?')[0];
       var base = '/api/public-messages';
@@ -589,7 +591,7 @@
           channel: channel,
           content: content,
           reply_to_id: body && body.replyToId ? Number(body.replyToId) : null
-        }).select('id,user_id,username,channel,content,reply_to_id,created_at').single();
+        }).select('id,user_id,member_id,username,channel,content,reply_to_id,created_at').single();
         if (inserted.error) throw inserted.error;
         return { success: true, message: mapCloudChatMessage(inserted.data) };
       }
