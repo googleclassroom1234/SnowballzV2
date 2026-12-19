@@ -68,3 +68,10 @@ html[data-theme="usa250"] .usa250-bunting,
 html[data-theme="usa250"] .usa250-eagle{position:fixed;z-index:0}
 html[data-theme="usa250"] .usa250-bunting{z-index:5}
 @media(prefers-reduced-motion:reduce){html[data-theme="usa250"] *{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Replace legacy holiday decorations instead of layering them underneath. */
+html[data-theme="usa250"] :is(#sky,#admin-winter-sky,#admin-winter-glow,#admin-winter-ground,#admin-sleigh,.santa-hat,#snowballz-xmas-greeting,[id*="christmas"],[class*="christmas"],[id*="xmas"],[class*="xmas"]){display:none!important}
+html[data-theme="usa250"] #home{background:transparent!important}
+html[data-theme="usa250"] .brand:after{content:"✦ AMERICA 250 · 1776—2026"!important;color:#f2cc83!important}
+html[data-theme="usa250"] :is(.panel,.card,.overlay,.modal,.dropdown,.menu){backdrop-filter:blur(14px)}
+html[data-theme="usa250"] :is(.active,.selected,[aria-current="page"]){border-color:rgba(244,200,117,.62)!important}
