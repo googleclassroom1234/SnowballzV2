@@ -454,6 +454,14 @@
   async function socialApi(endpoint, method, body) {
     var verb = (method || 'GET').toUpperCase();
     var path = String(endpoint || '').split('?')[0];
+    if (path === '/api/leaderboards/games' && verb === 'GET') {
+      var gameRows = await client.rpc('snowballz_leaderboard_games_playtime');
+      if (gameRows.error) throw new Error('Games leaderboard: ' + gameRows.error.message);
+      return {success:true,entries:(gameRows.data || []).map(function(x){return {
+        gameId:x.game_id,totalSeconds:Number(x.total_seconds || 0),
+        playersCount:Number(x.players_count || 0),sessionsCount:Number(x.sessions_count || 0)
+      };})};
+    }
     if (path === '/api/leaderboards/playtime' && verb === 'GET') {
       var allRows = await client.rpc('snowballz_leaderboard_playtime');
       if (allRows.error) throw new Error('All-time leaderboard: ' + allRows.error.message);
