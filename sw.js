@@ -1,3 +1,4 @@
+
 importScripts("./scramjet-engine/scramjet-all.js");
 
 const { ScramjetServiceWorker } = $scramjetLoadWorker();
@@ -8,11 +9,19 @@ self.addEventListener("install", event => {
 });
 
 self.addEventListener("activate", event => {
-  event.waitUntil(
-    (async () => {
-      await self.clients.claim();
-    })()
-  );
+  event.waitUntil((async () => {
+    await self.clients.claim();
+
+    const clients = await self.clients.matchAll({
+      type: "window",
+      includeUncontrolled: true
+    });
+
+    console.log(
+      "[Snowballz SW] Activated and claimed clients:",
+      clients.map(client => client.url)
+    );
+  })());
 });
 
 async function handleRequest(event) {
