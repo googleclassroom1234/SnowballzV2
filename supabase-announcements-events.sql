@@ -38,7 +38,11 @@ grant insert, update, delete on public.snowballz_events to authenticated;
 drop policy if exists "Public read active Snowballz announcements" on public.snowballz_announcements;
 create policy "Public read active Snowballz announcements"
   on public.snowballz_announcements for select to anon, authenticated
-  using (is_active or public.snowballz_is_admin());
+  using (is_active);
+drop policy if exists "King can view all Snowballz announcements" on public.snowballz_announcements;
+create policy "King can view all Snowballz announcements"
+  on public.snowballz_announcements for select to authenticated
+  using (public.snowballz_is_admin());
 
 drop policy if exists "King manages Snowballz announcements" on public.snowballz_announcements;
 create policy "King manages Snowballz announcements"
@@ -49,7 +53,11 @@ create policy "King manages Snowballz announcements"
 drop policy if exists "Public read active Snowballz events" on public.snowballz_events;
 create policy "Public read active Snowballz events"
   on public.snowballz_events for select to anon, authenticated
-  using (is_active or public.snowballz_is_admin());
+  using (is_active);
+drop policy if exists "King can view all Snowballz events" on public.snowballz_events;
+create policy "King can view all Snowballz events"
+  on public.snowballz_events for select to authenticated
+  using (public.snowballz_is_admin());
 
 drop policy if exists "King manages Snowballz events" on public.snowballz_events;
 create policy "King manages Snowballz events"
