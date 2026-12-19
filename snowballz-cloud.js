@@ -451,6 +451,25 @@
       if(!p)return {success:false,error:'Member profile not found.'};
       return {success:true,profile:{id:Number(p.member_id),username:p.username,displayName:p.display_name||p.username,name:p.display_name||p.username,bio:p.bio||'',profilePicture:p.avatar_url||'',profileBanner:'',createdAt:p.created_at,roles:[],role:'user'}};
     }
+    if(path==='/api/chat/media' && verb==='POST'){
+      var dataUrl=String(body&&body.dataUrl||'');
+      var match=dataUrl.match(/^data:(image\\/(?:png|jpeg|webp|gif));base64,([A-Za-z0-9+/=]+)$/);
+      if(!match)throw new Error('Choose a PNG, JPEG, GIF, or WebP image.');
+      var raw=atob(match[2]),bytes=new Uint8Array(raw.length);
+      for(var bi=0;bi<raw.length;bi++)bytes[bi]=raw.charCodeAt(bi);
+      if(bytes.length>4*1024*1024)throw new Error('Images must be 4 MB or smaller.');
+      var ext=match[1]==='image/jpeg'?'jpg':match[1].split('/')[1];
+      var mediaId=window.crypto&&crypto.randomUUID?crypto.randomUUID():'m-'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+      var storagePath=user.id+'/'+mediaId+'.'+ext;
+      var mediaBlob=new Blob([bytes],{type:match[1]});
+      var storage=client.storage.from('snowballz-chat-media');
+      var uploaded=await storage.upload(storagePath,mediaBlob,{upsert:false,contentType:match[1],cacheControl:'3600'});
+      if(uploaded.error)throw uploaded.error;
+      var publicUrl=storage.getPublicUrl(storagePath).data.publicUrl;
+      var savedMedia=await client.from('snowballz_chat_media').insert({id:mediaId,user_id:user.id,storage_path:storagePath,public_url:publicUrl,content_type:match[1],byte_size:bytes.length});
+      if(savedMedia.error){await storage.remove([storagePath]);throw savedMedia.error;}
+      return {success:true,mediaId:mediaId};
+    }
     if (path === '/api/friends' && verb === 'GET') {
       var fr = await client.from('snowballz_friendships').select('member_low,member_high').or('member_low.eq.'+me+',member_high.eq.'+me);
       if (fr.error) throw fr.error;
@@ -572,7 +591,7 @@
 
   window.snowballzCloudChat = {
     handles: function (endpoint) {
-      return typeof endpoint === 'string' && (endpoint.indexOf('/api/public-messages') === 0 || endpoint.indexOf('/api/friends') === 0 || endpoint.indexOf('/api/messages/') === 0 || endpoint.indexOf('/api/chat/notifications') === 0 || endpoint.indexOf('/api/leaderboards/') === 0 || endpoint.indexOf('/api/users/') === 0);
+      return typeof endpoint === 'string' && (endpoint.indexOf('/api/public-messages') === 0 || endpoint.indexOf('/api/friends') === 0 || endpoint.indexOf('/api/messages/') === 0 || endpoint.indexOf('/api/chat/notifications') === 0 || endpoint.indexOf('/api/chat/media') === 0 || endpoint.indexOf('/api/leaderboards/') === 0 || endpoint.indexOf('/api/users/') === 0);
     },
     getMemberId: function () { return snowballzChatMemberId; },
     api: async function (endpoint, method, body) {
@@ -600,6 +619,12 @@
         if (channel === 'announcements') throw new Error('Announcements are read-only for now.');
         if (channel === 'media' && body && body.mediaId) throw new Error('Image uploads are not connected yet. Text messages still work.');
         var content = String(body && body.content || '').trim().slice(0, 1000);
+        if (body && body.mediaId) {
+          var mediaRow=await client.from('snowballz_chat_media').select('public_url').eq('id',String(body.mediaId)).eq('user_id',user.id).maybeSingle();
+          if(mediaRow.error)throw mediaRow.error;
+          if(!mediaRow.data)throw new Error('That uploaded image is unavailable.');
+          content=(content?content+'\\n':'')+'[[img:'+mediaRow.data.public_url+']]';
+        }
         if (!content) throw new Error('Write a message first.');
         var inserted = await client.from('snowballz_chat_messages').insert({
           user_id: user.id,
