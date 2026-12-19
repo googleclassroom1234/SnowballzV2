@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quick Tools · Snowballz</title>
+<meta name="theme-color" content="#0a0b0d">
+<style>
+:root{color-scheme:dark;--bg:#0a0b0d;--panel:#14161a;--raised:#1f2227;--line:#2a2e35;--ink:#f7f9fb;--muted:#9da7b3;--accent:#ff4a5c;--good:#68d6a1;font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#25202a 0,transparent 45%),var(--bg);color:var(--ink);min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+header{max-width:1180px;margin:auto;padding:26px 24px 12px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:#2b171b;color:#ff8791;font-size:22px}.brand strong{font-size:18px;letter-spacing:-.03em}.brand small{display:block;color:var(--muted);font-size:12px}
+a{color:#ff8c96;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:12px 24px 48px}
+.intro{margin:10px 0 22px}.intro h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.05em;margin:0}.intro p{color:var(--muted);margin:5px 0 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:9px 14px;border-radius:10px}.tab.active{background:#3a1d23;border-color:#76323c;color:#fff}
+.panel{background:linear-gradient(160deg,rgba(255,255,255,.025),transparent 45%),var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;min-height:340px;box-shadow:0 16px 50px #0003}.panel[hidden]{display:none}
+.panel h2{font-size:18px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}.field label{font-size:12px;color:var(--muted);font-weight:650;letter-spacing:.04em;text-transform:uppercase}
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;background:#0e1013;color:var(--ink);padding:11px 12px;outline:none}input:focus,textarea:focus,select:focus{border-color:#a84753;box-shadow:0 0 0 3px #ff4a5c1c}
+textarea{min-height:170px;resize:vertical}.btn{border:1px solid #71323b;background:#51232a;color:#fff;padding:9px 13px;border-radius:10px}.btn.secondary{background:var(--raised);border-color:var(--line);color:var(--ink)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.display{background:#090b0d;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:right;font-size:30px;font-variant-numeric:tabular-nums;min-height:70px;overflow-wrap:anywhere;margin:12px 0}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:440px}.keys button{border:1px solid var(--line);background:var(--raised);color:var(--ink);padding:14px 8px;border-radius:10px;font-size:17px}.keys button.op{color:#ff9aa2;background:#351c21}.keys button.eq{background:var(--accent);border-color:var(--accent);color:#fff}
+.stats{color:var(--muted);font-size:13px;margin-top:9px}.result{font-size:22px;font-weight:700;color:var(--good);margin-top:12px;min-height:34px}
+footer{max-width:1180px;margin:0 auto;padding:0 24px 28px;color:#737d88;font-size:12px}
+@media(max-width:700px){header,.wrap{padding-left:16px;padding-right:16px}.grid{grid-template-columns:1fr}.panel{padding:16px}.keys{max-width:none}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="mark">✦</div><div><strong>snowballz</strong><small>Quick Tools</small></div></div><a href="index.html">← Back to Snowballz</a></header>
+<main class="wrap">
+<section class="intro"><h1>Your little toolbox.</h1><p>Useful tools in one place. Notes stay in this browser on this device.</p></section>
+<nav class="tabs" role="tablist" aria-label="Quick tools">
+<button class="tab active" data-tab="calculator">Calculator</button><button class="tab" data-tab="converter">Converter</button><button class="tab" data-tab="text">Text tools</button><button class="tab" data-tab="notes">Scratchpad</button><button class="tab" data-tab="json">JSON</button>
+</nav>
+<section class="panel" id="panel-calculator"><h2>Calculator</h2><p class="sub">Basic arithmetic with keyboard support.</p><div class="display" id="calc-display" aria-live="polite">0</div><div class="keys" id="calc-keys">
+<button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button><button class="op" data-key="/">÷</button>
+<button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button><button class="op" data-key="*">×</button>
+<button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button><button class="op" data-key="-">−</button>
+<button data-key="0">0</button><button data-key=".">.</button><button data-action="clear">C</button><button class="op" data-key="+">+</button>
+<button class="secondary" data-action="back" style="grid-column:span 2">⌫</button><button class="eq" data-action="equals" style="grid-column:span 2">=</button></div></section>
+<section class="panel" id="panel-converter" hidden><h2>Unit converter</h2><p class="sub">Convert common length, weight, and temperature units.</p><div class="grid"><div class="field"><label for="convert-type">Category</label><select id="convert-type"><option value="length">Length</option><option value="weight">Weight</option><option value="temperature">Temperature</option></select></div><div class="field"><label for="convert-value">Value</label><input id="convert-value" type="number" value="1" step="any"></div><div class="field"><label for="convert-from">From</label><select id="convert-from"></select></div><div class="field"><label for="convert-to">To</label><select id="convert-to"></select></div></div><div class="result" id="convert-result">0.3048 m</div></section>
+<section class="panel" id="panel-text" hidden><h2>Text tools</h2><p class="sub">Count words, characters, and estimated reading time.</p><div class="field"><label for="text-input">Your text</label><textarea id="text-input" placeholder="Paste or type something here..."></textarea></div><div class="row stats"><span id="word-count">0 words</span><span>·</span><span id="char-count">0 characters</span><span>·</span><span id="read-time">0 min read</span></div></section>
+<section class="panel" id="panel-notes" hidden><h2>Scratchpad</h2><p class="sub">Autosaves locally as you type.</p><div class="field"><label for="notes-title">Title</label><input id="notes-title" placeholder="Untitled note"></div><div class="field"><label for="notes-body">Note</label><textarea id="notes-body" placeholder="Write something down..."></textarea></div><div class="row"><button class="btn secondary" id="notes-clear">Clear note</button><span class="stats" id="notes-status">Saved locally</span></div></section>
+<section class="panel" id="panel-json" hidden><h2>JSON formatter</h2><p class="sub">Format or validate JSON in your browser. Your data is not uploaded.</p><div class="field"><label for="json-input">JSON</label><textarea id="json-input" placeholder='{"hello":"snowballz"}'></textarea></div><div class="row"><button class="btn" id="json-format">Format JSON</button><button class="btn secondary" id="json-minify">Minify</button><span class="stats" id="json-status" aria-live="polite"></span></div></section>
+</main><footer>Quick Tools · Snowballz V2</footer>
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{
+    document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===btn));
+    document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!=='panel-'+btn.dataset.tab);
+  }));
+  let expr='';
+  function show(){ $('calc-display').textContent=expr||'0'; }
+  function add(k){if(/[0-9.+\-*/]/.test(k)&&k.length===1){expr+=k;show();}}
+  function calculate(){if(!expr)return; if(!/^[0-9+\-*/(). ]+$/.test(expr))return;try{const value=Function('"use strict";return ('+expr+')')();if(!Number.isFinite(value))throw 0;expr=String(Number(value.toPrecision(12)));show();}catch(e){$('calc-display').textContent='Invalid expression';expr='';}}
+  $('calc-keys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.action==='clear'){expr='';show();}else if(b.dataset.action==='back'){expr=expr.slice(0,-1);show();}else if(b.dataset.action==='equals')calculate();else if(b.dataset.key)add(b.dataset.key);});
+  document.addEventListener('keydown',e=>{if(!document.getElementById('panel-calculator')||$('panel-calculator').hidden)return;if(/^[0-9.+\-*/()]$/.test(e.key)){add(e.key);}else if(e.key==='Enter'){e.preventDefault();calculate();}else if(e.key==='Backspace'){expr=expr.slice(0,-1);show();}else if(e.key==='Escape'){expr='';show();}});
+  const units={
+    length:{m:1,km:1000,cm:.01,mm:.001,mi:1609.344,yd:.9144,ft:.3048,in:.0254},
+    weight:{kg:1,g:.001,mg:.000001,lb:.45359237,oz:.028349523125},
+    temperature:{C:'C',F:'F',K:'K'}
+  };
+  const names={m:'Meters',km:'Kilometers',cm:'Centimeters',mm:'Millimeters',mi:'Miles',yd:'Yards',ft:'Feet',in:'Inches',kg:'Kilograms',g:'Grams',mg:'Milligrams',lb:'Pounds',oz:'Ounces',C:'Celsius',F:'Fahrenheit',K:'Kelvin'};
+  function fillUnits(){const type=$('convert-type').value,from=$('convert-from'),to=$('convert-to');from.innerHTML='';to.innerHTML='';Object.keys(units[type]).forEach(k=>{from.add(new Option(names[k],k));to.add(new Option(names[k],k));});if(type==='length'){from.value='ft';to.value='m';}else if(type==='weight'){from.value='lb';to.value='kg';}else{from.value='F';to.value='C';}convert();}
+  function temp(v,f,t){let c=f==='F'?(v-32)*5/9:f==='K'?v-273.15:v;return t==='F'?c*9/5+32:t==='K'?c+273.15:c;}
+  function convert(){const type=$('convert-type').value,v=Number($('convert-value').value),f=$('convert-from').value,t=$('convert-to').value;if(!Number.isFinite(v)){$('convert-result').textContent='Enter a valid number';return;}const out=type==='temperature'?temp(v,f,t):v*units[type][f]/units[type][t];$('convert-result').textContent=out.toLocaleString(undefined,{maximumFractionDigits:8})+' '+t;}
+  ['convert-type','convert-value','convert-from','convert-to'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='convert-type')fillUnits();else convert();}));
+  fillUnits();
+  function countText(){const t=$('text-input').value;const words=t.trim()?t.trim().split(/\s+/).length:0;$('word-count').textContent=words+' words';$('char-count').textContent=t.length+' characters';$('read-time').textContent=(words?Math.max(1,Math.ceil(words/200)):0)+' min read';}
+  $('text-input').addEventListener('input',countText);
+  try{$('notes-title').value=localStorage.getItem('snowballz.toolbox.title')||'';$('notes-body').value=localStorage.getItem('snowballz.toolbox.note')||'';}catch(e){}
+  function saveNote(){try{localStorage.setItem('snowballz.toolbox.title',$('notes-title').value);localStorage.setItem('snowballz.toolbox.note',$('notes-body').value);$('notes-status').textContent='Saved locally';}catch(e){$('notes-status').textContent='Could not save in this browser';}}
+  $('notes-title').addEventListener('input',saveNote);$('notes-body').addEventListener('input',saveNote);
+  $('notes-clear').addEventListener('click',()=>{if(!confirm('Clear this note?'))return;$('notes-title').value='';$('notes-body').value='';saveNote();});
+  function jsonAction(minify){try{const val=JSON.parse($('json-input').value);$('json-input').value=JSON.stringify(val,nullify?null:2);$('json-status').textContent='Valid JSON';$('json-status').style.color='var(--good)';}catch(e){$('json-status').textContent=e.message;$('json-status').style.color='#ff8791';}}
+  $('json-format').addEventListener('click',()=>jsonAction(false));$('json-minify').addEventListener('click',()=>jsonAction(true));
+})();
+</script>
+</body></html>
