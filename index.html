@@ -23704,11 +23704,11 @@ document.addEventListener('keydown', function (ev) {
       break;
     }
     var mediaUrl = null;
-    var imgMatch = /\[\[img:(\/api\/chat\/media\/[a-zA-Z0-9_-]{12,64})\]\]/.exec(rest);
+    var imgMatch = /\[\[img:(https:\/\/ltmdfhcbldhyahmranzy\.supabase\.co\/storage\/v1\/object\/public\/snowballz-chat-media\/[a-zA-Z0-9_-]{12,64}\.(?:png|jpg|jpeg|webp|gif))\]\]/i.exec(rest);
     if (imgMatch && allowMediaRender) {
       mediaUrl = imgMatch[1];
     }
-    var text = rest.replace(/\[\[img:\/api\/chat\/media\/[a-zA-Z0-9_-]{8,64}\]\]/g, '').trim();
+    var text = rest.replace(/\[\[img:https:\/\/ltmdfhcbldhyahmranzy\.supabase\.co\/storage\/v1\/object\/public\/snowballz-chat-media\/[a-zA-Z0-9_-]{12,64}\.(?:png|jpg|jpeg|webp|gif)\]\]/ig, '').trim();
     return {
       reply: reply,
       forward: forward,
