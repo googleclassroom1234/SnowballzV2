@@ -875,9 +875,15 @@
               });
               if (uploadedMedia.error) throw uploadedMedia.error;
               var publicMedia = mediaStore.getPublicUrl(mediaPath);
-              prefValue[mediaField] = publicMedia && publicMedia.data && publicMedia.data.publicUrl || '';
+              var publicUrl = publicMedia && publicMedia.data && publicMedia.data.publicUrl || '';
+              // Bust the public-object cache after an upsert so the new avatar/banner
+              // appears immediately instead of showing a stale image for an hour.
+              prefValue[mediaField] = publicUrl ? publicUrl + (publicUrl.indexOf('?') === -1 ? '?' : '&') + 'v=' + Date.now() : '';
             }
           }
+        }
+        if (prefKey === 'preferences' && prefValue && typeof prefValue === 'object' && Object.prototype.hasOwnProperty.call(prefValue, 'profilePicture')) {
+          patch.avatar_url = prefValue.profilePicture || null;
         }
         saved[prefKey] = prefValue;
       }
