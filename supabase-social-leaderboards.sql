@@ -199,19 +199,23 @@ for insert to authenticated with check (
      and f.member_high=greatest(sender_id,recipient_id)
  )
 );
-drop policy if exists "Recipients can mark direct messages read" on public.snowballz_dm_messages;
-create policy "Recipients can mark direct messages read" on public.snowballz_dm_messages
-for update to authenticated using(recipient_id=public.snowballz_current_member_id())
-with check(recipient_id=public.snowballz_current_member_id());
+create or replace function public.snowballz_mark_dms_read(p_sender_id bigint)
+returns void language sql security definer set search_path=public as $
+  update public.snowballz_dm_messages
+  set read_at=now()
+  where recipient_id=public.snowballz_current_member_id()
+    and sender_id=p_sender_id and read_at is null
+$;
+revoke all on function public.snowballz_mark_dms_read(bigint) from public;
+grant execute on function public.snowballz_mark_dms_read(bigint) to authenticated;
 drop policy if exists "Senders can edit their direct messages" on public.snowballz_dm_messages;
 create policy "Senders can edit their direct messages" on public.snowballz_dm_messages
 for update to authenticated using(sender_id=public.snowballz_current_member_id())
 with check(sender_id=public.snowballz_current_member_id());
 drop policy if exists "Participants can delete direct messages" on public.snowballz_dm_messages;
-create policy "Participants can delete direct messages" on public.snowballz_dm_messages
-for delete to authenticated using (
- sender_id=public.snowballz_current_member_id() or recipient_id=public.snowballz_current_member_id()
-);
+drop policy if exists "Senders can delete their direct messages" on public.snowballz_dm_messages;
+create policy "Senders can delete their direct messages" on public.snowballz_dm_messages
+for delete to authenticated using(sender_id=public.snowballz_current_member_id());
 
 create or replace function public.snowballz_public_chat_profile(p_member_id bigint)
 returns table(member_id bigint,username text,display_name text,bio text,avatar_url text,created_at timestamptz)
