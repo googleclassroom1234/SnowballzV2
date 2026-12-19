@@ -17808,6 +17808,9 @@ var snowballzCurrentGnm = { id: '', title: 'G@mes', url: '', domain: 'gn-math', 
   }
 
   function showLibraryView() {
+    if (window.snowballzCloudChat && window.snowballzCloudChat.stopPlaySession) {
+      window.snowballzCloudChat.stopPlaySession().catch(function (e) { console.error('[Snowballz playtime] Stop failed:', e.message || e); });
+    }
     isPlayingGnm = false;
     activePlayUrl = '';
     snowballzCurrentGnm = { id: '', title: 'G@mes', url: '', domain: 'gn-math', file: '' };
@@ -18129,6 +18132,11 @@ var snowballzCurrentGnm = { id: '', title: 'G@mes', url: '', domain: 'gn-math', 
       domain: domain || 'gn-math',
       file: file || ''
     };
+    if (window.snowballzCloudChat && window.snowballzCloudChat.startPlaySession) {
+      window.snowballzCloudChat.startPlaySession(resolvedId).catch(function (e) {
+        console.error('[Snowballz playtime] Could not start session:', e.message || e);
+      });
+    }
 
     var browserEl = $('gnmath-library-browser');
     var stageEl = $('gnmath-player-stage');
