@@ -607,9 +607,22 @@
       return {success:true,totalUnread:(unreadRows.data||[]).length,bySender:bySender};
     }
     if(path==='/api/leaderboards/playtime' && verb==='GET'){
-      var lb=await client.rpc('snowballz_leaderboard_playtime');
-      if(lb.error)throw lb.error;
-      return {success:true,entries:(lb.data||[]).map(function(x){return {rank:Number(x.rank),username:x.username,displayName:x.display_name,totalSeconds:Number(x.total_seconds),gamesPlayed:Number(x.games_played)};})};
+      var legacyAll=await client.rpc('sz_leaderboard_all');
+      if(legacyAll.error)throw legacyAll.error;
+      var allData=legacyAll.data||{};
+      return {success:true,entries:(allData.players||[]).map(function(x){return {rank:Number(x.rank),username:x.username,displayName:x.display_name||x.username,totalSeconds:Number(x.sec),gamesPlayed:Number(x.games||1)};})};
+    }
+    if(path==='/api/leaderboards/weekly' && verb==='GET'){
+      var legacyWeek=await client.rpc('sz_leaderboard_all');
+      if(legacyWeek.error)throw legacyWeek.error;
+      var weekData=legacyWeek.data||{};
+      return {success:true,entries:(weekData.week||[]).map(function(x){return {rank:Number(x.rank),username:x.username,displayName:x.display_name||x.username,totalSeconds:Number(x.sec),gamesPlayed:Number(x.games||1)};})};
+    }
+    var legacyGameMatch=path.match(/^\\/api\\/leaderboards\\/game\\/(.+)$/);
+    if(legacyGameMatch && verb==='GET'){
+      var legacyGame=await client.rpc('sz_leaderboard_game',{p_game:decodeURIComponent(legacyGameMatch[1])});
+      if(legacyGame.error)throw legacyGame.error;
+      return {success:true,entries:(legacyGame.data||[]).map(function(x){return {rank:Number(x.rank),username:x.username,displayName:x.username,totalSeconds:Number(x.sec),gamesPlayed:1};})};
     }
     throw new Error('This Snowballz social action is not supported yet.');
   }
