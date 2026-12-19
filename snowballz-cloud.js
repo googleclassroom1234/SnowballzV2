@@ -59,7 +59,7 @@
       avatar: cloudExtra.avatar || extra.avatar || 'letter',
       bio: row.bio || '',
       themeColor: cloudExtra.themeColor || extra.themeColor || '#5aa2ff',
-      preferences: JSON.stringify(cloudExtra.preferences || extra.preferences || {}),
+      preferences: JSON.stringify(cloudExtra.preferences || extra.preferences || (row.avatar_url ? { profilePicture: row.avatar_url } : {})),
       shortcuts: JSON.stringify(cloudExtra.shortcuts || extra.shortcuts || []),
       isDefault: true
     };
@@ -716,12 +716,17 @@
 
   window.snowballzCloudChat = {
     handles: function (endpoint) {
-      return typeof endpoint === 'string' && (endpoint.indexOf('/api/public-messages') === 0 || endpoint.indexOf('/api/friends') === 0 || endpoint.indexOf('/api/messages/') === 0 || endpoint.indexOf('/api/chat/notifications') === 0 || endpoint.indexOf('/api/chat/media') === 0 || endpoint.indexOf('/api/chat/reactions/') === 0 || endpoint.indexOf('/api/leaderboards/') === 0 || /^\/api\/users\/\d+\/profile(?:\?|$)/.test(endpoint));
+      return typeof endpoint === 'string' && (endpoint.indexOf('/api/public-messages') === 0 || endpoint.indexOf('/api/friends') === 0 || endpoint.indexOf('/api/messages/') === 0 || endpoint.indexOf('/api/chat/notifications') === 0 || endpoint.indexOf('/api/chat/media') === 0 || endpoint.indexOf('/api/chat/reactions/') === 0 || endpoint.indexOf('/api/leaderboards/') === 0 || endpoint === '/api/profiles' || endpoint.indexOf('/api/profiles/') === 0 || endpoint === '/api/users/me/bio' || /^\/api\/users\/profile(?:\?|$)/.test(endpoint) || /^\/api\/users\/\d+\/profile(?:\?|$)/.test(endpoint));
     },
     getMemberId: function () { return snowballzChatMemberId; },
     startPlaySession: startPlaySession,
     stopPlaySession: stopPlaySession,
     api: async function (endpoint, method, body) {
+      var profileEndpoint = String(endpoint || '');
+      if (profileEndpoint === '/api/profiles' || profileEndpoint.indexOf('/api/profiles/') === 0 || profileEndpoint === '/api/users/me/bio' || /^\/api\/users\/profile(?:\?|$)/.test(profileEndpoint)) {
+        if (!window.snowballzProfiles || typeof window.snowballzProfiles.api !== 'function') throw new Error('Account services are still starting. Please try again.');
+        return window.snowballzProfiles.api(endpoint, method, body);
+      }
       if (String(endpoint || '').indexOf('/api/public-messages') !== 0) return socialApi(endpoint, method, body);
       var verb = (method || 'GET').toUpperCase();
       var path = String(endpoint || '').split('?')[0];
@@ -834,7 +839,13 @@
         return { success: true, authenticated: !!user, user: user, profiles: profile ? [profile] : [] };
       }
       if (endpoint === '/api/profiles' && m === 'GET') {
+        await refreshAuth();
         return { success: true, profiles: profile ? [profile] : [] };
+      }
+      if (endpoint.indexOf('/api/users/profile') === 0 && m === 'GET' && user) {
+        var requestedId = (endpoint.match(/[?&]id=([^&]+)/) || [])[1];
+        if (requestedId && decodeURIComponent(requestedId) !== user.id) throw new Error('You can only view your own account details here.');
+        return { success: true, profile: { id: user.id, username: user.username, name: user.display_name || user.username, displayName: user.display_name || user.username, bio: user.bio || '', profilePicture: user.avatar_url || '', profileBanner: '', badges: [] } };
       }
       if (endpoint === '/api/users/me/bio' && m === 'PUT' && user) {
         body = Object.assign({}, body || {}, { bio: String(body && body.bio || '').slice(0, 300) });
