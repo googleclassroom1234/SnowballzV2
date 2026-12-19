@@ -21,6 +21,7 @@
   window.snowballzSupabase = client;
 
   var user = null;
+  var authAccount = null;
   var profile = null;
   var activeGame = null;
   var baseline = null;
@@ -50,19 +51,21 @@
   }
   function makeProfile(row) {
     var extra = extrasFor(row.id);
+    var cloudExtra = authAccount && authAccount.user_metadata && authAccount.user_metadata.snowballz_profile || {};
     return {
       id: row.id,
       name: row.display_name || row.username,
       username: row.username,
       bio: row.bio || '',
-      themeColor: extra.themeColor || '#5aa2ff',
-      preferences: JSON.stringify(extra.preferences || {}),
-      shortcuts: JSON.stringify(extra.shortcuts || []),
+      themeColor: cloudExtra.themeColor || extra.themeColor || '#5aa2ff',
+      preferences: JSON.stringify(cloudExtra.preferences || extra.preferences || {}),
+      shortcuts: JSON.stringify(cloudExtra.shortcuts || extra.shortcuts || []),
       isDefault: true
     };
   }
-  function setUser(row) {
+  function setUser(row, authUser) {
     user = row || null;
+    authAccount = authUser || null;
     profile = row ? makeProfile(row) : null;
     window.snowballzCloudUser = user;
     window.snowballzCloudProfile = profile;
@@ -89,7 +92,7 @@
     if (result.error) throw result.error;
     if (!result.data) throw new Error('Your account profile was not created. Run the Snowballz Supabase setup SQL first.');
     if (result.data.is_banned) throw new Error('This account is unavailable.');
-    setUser(result.data);
+    setUser(result.data, authUser);
     return result.data;
   }
   function setStatus(message, isError) {
@@ -345,14 +348,47 @@
         await refreshAuth();
         return { success: true, authenticated: !!user, user: user, profiles: profile ? [profile] : [] };
       }
-      if (endpoint === '/api/profiles') return { success: true, profiles: profile ? [profile] : [] };
-      if (endpoint === '/api/users/me/bio' && m === 'PUT' && user) {
-        var upd = await client.from('profiles').update({ bio: String(body && body.bio || '').slice(0, 300) }).eq('id', user.id).select().single();
-        if (upd.error) throw upd.error;
-        user = upd.data; profile = makeProfile(user); window.snowballzCloudUser = user; window.snowballzCloudProfile = profile;
-        return { success: true, bio: user.bio };
+      if (endpoint === '/api/profiles' && m === 'GET') {
+        return { success: true, profiles: profile ? [profile] : [] };
       }
-      throw new Error('This account action is not connected to Supabase yet.');
+      if (endpoint === '/api/users/me/bio' && m === 'PUT' && user) {
+        body = Object.assign({}, body || {}, { bio: String(body && body.bio || '').slice(0, 300) });
+      } else if (endpoint.indexOf('/api/profiles/') === 0 && m === 'PUT' && user) {
+        var targetId = decodeURIComponent(endpoint.slice('/api/profiles/'.length));
+        if (targetId !== user.id) throw new Error('You can only edit your own profile.');
+      } else {
+        throw new Error('This profile action is not supported by the current Supabase setup.');
+      }
+      var patch = {};
+      var saved = Object.assign({}, authAccount && authAccount.user_metadata && authAccount.user_metadata.snowballz_profile || {});
+      if (Object.prototype.hasOwnProperty.call(body, 'name')) patch.display_name = String(body.name || '').trim().slice(0, 32) || user.username;
+      if (Object.prototype.hasOwnProperty.call(body, 'bio')) patch.bio = String(body.bio || '').slice(0, 300);
+      if (Object.prototype.hasOwnProperty.call(body, 'avatar_url')) patch.avatar_url = body.avatar_url || null;
+      ['themeColor', 'preferences', 'shortcuts', 'avatar'].forEach(function (key) {
+        if (Object.prototype.hasOwnProperty.call(body, key)) {
+          var value = body[key];
+          if ((key === 'preferences' || key === 'shortcuts') && typeof value === 'string') {
+            try { value = JSON.parse(value); } catch (e) {}
+          }
+          saved[key] = value;
+        }
+      });
+      if (Object.keys(patch).length) {
+        var upd = await client.from('profiles').update(patch).eq('id', user.id)
+          .select('id,username,display_name,avatar_url,bio,created_at,updated_at,is_banned').single();
+        if (upd.error) throw upd.error;
+        user = upd.data;
+      }
+      var authUpd = await client.auth.updateUser({
+        data: Object.assign({}, authAccount && authAccount.user_metadata || {}, { snowballz_profile: saved })
+      });
+      if (authUpd.error) throw authUpd.error;
+      authAccount = authUpd.data.user || authAccount;
+      profile = makeProfile(user);
+      window.snowballzCloudUser = user;
+      window.snowballzCloudProfile = profile;
+      if (endpoint === '/api/users/me/bio') return { success: true, bio: user.bio };
+      return { success: true, profile: profile };
     },
     renderLetterAvatar: function (name) {
       var letter = (name || '?').charAt(0).toUpperCase();
