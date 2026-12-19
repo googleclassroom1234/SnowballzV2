@@ -656,6 +656,12 @@
   };
 
   window.snowballzCloudAi = {
+    getProviders: async function() {
+      var result=await client.functions.invoke('snowballz-ai',{body:{action:'models'}});
+      if(result.error)throw new Error(result.error.message||'Could not load AI provider status.');
+      if(!result.data||!result.data.success)throw new Error(result.data&&result.data.error||'Could not load AI provider status.');
+      return result.data;
+    },
     request: async function(provider, model, prompt, imageDataUrl, history) {
       var bar=document.getElementById('sz-site-loader');
       if(bar){bar.classList.remove('done');bar.classList.add('active');}
