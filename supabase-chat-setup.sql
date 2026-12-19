@@ -18,12 +18,13 @@ create index if not exists snowballz_chat_channel_created_idx
   on public.snowballz_chat_messages (channel, created_at);
 
 alter table public.snowballz_chat_messages enable row level security;
-grant select, insert on public.snowballz_chat_messages to authenticated;
+grant select on public.snowballz_chat_messages to anon, authenticated;
+grant insert on public.snowballz_chat_messages to authenticated;
 grant usage, select on sequence public.snowballz_chat_messages_id_seq to authenticated;
 
-drop policy if exists "Authenticated users read Snowballz chat" on public.snowballz_chat_messages;
-create policy "Authenticated users read Snowballz chat"
-  on public.snowballz_chat_messages for select to authenticated
+drop policy if exists "Anyone can read Snowballz public chat" on public.snowballz_chat_messages;
+create policy "Anyone can read Snowballz public chat"
+  on public.snowballz_chat_messages for select to anon, authenticated
   using (true);
 
 drop policy if exists "Users send their own Snowballz chat messages" on public.snowballz_chat_messages;
@@ -47,7 +48,7 @@ security definer
 set search_path = public
 as $$
 begin
-  select coalesce(nullif(trim(p.display_name), ''), p.username)
+  select p.username
     into new.username
     from public.profiles p
     where p.id = new.user_id;
