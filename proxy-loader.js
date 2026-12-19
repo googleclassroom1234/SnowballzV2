@@ -3,6 +3,7 @@
  * Snowballz Scramjet Proxy Loader
  * Primary: Render
  * Backup: Anura
+ * Compatible with Snowballz browser tabs and homepage UI.
  */
 
 (() => {
@@ -34,11 +35,14 @@
   let controller;
   let connection;
   let activeWisp = null;
-  let frame = null;
+  let activeFrame = null;
   let ready = false;
   let initialization = null;
+  let loadCallback = null;
 
   const listeners = new Set();
+  const frames = new WeakMap();
+  const mountedFrames = new Set();
 
   function report(state, detail = {}) {
     const status = { state, detail, activeWisp, ready };
@@ -63,9 +67,9 @@
       const script = document.createElement("script");
       script.src = PATH("bare-mux/bare-mux.js");
       script.onload = resolve;
-      script.onerror = () => reject(
-        new Error("Bare-Mux failed to load")
-      );
+      script.onerror = () =>
+        reject(new Error("Bare-Mux failed to load"));
+
       document.head.appendChild(script);
     });
 
@@ -191,24 +195,34 @@
     }
   }
 
-  function mount(target) {
-    const container = typeof target === "string"
+  function getContainer(target) {
+    return typeof target === "string"
       ? document.querySelector(target)
       : target;
+  }
+
+  // Each Snowballz tab gets its own iframe.
+  function mount(target) {
+    const container = getContainer(target);
 
     if (!container) {
       throw new Error("Proxy container was not found");
     }
 
+    let frame = frames.get(container);
+
     if (!frame) {
       frame = document.createElement("iframe");
-      frame.id = "ck-proxy-frame";
+
+      frame.id = "ck-proxy-frame-" + mountedFrames.size;
       frame.title = "Snowballz Browser";
 
       frame.setAttribute(
         "allow",
         "autoplay; fullscreen; clipboard-read; clipboard-write"
       );
+
+      frame.setAttribute("loading", "eager");
 
       Object.assign(frame.style, {
         width: "100%",
@@ -218,11 +232,27 @@
         display: "block",
         background: "#000"
       });
+
+      frame.addEventListener("load", () => {
+        const url = frame.dataset.proxyUrl;
+        if (!url || !loadCallback) return;
+
+        try {
+          loadCallback(url, container);
+        } catch (error) {
+          console.error("[Snowballz Proxy] Load callback:", error);
+        }
+      });
+
+      frames.set(container, frame);
+      mountedFrames.add(frame);
     }
 
     if (frame.parentElement !== container) {
       container.appendChild(frame);
     }
+
+    activeFrame = frame;
 
     return frame;
   }
@@ -247,7 +277,13 @@
   async function navigate(input, target) {
     await initialize();
 
-    if (target) mount(target);
+    let frame;
+
+    if (target) {
+      frame = mount(target);
+    } else {
+      frame = activeFrame;
+    }
 
     if (!frame) {
       throw new Error("Mount the proxy browser before navigating");
@@ -258,11 +294,44 @@
 
     const encoded = controller.encodeUrl(url);
 
+    frame.dataset.proxyUrl = url;
     frame.src = encoded;
 
     report("navigating", { url });
 
     return encoded;
+  }
+
+  function setActiveContainer(target) {
+    const container = getContainer(target);
+    if (!container) return;
+
+    const frame = frames.get(container);
+    if (frame) activeFrame = frame;
+  }
+
+  function back() {
+    try {
+      activeFrame?.contentWindow?.history.back();
+    } catch (error) {
+      console.warn("[Snowballz Proxy] Back:", error);
+    }
+  }
+
+  function forward() {
+    try {
+      activeFrame?.contentWindow?.history.forward();
+    } catch (error) {
+      console.warn("[Snowballz Proxy] Forward:", error);
+    }
+  }
+
+  function reload() {
+    try {
+      activeFrame?.contentWindow?.location.reload();
+    } catch (error) {
+      console.warn("[Snowballz Proxy] Reload:", error);
+    }
   }
 
   async function reconnect() {
@@ -273,17 +342,19 @@
     return initialize();
   }
 
+  // Public Scramjet API.
   window.SnowballzProxy = {
     init: initialize,
     mount,
     navigate,
     reconnect,
+    setActiveContainer,
 
     getStatus() {
       return {
         ready,
         activeWisp,
-        frame
+        frame: activeFrame
       };
     },
 
@@ -293,6 +364,36 @@
     }
   };
 
+  // Compatibility API expected by the existing Snowballz homepage.
+  const engine = {
+    ensureReady: initialize,
+
+    open(url, container) {
+      return navigate(url, container);
+    },
+
+    setActiveContainer,
+
+    onload(callback) {
+      loadCallback = callback;
+    },
+
+    back,
+    forward,
+    reload
+  };
+
+  Object.defineProperty(engine, "ready", {
+    get() {
+      return initialization || Promise.resolve(
+        window.SnowballzProxy
+      );
+    }
+  });
+
+  window.snowballzEngine = engine;
+
+  // Start the proxy.
   initialize().catch(error => {
     console.error("[Snowballz Proxy] Startup failed:", error);
   });
