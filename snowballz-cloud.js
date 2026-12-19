@@ -454,18 +454,25 @@
   async function socialApi(endpoint, method, body) {
     var verb = (method || 'GET').toUpperCase();
     var path = String(endpoint || '').split('?')[0];
-    if ((path === '/api/leaderboards/playtime' || path === '/api/leaderboards/weekly') && verb === 'GET') {
-      var publicLb = await client.rpc(path.endsWith('/weekly') ? 'snowballz_leaderboard_weekly_playtime' : 'snowballz_leaderboard_playtime');
-      if (publicLb.error) throw publicLb.error;
-      return {success:true,entries:(publicLb.data||[]).map(function(x){return {rank:Number(x.rank),username:x.username,displayName:x.display_name,totalSeconds:Number(x.total_seconds),gamesPlayed:Number(x.games_played)};})};
+    if (path === '/api/leaderboards/playtime' && verb === 'GET') {
+      var legacyAll = await client.rpc('sz_leaderboard_all');
+      if (legacyAll.error) throw legacyAll.error;
+      var allData = legacyAll.data || {};
+      return {success:true,entries:(allData.players || []).map(function(x){return {rank:Number(x.rank),username:x.username,displayName:x.display_name || x.username,totalSeconds:Number(x.sec),gamesPlayed:Number(x.games || 1)};})};
+    }
+    if (path === '/api/leaderboards/weekly' && verb === 'GET') {
+      var legacyWeek = await client.rpc('sz_leaderboard_all');
+      if (legacyWeek.error) throw legacyWeek.error;
+      var weekData = legacyWeek.data || {};
+      return {success:true,entries:(weekData.week || []).map(function(x){return {rank:Number(x.rank),username:x.username,displayName:x.display_name || x.username,totalSeconds:Number(x.sec),gamesPlayed:Number(x.games || 1)};})};
     }
     var gameLbMatch = path.match(/^\/api\/leaderboards\/game\/(.+)$/);
     if (gameLbMatch && verb === 'GET') {
       var gameId = decodeURIComponent(gameLbMatch[1]).slice(0,120);
       if (!gameId) throw new Error('Choose a game first.');
-      var gameLb = await client.rpc('snowballz_leaderboard_game_playtime', {p_game_id:gameId});
+      var gameLb = await client.rpc('sz_leaderboard_game', {p_game:gameId});
       if (gameLb.error) throw gameLb.error;
-      return {success:true,entries:(gameLb.data||[]).map(function(x){return {rank:Number(x.rank),username:x.username,displayName:x.display_name,totalSeconds:Number(x.total_seconds),gamesPlayed:1};})};
+      return {success:true,entries:(gameLb.data || []).map(function(x){return {rank:Number(x.rank),username:x.username,displayName:x.username,totalSeconds:Number(x.sec),gamesPlayed:1};})};
     }
     var me = await ensureSnowballzChatMember();
     var memberProfileMatch=path.match(/^\/api\/users\/(\d+)\/profile$/);
@@ -605,24 +612,6 @@
       if(unreadRows.error)throw unreadRows.error;
       var bySender={};(unreadRows.data||[]).forEach(function(x){bySender[x.sender_id]=(bySender[x.sender_id]||0)+1;});
       return {success:true,totalUnread:(unreadRows.data||[]).length,bySender:bySender};
-    }
-    if(path==='/api/leaderboards/playtime' && verb==='GET'){
-      var legacyAll=await client.rpc('sz_leaderboard_all');
-      if(legacyAll.error)throw legacyAll.error;
-      var allData=legacyAll.data||{};
-      return {success:true,entries:(allData.players||[]).map(function(x){return {rank:Number(x.rank),username:x.username,displayName:x.display_name||x.username,totalSeconds:Number(x.sec),gamesPlayed:Number(x.games||1)};})};
-    }
-    if(path==='/api/leaderboards/weekly' && verb==='GET'){
-      var legacyWeek=await client.rpc('sz_leaderboard_all');
-      if(legacyWeek.error)throw legacyWeek.error;
-      var weekData=legacyWeek.data||{};
-      return {success:true,entries:(weekData.week||[]).map(function(x){return {rank:Number(x.rank),username:x.username,displayName:x.display_name||x.username,totalSeconds:Number(x.sec),gamesPlayed:Number(x.games||1)};})};
-    }
-    var legacyGameMatch=path.match(/^\\/api\\/leaderboards\\/game\\/(.+)$/);
-    if(legacyGameMatch && verb==='GET'){
-      var legacyGame=await client.rpc('sz_leaderboard_game',{p_game:decodeURIComponent(legacyGameMatch[1])});
-      if(legacyGame.error)throw legacyGame.error;
-      return {success:true,entries:(legacyGame.data||[]).map(function(x){return {rank:Number(x.rank),username:x.username,displayName:x.username,totalSeconds:Number(x.sec),gamesPlayed:1};})};
     }
     throw new Error('This Snowballz social action is not supported yet.');
   }
