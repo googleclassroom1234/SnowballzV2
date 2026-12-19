@@ -532,7 +532,8 @@
       if(frProfile.error)throw frProfile.error;
       var msgs=await client.from('snowballz_dm_messages').select('id,sender_id,recipient_id,content,created_at,edited_at,read_at').or('and(sender_id.eq.'+me+',recipient_id.eq.'+friendId+'),and(sender_id.eq.'+friendId+',recipient_id.eq.'+me+')').order('created_at',{ascending:true}).limit(200);
       if(msgs.error)throw msgs.error;
-      var readResult=await client.rpc('snowballz_mark_dms_read',{p_sender_id:friendId});\n      if(readResult.error)throw readResult.error;
+      var readResult=await client.rpc('snowballz_mark_dms_read',{p_sender_id:friendId});
+      if(readResult.error)throw readResult.error;
       return {success:true,messages:(msgs.data||[]).map(function(row){return mapDmRow(row,frProfile.data);})};
     }
     var dmPost=path.match(/^\/api\/messages\/(\d+)$/);
