@@ -11441,9 +11441,11 @@ html.reduced-motion .cl-bulb,html.reduced-motion .cl-shift,html.reduced-motion .
   var rows=games.map(function(g){var s=byId[String(g.id)]||{};return {id:String(g.id),name:g.name||g.id,totalSeconds:Number(s.totalSeconds||0),playersCount:Number(s.playersCount||0),sessionsCount:Number(s.sessionsCount||0)};});
   rows.sort(function(a,b){return b.totalSeconds-a.totalSeconds||a.name.localeCompare(b.name);});
   $('game-list').innerHTML=rows.length?rows.map(function(g){
-   var fallback=(g.name||'?').trim().charAt(0).toUpperCase();var art=g.image?'<img src="./'+esc(g.image)+'" alt="" loading="lazy">':esc(fallback);\n   return '<button class="lb-game-card" type="button" data-game-id="'+esc(g.id)+'"><span class="lb-game-icon" data-fallback="'+esc(fallback)+'">'+art+'</span><span class="lb-game-main"><span class="lb-game-name">'+esc(g.name)+'</span><span class="lb-game-meta">'+g.playersCount+' players · '+g.sessionsCount+' sessions</span></span><span class="lb-game-time">'+duration(g.totalSeconds)+'</span></button>';
+   var fallback=(g.name||'?').trim().charAt(0).toUpperCase();var art=g.image?'<img src="./'+esc(g.image)+'" alt="" loading="lazy">':esc(fallback);
+   return '<button class="lb-game-card" type="button" data-game-id="'+esc(g.id)+'"><span class="lb-game-icon" data-fallback="'+esc(fallback)+'">'+art+'</span><span class="lb-game-main"><span class="lb-game-name">'+esc(g.name)+'</span><span class="lb-game-meta">'+g.playersCount+' players · '+g.sessionsCount+' sessions</span></span><span class="lb-game-time">'+duration(g.totalSeconds)+'</span></button>';
   }).join(''):'<div class="lb-state lb-game-empty">No games were found in the catalog.</div>';
-  $('game-list').querySelectorAll('.lb-game-icon img').forEach(function(img){img.addEventListener('error',function(){var box=img.parentNode;box.textContent=box.getAttribute('data-fallback')||'?';});});\n  $('game-list').querySelectorAll('[data-game-id]').forEach(function(button){button.addEventListener('click',function(){selectedGame=button.getAttribute('data-game-id');load();});});
+  $('game-list').querySelectorAll('.lb-game-icon img').forEach(function(img){img.addEventListener('error',function(){var box=img.parentNode;box.textContent=box.getAttribute('data-fallback')||'?';});});
+  $('game-list').querySelectorAll('[data-game-id]').forEach(function(button){button.addEventListener('click',function(){selectedGame=button.getAttribute('data-game-id');load();});});
  }
  async function loadGames(){
   showGamesPanel();$('table-caption').textContent='Every Snowballz game, ranked by total playtime';$('period-status').textContent='All games · Most playtime';
