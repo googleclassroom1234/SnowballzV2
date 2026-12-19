@@ -422,15 +422,38 @@
       if (Object.prototype.hasOwnProperty.call(body, 'name')) patch.display_name = String(body.name || '').trim().slice(0, 32) || user.username;
       if (Object.prototype.hasOwnProperty.call(body, 'bio')) patch.bio = String(body.bio || '').slice(0, 300);
       if (Object.prototype.hasOwnProperty.call(body, 'avatar_url')) patch.avatar_url = body.avatar_url || null;
-      ['themeColor', 'preferences', 'shortcuts', 'avatar'].forEach(function (key) {
-        if (Object.prototype.hasOwnProperty.call(body, key)) {
-          var value = body[key];
-          if ((key === 'preferences' || key === 'shortcuts') && typeof value === 'string') {
-            try { value = JSON.parse(value); } catch (e) {}
-          }
-          saved[key] = value;
+      for (var prefKey of ['themeColor', 'preferences', 'shortcuts', 'avatar']) {
+        if (!Object.prototype.hasOwnProperty.call(body, prefKey)) continue;
+        var prefValue = body[prefKey];
+        if ((prefKey === 'preferences' || prefKey === 'shortcuts') && typeof prefValue === 'string') {
+          try { prefValue = JSON.parse(prefValue); } catch (e) {}
         }
-      });
+        if (prefKey === 'preferences' && prefValue && typeof prefValue === 'object') {
+          prefValue = Object.assign({}, prefValue);
+          var mediaBucket = 'snowballz-profile-media';
+          var mediaStore = client.storage.from(mediaBucket);
+          for (var mediaField of ['profilePicture', 'profileBanner']) {
+            var mediaValue = prefValue[mediaField];
+            var mediaPath = user.id + '/' + (mediaField === 'profilePicture' ? 'profile-picture' : 'profile-banner');
+            if (mediaValue === '') {
+              var removedMedia = await mediaStore.remove([mediaPath]);
+              if (removedMedia.error) throw removedMedia.error;
+            } else if (typeof mediaValue === 'string' && mediaValue.indexOf('data:image/') === 0) {
+              var mediaBlob = await (await fetch(mediaValue)).blob();
+              if (mediaBlob.size > 300 * 1024) throw new Error('Profile images must be 300 KB or smaller.');
+              var uploadedMedia = await mediaStore.upload(mediaPath, mediaBlob, {
+                upsert: true,
+                contentType: mediaBlob.type || 'image/png',
+                cacheControl: '3600'
+              });
+              if (uploadedMedia.error) throw uploadedMedia.error;
+              var publicMedia = mediaStore.getPublicUrl(mediaPath);
+              prefValue[mediaField] = publicMedia && publicMedia.data && publicMedia.data.publicUrl || '';
+            }
+          }
+        }
+        saved[prefKey] = prefValue;
+      }
       if (Object.keys(patch).length) {
         var upd = await client.from('profiles').update(patch).eq('id', user.id)
           .select('id,username,display_name,avatar_url,bio,created_at,updated_at,is_banned').single();
