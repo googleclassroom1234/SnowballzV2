@@ -10,7 +10,7 @@
 <style>
 :root{color-scheme:dark;--bg:#080b12;--panel:#101621;--panel2:#151e2c;--line:#253246;--text:#e8eef8;--muted:#8492a8;--blue:#75b7ff;--green:#66d6a1;--red:#ff7181;--gold:#e8bd75}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#15243a 0,transparent 42%),var(--bg);color:var(--text);font:14px/1.5 "DM Sans",sans-serif;min-height:100vh}
-button,input{font:inherit}button{cursor:pointer}.shell{width:min(1180px,calc(100% - 36px));margin:auto;padding:28px 0 60px}
+button,input,textarea{font:inherit}textarea{width:100%;padding:12px 13px;border-radius:10px;border:1px solid var(--line);background:#090f19;color:var(--text);resize:vertical;outline:none}textarea:focus{border-color:var(--blue)}button{cursor:pointer}.shell{width:min(1180px,calc(100% - 36px));margin:auto;padding:28px 0 60px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:34px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px;letter-spacing:.02em}.mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#8cc8ff,#3d6fb0);display:grid;place-items:center;color:#07111e;font-size:19px}
 .pill{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--muted);font-size:12px}
 h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.04em;margin:0 0 6px}.sub{color:var(--muted);margin:0 0 26px}
@@ -58,6 +58,29 @@ h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.04em;margin:0 0 6px}.sub{colo
         <div class="permission"><b>Protected access</b><small>Supabase row-level security verifies King on protected queries.</small></div>
       </div>
     </section>
+    <section class="panel" style="margin-top:16px">
+      <div class="section-head"><h2>Server announcements</h2><span>Shown as a popup to everyone</span></div>
+      <form id="announcement-form">
+        <div class="field"><label for="announcement-title">TITLE</label><input id="announcement-title" maxlength="120" required placeholder="Server update"></div>
+        <div class="field"><label for="announcement-message">MESSAGE</label><textarea id="announcement-message" maxlength="2000" required rows="4" placeholder="Write the announcement everyone will see…"></textarea></div>
+        <button class="primary" id="announcement-submit" type="submit">Publish announcement</button>
+      </form>
+      <div id="announcement-list"><div class="empty">Loading announcements…</div></div>
+    </section>
+    <section class="panel" style="margin-top:16px">
+      <div class="section-head"><h2>Server-wide events</h2><span>Schedule events for everyone</span></div>
+      <form id="event-form">
+        <div class="field"><label for="event-title">EVENT TITLE</label><input id="event-title" maxlength="120" required placeholder="Snowballz Winter Event"></div>
+        <div class="field"><label for="event-description">DESCRIPTION</label><textarea id="event-description" maxlength="2000" required rows="3" placeholder="What is happening?"></textarea></div>
+        <div class="columns" style="margin-top:0">
+          <div class="field"><label for="event-start">START DATE &amp; TIME (YOUR LOCAL TIME)</label><input id="event-start" type="datetime-local" required></div>
+          <div class="field"><label for="event-end">END DATE &amp; TIME (YOUR LOCAL TIME)</label><input id="event-end" type="datetime-local" required></div>
+        </div>
+        <button class="primary" id="event-submit" type="submit">Schedule event</button>
+      </form>
+      <div id="event-list"><div class="empty">Loading events…</div></div>
+    </section>
+    <div class="status" id="broadcast-status" role="status"></div>
     <div class="columns">
       <section class="panel"><div class="section-head"><h2>Accounts</h2><span id="user-count">Loading…</span></div><div class="table-wrap"><table><thead><tr><th>USERNAME</th><th>CREATED</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="users-body"><tr><td colspan="4" class="muted">Loading accounts…</td></tr></tbody></table></div></section>
       <section class="panel"><div class="section-head"><h2>Public chat moderation</h2><span>Latest 50 messages</span></div><div id="messages-list"><div class="empty">Loading messages…</div></div></section>
@@ -181,6 +204,7 @@ h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.04em;margin:0 0 6px}.sub{colo
   client.auth.onAuthStateChange(function(event,session){if(event==='SIGNED_OUT')show('login');});
 })();
 </script>
+<script src="./snowballz-admin-broadcasts.js"></script>
 <script src="./snowballz-analytics.js"></script>
 </body>
 </html>
