@@ -11,25 +11,27 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     await self.clients.claim();
-
-    const clients = await self.clients.matchAll({
-      type: "window",
-      includeUncontrolled: true
-    });
-
-    console.log(
-      "[Snowballz SW] Activated and claimed clients:",
-      clients.map(client => client.url)
-    );
+    console.log("[Snowballz SW] Activated and claimed clients");
   })());
 });
 
 async function handleRequest(event) {
   await scramjet.loadConfig();
 
-  if (!scramjet.route(event)) {
+  const url = event.request.url;
+  const matches = scramjet.route(event);
+
+  console.log("[Snowballz SW] Fetch:", {
+    url,
+    matches,
+    method: event.request.method
+  });
+
+  if (!matches) {
     return fetch(event.request);
   }
+
+  console.log("[Snowballz SW] Scramjet handling:", url);
 
   return scramjet.fetch(event);
 }
