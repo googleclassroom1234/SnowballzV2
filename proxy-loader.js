@@ -150,7 +150,12 @@
 
       let lastError;
 
-      for (const server of CONFIG.wispServers) {
+      const preferred = (() => { try { return localStorage.getItem("snowballz.proxy.server"); } catch (_) { return null; } })();
+      const orderedServers = preferred && preferred !== "auto" && CONFIG.wispServers.includes(preferred)
+        ? [preferred, ...CONFIG.wispServers.filter(server => server !== preferred)]
+        : CONFIG.wispServers;
+
+      for (const server of orderedServers) {
         try {
           report("connecting", { server });
 
@@ -343,12 +348,29 @@
     return initialize();
   }
 
+  async function setServer(server) {
+    if (server === "auto") {
+      try { localStorage.setItem("snowballz.proxy.server", "auto"); } catch (_) {}
+      return reconnect();
+    }
+    if (!CONFIG.wispServers.includes(server)) throw new Error("Unknown WISP server");
+    if (!ready || !connection) await initialize();
+    report("switching-server", { server });
+    await connection.setTransport(PATH("transport/" + CONFIG.transport + ".mjs"), [{ wisp: server }]);
+    activeWisp = server;
+    try { localStorage.setItem("snowballz.proxy.server", server); } catch (_) {}
+    report("ready", { server });
+    return getStatus();
+  }
+
   // Public Scramjet API.
   window.SnowballzProxy = {
     init: initialize,
     mount,
     navigate,
     reconnect,
+    setServer,
+    getServers() { return CONFIG.wispServers.slice(); },
     setActiveContainer,
 
     getStatus() {
