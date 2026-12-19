@@ -13,6 +13,7 @@ const providers: Record<string,{url:string;key:string;defaultModel:string}> = {
   openrouter:{url:"https://openrouter.ai/api/v1/chat/completions",key:"OPENROUTER_API_KEY",defaultModel:"deepseek/deepseek-chat-v3-0324:free"},
   deepseek:{url:"https://api.deepseek.com/chat/completions",key:"DEEPSEEK_API_KEY",defaultModel:"deepseek-chat"},
   chatgpt:{url:"https://api.openai.com/v1/chat/completions",key:"OPENAI_API_KEY",defaultModel:"gpt-4.1-mini"},
+  venice:{url:"https://api.venice.ai/api/v1/chat/completions",key:"VENICE_API_KEY",defaultModel:"llama-3.3-70b"},
 };
 const json=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers:{...cors,"Content-Type":"application/json"}});
 Deno.serve(async(req)=>{
