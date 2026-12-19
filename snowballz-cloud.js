@@ -7,7 +7,7 @@
   var CFG = {
     url: 'https://ltmdfhcbldhyahmranzy.supabase.co',
     key: 'sb_publishable_9winJmIn8HtwCNBmMgr8IA__5kGpc-e',
-    aliasDomain: 'snowballzv2.local',
+    aliasDomain: 'googleclassroom1234.github.io',
     saveSlot: 'default',
     saveEveryMs: 12000
   };
