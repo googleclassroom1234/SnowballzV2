@@ -129,7 +129,7 @@ alter table public.snowballz_friendships enable row level security;
 alter table public.snowballz_dm_messages enable row level security;
 grant select on public.snowballz_chat_members to authenticated;
 grant select,insert,update,delete on public.snowballz_friend_requests to authenticated;
-grant select,insert,delete on public.snowballz_friendships to authenticated;
+grant select,insert,update,delete on public.snowballz_friendships to authenticated;
 grant select,insert,update,delete on public.snowballz_dm_messages to authenticated;
 grant usage,select on sequence public.snowballz_friend_requests_id_seq to authenticated;
 grant usage,select on sequence public.snowballz_friendships_id_seq to authenticated;
@@ -179,6 +179,19 @@ for insert to authenticated with check (
  )
 );
 drop policy if exists "Friends can remove friendship" on public.snowballz_friendships;
+drop policy if exists "Friends can update accepted friendship" on public.snowballz_friendships;
+create policy "Friends can update accepted friendship" on public.snowballz_friendships
+for update to authenticated using (
+ member_low=public.snowballz_current_member_id() or member_high=public.snowballz_current_member_id()
+) with check (
+ (member_low=public.snowballz_current_member_id() or member_high=public.snowballz_current_member_id())
+ and exists (
+   select 1 from public.snowballz_friend_requests r
+   where r.status='accepted'
+     and ((r.requester_id=member_low and r.recipient_id=member_high)
+       or (r.requester_id=member_high and r.recipient_id=member_low))
+ )
+);
 create policy "Friends can remove friendship" on public.snowballz_friendships
 for delete to authenticated using (
  member_low=public.snowballz_current_member_id() or member_high=public.snowballz_current_member_id()
@@ -235,11 +248,11 @@ with check(user_id=auth.uid());
 
 -- Public playtime leaderboard. Sessions are capped at four hours to match Snowballz tracking.
 create or replace function public.snowballz_leaderboard_playtime()
-returns table(rank bigint,user_id uuid,username text,display_name text,total_seconds bigint,games_played bigint)
+returns table(rank bigint,username text,display_name text,total_seconds bigint,games_played bigint)
 language sql stable security definer set search_path=public as $$
   select row_number() over(order by sum(greatest(0,extract(epoch from
     (least(coalesce(ps.ended_at,now()),ps.started_at+interval '4 hours')-ps.started_at))) desc) as rank,
-    p.id,p.username,p.display_name,
+    p.username,p.display_name,
     sum(greatest(0,extract(epoch from
     (least(coalesce(ps.ended_at,now()),ps.started_at+interval '4 hours')-ps.started_at))))::bigint,
     count(distinct ps.game_id)::bigint
