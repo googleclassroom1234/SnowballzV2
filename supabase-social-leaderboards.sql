@@ -170,7 +170,13 @@ for select to authenticated using (
 drop policy if exists "Users create their accepted friendship" on public.snowballz_friendships;
 create policy "Users create their accepted friendship" on public.snowballz_friendships
 for insert to authenticated with check (
- member_low=public.snowballz_current_member_id() or member_high=public.snowballz_current_member_id()
+ (member_low=public.snowballz_current_member_id() or member_high=public.snowballz_current_member_id())
+ and exists (
+   select 1 from public.snowballz_friend_requests r
+   where r.status='accepted'
+     and ((r.requester_id=member_low and r.recipient_id=member_high)
+       or (r.requester_id=member_high and r.recipient_id=member_low))
+ )
 );
 drop policy if exists "Friends can remove friendship" on public.snowballz_friendships;
 create policy "Friends can remove friendship" on public.snowballz_friendships
