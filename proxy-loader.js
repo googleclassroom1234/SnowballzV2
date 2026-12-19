@@ -108,35 +108,30 @@
       await navigator.serviceWorker.ready;
 
       if (!navigator.serviceWorker.controller) {
-        await new Promise((resolve, reject) => {
-          const timeout = setTimeout(() => {
-            reject(new Error(
-              "Service worker did not take control. Reload Snowballz."
-            ));
-          }, 15000);
-
-          const onChange = () => {
-            if (!navigator.serviceWorker.controller) return;
-
+        const controlled = await new Promise(resolve => {
+          let settled = false;
+          const finish = value => {
+            if (settled) return;
+            settled = true;
             clearTimeout(timeout);
-            resolve();
+            navigator.serviceWorker.removeEventListener("controllerchange", onChange);
+            resolve(value);
           };
-
-          navigator.serviceWorker.addEventListener(
-            "controllerchange",
-            onChange,
-            { once: true }
-          );
-
+          const onChange = () => { if (navigator.serviceWorker.controller) finish(true); };
+          const timeout = setTimeout(() => finish(false), 20000);
+          navigator.serviceWorker.addEventListener("controllerchange", onChange);
           onChange();
         });
+        if (!controlled) {
+          const reloadKey = "snowballz.sw.first-control-reload";
+          let alreadyReloaded = false;
+          try { alreadyReloaded = sessionStorage.getItem(reloadKey) === "1"; if (!alreadyReloaded) sessionStorage.setItem(reloadKey, "1"); } catch (error) {}
+          if (!alreadyReloaded) { location.reload(); return new Promise(() => {}); }
+          throw new Error("Service worker still cannot control this page after one reload.");
+        }
       }
-
-      if (!navigator.serviceWorker.controller) {
-        throw new Error(
-          "Page is not controlled by the service worker."
-        );
-      }
+      try { sessionStorage.removeItem("snowballz.sw.first-control-reload"); } catch (error) {}
+      if (!navigator.serviceWorker.controller) throw new Error("Page is not controlled by the service worker.");
 
       console.log(
         "[Snowballz Proxy] Worker controlling page:",
