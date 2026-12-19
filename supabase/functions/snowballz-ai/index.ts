@@ -21,6 +21,7 @@ Deno.serve(async(req)=>{
   if(req.method!=="POST") return json({success:false,error:"Method not allowed."},405);
   try {
     const body=await req.json();
+    if(body.action==="models") return json({success:true,configured:Object.keys(providers).filter((id)=>Boolean(Deno.env.get(providers[id].key)))});
     const provider=String(body.provider||"");
     const config=providers[provider];
     if(!config) return json({success:false,error:"That AI provider is not supported."},400);
