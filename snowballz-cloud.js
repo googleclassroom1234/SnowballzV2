@@ -618,7 +618,7 @@
         await ensureSignedInCloudUser();
         if (channel === 'announcements') throw new Error('Announcements are read-only for now.');
         if (channel === 'media' && body && body.mediaId) throw new Error('Image uploads are not connected yet. Text messages still work.');
-        var content = String(body && body.content || '').trim().slice(0, 1000);
+        var content = String(body && body.content || '').trim().slice(0, body && body.mediaId ? 800 : 1000);
         if (body && body.mediaId) {
           var mediaRow=await client.from('snowballz_chat_media').select('public_url').eq('id',String(body.mediaId)).eq('user_id',user.id).maybeSingle();
           if(mediaRow.error)throw mediaRow.error;
