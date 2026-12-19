@@ -336,6 +336,46 @@
     getActiveGame: function () { return activeGame; }
   };
 
+  async function ensureSignedInCloudUser() {
+    var authResult = await client.auth.getUser();
+    if (authResult.error) throw authResult.error;
+    var authUser = authResult.data && authResult.data.user;
+    if (!authUser) throw new Error('Sign in to send messages.');
+    if (!user || user.id !== authUser.id) await fetchProfile(authUser);
+    return user;
+  }
+
+  // Anonymous, privacy-minimal pageview tracking. No IP address or full referrer is stored.
+  function trackSnowballzVisit() {
+    try {
+      var visitorId = localStorage.getItem('snowballz.visitor_id');
+      if (!visitorId) {
+        visitorId = window.crypto && typeof window.crypto.randomUUID === 'function'
+          ? window.crypto.randomUUID()
+          : 'v-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
+        localStorage.setItem('snowballz.visitor_id', visitorId);
+      }
+      var refHost = '';
+      try { refHost = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+      client.auth.getUser().then(function (authResult) {
+        var authUser = authResult && authResult.data && authResult.data.user;
+        return client.from('snowballz_visits').insert({
+          visitor_id: visitorId,
+          path: String(location.pathname || '/').slice(0, 300),
+          referrer_host: refHost.slice(0, 180),
+          user_id: authUser ? authUser.id : null
+        });
+      }).then(function (result) {
+        if (result && result.error) console.warn('[Snowballz stats] Visit was not recorded:', result.error.message);
+      }).catch(function (err) {
+        console.warn('[Snowballz stats] Visit tracking unavailable:', err && err.message || err);
+      });
+    } catch (e) {
+      console.warn('[Snowballz stats] Visit tracking unavailable:', e && e.message || e);
+    }
+  }
+  trackSnowballzVisit();
+
   function mapCloudChatMessage(row) {
     return {
       id: row.id,
@@ -390,7 +430,7 @@
         return { success: true, channels: grouped };
       }
       if (verb === 'POST' && channel) {
-        if (!user) throw new Error('Sign in to send messages.');
+        await ensureSignedInCloudUser();
         if (channel === 'announcements') throw new Error('Announcements are read-only for now.');
         if (channel === 'media' && body && body.mediaId) throw new Error('Image uploads are not connected yet. Text messages still work.');
         var content = String(body && body.content || '').trim().slice(0, 1000);
