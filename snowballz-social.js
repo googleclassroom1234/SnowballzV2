@@ -22,6 +22,7 @@
     .sz-lb-panel{width:min(720px,100%);max-height:min(82vh,760px);display:flex;flex-direction:column;background:#0b111c;border:1px solid rgba(148,163,184,.18);border-radius:17px;box-shadow:0 30px 90px #000a;overflow:hidden}
     .sz-lb-head{display:flex;align-items:center;justify-content:space-between;padding:19px 21px;border-bottom:1px solid rgba(148,163,184,.12)}
     .sz-lb-head h2{margin:0;font-size:18px;color:#f1f5f9}.sz-lb-sub{font-size:12px;color:#718096;margin-top:3px}
+    .sz-lb-tabs{display:flex;gap:5px;margin-top:10px}.sz-lb-tab{border:1px solid #263246;border-radius:7px;background:#101827;color:#8292a8;padding:5px 10px;font:inherit;font-size:11px;cursor:pointer}.sz-lb-tab.active{background:rgba(90,162,255,.15);border-color:#4777a9;color:#d7eaff}
     .sz-lb-close{width:32px;height:32px;border-radius:9px;border:1px solid #263246;background:#121b2a;color:#aab6c8;font-size:20px;cursor:pointer}
     .sz-lb-content{overflow:auto;padding:12px 20px 22px}
     .sz-lb-row{display:grid;grid-template-columns:42px minmax(0,1fr) 100px 70px;gap:12px;align-items:center;padding:12px 10px;border-bottom:1px solid rgba(148,163,184,.08)}
@@ -55,20 +56,23 @@
   document.addEventListener('click',function(ev){if(!menu.contains(ev.target)){menu.classList.remove('open');trigger.setAttribute('aria-expanded','false');}});
   if(oldChat&&window.MutationObserver){new MutationObserver(function(){var badge=oldChat.querySelector('#chat-unread-corner-badge');trigger.classList.toggle('has-unread',oldChat.classList.contains('chat-has-attention'));var existing=trigger.querySelector('.sz-chat-dot');if(badge&&!existing){existing=document.createElement('i');existing.className='sz-chat-dot';existing.style.cssText='width:7px;height:7px;border-radius:50%;background:#ef4444;margin-left:auto';trigger.appendChild(existing);}if(!badge&&existing)existing.remove();}).observe(oldChat,{attributes:true,childList:true,subtree:true});}
   var overlay=document.createElement('div');overlay.id='sz-leaderboard-overlay';overlay.hidden=true;
-  overlay.innerHTML='<section class="sz-lb-panel" role="dialog" aria-modal="true" aria-labelledby="sz-lb-title"><header class="sz-lb-head"><div><h2 id="sz-lb-title">Snowballz Leaderboards</h2><div class="sz-lb-sub">Top players by total tracked playtime</div></div><button class="sz-lb-close" type="button" aria-label="Close">×</button></header><div class="sz-lb-content" id="sz-lb-content"><div class="sz-lb-loading"><div class="sz-lb-spinner"></div>Loading leaderboard…</div></div></section>';
+  overlay.innerHTML='<section class="sz-lb-panel" role="dialog" aria-modal="true" aria-labelledby="sz-lb-title"><header class="sz-lb-head"><div><h2 id="sz-lb-title">Snowballz Leaderboards</h2><div class="sz-lb-sub">Top players by tracked playtime</div><div class="sz-lb-tabs"><button class="sz-lb-tab active" data-lb-period="playtime" type="button">All time</button><button class="sz-lb-tab" data-lb-period="weekly" type="button">This week</button></div></div><button class="sz-lb-close" type="button" aria-label="Close">×</button></header><div class="sz-lb-content" id="sz-lb-content"><div class="sz-lb-loading"><div class="sz-lb-spinner"></div>Loading leaderboard…</div></div></section>';
   document.body.appendChild(overlay);
   function duration(seconds){var s=Math.max(0,Number(seconds)||0);var h=Math.floor(s/3600),m=Math.floor((s%3600)/60);return h+'h '+m+'m';}
-  async function openLeaderboard(){
+  async function openLeaderboard(period){
+    period=period==='weekly'?'weekly':'playtime';
     overlay.hidden=false;var content=$('sz-lb-content');
+    overlay.querySelectorAll('[data-lb-period]').forEach(function(btn){btn.classList.toggle('active',btn.getAttribute('data-lb-period')===period);});
     content.innerHTML='<div class="sz-lb-loading"><div class="sz-lb-spinner"></div>Loading leaderboard…</div>';
     try{
       if(!window.snowballzCloudChat)throw new Error('Cloud services are still starting. Try again in a moment.');
-      var result=await window.snowballzCloudChat.api('/api/leaderboards/playtime','GET');
+      var result=await window.snowballzCloudChat.api('/api/leaderboards/'+period,'GET');
       var rows=result.entries||[];
-      if(!rows.length){content.innerHTML='<div class="sz-lb-empty">No playtime has been recorded yet. Play a game while signed in to appear here.</div>';return;}
+      if(!rows.length){content.innerHTML='<div class="sz-lb-empty">No playtime has been recorded for '+(period==='weekly'?'this week':'all time')+' yet.</div>';return;}
       content.innerHTML=rows.map(function(row){return '<div class="sz-lb-row"><div class="sz-lb-rank">#'+Number(row.rank)+'</div><div><div class="sz-lb-user">@'+escapeHtml(row.username)+'</div><div class="sz-lb-name">'+escapeHtml(row.displayName||'Snowballz player')+'</div></div><div class="sz-lb-hours">'+duration(row.totalSeconds)+'</div><div class="sz-lb-games">'+Number(row.gamesPlayed)+' games</div></div>';}).join('');
     }catch(err){content.innerHTML='<div class="sz-lb-empty">'+escapeHtml(err.message||'Could not load leaderboard.')+'</div>';}
   }
+  overlay.querySelectorAll('[data-lb-period]').forEach(function(btn){btn.addEventListener('click',function(){openLeaderboard(btn.getAttribute('data-lb-period'));});});
   function escapeHtml(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   overlay.querySelector('.sz-lb-close').addEventListener('click',function(){overlay.hidden=true;});
   overlay.addEventListener('click',function(ev){if(ev.target===overlay)overlay.hidden=true;});
