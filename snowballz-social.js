@@ -42,7 +42,7 @@
   var oldChat=$('sb-chat-btn'),oldAi=$('ai-coming-soon-btn');
   var menuAnchor=oldChat||$('sb-music-btn');
   if(menuAnchor&&menuAnchor.parentNode)menuAnchor.parentNode.insertBefore(menu,menuAnchor);
-  if(oldChat)oldChat.style.display='none';
+  if(oldChat)oldChat.style.display='';
   if(oldAi)oldAi.style.display='none';
   var trigger=menu.querySelector('.sz-community-trigger');
   trigger.addEventListener('click',function(){var open=menu.classList.toggle('open');trigger.setAttribute('aria-expanded',open?'true':'false');});
@@ -55,6 +55,7 @@
   });
   document.addEventListener('click',function(ev){if(!menu.contains(ev.target)){menu.classList.remove('open');trigger.setAttribute('aria-expanded','false');}});
   if(oldChat&&window.MutationObserver){new MutationObserver(function(){var badge=oldChat.querySelector('#chat-unread-corner-badge');trigger.classList.toggle('has-unread',oldChat.classList.contains('chat-has-attention'));var existing=trigger.querySelector('.sz-chat-dot');if(badge&&!existing){existing=document.createElement('i');existing.className='sz-chat-dot';existing.style.cssText='width:7px;height:7px;border-radius:50%;background:#ef4444;margin-left:auto';trigger.appendChild(existing);}if(!badge&&existing)existing.remove();}).observe(oldChat,{attributes:true,childList:true,subtree:true});}
+  var broadcastScript=document.createElement('script');broadcastScript.src='./snowballz-broadcast.js';document.body.appendChild(broadcastScript);
   var overlay=document.createElement('div');overlay.id='sz-leaderboard-overlay';overlay.hidden=true;
   overlay.innerHTML='<section class="sz-lb-panel" role="dialog" aria-modal="true" aria-labelledby="sz-lb-title"><header class="sz-lb-head"><div><h2 id="sz-lb-title">Snowballz Leaderboards</h2><div class="sz-lb-sub">Top players by tracked playtime</div><div class="sz-lb-tabs"><button class="sz-lb-tab active" data-lb-period="playtime" type="button">All time</button><button class="sz-lb-tab" data-lb-period="weekly" type="button">This week</button></div></div><button class="sz-lb-close" type="button" aria-label="Close">×</button></header><div class="sz-lb-content" id="sz-lb-content"><div class="sz-lb-loading"><div class="sz-lb-spinner"></div>Loading leaderboard…</div></div></section>';
   document.body.appendChild(overlay);
