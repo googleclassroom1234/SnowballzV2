@@ -55,7 +55,7 @@
     var action=item.getAttribute('data-community');menu.classList.remove('open');trigger.setAttribute('aria-expanded','false');
     if(action==='chat'&&oldChat){oldChat.click();var channels=$('chat-tab-public');if(channels)channels.click();}
     if(action==='ai'&&oldAi)oldAi.click();
-    if(action==='leaderboard')openLeaderboard();
+    if(action==='leaderboard')window.location.href='./leaderboard.html';
   });
   document.addEventListener('click',function(ev){if(!menu.contains(ev.target)){menu.classList.remove('open');trigger.setAttribute('aria-expanded','false');}});
   if(oldChat&&window.MutationObserver){new MutationObserver(function(){var badge=oldChat.querySelector('#chat-unread-corner-badge');trigger.classList.toggle('has-unread',oldChat.classList.contains('chat-has-attention'));var existing=trigger.querySelector('.sz-chat-dot');if(badge&&!existing){existing=document.createElement('i');existing.className='sz-chat-dot';existing.style.cssText='width:7px;height:7px;border-radius:50%;background:#ef4444;margin-left:auto';trigger.appendChild(existing);}if(!badge&&existing)existing.remove();}).observe(oldChat,{attributes:true,childList:true,subtree:true});}
