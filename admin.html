@@ -44,6 +44,8 @@ h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.04em;margin:0 0 6px}.sub{colo
       <div class="panel stat"><small>Pageviews · 24 hours</small><strong id="stat-day">—</strong><em>Rolling 24-hour window</em></div>
       <div class="panel stat"><small>Pageviews · 7 days</small><strong id="stat-week">—</strong><em>Rolling 7-day window</em></div>
       <div class="panel stat"><small>Unique browsers · 7 days</small><strong id="stat-unique">—</strong><em>Browser IDs, not IP addresses</em></div>
+      <div class="panel stat"><small>Private messages</small><strong id="stat-dms">—</strong><em>Stored in Supabase</em></div>
+      <div class="panel stat"><small>Pending friend requests</small><strong id="stat-requests">—</strong><em>Awaiting a response</em></div>
     </div>
     <section class="panel">
       <div class="section-head"><h2>Admin permissions</h2><span>ACTIVE FOR KING</span></div>
@@ -51,6 +53,8 @@ h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.04em;margin:0 0 6px}.sub{colo
         <div class="permission"><b>Visitor analytics</b><small>View pageviews, unique browsers and recent paths.</small></div>
         <div class="permission"><b>Account management</b><small>View profiles and ban or unban accounts.</small></div>
         <div class="permission"><b>Chat moderation</b><small>Review and delete public chat messages.</small></div>
+        <div class="permission"><b>Private-message moderation</b><small>Review and remove private messages when needed.</small></div>
+        <div class="permission"><b>Community data</b><small>View friend-request totals and playtime leaderboard data.</small></div>
         <div class="permission"><b>Protected access</b><small>Supabase row-level security verifies King on protected queries.</small></div>
       </div>
     </section>
@@ -126,12 +130,14 @@ h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.04em;margin:0 0 6px}.sub{colo
       client.from('profiles').select('id,username,display_name,created_at,is_banned').order('created_at',{ascending:false}).limit(250),
       client.from('snowballz_chat_messages').select('id,username,channel,content,created_at').order('created_at',{ascending:false}).limit(50),
       client.from('snowballz_dm_messages').select('id,sender_id,recipient_id,content,created_at').order('created_at',{ascending:false}).limit(50),
-      client.from('snowballz_chat_members').select('id,username').limit(1000)
+      client.from('snowballz_chat_members').select('id,username').limit(1000),
+      client.from('snowballz_dm_messages').select('id',{count:'exact',head:true}),
+      client.from('snowballz_friend_requests').select('id',{count:'exact',head:true}).eq('status','pending')
     ]);
     var labels=['unique browsers','recent visits','accounts','chat messages'];
     for(var i=3;i<results.length;i++)if(results[i].error)throw results[i].error;
     $('stat-total').textContent=fmt(results[0]);$('stat-day').textContent=fmt(results[1]);$('stat-week').textContent=fmt(results[2]);
-    var unique=new Set((results[3].data||[]).map(function(x){return x.visitor_id;}));$('stat-unique').textContent=fmt(unique.size);
+    var unique=new Set((results[3].data||[]).map(function(x){return x.visitor_id;}));$('stat-unique').textContent=fmt(unique.size);$('stat-dms').textContent=fmt(results[9].count||0);$('stat-requests').textContent=fmt(results[10].count||0);
     renderVisits(results[4].data||[]);renderUsers(results[5].data||[]);renderMessages(results[6].data||[]);renderDmMessages(results[7].data||[],results[8].data||[]);
     showStatus('dashboard-status','Last refreshed '+new Date().toLocaleTimeString()+'.',false);
   }
