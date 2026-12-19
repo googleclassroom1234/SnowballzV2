@@ -11137,6 +11137,18 @@ body:not(.sidebar-collapsed) #leaderboard-app{left:236px}
 .lb-state{padding:54px 18px;text-align:center;color:var(--steel);font-size:.82rem}
 .lb-spinner{width:20px;height:20px;border:2px solid #26364d;border-top-color:var(--blue);border-radius:50%;animation:lbspin .8s linear infinite;margin:0 auto 12px}@keyframes lbspin{to{transform:rotate(360deg)}}
 .lb-note{color:var(--steel);font-size:.68rem;line-height:1.6;margin-top:13px}
+.lb-games-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.lb-game-card{width:100%;display:flex;align-items:center;gap:13px;text-align:left;padding:16px;border:1px solid var(--edge);border-radius:13px;background:rgba(11,14,23,.76);color:var(--ink);cursor:pointer;transition:border-color .16s,transform .16s,background .16s}
+.lb-game-card:hover{border-color:var(--blue-dim);background:rgba(90,162,255,.07);transform:translateY(-2px)}
+.lb-game-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:11px;background:rgba(90,162,255,.12);color:var(--blue-hi);font-size:1.05rem;font-weight:800}
+.lb-game-main{min-width:0;flex:1}
+.lb-game-name{font-size:.84rem;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-game-meta{margin-top:4px;color:var(--steel);font-size:.68rem}
+.lb-game-time{text-align:right;color:#a8ceff;font:600 .76rem "JetBrains Mono",monospace;white-space:nowrap}
+.lb-back{border:1px solid var(--edge);border-radius:9px;padding:9px 13px;background:rgba(255,255,255,.035);color:var(--ink);font:600 .75rem "DM Sans",sans-serif;cursor:pointer}
+.lb-back:hover{border-color:var(--blue-dim)}
+.lb-game-empty{grid-column:1/-1}
+
 .lb-auth{margin-top:20px;border:1px solid var(--edge);border-radius:12px;padding:15px 17px;background:rgba(255,255,255,.02);display:flex;align-items:center;justify-content:space-between;gap:16px}
 .lb-auth strong{font-size:.8rem}.lb-auth p{font-size:.7rem;color:var(--steel);margin:4px 0 0}
 .lb-auth a{font-size:.72rem;font-weight:700;color:var(--blue-hi);border:1px solid var(--blue-dim);border-radius:8px;padding:9px 12px;white-space:nowrap}
@@ -11387,9 +11399,10 @@ html.reduced-motion .cl-bulb,html.reduced-motion .cl-shift,html.reduced-motion .
 <main id="leaderboard-app">
  <div class="lb-wrap">
   <header class="lb-head"><div><div class="lb-kicker">Snowballz / Community</div><h1 class="lb-title">Leaderboards</h1><p class="lb-subtitle">The players putting in the hours. Track your progress across Snowballz and see who's at the top.</p></div><div class="lb-live" id="period-status">LIVE RANKINGS · SUPABASE</div></header>
-  <nav class="lb-tabs" aria-label="Leaderboard type"><button class="lb-tab active" data-period="all">All time</button><button class="lb-tab" data-period="weekly">This week</button><button class="lb-tab" data-period="game">By game</button></nav>
-  <div class="lb-toolbar"><p class="lb-caption" id="table-caption">Top players by total tracked playtime</p><select id="game-select" class="lb-select" hidden aria-label="Choose a game"><option value="">Choose a game…</option></select></div>
-  <section class="lb-table"><div class="lb-columns"><span>Rank</span><span>Player</span><span style="text-align:right">Playtime</span><span class="lb-games">Games</span></div><div id="entries"><div class="lb-state"><div class="lb-spinner"></div>Loading rankings…</div></div></section>
+  <nav class="lb-tabs" aria-label="Leaderboard type"><button class="lb-tab active" data-period="all">All time</button><button class="lb-tab" data-period="weekly">This week</button><button class="lb-tab" data-period="games">All games</button></nav>
+  <div class="lb-toolbar"><p class="lb-caption" id="table-caption">Top players by total tracked playtime</p><button class="lb-back" id="games-back" hidden type="button">← All games</button></div>
+  <section id="games-panel" hidden><div class="lb-games-grid" id="game-list"><div class="lb-state"><div class="lb-spinner"></div>Loading games…</div></div></section>
+  <section class="lb-table" id="player-table"><div class="lb-columns"><span>Rank</span><span>Player</span><span style="text-align:right">Playtime</span><span class="lb-games">Games</span></div><div id="entries"><div class="lb-state"><div class="lb-spinner"></div>Loading rankings…</div></div></section>
   <p class="lb-note">Playtime is calculated from recorded Snowballz sessions and capped at four hours per session. Weekly rankings reset each Monday. Only accounts with tracked sessions appear.</p>
   <section class="lb-auth" id="auth-card"><div><strong>Want to appear on the leaderboard?</strong><p>Sign in and play games on Snowballz to start building your stats.</p></div><a href="./index.html">Open Snowballz</a></section>
  </div>
@@ -11412,52 +11425,58 @@ html.reduced-motion .cl-bulb,html.reduced-motion .cl-shift,html.reduced-motion .
 <script src="./snowballz-cloud.js?v=20261219-chat-lb"></script>
 <script>
 (function(){
-'use strict';
-var $=id=>document.getElementById(id), period='all', games=[];
-function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function duration(n){n=Math.max(0,Number(n)||0);var h=Math.floor(n/3600),m=Math.floor(n%3600/60);return h? h+'h '+m+'m':m+'m';}
-function setLoading(){ $('entries').innerHTML='<div class="lb-state"><div class="lb-spinner"></div>Loading rankings…</div>'; }
-function render(rows){
- if(!rows||!rows.length){$('entries').innerHTML='<div class="lb-state">No playtime has been recorded here yet. Be the first to make the leaderboard!</div>';return;}
- $('entries').innerHTML=rows.map(r=>'<div class="lb-row"><div class="lb-rank">#'+Number(r.rank)+'</div><div class="lb-person"><div class="lb-avatar">'+esc((r.username||'?').charAt(0).toUpperCase())+'</div><div style="min-width:0"><div class="lb-name">@'+esc(r.username)+'</div><div class="lb-display">'+esc(r.displayName||'Snowballz player')+'</div></div></div><div class="lb-hours">'+duration(r.totalSeconds)+'</div><div class="lb-games">'+Number(r.gamesPlayed||1)+' games</div></div>').join('');
-}
-async function load(){
- setLoading();
- try{
-  var api=window.snowballzCloudChat;
-  if(!api)throw new Error('Snowballz cloud services are still starting. Refresh in a moment.');
-  var result;
-  if(period==='game'){
-   var id=$('game-select').value;
-   if(!id){$('entries').innerHTML='<div class="lb-state">Choose a game to see its top players.</div>';return;}
-   result=await api.api('/api/leaderboards/game/'+encodeURIComponent(id),'GET');
-   $('table-caption').textContent='Top players in '+(($('game-select').selectedOptions[0]||{}).textContent||'this game');
-  }else{
-   result=await api.api(period==='weekly'?'/api/leaderboards/weekly':'/api/leaderboards/playtime','GET');
-   $('table-caption').textContent=period==='weekly'?'Top players by playtime this week':'Top players by total tracked playtime';
+ 'use strict';
+ var $=id=>document.getElementById(id), period='all', games=[], selectedGame=null;
+ function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ function duration(n){n=Math.max(0,Number(n)||0);var h=Math.floor(n/3600),m=Math.floor(n%3600/60);return h? h+'h '+m+'m':m+'m';}
+ function setLoading(){ $('entries').innerHTML='<div class="lb-state"><div class="lb-spinner"></div>Loading rankings…</div>'; }
+ function render(rows){
+  if(!rows||!rows.length){$('entries').innerHTML='<div class="lb-state">No playtime has been recorded here yet. Be the first to make the leaderboard!</div>';return;}
+  $('entries').innerHTML=rows.map(r=>'<div class="lb-row"><div class="lb-rank">#'+Number(r.rank)+'</div><div class="lb-person"><div class="lb-avatar">'+esc((r.username||'?').charAt(0).toUpperCase())+'</div><div style="min-width:0"><div class="lb-name">@'+esc(r.username)+'</div><div class="lb-display">'+esc(r.displayName||'Snowballz player')+'</div></div></div><div class="lb-hours">'+duration(r.totalSeconds)+'</div><div class="lb-games">'+Number(r.gamesPlayed||1)+' games</div></div>').join('');
+ }
+ function showGamesPanel(){ $('games-panel').hidden=false;$('player-table').hidden=true;$('games-back').hidden=true; }
+ function showPlayersPanel(){ $('games-panel').hidden=true;$('player-table').hidden=false;$('games-back').hidden=false; }
+ function renderGames(stats){
+  var byId={};(stats||[]).forEach(function(s){byId[String(s.gameId)]=s;});
+  var rows=games.map(function(g){var s=byId[String(g.id)]||{};return {id:String(g.id),name:g.name||g.id,totalSeconds:Number(s.totalSeconds||0),playersCount:Number(s.playersCount||0),sessionsCount:Number(s.sessionsCount||0)};});
+  rows.sort(function(a,b){return b.totalSeconds-a.totalSeconds||a.name.localeCompare(b.name);});
+  $('game-list').innerHTML=rows.length?rows.map(function(g){
+   return '<button class="lb-game-card" type="button" data-game-id="'+esc(g.id)+'"><span class="lb-game-icon">'+esc((g.name||'?').trim().charAt(0).toUpperCase())+'</span><span class="lb-game-main"><span class="lb-game-name">'+esc(g.name)+'</span><span class="lb-game-meta">'+g.playersCount+' players · '+g.sessionsCount+' sessions</span></span><span class="lb-game-time">'+duration(g.totalSeconds)+'</span></button>';
+  }).join(''):'<div class="lb-state lb-game-empty">No games were found in the catalog.</div>';
+  $('game-list').querySelectorAll('[data-game-id]').forEach(function(button){button.addEventListener('click',function(){selectedGame=button.getAttribute('data-game-id');load();});});
+ }
+ async function loadGames(){
+  showGamesPanel();$('table-caption').textContent='Every Snowballz game, ranked by total playtime';$('period-status').textContent='All games · Most playtime';
+  $('game-list').innerHTML='<div class="lb-state"><div class="lb-spinner"></div>Loading game playtime…</div>';
+  try{
+   var api=window.snowballzCloudChat;if(!api)throw new Error('Snowballz cloud services are still starting. Refresh in a moment.');
+   var result=await api.api('/api/leaderboards/games','GET');renderGames(result.entries||[]);
+  }catch(e){$('game-list').innerHTML='<div class="lb-state lb-game-empty">'+esc(e.message||'Could not load game rankings.')+'</div>';}
+ }
+ async function load(){
+  if(period==='games'&&!selectedGame){await loadGames();return;}
+  if(period==='games'&&selectedGame){
+   showPlayersPanel();setLoading();var chosen=games.find(function(g){return String(g.id)===String(selectedGame);});
+   $('table-caption').textContent='Top players in '+(chosen?chosen.name:selectedGame);$('period-status').textContent='Game players · Supabase';
+   try{var api=window.snowballzCloudChat;if(!api)throw new Error('Snowballz cloud services are still starting. Refresh in a moment.');var result=await api.api('/api/leaderboards/game/'+encodeURIComponent(selectedGame),'GET');render(result.entries||[]);}
+   catch(e){$('entries').innerHTML='<div class="lb-state">'+esc(e.message||'Could not load game rankings.')+'</div>';}
+   return;
   }
-  render(result.entries||[]);
- }catch(e){$('entries').innerHTML='<div class="lb-state">'+esc(e.message||'Could not load rankings.')+'</div>';}
-}
-function choose(next){
- period=next;
- document.querySelectorAll('[data-period]').forEach(b=>b.classList.toggle('active',b.dataset.period===period));
- $('game-select').hidden=period!=='game';
- $('period-status').textContent=period==='weekly'?'This week · Supabase':period==='game'?'Game rankings · Supabase':'All-time rankings · Supabase';
+  showPlayersPanel();$('games-back').hidden=true;setLoading();
+  try{
+   var api=window.snowballzCloudChat;if(!api)throw new Error('Snowballz cloud services are still starting. Refresh in a moment.');
+   var result=await api.api(period==='weekly'?'/api/leaderboards/weekly':'/api/leaderboards/playtime','GET');
+   $('table-caption').textContent=period==='weekly'?'Top players by playtime this week':'Top players by total tracked playtime';
+   $('period-status').textContent=period==='weekly'?'This week · Supabase':'All-time rankings · Supabase';render(result.entries||[]);
+  }catch(e){$('entries').innerHTML='<div class="lb-state">'+esc(e.message||'Could not load rankings.')+'</div>';}
+ }
+ function choose(next){period=next;selectedGame=null;document.querySelectorAll('[data-period]').forEach(b=>b.classList.toggle('active',b.dataset.period===period));load();}
+ document.querySelectorAll('[data-period]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.period)));
+ $('games-back').addEventListener('click',function(){selectedGame=null;load();});
+ fetch('./games.json').then(r=>r.json()).then(data=>{games=(data.games||data||[]).slice().sort((a,b)=>(a.name||a.id).localeCompare(b.name||b.id));load();}).catch(function(){games=[];load();});
+ window.addEventListener('snowballz-auth-changed',e=>{var u=e.detail&&e.detail.user;if(u){$('auth-card').innerHTML='<div><strong>Playing as @'+esc(u.username)+'</strong><p>Your recorded sessions count toward these rankings.</p></div><a href="./index.html">Back to games</a>'; }});
  load();
-}
-document.querySelectorAll('[data-period]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.period)));
-$('game-select').addEventListener('change',load);
-fetch('./games.json').then(r=>r.json()).then(data=>{
- games=(data.games||data||[]).slice().sort((a,b)=>a.name.localeCompare(b.name));
- games.forEach(g=>{var o=document.createElement('option');o.value=g.id;o.textContent=g.name;$('game-select').appendChild(o);});
-}).catch(()=>{});
-window.addEventListener('snowballz-auth-changed',e=>{
- var u=e.detail&&e.detail.user;
- if(u){$('auth-card').innerHTML='<div><strong>Playing as @'+esc(u.username)+'</strong><p>Your recorded sessions count toward these rankings.</p></div><a href="./index.html">Back to games</a>';}
-});
-load();
-})();
+})();;
 </script>
 
 <script>
