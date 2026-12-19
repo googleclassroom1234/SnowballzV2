@@ -19126,6 +19126,33 @@ document.addEventListener('keydown', function (ev) {
     try { localStorage.setItem(guestLocalProfilesKey, JSON.stringify(list || [])); } catch (e) {}
   }
 
+  function hasCloudProfileAccount() {
+    return !!(window.snowballzProfiles && window.snowballzProfiles.getUser && window.snowballzProfiles.getUser());
+  }
+
+  function loadGuestProfiles() {
+    var localGuest = readGuestLocalProfiles();
+    if (!localGuest || !localGuest.length) {
+      localGuest = [{
+        id: 'guest_default',
+        name: 'Guest',
+        themeColor: '#5aa2ff',
+        bio: '',
+        isDefault: true,
+        preferences: '{}'
+      }];
+      saveGuestLocalProfiles(localGuest);
+    }
+    applyLoadedProfiles(localGuest);
+    return Promise.resolve();
+  }
+
+  function applyCloudProfiles() {
+    return api('/api/profiles').then(function (data) {
+      if (data && data.success && Array.isArray(data.profiles)) applyLoadedProfiles(data.profiles);
+    });
+  }
+
   function loadProfiles(forceRefresh) {
     if (!forceRefresh && Array.isArray(authBootProfiles) && authBootProfiles.length) {
       var bootList = authBootProfiles;
@@ -19133,30 +19160,16 @@ document.addEventListener('keydown', function (ev) {
       applyLoadedProfiles(bootList);
       return Promise.resolve();
     }
-    if (!authToken) {
-      var localGuest = readGuestLocalProfiles();
-      if (!localGuest || !localGuest.length) {
-        localGuest = [{
-          id: 'guest_default',
-          name: 'Guest',
-          themeColor: '#5aa2ff',
-          bio: '',
-          isDefault: true,
-          preferences: '{}'
-        }];
-        saveGuestLocalProfiles(localGuest);
-      }
-      applyLoadedProfiles(localGuest);
-      return Promise.resolve();
+    if (!authToken && window.snowballzProfiles && window.snowballzProfiles.load) {
+      return window.snowballzProfiles.load().then(function () {
+        return hasCloudProfileAccount() ? applyCloudProfiles() : loadGuestProfiles();
+      }).catch(function (err) {
+        console.warn('Could not refresh the cloud profile before loading:', err);
+        return hasCloudProfileAccount() ? applyCloudProfiles() : loadGuestProfiles();
+      });
     }
-    return api('/api/profiles').then(function (data) {
-      if (data && data.success && Array.isArray(data.profiles)) {
-        if (!authToken && window.snowballzWriteCache) {
-          window.snowballzWriteCache(guestProfileCacheKey, data.profiles, false);
-        }
-        applyLoadedProfiles(data.profiles);
-      }
-    }).catch(function (err) {
+    if (!authToken) return loadGuestProfiles();
+    return applyCloudProfiles().catch(function (err) {
       console.error('Failed to load profiles:', err);
     });
   }
@@ -19167,7 +19180,7 @@ document.addEventListener('keydown', function (ev) {
     if (!target) return;
     applyActiveProfile(target);
     renderModalList();
-    if (!authToken) {
+    if (!authToken && !hasCloudProfileAccount()) {
       profiles.forEach(function (p) { p.isDefault = (p.id === id); });
       saveGuestLocalProfiles(profiles);
       return;
@@ -19180,7 +19193,7 @@ document.addEventListener('keydown', function (ev) {
     invalidateGuestProfileCache();
     activeProfile.shortcuts = JSON.stringify(newList);
     renderShortcuts(newList);
-    if (!authToken) {
+    if (!authToken && !hasCloudProfileAccount()) {
       saveGuestLocalProfiles(profiles);
       return;
     }
@@ -19748,7 +19761,7 @@ document.addEventListener('keydown', function (ev) {
 
       api('/api/profiles/' + activeProfile.id, 'PUT', { preferences: JSON.stringify(prefs) }).then(function (res) {
         if (!res || !res.success) throw new Error((res && res.error) || 'Could not save appearance.');
-        activeProfile.preferences = JSON.stringify(prefs);
+        activeProfile.preferences = res.profile && res.profile.preferences ? res.profile.preferences : JSON.stringify(prefs);
         pendingPicData = undefined;
         pendingBannerData = undefined;
         if (picInputEl) picInputEl.value = '';
