@@ -3,30 +3,81 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#090d12">
+  <meta name="theme-color" content="#08152a">
   <title>Cork7 · Snowballz</title>
   <style>
-    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090d12;color:#f4f7fb;font:14px system-ui,sans-serif}
-    .shell{height:100%;display:flex;flex-direction:column}.bar{height:46px;flex:0 0 46px;display:flex;align-items:center;gap:12px;padding:0 14px;background:#111821;border-bottom:1px solid #263241}
-    .brand{font-weight:750;letter-spacing:.2px}.hint{color:#9eacbd;font-size:12px;flex:1}.open{color:#fff;text-decoration:none;background:#293849;border:1px solid #40536a;padding:7px 11px;border-radius:8px}
-    iframe{border:0;width:100%;height:calc(100% - 46px);background:#05080c;flex:1}
-    @media(max-width:600px){.hint{display:none}.bar{height:42px;flex-basis:42px}iframe{height:calc(100% - 42px)}}
+    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071326;color:#f4f7fb;font:14px system-ui,sans-serif}
+    .shell{height:100%;display:flex;flex-direction:column}.bar{height:46px;flex:0 0 46px;display:flex;align-items:center;gap:12px;padding:0 14px;background:rgba(10,27,50,.96);border-bottom:1px solid rgba(190,215,245,.18)}
+    .brand{font-weight:800;letter-spacing:.2px}.hint{color:#b8c8dd;font-size:12px;flex:1}.open{color:#fff;text-decoration:none;background:linear-gradient(135deg,#b93449,#d75a60);border:1px solid rgba(255,220,195,.3);padding:7px 11px;border-radius:8px}
+    .stage{position:relative;flex:1;min-height:0;background:#05080c}iframe{position:absolute;inset:0;border:0;width:100%;height:100%;background:#05080c}
+    .wait{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:24px;text-align:center;background:radial-gradient(ellipse at 50% 100%,rgba(189,57,77,.18),transparent 48%),linear-gradient(145deg,#071326,#0c1e38);transition:opacity .4s ease}
+    .wait.done{opacity:0;pointer-events:none}.wait-card{width:min(360px,100%);padding:26px;border:1px solid rgba(190,215,245,.2);border-radius:20px;background:rgba(9,27,51,.84);box-shadow:0 20px 55px #0006}
+    .star{font-size:28px;color:#f1c77f}.wait h2{font-size:19px;margin:8px 0}.wait p{font-size:12px;color:#b7c7dc;line-height:1.6;margin:0}
+    .track{height:5px;margin-top:18px;background:#ffffff18;border-radius:20px;overflow:hidden}.track i{display:block;width:28%;height:100%;background:linear-gradient(90deg,#c83d4e,#f1c77f);animation:load 1.8s ease-in-out infinite alternate}
+    @keyframes load{to{width:88%}}button{margin-top:15px;border:1px solid #e3ad78;border-radius:9px;padding:8px 13px;background:#b93449;color:white;font-weight:700;cursor:pointer}
+    @media(max-width:600px){.hint{display:none}.bar{height:42px;flex-basis:42px}}
+    @media(prefers-reduced-motion:reduce){.track i{animation:none;width:65%}.wait{transition:none}}
   </style>
 </head>
 <body>
   <main class="shell">
     <header class="bar">
-      <span class="brand">⛷ Cork7</span>
-      <span class="hint">Loading the official Cork7 game through Snowballz Proxy…</span>
+      <span class="brand">✦ Cork7</span>
+      <span class="hint" id="hint" role="status" aria-live="polite">Waiting for Snowballz Proxy…</span>
       <a class="open" href="https://cork7.com/" target="_blank" rel="noopener noreferrer">Open official site ↗</a>
     </header>
-    <iframe
-      title="Cork7 game"
-      src="../../scramjet/https%3A%2F%2Fcork7.com%2F"
-      allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope; clipboard-read; clipboard-write"
-      allowfullscreen
-      referrerpolicy="strict-origin-when-cross-origin">
-    </iframe>
+    <section class="stage">
+      <iframe id="game" title="Cork7 game" src="about:blank"
+        allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope; clipboard-read; clipboard-write"
+        allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <div class="wait" id="wait"><div class="wait-card">
+        <div class="star">✦</div><h2 id="wait-title">Preparing Cork7</h2>
+        <p id="wait-copy">Starting the Snowballz proxy before opening the game.</p>
+        <div class="track"><i></i></div>
+        <button id="retry" type="button" hidden>Try again</button>
+      </div></div>
+    </section>
   </main>
+  <script>
+  (() => {
+    const frame=document.getElementById("game"),wait=document.getElementById("wait"),
+      hint=document.getElementById("hint"),title=document.getElementById("wait-title"),
+      copy=document.getElementById("wait-copy"),retry=document.getElementById("retry");
+    let attempts=0,loaded=false;
+    function fail(message){
+      title.textContent="Cork7 couldn't connect";
+      copy.textContent=message||"The proxy couldn't open Cork7. Try again or use the official site link.";
+      hint.textContent="Connection needs attention";
+      retry.hidden=false;
+    }
+    async function start(){
+      retry.hidden=true;wait.classList.remove("done");
+      title.textContent="Preparing Cork7";
+      copy.textContent="Waiting for the Snowballz proxy to finish connecting…";
+      hint.textContent="Connecting to Snowballz Proxy…";
+      try{
+        const api=window.parent&&window.parent.SnowballzProxy;
+        if(!api||typeof api.init!=="function")throw new Error("The Snowballz proxy isn't available. Open Cork7 from the Snowballz homepage and try again.");
+        await api.init();
+        const status=api.getStatus();
+        if(!status||!status.ready)throw new Error("The proxy engine is not ready yet.");
+        title.textContent="Opening the mountain";
+        copy.textContent="Proxy connected. Loading the Cork7 game…";
+        hint.textContent="Connected · loading Cork7";
+        attempts++;
+        const target=new URL("../../scramjet/"+encodeURIComponent("https://cork7.com/"),location.href).href;
+        frame.src=target;
+      }catch(error){fail(error.message)}
+    }
+    frame.addEventListener("load",()=>{
+      if(frame.src==="about:blank")return;
+      loaded=true;hint.textContent="Cork7 · ready";wait.classList.add("done");
+      setTimeout(()=>wait.remove(),450);
+    });
+    frame.addEventListener("error",()=>fail("The proxied game page failed to load. Try reconnecting."));
+    retry.addEventListener("click",start);
+    start();
+  })();
+  </script>
 </body>
 </html>
