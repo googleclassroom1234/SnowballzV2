@@ -74,18 +74,17 @@
         background-image:radial-gradient(#e5efff 1px,transparent 1.5px),radial-gradient(#e5efff .7px,transparent 1px);
         background-size:79px 79px,131px 131px;background-position:0 0,38px 54px}
       #sz-proxy-boot.sz-done{opacity:0;visibility:hidden;pointer-events:none}
-      #sz-proxy-boot .sz-bunting{position:absolute;left:0;right:0;top:0;height:54px;opacity:.9}
       #sz-proxy-boot .sz-card{position:relative;width:min(460px,100%);padding:38px 34px 30px;text-align:center;
         border:1px solid rgba(193,215,245,.2);border-radius:26px;background:linear-gradient(145deg,rgba(13,31,56,.9),rgba(7,20,39,.88));
         box-shadow:0 28px 90px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.06);backdrop-filter:blur(18px)}
       #sz-proxy-boot .sz-mark{display:grid;place-items:center;width:68px;height:68px;margin:0 auto 19px;border-radius:21px;
-        color:#fff;background:linear-gradient(145deg,#bd394d,#e16a67 56%,#f0bd76);box-shadow:0 12px 32px rgba(195,57,76,.3);
+        color:#fff;background:linear-gradient(145deg,#bd394d,#e16a67 56%,#8bc3ff);box-shadow:0 12px 32px rgba(195,57,76,.3);
         font-size:31px;font-weight:850;letter-spacing:-3px}
       #sz-proxy-boot .sz-kicker{font-size:10px;letter-spacing:.24em;font-weight:800;color:#f0c77e;text-transform:uppercase}
       #sz-proxy-boot h1{font-size:clamp(25px,5vw,34px);line-height:1.12;letter-spacing:-.045em;margin:10px 0 9px}
       #sz-proxy-boot .sz-detail{min-height:24px;color:#b8c8dd;font-size:13px;line-height:1.6}
       #sz-proxy-boot .sz-progress{height:7px;margin:25px 0 10px;border-radius:99px;background:rgba(221,234,252,.1);overflow:hidden}
-      #sz-proxy-boot .sz-fill{height:100%;width:12%;border-radius:inherit;background:linear-gradient(90deg,#c83e51,#f0bd76,#a9d4ff);
+      #sz-proxy-boot .sz-fill{height:100%;width:12%;border-radius:inherit;background:linear-gradient(90deg,#c83e51,#8bc3ff,#a9d4ff);
         box-shadow:0 0 18px rgba(227,153,114,.35);transition:width .45s ease}
       #sz-proxy-boot .sz-meta{display:flex;justify-content:space-between;gap:12px;color:#91a6c2;font:10px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
       #sz-proxy-boot .sz-status{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:8px 12px;border-radius:99px;
@@ -104,13 +103,9 @@
     bootScreen.setAttribute("role","status");
     bootScreen.setAttribute("aria-live","polite");
     bootScreen.innerHTML = `
-      <svg class="sz-bunting" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M-10 3 Q360 66 720 8 T1450 3" fill="none" stroke="#dce7f5" stroke-opacity=".55" stroke-width="2"/>
-        ${Array.from({length:22},(_,i)=>{const x=-8+i*68;const color=i%3===0?"#c83d4e":i%3===1?"#f2eee5":"#234f86";return `<path d="M${x} 7 Q${x+30} 13 ${x+61} 9 L${x+51} 44 Q${x+30} 60 ${x+10} 44Z" fill="${color}"/>`}).join("")}
-      </svg>
       <section class="sz-card">
         <div class="sz-mark">S</div>
-        <div class="sz-kicker">America 250 · Snowballz</div>
+        <div class="sz-kicker">Snowballz · Proxy</div>
         <h1 class="sz-title">Getting things ready.</h1>
         <p class="sz-detail">Starting your secure browser connection…</p>
         <div class="sz-progress"><div class="sz-fill"></div></div>
