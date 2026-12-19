@@ -1,6 +1,6 @@
 // Supabase Edge Function: snowballz-ai
 // Configure provider secrets in Supabase Edge Function secrets; never put keys in GitHub.
-// Supported secrets: GROQ_API_KEY, OPENROUTER_API_KEY, DEEPSEEK_API_KEY, OPENAI_API_KEY, VENICE_API_KEY.
+// Supported secrets: GROQ_API_KEY, GEMINI_API_KEY, MISTRAL_API_KEY, OPENROUTER_API_KEY, DEEPSEEK_API_KEY, OPENAI_API_KEY, VENICE_API_KEY.
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 
 const cors = {
