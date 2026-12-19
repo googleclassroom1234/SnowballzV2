@@ -19036,7 +19036,7 @@ document.addEventListener('keydown', function (ev) {
           iconHtml = SHORTCUT_ICONS['geforce now'];
         } else if (key.includes('cork')) {
           iconHtml = SHORTCUT_ICONS['cork7'];
-        } else if (item.url && (item.url.starsnowballzith('http://') || item.url.starsnowballzith('https://'))) {
+        } else if (item.url && (item.url.startsWith('http://') || item.url.startsWith('https://'))) {
           try {
             var domainHost = new URL(item.url).hostname;
             iconHtml = '<img src="https://www.google.com/s2/favicons?domain=' + encodeURIComponent(domainHost) + '&sz=64" alt="' + escapeHtml(item.name) + '">';
@@ -24818,7 +24818,7 @@ document.addEventListener('keydown', function (ev) {
       );
 
       // Slash command interception: Never display command text inside chat!
-      if (text.starsnowballzith('/') && !stagedMedia) {
+      if (text.startsWith('/') && !stagedMedia) {
         publicMessageInput.value = '';
         if (!isOwner) {
           showPublicChatError('Access Denied: Only the Owner (Alex Dalbey) can execute system commands.');
@@ -27062,6 +27062,11 @@ document.addEventListener('keydown', function (ev) {
   }
 
   function connectChatWs(force) {
+    // GitHub Pages is static hosting and has no /api/ws server. Use the existing Supabase-backed polling/realtime path there.
+    if (location.hostname === 'github.io' || location.hostname.endsWith('.github.io')) {
+      refreshPollCadence();
+      return;
+    }
     if (typeof WebSocket !== 'function') return;
     if (!force && !shouldKeepWsConnected()) return;
     if (chatWs && (chatWs.readyState === 0 || chatWs.readyState === 1)) return;
@@ -31258,11 +31263,11 @@ document.addEventListener('keydown', function (ev) {
   }
   if (fgPick && fgHex) {
     fgPick.addEventListener('input', function () { fgHex.value = fgPick.value.toUpperCase(); syncColorStudio(); });
-    fgHex.addEventListener('input', function () { if (hexToRgb(fgHex.value)) { fgPick.value = fgHex.value.starsnowballzith('#') ? fgHex.value : ('#' + fgHex.value); syncColorStudio(); } });
+    fgHex.addEventListener('input', function () { if (hexToRgb(fgHex.value)) { fgPick.value = fgHex.value.startsWith('#') ? fgHex.value : ('#' + fgHex.value); syncColorStudio(); } });
   }
   if (bgPick && bgHex) {
     bgPick.addEventListener('input', function () { bgHex.value = bgPick.value.toUpperCase(); syncColorStudio(); });
-    bgHex.addEventListener('input', function () { if (hexToRgb(bgHex.value)) { bgPick.value = bgHex.value.starsnowballzith('#') ? bgHex.value : ('#' + bgHex.value); syncColorStudio(); } });
+    bgHex.addEventListener('input', function () { if (hexToRgb(bgHex.value)) { bgPick.value = bgHex.value.startsWith('#') ? bgHex.value : ('#' + bgHex.value); syncColorStudio(); } });
   }
   var copyFgBtn = byId('studio-copy-fg');
   if (copyFgBtn && fgHex) {
@@ -31776,7 +31781,7 @@ document.addEventListener('keydown', function (ev) {
     var inCode = false;
     var inList = false;
     lines.forEach(function (line) {
-      if (line.trim().starsnowballzith('```')) {
+      if (line.trim().startsWith('```')) {
         if (inList) { html.push('</ul>'); inList = false; }
         html.push(inCode ? '</code></pre>' : '<pre><code>');
         inCode = !inCode;
@@ -32783,7 +32788,7 @@ document.addEventListener('keydown', function (ev) {
         calcExpr += calcAns;
         paintCalc();
       } else if (act === 'neg') {
-        calcExpr = calcExpr.starsnowballzith('-') ? calcExpr.slice(1) : ('-' + calcExpr);
+        calcExpr = calcExpr.startsWith('-') ? calcExpr.slice(1) : ('-' + calcExpr);
         paintCalc();
       } else if (act === 'eval') {
         evaluateCalc();
