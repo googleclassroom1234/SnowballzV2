@@ -207,6 +207,17 @@ for delete to authenticated using (
  sender_id=public.snowballz_current_member_id() or recipient_id=public.snowballz_current_member_id()
 );
 
+create or replace function public.snowballz_public_chat_profile(p_member_id bigint)
+returns table(member_id bigint,username text,display_name text,bio text,avatar_url text,created_at timestamptz)
+language sql stable security definer set search_path=public as $
+  select m.id,p.username,p.display_name,p.bio,p.avatar_url,p.created_at
+  from public.snowballz_chat_members m
+  join public.profiles p on p.id=m.user_id
+  where m.id=p_member_id and auth.uid() is not null
+$;
+revoke all on function public.snowballz_public_chat_profile(bigint) from public;
+grant execute on function public.snowballz_public_chat_profile(bigint) to authenticated;
+
 -- Public playtime leaderboard. Sessions are capped at four hours to match Snowballz tracking.
 create or replace function public.snowballz_leaderboard_playtime()
 returns table(rank bigint,user_id uuid,username text,display_name text,total_seconds bigint,games_played bigint)
