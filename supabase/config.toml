@@ -1,0 +1,4 @@
+project_id = "ltmdfhcbldhyahmranzy"
+
+[functions.snowballz-ai]
+verify_jwt = true
