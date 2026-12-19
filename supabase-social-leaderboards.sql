@@ -28,7 +28,7 @@ begin
 end $$;
 
 create or replace function public.snowballz_get_or_create_chat_member(p_user_id uuid)
-returns bigint language plpgsql security definer set search_path=public as $
+returns bigint language plpgsql security definer set search_path=public as $$
 declare v_id bigint; v_username text; v_avatar text;
 begin
   if auth.uid() is null then raise exception 'Sign in required.'; end if;
@@ -43,7 +43,7 @@ end $;
 
 create or replace function public.snowballz_find_chat_member_by_username(p_username text)
 returns table(member_id bigint,username text,avatar_url text)
-language plpgsql security definer set search_path=public as $
+language plpgsql security definer set search_path=public as $$
 declare v_user_id uuid; v_name text; v_avatar text; v_id bigint;
 begin
   if auth.uid() is null then raise exception 'Sign in required.'; end if;
@@ -213,12 +213,12 @@ for insert to authenticated with check (
  )
 );
 create or replace function public.snowballz_mark_dms_read(p_sender_id bigint)
-returns void language sql security definer set search_path=public as $
+returns void language sql security definer set search_path=public as $$
   update public.snowballz_dm_messages
   set read_at=now()
   where recipient_id=public.snowballz_current_member_id()
     and sender_id=p_sender_id and read_at is null
-$;
+$$;
 revoke all on function public.snowballz_mark_dms_read(bigint) from public;
 grant execute on function public.snowballz_mark_dms_read(bigint) to authenticated;
 drop policy if exists "Senders can edit their direct messages" on public.snowballz_dm_messages;
@@ -232,12 +232,12 @@ for delete to authenticated using(sender_id=public.snowballz_current_member_id()
 
 create or replace function public.snowballz_public_chat_profile(p_member_id bigint)
 returns table(member_id bigint,username text,display_name text,bio text,avatar_url text,created_at timestamptz)
-language sql stable security definer set search_path=public as $
+language sql stable security definer set search_path=public as $$
   select m.id,p.username,p.display_name,p.bio,p.avatar_url,p.created_at
   from public.snowballz_chat_members m
   join public.profiles p on p.id=m.user_id
   where m.id=p_member_id and auth.uid() is not null
-$;
+$$;
 revoke all on function public.snowballz_public_chat_profile(bigint) from public;
 grant execute on function public.snowballz_public_chat_profile(bigint) to authenticated;
 
@@ -292,7 +292,7 @@ grant execute on function public.snowballz_leaderboard_playtime() to anon,authen
 
 create or replace function public.snowballz_leaderboard_weekly_playtime()
 returns table(rank bigint,username text,display_name text,total_seconds bigint,games_played bigint)
-language sql stable security definer set search_path=public as $
+language sql stable security definer set search_path=public as $$
   select row_number() over(order by sum(greatest(0,extract(epoch from
     (least(coalesce(ps.ended_at,now()),ps.started_at+interval '4 hours')-ps.started_at)))) desc) as rank,
     p.username,p.display_name,
@@ -305,7 +305,7 @@ language sql stable security definer set search_path=public as $
   group by p.id,p.username,p.display_name
   order by 4 desc
   limit 100
-$;
+$$;
 grant execute on function public.snowballz_leaderboard_weekly_playtime() to anon,authenticated;
 
 drop policy if exists "King can view all Snowballz friend requests" on public.snowballz_friend_requests;
