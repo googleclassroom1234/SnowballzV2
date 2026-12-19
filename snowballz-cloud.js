@@ -336,6 +336,63 @@
     getActiveGame: function () { return activeGame; }
   };
 
+  function mapCloudChatMessage(row) {
+    return {
+      id: row.id,
+      userId: row.user_id,
+      username: row.username || 'member',
+      content: row.content || '',
+      createdAt: row.created_at,
+      channel: row.channel,
+      role: 'user',
+      roles: [],
+      isEdited: false,
+      reactions: [],
+      profilePicture: null,
+      themeColor: null
+    };
+  }
+  window.snowballzCloudChat = {
+    handles: function (endpoint) {
+      return typeof endpoint === 'string' && endpoint.indexOf('/api/public-messages') === 0;
+    },
+    api: async function (endpoint, method, body) {
+      var verb = (method || 'GET').toUpperCase();
+      var path = String(endpoint || '').split('?')[0];
+      var base = '/api/public-messages';
+      var channel = path.slice(base.length).replace(/^\\//, '');
+      if (verb === 'GET') {
+        var query = client.from('snowballz_chat_messages')
+          .select('id,user_id,username,channel,content,reply_to_id,created_at')
+          .order('created_at', { ascending: true }).limit(200);
+        if (channel) query = query.eq('channel', channel);
+        var result = await query;
+        if (result.error) throw result.error;
+        var rows = (result.data || []).map(mapCloudChatMessage);
+        if (channel) return { success: true, messages: rows };
+        var grouped = { 'chat-1': [], 'chat-2': [], media: [], announcements: [] };
+        rows.forEach(function (row) { if (grouped[row.channel]) grouped[row.channel].push(row); });
+        return { success: true, channels: grouped };
+      }
+      if (verb === 'POST' && channel) {
+        if (!user) throw new Error('Sign in to send messages.');
+        if (channel === 'announcements') throw new Error('Announcements are read-only for now.');
+        if (channel === 'media' && body && body.mediaId) throw new Error('Image uploads are not connected yet. Text messages still work.');
+        var content = String(body && body.content || '').trim().slice(0, 1000);
+        if (!content) throw new Error('Write a message first.');
+        var inserted = await client.from('snowballz_chat_messages').insert({
+          user_id: user.id,
+          channel: channel,
+          content: content,
+          reply_to_id: body && body.replyToId ? Number(body.replyToId) : null
+        }).select('id,user_id,username,channel,content,reply_to_id,created_at').single();
+        if (inserted.error) throw inserted.error;
+        return { success: true, message: mapCloudChatMessage(inserted.data) };
+      }
+      throw new Error('This chat action is not supported by the Supabase chat setup yet.');
+    }
+  };
+
   window.snowballzProfiles = {
     load: refreshAuth,
     switch: function () { return Promise.resolve(); },
