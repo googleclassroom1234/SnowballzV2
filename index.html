@@ -7203,27 +7203,6 @@ html[data-theme="light"] #settings .setting-control input[type="password"],html[
 #np-privacy-cover .np-footer{font-size:10px;color:#a0a8b2;text-align:center;padding:10px 0 0}
 @media(max-width:760px){#np-privacy-cover .np-wrap{grid-template-columns:1fr}#np-privacy-cover .np-side{display:none}#np-privacy-cover .np-grid{grid-template-columns:1fr}#np-privacy-cover .np-main{padding:22px 15px}#np-privacy-cover .np-welcome{align-items:start;flex-direction:column}#np-privacy-cover .np-term{display:none}}
 @media(max-width:420px){#np-privacy-cover .np-top{padding:0 14px}#np-privacy-cover .np-topright>span:first-child{display:none}#np-privacy-cover .np-card{padding:14px}}</style><style>
-/* Snowballz V2: compact icon-only collapsed sidebar */
-body.sidebar-collapsed #sidebar{width:60px;padding:.65rem .35rem;align-items:center}
-body.sidebar-collapsed #sidebar>*{max-width:100%}
-body.sidebar-collapsed .sb-tabs-section,body.sidebar-collapsed .sb-menu{width:100%;align-items:center}
-body.sidebar-collapsed .sb-menu{gap:.28rem}
-body.sidebar-collapsed .sb-menu-item{width:2.45rem;height:2.45rem;padding:0;justify-content:center;gap:0;margin:0 auto;font-size:0}
-body.sidebar-collapsed .sb-menu-item .sb-label,body.sidebar-collapsed .sb-menu-item .ai-soon-pill,
-body.sidebar-collapsed .sb-folder-header .sb-tab-label,body.sidebar-collapsed .sb-subtab .sb-tab-label,
-body.sidebar-collapsed .sb-subtab-badge{display:none!important}
-body.sidebar-collapsed .sb-menu-icon,body.sidebar-collapsed .sb-folder-icon,body.sidebar-collapsed .sb-subtab-icon{width:1.3rem;height:1.3rem;display:grid;place-items:center;flex:none}
-body.sidebar-collapsed .sb-menu-icon svg,body.sidebar-collapsed .sb-folder-icon svg,body.sidebar-collapsed .sb-subtab-icon svg{width:1.2rem;height:1.2rem}
-body.sidebar-collapsed .sb-subtab{width:2.4rem;height:2.4rem;padding:0;justify-content:center;margin:.12rem auto;border-radius:10px}
-body.sidebar-collapsed .sb-folder-section{width:100%;display:flex;justify-content:center}
-body.sidebar-collapsed .sb-folder-header{width:2.4rem;height:2.4rem;padding:0;justify-content:center}
-body.sidebar-collapsed .sb-spacer{min-height:.5rem}
-body.sidebar-collapsed .sb-tab{width:2.4rem;min-width:2.4rem;padding:0;justify-content:center}
-body.sidebar-collapsed .sb-tab .sb-tab-label,body.sidebar-collapsed .sb-tab .sb-tab-close{display:none!important}
-body.sidebar-collapsed .sb-tab-icon{margin:0}
-body.sidebar-collapsed #sidebar .sb-icon-btn{width:2.35rem;height:2.35rem}
-body.sidebar-collapsed #sidebar .sb-top-bar{width:100%;justify-content:center}
-body.sidebar-collapsed #sidebar .sb-tabs-section{gap:.32rem}
 </head>
 <body class="sidebar-collapsed">
 
@@ -16169,7 +16148,7 @@ store.remove = store.del;
         g.fillRect(spk.x, spk.y, 1.5, 1.5);
       }
     }
-    var allowWinterSleigh = false; // Santa's sleigh retired for the USA 250 eagle flyover.
+    var allowWinterSleigh = se === 'snow' && (o.bg === 'stars' || o.bg === 'aurora' || o.bg === 'ice');
     updateAndDrawSleigh(t, dt, allowWinterSleigh);
     if (presents.length || giftBursts.length) {
       updateAndDrawPresents(t, dt);
@@ -16365,7 +16344,7 @@ store.remove = store.del;
 
   var hints = [
     "Merry Christmas!",
-    "Tip: Explore the Snowballz library and discover something new",
+    "Tip: Click a falling present from Santa’s sleigh for a surprise",
     "Tip: Open Apps in the sidebar for Screen Cloak, Code Lab, Notes & Timer",
     "Tip: Switch between multiple AI models inside snowballz AI",
     "Tip: Music stays playing in a mini-player even when you tab out",
