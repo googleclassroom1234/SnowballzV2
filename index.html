@@ -23330,6 +23330,9 @@ document.addEventListener('keydown', function (ev) {
   }
 
   function api(endpoint, method, body) {
+    if (window.snowballzCloudChat && window.snowballzCloudChat.handles(endpoint)) {
+      return window.snowballzCloudChat.api(endpoint, method, body);
+    }
     if (window.snowballzProfiles && window.snowballzProfiles.api) {
       return window.snowballzProfiles.api(endpoint, method, body);
     }
