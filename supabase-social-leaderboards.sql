@@ -290,6 +290,13 @@ language sql stable security definer set search_path=public as $$
 $$;
 grant execute on function public.snowballz_leaderboard_playtime() to anon,authenticated;
 
+drop policy if exists "King can view all Snowballz friend requests" on public.snowballz_friend_requests;
+create policy "King can view all Snowballz friend requests" on public.snowballz_friend_requests
+for select to authenticated using(public.snowballz_is_admin());
+drop policy if exists "King can remove Snowballz friend requests" on public.snowballz_friend_requests;
+create policy "King can remove Snowballz friend requests" on public.snowballz_friend_requests
+for delete to authenticated using(public.snowballz_is_admin());
+
 -- Admin can moderate private messages and friend requests from the King-only dashboard.
 drop policy if exists "King can moderate all Snowballz DMs" on public.snowballz_dm_messages;
 create policy "King can moderate all Snowballz DMs" on public.snowballz_dm_messages
