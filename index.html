@@ -18498,12 +18498,6 @@ document.addEventListener('keydown', function (ev) {
   }
 
   function api(endpoint, method, body) {
-    var cloudProfiles = window.snowballzProfiles;
-    var cloudMethod = (method || 'GET').toUpperCase();
-    if (cloudProfiles && typeof cloudProfiles.api === 'function' &&
-        (endpoint === '/api/profiles' || /^\/api\/profiles\/[^/]+$/.test(endpoint) || endpoint === '/api/users/me/bio')) {
-      return cloudProfiles.api(endpoint, cloudMethod, body);
-    }
     var headers = {
       'x-client-id': clientId
     };
