@@ -28,8 +28,8 @@ supabase link --project-ref ltmdfhcbldhyahmranzy
 supabase functions deploy snowballz-ai
 ```
 
-The function uses JWT verification, so optional paid providers require a signed-in Snowballz account. Image input is still supported only by providers that have a separate vision implementation; this first secure multi-provider version is text-only.
+The function uses JWT verification, so optional paid providers require a signed-in Snowballz account. Image input is supported by the ChatGPT and Gemini providers in this version; the other providers are text-only.
 
 ## Social features and leaderboard database
 
-Run `supabase-social-leaderboards.sql` in the Supabase SQL Editor after the existing chat and admin setup scripts. It creates the numeric chat-member mapping, friend requests, friendships, private messages, and the public playtime leaderboard RPC. The leaderboard reads the existing `play_sessions` table and applies the four-hour session cap. The migration also enables public-channel image uploads through a separate Supabase Storage bucket. Optional AI image analysis is currently supported through the ChatGPT provider; other providers are text-only.
+Run `supabase-social-leaderboards.sql` in the Supabase SQL Editor after the existing chat and admin setup scripts. It creates the numeric chat-member mapping, friend requests, friendships, private messages, and the public playtime leaderboard RPC. The all-time and weekly leaderboards read the existing `play_sessions` table and apply the four-hour session cap. The migration also enables public-channel image uploads through a separate Supabase Storage bucket. Optional AI image analysis is supported through ChatGPT and Gemini; other providers are text-only.
