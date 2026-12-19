@@ -437,6 +437,11 @@
   async function socialApi(endpoint, method, body) {
     var verb = (method || 'GET').toUpperCase();
     var path = String(endpoint || '').split('?')[0];
+    if (path === '/api/leaderboards/playtime' && verb === 'GET') {
+      var publicLb = await client.rpc('snowballz_leaderboard_playtime');
+      if (publicLb.error) throw publicLb.error;
+      return {success:true,entries:(publicLb.data||[]).map(function(x){return {rank:Number(x.rank),username:x.username,displayName:x.display_name,totalSeconds:Number(x.total_seconds),gamesPlayed:Number(x.games_played)};})};
+    }
     var me = await ensureSnowballzChatMember();
     if (path === '/api/friends' && verb === 'GET') {
       var fr = await client.from('snowballz_friendships').select('member_low,member_high').or('member_low.eq.'+me+',member_high.eq.'+me);
