@@ -619,7 +619,7 @@
         return { success: true, channels: grouped };
       }
       if (verb === 'POST' && channel) {
-        await ensureSignedInCloudUser();
+        await ensureSnowballzChatMember();
         if (channel === 'announcements') throw new Error('Announcements are read-only for now.');
         if (channel === 'media' && body && body.mediaId) throw new Error('Image uploads are not connected yet. Text messages still work.');
         var content = String(body && body.content || '').trim().slice(0, body && body.mediaId ? 800 : 1000);
