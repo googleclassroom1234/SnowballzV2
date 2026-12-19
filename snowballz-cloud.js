@@ -555,7 +555,7 @@
         var low=Math.min(me,otherId),high=Math.max(me,otherId);
         var ins=await client.from('snowballz_friendships').upsert({member_low:low,member_high:high},{onConflict:'member_low,member_high'});
         if(ins.error)throw ins.error;
-        return {success:true,status:'accepted',friend:{friendId:otherId,username:profileResult.data.username,status:'accepted'}};
+        return {success:true,status:'accepted',friend:{friendId:otherId,username:foundProfile.username,status:'accepted'}};
       }
       var sent=await client.from('snowballz_friend_requests').insert({requester_id:me,recipient_id:otherId,status:'pending'});
       if(sent.error)throw sent.error;
