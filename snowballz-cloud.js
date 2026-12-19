@@ -91,7 +91,11 @@
       .eq('id', authUser.id).maybeSingle();
     if (result.error) throw result.error;
     if (!result.data) throw new Error('Your account profile was not created. Run the Snowballz Supabase setup SQL first.');
-    if (result.data.is_banned) throw new Error('This account is unavailable.');
+    if (result.data.is_banned) {
+      setUser(null);
+      client.auth.signOut().catch(function () {});
+      throw new Error('This account is unavailable.');
+    }
     setUser(result.data, authUser);
     return result.data;
   }
