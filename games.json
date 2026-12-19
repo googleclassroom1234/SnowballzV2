@@ -1,0 +1,1331 @@
+{
+  "games": [
+    {
+      "id": "1v1.lol",
+      "name": "1v1.lol",
+      "file": "1v1.lol",
+      "image": "assets/games/1v1.lol.jpeg",
+      "ranking": 1,
+      "categories": [
+        "Shooter"
+      ]
+    },
+    {
+      "id": "2-3-4-Player-Games",
+      "name": "2-3-4 Player Games",
+      "file": "2-3-4-Player-Games",
+      "image": "assets/games/2-3-4-player-games.png",
+      "ranking": 2,
+      "categories": [
+        "Multiplayer"
+      ]
+    },
+    {
+      "id": "20-small-mazes",
+      "name": "20 Small Mazes",
+      "file": "20-Small-Mazes",
+      "image": "assets/games/20-small-mazes.png",
+      "ranking": 3,
+      "categories": [
+        "Puzzle"
+      ]
+    },
+    {
+      "id": "2048",
+      "name": "2048",
+      "file": "2048",
+      "image": "assets/games/2048.png",
+      "ranking": 4,
+      "categories": [
+        "Puzzle"
+      ]
+    },
+    {
+      "id": "2048-cupcakes",
+      "name": "2048 Cupcakes",
+      "file": "2048-Cupcakes",
+      "image": "assets/games/2048-Cupakes.png",
+      "ranking": 5,
+      "categories": [
+        "Puzzle"
+      ]
+    },
+    {
+      "id": "99-nights-in-the-forest",
+      "name": "99 Nights in the Forest",
+      "file": "99-Nights-In-The-Forest",
+      "image": "assets/games/99-Nights-In-The-Forest.png",
+      "ranking": 6,
+      "categories": [
+        "Adventure",
+        "Survival"
+      ]
+    },
+    {
+      "id": "a-dance-of-fire-and-ice",
+      "name": "A Dance of Fire and Ice",
+      "file": "A-Dance-Of-Fire-And-Ice",
+      "image": "assets/games/A-Dance-Of-Fire-And-Ice.png",
+      "ranking": 7,
+      "categories": [
+        "Rhythm"
+      ]
+    },
+    {
+      "id": "a-dark-room",
+      "name": "A Dark Room",
+      "file": "A-Dark-Room",
+      "image": "assets/games/A-Dark-Room.png",
+      "ranking": 8,
+      "categories": [
+        "Adventure"
+      ]
+    },
+    {
+      "id": "a-game-about-feeding-a-black-hole",
+      "name": "A Game About Feeding a Black Hole",
+      "file": "A-Game-About-Feeding-A-Black-Hole",
+      "image": "assets/games/A-Game-About-Feeding-A-Black-Hole.png",
+      "ranking": 9,
+      "categories": [
+        "Arcade"
+      ]
+    },
+    {
+      "id": "adventure-capitalist",
+      "name": "Adventure Capitalist",
+      "file": "Adventure-Capitalist",
+      "image": "assets/games/adventure-capitalist.png",
+      "ranking": 10,
+      "categories": [
+        "Idle"
+      ]
+    },
+    {
+      "id": "agar-io-lite",
+      "name": "Agar.io Lite",
+      "file": "Agar.io-Lite",
+      "image": "assets/games/agar.io-lite.png",
+      "ranking": 11,
+      "categories": [
+        "Multiplayer"
+      ]
+    },
+    {
+      "id": "among-us",
+      "name": "Among Us",
+      "file": "Among-Us",
+      "image": "assets/games/among-us.png",
+      "ranking": 12,
+      "categories": [
+        "Multiplayer"
+      ]
+    },
+    {
+      "id": "andy-s-apple-farm",
+      "name": "Andy's Apple Farm",
+      "file": "Andy's-Apple-Farm",
+      "image": "assets/games/andy-s-apple-farm.png",
+      "ranking": 13,
+      "categories": [
+        "Horror"
+      ]
+    },
+    {
+      "id": "aviamasters",
+      "name": "Aviamasters",
+      "file": "Aviamasters",
+      "image": "assets/games/aviamasters.png",
+      "ranking": 14,
+      "categories": [
+        "Arcade"
+      ]
+    },
+    {
+      "id": "baby-sniper-in-vietnam",
+      "name": "Baby Sniper in Vietnam",
+      "file": "Baby-Sniper-In-Vietnam",
+      "image": "assets/games/baby-sniper-in-vietnam.png",
+      "ranking": 15,
+      "categories": [
+        "Shooter"
+      ]
+    },
+    {
+      "id": "bad-parenting",
+      "name": "Bad Parenting",
+      "file": "Bad-Parenting",
+      "image": "assets/games/bad-parenting.png",
+      "ranking": 16,
+      "categories": [
+        "Horror"
+      ]
+    },
+    {
+      "id": "baldi-s-basics",
+      "name": "Baldi’s Basics",
+      "file": "Baldi’s-Basics",
+      "image": "assets/games/baldi-s-basics.png",
+      "ranking": 17,
+      "categories": [
+        "Horror"
+      ]
+    },
+    {
+      "id": "bank-robbery-1",
+      "name": "Bank Robbery 1",
+      "file": "Bank-Robbery-1",
+      "image": "assets/games/bank-robbery-1.png",
+      "ranking": 18,
+      "categories": [
+        "Shooter"
+      ]
+    },
+    {
+      "id": "bank-robbery-2",
+      "name": "Bank Robbery 2",
+      "file": "Bank-Robbery-2",
+      "image": "assets/games/bank-robbery-2.png",
+      "ranking": 19,
+      "categories": [
+        "Shooter"
+      ]
+    },
+    {
+      "id": "bank-robbery-3",
+      "name": "Bank Robbery 3",
+      "file": "Bank-Robbery-3",
+      "image": "assets/games/bank-robbery-3.png",
+      "ranking": 20,
+      "categories": [
+        "Shooter"
+      ]
+    },
+    {
+      "id": "baseball-bros",
+      "name": "Baseball Bros",
+      "file": "Baseball-Bros",
+      "image": "assets/games/baseball-bros",
+      "ranking": 21,
+      "categories": [
+        "Sports"
+      ]
+    },
+    {
+      "id": "Basket-Bros",
+      "name": "Basket Bros",
+      "file": "Basket-Bros",
+      "image": "assets/games/basket-bros.png",
+      "ranking": 22,
+      "categories": [
+        "Sports"
+      ]
+    },
+    {
+      "id": "basket-random",
+      "name": "Basket Random",
+      "file": "Basket-Random",
+      "image": "assets/games/basket-random.png",
+      "ranking": 23,
+      "categories": [
+        "Sports"
+      ]
+    },
+    {
+      "id": "basketball-stars",
+      "name": "Basketball Stars",
+      "file": "Basketball-Stars",
+      "image": "assets/games/basketball-stars.png",
+      "ranking": 24,
+      "categories": [
+        "Sports"
+      ]
+    },
+    {
+      "id": "bendy-and-the-ink-machine",
+      "name": "Bendy and the Ink Machine",
+      "file": "Bendy-And-The-Ink-Machine",
+      "image": "assets/games/bendy-and-the-ink-machine.png",
+      "ranking": 25,
+      "categories": [
+        "Horror"
+      ]
+    },
+    {
+      "id": "bit-life",
+      "name": "BitLife",
+      "file": "Bit-Life",
+      "image": "assets/games/bit-life.png",
+      "ranking": 26,
+      "categories": [
+        "Simulation"
+      ]
+    },
+    {
+      "id": "bit-planes",
+      "name": "Bit Planes",
+      "file": "Bit-Planes",
+      "image": "assets/games/bit-planes.png",
+      "ranking": 27,
+      "categories": [
+        "Arcade"
+      ]
+    },
+    {
+      "id": "block-blast",
+      "name": "Block Blast",
+      "file": "Block-Blast",
+      "image": "assets/games/block-blast.png",
+      "ranking": 28,
+      "categories": [
+        "Puzzle"
+      ]
+    },
+    {
+      "id": "bowmasters",
+      "name": "Bowmasters",
+      "file": "Bowmasters",
+      "image": "assets/games/bowmasters.png",
+      "ranking": 29,
+      "categories": [
+        "Action"
+      ]
+    },
+    {
+      "id": "buckshot-roulette",
+      "name": "Buckshot Roulette",
+      "file": "Buckshot-Roulette",
+      "image": "assets/games/buckshot-roulette.png",
+      "ranking": 30,
+      "categories": [
+        "Horror"
+      ]
+    },
+    {
+      "id": "build-a-big-army",
+      "name": "Build a Big Army",
+      "file": "Build-A-Big-Army",
+      "image": "assets/games/build-a-big-army.png",
+      "ranking": 31,
+      "categories": [
+        "Strategy"
+      ]
+    },
+    {
+      "id": "build-a-plane",
+      "name": "Build a Plane",
+      "file": "Build-A-Plane",
+      "image": "assets/games/build-a-plane.png",
+      "ranking": 32,
+      "categories": [
+        "Simulation"
+      ]
+    },
+    {
+      "id": "celeste",
+      "name": "Celeste",
+      "file": "Celeste",
+      "image": "assets/games/celeste.png",
+      "ranking": 33,
+      "categories": [
+        "Platformer"
+      ]
+    },
+    {
+      "id": "chat-bot-ai",
+      "name": "Chat Bot AI (A.I GPT)",
+      "file": "Chat-Bot-AI-(A.I-GPT)",
+      "image": "assets/games/chat-bot-ai.png",
+      "ranking": 34,
+      "categories": [
+        "Other"
+      ]
+    },
+    {
+      "id": "clover-pit",
+      "name": "Clover Pit",
+      "file": "Clover-Pit",
+      "image": "assets/games/clover-pit.png",
+      "ranking": 35,
+      "categories": [
+        "Puzzle"
+      ]
+    },
+    {
+      "id": "cookie-clicker",
+      "name": "Cookie Clicker",
+      "file": "Cookie-Clicker",
+      "image": "assets/games/cookie-clicker.png",
+      "ranking": 36,
+      "categories": [
+        "Idle"
+      ]
+    },
+    {
+      "id": "core-ball",
+      "name": "Core Ball",
+      "file": "Core-Ball",
+      "image": "assets/games/core-ball.png",
+      "ranking": 37,
+      "categories": [
+        "Arcade"
+      ]
+    },
+    {
+      "id": "cork7",
+      "name": "Cork7",
+      "file": "Cork7",
+      "image": "assets/games/Cork7.png",
+      "ranking": 130,
+      "categories": [
+        "Arcade"
+      ],
+      "added": "2026-12-17"
+    },
+    {
+      "id": "crossy-road",
+      "name": "Crossy Road",
+      "file": "Crossy-Road",
+      "image": "assets/games/crossy-road.png",
+      "ranking": 38,
+      "categories": [
+        "Arcade"
+      ]
+    },
+    {
+      "id": "csgo-clicker",
+      "name": "CSGO Clicker",
+      "file": "Csgo-Clicker",
+      "image": "assets/games/csgo-clicker.png",
+      "ranking": 39,
+      "categories": [
+        "Idle"
+      ]
+    },
+    {
+      "id": "cubefield",
+      "name": "Cubefield",
+      "file": "Cubefield",
+      "image": "assets/games/cubefield.png",
+      "ranking": 40,
+      "categories": [
+        "Arcade"
+      ]
+    },
+    {
+      "id": "cuphead",
+      "name": "Cuphead",
+      "file": "Cuphead",
+      "image": "assets/games/cuphead.png",
+      "ranking": 41,
+      "categories": [
+        "Platformer"
+      ]
+    },
+    {
+      "id": "drift-boss",
+      "name": "Drift Boss",
+      "file": "Drift-Boss",
+      "image": "assets/games/drift-boss.png",
+      "ranking": 42,
+      "categories": [
+        "Driving"
+      ]
+    },
+    {
+      "id": "drift-hunters",
+      "name": "Drift Hunters",
+      "file": "Drift-Hunters",
+      "image": "assets/games/drift-hunters.png",
+      "ranking": 43,
+      "categories": [
+        "Driving"
+      ]
+    },
+    {
+      "id": "drive-mad",
+      "name": "Drive Mad",
+      "file": "drive-mad",
+      "image": "assets/games/drive-mad.png",
+      "ranking": 44,
+      "categories": [
+        "Driving"
+      ]
+    },
+    {
+      "id": "escape-road",
+      "name": "Escape Road",
+      "file": "Escape-Road",
+      "image": "assets/games/escape-road.png",
+      "ranking": 45,
+      "categories": [
+        "Driving"
+      ]
+    },
+    {
+      "id": "escape-road-2",
+      "name": "Escape Road 2",
+      "file": "Escape-Road-2",
+      "image": "assets/games/escape-road-2.png",
+      "ranking": 46,
+      "categories": [
+        "Driving"
+      ]
+    },
+    {
+      "id": "fears-to-fathom-home-alone",
+      "name": "Fears to Fathom: Home Alone",
+      "file": "Fears-To-Fathom:-Home-Alone",
+      "image": "assets/games/fears-to-fathom-home-alone.png",
+      "ranking": 47,
+      "categories": [
+        "Horror"
+      ]
+    },
+    {
+      "id": "five-nights-at-epsteins",
+      "name": "Five Nights at Epstein’s",
+      "file": "Five-Nights-At-Epstein’s",
+      "image": "assets/games/five-nights-at-epsteins.png",
+      "ranking": 48,
+      "categories": [
+        "Horror"
+      ]
+    },
+    {
+      "id": "fnaf",
+      "name": "FNAF",
+      "file": "FNAF",
+      "image": "assets/games/fnaf.png",
+      "ranking": 49,
+      "categories": [
+        "Horror"
+      ]
+    },
+    {
+      "id": "fnaf-2",
+      "name": "FNAF 2",
+      "file": "FNAF-2",
+      "image": "assets/games/fnaf-2.png",
+      "ranking": 50,
+      "categories": [
+        "Horror"
+      ]
+    },
+    {
+      "id": "fnaf-3",
+      "name": "FNAF 3",
+      "file": "FNAF-3",
+      "image": "assets/games/fnaf-3.png",
+      "ranking": 51,
+      "categories": [
+        "Horror"
+      ]
+    },
+    {
+      "id": "fnaf-4",
+      "name": "FNAF 4",
+      "file": "FNAF-4",
+      "image": "assets/games/fnaf-4.png",
+      "ranking": 52,
+      "categories": [
+        "Horror"
+      ]
+    },
+    {
+      "id": "fnaf-4-halloween",
+      "name": "FNAF 4 Halloween",
+      "file": "FNAF-4-Halloween",
+      "image": "assets/games/fnaf-4-halloween.png",
+      "ranking": 53,
+      "categories": [
+        "Horror"
+      ]
+    },
+    {
+      "id": "fnaf-pizzeria-simulator",
+      "name": "FNAF Pizzeria Simulator",
+      "file": "FNAF-Pizzeria-Simulator",
+      "image": "assets/games/fnaf-pizzeria-simulator.png",
+      "ranking": 54,
+      "categories": [
+        "Horror"
+      ]
+    },
+    {
+      "id": "fnaf-ultimate-custom-night",
+      "name": "FNAF Ultimate Custom Night",
+      "file": "FNAF-Ultimate-Custom-Night",
+      "image": "assets/games/fnaf-ultimate-custom-night.png",
+      "ranking": 55,
+      "categories": [
+        "Horror"
+      ]
+    },
+    {
+      "id": "form",
+      "name": "Form",
+      "file": "Form",
+      "image": "assets/games/form.png",
+      "ranking": 56,
+      "categories": [
+        "Puzzle"
+      ]
+    },
+    {
+      "id": "geometry-dash",
+      "name": "Geometry Dash",
+      "file": "Geometry-Dash",
+      "image": "assets/games/geometry-dash.png",
+      "ranking": 57,
+      "categories": [
+        "Platformer"
+      ]
+    },
+    {
+      "id": "geometry-dash-lite",
+      "name": "Geometry Dash Lite",
+      "file": "Geometry-Dash-Lite",
+      "image": "assets/games/geometry-dash-lite.png",
+      "ranking": 58,
+      "categories": [
+        "Platformer"
+      ]
+    },
+    {
+      "id": "geometry-dash-vibes",
+      "name": "Geometry Dash Vibes",
+      "file": "Geometry-Dash-Vibes",
+      "image": "assets/games/geometry-dash-vibes.png",
+      "ranking": 59,
+      "categories": [
+        "Platformer"
+      ]
+    },
+    {
+      "id": "get-yoked",
+      "name": "Get Yoked",
+      "file": "Get-Yoked",
+      "image": "assets/games/get-yoked.png",
+      "ranking": 60,
+      "categories": [
+        "Simulation"
+      ]
+    },
+    {
+      "id": "getaway-shootout",
+      "name": "Getaway Shootout",
+      "file": "Getaway-Shootout",
+      "image": "assets/games/getaway-shootout.png",
+      "ranking": 61,
+      "categories": [
+        "Action"
+      ]
+    },
+    {
+      "id": "getting-over-it",
+      "name": "Getting Over It",
+      "file": "Getting-Over-It",
+      "image": "assets/games/getting-over-it.png",
+      "ranking": 62,
+      "categories": [
+        "Platformer"
+      ]
+    },
+    {
+      "id": "hide-n-seek",
+      "name": "Hide n Seek",
+      "file": "Hide-N-Seek",
+      "image": "assets/games/hide-n-seek.png",
+      "ranking": 63,
+      "categories": [
+        "Multiplayer"
+      ]
+    },
+    {
+      "id": "hollow-knight-demake",
+      "name": "Hollow Knight Demake",
+      "file": "Hollow-Knight-Demake",
+      "image": "assets/games/hollow-knight-demake.png",
+      "ranking": 64,
+      "categories": [
+        "Platformer"
+      ]
+    },
+    {
+      "id": "hollow-knight-silksong",
+      "name": "Hollow Knight Silksong",
+      "file": "Hollow-Knight-Silksong",
+      "image": "assets/games/hollow-knight-silksong.png",
+      "ranking": 65,
+      "categories": [
+        "Platformer"
+      ]
+    },
+    {
+      "id": "hole-io",
+      "name": "Hole.io",
+      "file": "Hole.Io",
+      "image": "assets/games/hole-io.png",
+      "ranking": 66,
+      "categories": [
+        "Arcade"
+      ]
+    },
+    {
+      "id": "infinite-craft",
+      "name": "Infinite Craft",
+      "file": "Infinite-Craft",
+      "image": "assets/games/infinite-craft.png",
+      "ranking": 67,
+      "categories": [
+        "Puzzle"
+      ]
+    },
+    {
+      "id": "jeffrey-epstein-basics-in-education-and-kidnapping",
+      "name": "Jeffrey Epstein Basics in Education and Kidnapping",
+      "file": "Jeffrey-Epstein-Basics-In-Education-And-Kidnapping",
+      "image": "assets/games/jeffrey-epstein-basics-in-education-and-kidnapping.png",
+      "ranking": 68,
+      "categories": [
+        "Horror"
+      ]
+    },
+    {
+      "id": "jelly-drift",
+      "name": "Jelly Drift",
+      "file": "Jelly-Drift",
+      "image": "assets/games/jelly-drift.png",
+      "ranking": 69,
+      "categories": [
+        "Driving"
+      ]
+    },
+    {
+      "id": "jetpack-joyride",
+      "name": "Jetpack Joyride",
+      "file": "Jetpack-Joyride",
+      "image": "assets/games/jetpack-joyride.png",
+      "ranking": 70,
+      "categories": [
+        "Arcade"
+      ]
+    },
+    {
+      "id": "johnny-trigger",
+      "name": "Johnny Trigger",
+      "file": "Johnny-Trigger",
+      "image": "assets/games/johnny-trigger.png",
+      "ranking": 71,
+      "categories": [
+        "Action"
+      ]
+    },
+    {
+      "id": "karlson",
+      "name": "Karlson",
+      "file": "Karlson",
+      "image": "assets/games/karlson.png",
+      "ranking": 72,
+      "categories": [
+        "Action"
+      ]
+    },
+    {
+      "id": "kindergarten",
+      "name": "Kindergarten",
+      "file": "Kindergarten",
+      "image": "assets/games/kindergarten.png",
+      "ranking": 73,
+      "categories": [
+        "Adventure"
+      ]
+    },
+    {
+      "id": "madalin-stunt-cars-2",
+      "name": "Madalin Stunt Cars 2",
+      "file": "Madalin-Stunt-Cars-2",
+      "image": "assets/games/madalin-stunt-cars-2.png",
+      "ranking": 74,
+      "categories": [
+        "Driving"
+      ]
+    },
+    {
+      "id": "madalin-stunt-cars-multiplayer",
+      "name": "Madalin Stunt Cars Multiplayer",
+      "file": "Madalin-Stunt-Cars-Multiplayer",
+      "image": "assets/games/madalin-stunt-cars-multiplayer.png",
+      "ranking": 75,
+      "categories": [
+        "Driving",
+        "Multiplayer"
+      ]
+    },
+    {
+      "id": "mage-tower-idle-defense",
+      "name": "Mage Tower Idle Defense",
+      "file": "Mage-Tower-Idle-Defense",
+      "image": "assets/games/mage-tower-idle-defense.png",
+      "ranking": 76,
+      "categories": [
+        "Strategy"
+      ]
+    },
+    {
+      "id": "mari0",
+      "name": "Mari0",
+      "file": "Mari0",
+      "image": "assets/games/mari0.png",
+      "ranking": 77,
+      "categories": [
+        "Platformer"
+      ]
+    },
+    {
+      "id": "mario-vs-luigi-online",
+      "name": "Mario VS Luigi Online",
+      "file": "Mario-VS-Luigi-Online",
+      "image": "assets/games/mario-vs-luigi-online.png",
+      "ranking": 78,
+      "categories": [
+        "Multiplayer"
+      ]
+    },
+    {
+      "id": "melon-playground",
+      "name": "Melon Playground",
+      "file": "Melon-Playground",
+      "image": "assets/games/melon-playground.png",
+      "ranking": 79,
+      "categories": [
+        "Sandbox"
+      ]
+    },
+    {
+      "id": "merge-round-racers",
+      "name": "Merge Round Racers",
+      "file": "Merge-Round-Racers",
+      "image": "assets/games/merge-round-racers.png",
+      "ranking": 80,
+      "categories": [
+        "Driving"
+      ]
+    },
+    {
+      "id": "minecraft-1-8-8",
+      "name": "Minecraft 1.8.8",
+      "file": "Minecraft-1.8.8",
+      "image": "assets/games/minecraft-1-8-8.png",
+      "ranking": 81,
+      "categories": [
+        "Sandbox"
+      ]
+    },
+    {
+      "id": "minecraft-archimedes-client",
+      "name": "Minecraft Archimedes Client",
+      "file": "Minecraft-Archimedes-Client",
+      "image": "assets/games/minecraft-archimedes-client.png",
+      "ranking": 82,
+      "categories": [
+        "Sandbox"
+      ]
+    },
+    {
+      "id": "monkey-mart",
+      "name": "Monkey Mart",
+      "file": "Monkey-Mart",
+      "image": "assets/games/monkey-mart.png",
+      "ranking": 83,
+      "categories": [
+        "Simulation"
+      ]
+    },
+    {
+      "id": "mountain-bike-racer",
+      "name": "Mountain Bike Racer",
+      "file": "Mountain-Bike-Racer",
+      "image": "assets/games/mountain-bike-racer.png",
+      "ranking": 84,
+      "categories": [
+        "Driving"
+      ]
+    },
+    {
+      "id": "moto-road-rash",
+      "name": "Moto Road Rash",
+      "file": "Moto-Road-Rash",
+      "image": "assets/games/moto-road-rash.png",
+      "ranking": 85,
+      "categories": [
+        "Driving"
+      ]
+    },
+    {
+      "id": "motox3m",
+      "name": "MotoX3m",
+      "file": "MotoX3m",
+      "image": "assets/games/motox3m.png",
+      "ranking": 86,
+      "categories": [
+        "Driving"
+      ]
+    },
+    {
+      "id": "motox3m2",
+      "name": "MotoX3m 2",
+      "file": "MotoX3m2",
+      "image": "assets/games/motox3m2.png",
+      "ranking": 87,
+      "categories": [
+        "Driving"
+      ]
+    },
+    {
+      "id": "motox3m3",
+      "name": "MotoX3m 3",
+      "file": "MotoX3m3",
+      "image": "assets/games/motox3m3.png",
+      "ranking": 88,
+      "categories": [
+        "Driving"
+      ]
+    },
+    {
+      "id": "motox3m-pool-party",
+      "name": "MotoX3m Pool Party",
+      "file": "MotoX3m-Pool-Party",
+      "image": "assets/games/motox3m-pool-party.png",
+      "ranking": 89,
+      "categories": [
+        "Driving"
+      ]
+    },
+    {
+      "id": "motox3m-spooky-land",
+      "name": "MotoX3m Spooky Land",
+      "file": "MotoX3m-Spooky-Land",
+      "image": "assets/games/motox3m-spooky-land.png",
+      "ranking": 90,
+      "categories": [
+        "Driving"
+      ]
+    },
+    {
+      "id": "motox3m-winter",
+      "name": "MotoX3m Winter",
+      "file": "MotoX3m-Winter",
+      "image": "assets/games/motox3m-winter.png",
+      "ranking": 91,
+      "categories": [
+        "Driving"
+      ]
+    },
+    {
+      "id": "ovo",
+      "name": "OvO",
+      "file": "OvO",
+      "image": "assets/games/ovo.png",
+      "ranking": 92,
+      "categories": [
+        "Platformer"
+      ]
+    },
+    {
+      "id": "ovo-2",
+      "name": "OvO 2",
+      "file": "OvO-2",
+      "image": "assets/games/ovo-2.png",
+      "ranking": 93,
+      "categories": [
+        "Platformer"
+      ]
+    },
+    {
+      "id": "ovo-3-dimensions",
+      "name": "OVO 3 Dimensions",
+      "file": "OVO-3-Dimensions",
+      "image": "assets/games/ovo-3-dimensions.png",
+      "ranking": 94,
+      "categories": [
+        "Platformer"
+      ]
+    },
+    {
+      "id": "papas-bakeria",
+      "name": "Papa’s Bakeria",
+      "file": "Papa’s-Bakeria",
+      "image": "assets/games/papas-bakeria.png",
+      "ranking": 95,
+      "categories": [
+        "Cooking"
+      ]
+    },
+    {
+      "id": "papas-burgeria",
+      "name": "Papa’s Burgeria",
+      "file": "Papa’s-Burgeria",
+      "image": "assets/games/papas-burgeria.png",
+      "ranking": 96,
+      "categories": [
+        "Cooking"
+      ]
+    },
+    {
+      "id": "papas-cheeseria",
+      "name": "Papa’s Cheeseria",
+      "file": "Papa’s-Cheeseria",
+      "image": "assets/games/papas-cheeseria.png",
+      "ranking": 97,
+      "categories": [
+        "Cooking"
+      ]
+    },
+    {
+      "id": "papas-cupcakeria",
+      "name": "Papa’s Cupcakeria",
+      "file": "Papa’s-Cupcakeria",
+      "image": "assets/games/papas-cupcakeria.png",
+      "ranking": 98,
+      "categories": [
+        "Cooking"
+      ]
+    },
+    {
+      "id": "papas-donuteria",
+      "name": "Papa’s Donuteria",
+      "file": "Papa’s-Donuteria",
+      "image": "assets/games/papas-donuteria.png",
+      "ranking": 99,
+      "categories": [
+        "Cooking"
+      ]
+    },
+    {
+      "id": "papas-freezeria",
+      "name": "Papa’s Freezeria",
+      "file": "Papa’s-Freezeria",
+      "image": "assets/games/papas-freezeria.png",
+      "ranking": 100,
+      "categories": [
+        "Cooking"
+      ]
+    },
+    {
+      "id": "papas-hot-doggeria",
+      "name": "Papa’s Hot Doggeria",
+      "file": "Papa’s-Hot-Doggeria",
+      "image": "assets/games/papas-hot-doggeria.png",
+      "ranking": 101,
+      "categories": [
+        "Cooking"
+      ]
+    },
+    {
+      "id": "papas-pancakeria",
+      "name": "Papa’s Pancakeria",
+      "file": "Papa’s-Pancakeria",
+      "image": "assets/games/papas-pancakeria.png",
+      "ranking": 102,
+      "categories": [
+        "Cooking"
+      ]
+    },
+    {
+      "id": "papas-pastaria",
+      "name": "Papa’s Pastaria",
+      "file": "Papa’s-Pastaria",
+      "image": "assets/games/papas-pastaria.png",
+      "ranking": 103,
+      "categories": [
+        "Cooking"
+      ]
+    },
+    {
+      "id": "papas-pizzeria",
+      "name": "Papa’s Pizzeria",
+      "file": "Papa’s-Pizzeria",
+      "image": "assets/games/papas-pizzeria.png",
+      "ranking": 104,
+      "categories": [
+        "Cooking"
+      ]
+    },
+    {
+      "id": "papas-scooperia",
+      "name": "Papa’s Scooperia",
+      "file": "Papa’s-Scooperia",
+      "image": "assets/games/papas-scooperia.png",
+      "ranking": 105,
+      "categories": [
+        "Cooking"
+      ]
+    },
+    {
+      "id": "papas-sushiria",
+      "name": "Papa’s Sushiria",
+      "file": "Papa’s-Sushiria",
+      "image": "assets/games/papas-sushiria.png",
+      "ranking": 106,
+      "categories": [
+        "Cooking"
+      ]
+    },
+    {
+      "id": "papas-taco-mia",
+      "name": "Papa’s Taco Mia",
+      "file": "Papa’s-Taco-Mia",
+      "image": "assets/games/papas-taco-mia.png",
+      "ranking": 107,
+      "categories": [
+        "Cooking"
+      ]
+    },
+    {
+      "id": "papas-wingeria",
+      "name": "Papa’s Wingeria",
+      "file": "Papa’s-Wingeria",
+      "image": "assets/games/papas-wingeria.png",
+      "ranking": 108,
+      "categories": [
+        "Cooking"
+      ]
+    },
+    {
+      "id": "paper-io",
+      "name": "Paper.io",
+      "file": "Paper.Io",
+      "image": "assets/games/paper-io.png",
+      "ranking": 109,
+      "categories": [
+        "Arcade"
+      ]
+    },
+    {
+      "id": "plinko",
+      "name": "Plinko",
+      "file": "Plinko",
+      "image": "assets/games/plinko.png",
+      "ranking": 110,
+      "categories": [
+        "Arcade"
+      ]
+    },
+    {
+      "id": "ragdoll-archers",
+      "name": "Ragdoll Archers",
+      "file": "Ragdoll-Archers",
+      "image": "assets/games/ragdoll-archers.png",
+      "ranking": 111,
+      "categories": [
+        "Action"
+      ]
+    },
+    {
+      "id": "ragdoll-hit",
+      "name": "Ragdoll Hit",
+      "file": "Ragdoll-Hit",
+      "image": "assets/games/ragdoll-hit.png",
+      "ranking": 112,
+      "categories": [
+        "Action"
+      ]
+    },
+    {
+      "id": "retro-bowl",
+      "name": "Retro Bowl",
+      "file": "Retro-Bowl",
+      "image": "assets/games/retro-bowl.png",
+      "ranking": 113,
+      "categories": [
+        "Sports"
+      ]
+    },
+    {
+      "id": "retro-bowl-college",
+      "name": "Retro Bowl College",
+      "file": "Retro-Bowl-College",
+      "image": "assets/games/retro-bowl-college.png",
+      "ranking": 114,
+      "categories": [
+        "Sports"
+      ]
+    },
+    {
+      "id": "run-3",
+      "name": "Run 3",
+      "file": "Run-3",
+      "image": "assets/games/run-3.png",
+      "ranking": 115,
+      "categories": [
+        "Platformer"
+      ]
+    },
+    {
+      "id": "slither-io",
+      "name": "Slither.io",
+      "file": "Slither.Io",
+      "image": "assets/games/slither-io.png",
+      "ranking": 116,
+      "categories": [
+        "Multiplayer"
+      ]
+    },
+    {
+      "id": "slow-roads",
+      "name": "Slow Roads",
+      "file": "Slow-Roads",
+      "image": "assets/games/images",
+      "ranking": 117,
+      "categories": [
+        "Driving"
+      ]
+    },
+    {
+      "id": "snow-rider-3d",
+      "name": "Snow Rider 3D",
+      "file": "Snow-Rider-3D",
+      "image": "assets/games/snow-rider-3d.png",
+      "ranking": 118,
+      "categories": [
+        "Racing"
+      ]
+    },
+    {
+      "id": "snowball-io",
+      "name": "Snowball.io",
+      "file": "Snowball.Io",
+      "image": "assets/games/snowball-io.png",
+      "ranking": 119,
+      "categories": [
+        "Multiplayer"
+      ]
+    },
+    {
+      "id": "soundboard",
+      "name": "Soundboard",
+      "file": "Soundboard",
+      "image": "assets/games/soundboard.png",
+      "ranking": 120,
+      "categories": [
+        "Other"
+      ]
+    },
+    {
+      "id": "space-waves",
+      "name": "Space Waves",
+      "file": "Space-Waves",
+      "image": "assets/games/space-waves.png",
+      "ranking": 121,
+      "categories": [
+        "Arcade"
+      ]
+    },
+    {
+      "id": "slope",
+      "name": "Slope",
+      "file": "Slope",
+      "image": "assets/games/slope.webp",
+      "ranking": 122,
+      "categories": [
+        "Arcade"
+      ]
+    },
+    {
+      "id": "slope-2",
+      "name": "Slope 2",
+      "file": "Slope-2",
+      "image": "",
+      "ranking": 123,
+      "categories": [
+        "Arcade"
+      ]
+    },
+    {
+      "id": "suika-game",
+      "name": "Suika Game",
+      "file": "Suika-Game",
+      "image": "assets/games/suika-game.png",
+      "ranking": 124,
+      "categories": [
+        "Puzzle"
+      ]
+    },
+    {
+      "id": "tag",
+      "name": "Tag",
+      "file": "Tag",
+      "image": "",
+      "ranking": 125,
+      "categories": [
+        "Multiplayer"
+      ]
+    },
+    {
+      "id": "terraria",
+      "name": "Terraria",
+      "file": "Terraria",
+      "image": "",
+      "ranking": 126,
+      "categories": [
+        "Sandbox"
+      ]
+    },
+    {
+      "id": "tiny-fishing",
+      "name": "Tiny Fishing",
+      "file": "Tiny-Fishing",
+      "image": "assets/games/tiny-fishing.png",
+      "ranking": 127,
+      "categories": [
+        "Simulation"
+      ]
+    },
+    {
+      "id": "tomb-of-the-mask",
+      "name": "Tomb of the Mask",
+      "file": "Tomb-Of-The-Mask",
+      "image": "assets/games/tomb-of-the-mask.png",
+      "ranking": 128,
+      "categories": [
+        "Arcade"
+      ]
+    },
+    {
+      "id": "highway-swerve",
+      "name": "Highway Swerve",
+      "file": "Highway-Swerve",
+      "image": "assets/games/highway-swerve.png",
+      "ranking": 129,
+      "categories": [
+        "Racing",
+        "Driving"
+      ],
+      "added": "2026-12-2"
+    },
+    {
+      "id": "grand-theft-auto-vice-city",
+      "name": "GTA Vice City",
+      "file": "grand-theft-auto-vice-city",
+      "image": "assets/games/grand-theft-auto-vice-city.png",
+      "ranking": 129,
+      "categories": [
+        "Sandbox",
+        "Story"
+      ],
+      "added": "2026-12-2"
+    },
+    {
+      "id": "poly-track",
+      "name": "Poly Track",
+      "file": "Poly-Track",
+      "image": "assets/games/Poly-Track.png",
+      "ranking": 131,
+      "categories": [
+        "Racing"
+      ]
+    }
+  ]
+}
