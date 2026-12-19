@@ -27,6 +27,41 @@ begin
   return v_id;
 end $$;
 
+create or replace function public.snowballz_get_or_create_chat_member(p_user_id uuid)
+returns bigint language plpgsql security definer set search_path=public as $
+declare v_id bigint; v_username text; v_avatar text;
+begin
+  if auth.uid() is null then raise exception 'Sign in required.'; end if;
+  select p.username,p.avatar_url into v_username,v_avatar from public.profiles p where p.id=p_user_id;
+  if v_username is null then raise exception 'Snowballz user not found.'; end if;
+  insert into public.snowballz_chat_members(user_id,username,avatar_url)
+  values(p_user_id,v_username,v_avatar)
+  on conflict(user_id) do update set username=excluded.username,avatar_url=excluded.avatar_url
+  returning id into v_id;
+  return v_id;
+end $;
+
+create or replace function public.snowballz_find_chat_member_by_username(p_username text)
+returns table(member_id bigint,username text,avatar_url text)
+language plpgsql security definer set search_path=public as $
+declare v_user_id uuid; v_name text; v_avatar text; v_id bigint;
+begin
+  if auth.uid() is null then raise exception 'Sign in required.'; end if;
+  select p.id,p.username,p.avatar_url into v_user_id,v_name,v_avatar
+  from public.profiles p where lower(p.username)=lower(trim(p_username)) limit 1;
+  if v_user_id is null then return; end if;
+  insert into public.snowballz_chat_members(user_id,username,avatar_url)
+  values(v_user_id,v_name,v_avatar)
+  on conflict(user_id) do update set username=excluded.username,avatar_url=excluded.avatar_url
+  returning id into v_id;
+  return query select v_id,v_name,v_avatar;
+end $;
+
+revoke all on function public.snowballz_get_or_create_chat_member(uuid) from public;
+revoke all on function public.snowballz_find_chat_member_by_username(text) from public;
+grant execute on function public.snowballz_get_or_create_chat_member(uuid) to authenticated;
+grant execute on function public.snowballz_find_chat_member_by_username(text) to authenticated;
+
 create or replace function public.snowballz_current_member_id()
 returns bigint language sql stable security definer set search_path=public as $$
   select id from public.snowballz_chat_members where user_id=auth.uid()
@@ -135,8 +170,7 @@ for select to authenticated using (
 drop policy if exists "Users create their accepted friendship" on public.snowballz_friendships;
 create policy "Users create their accepted friendship" on public.snowballz_friendships
 for insert to authenticated with check (
- member_low=least(public.snowballz_current_member_id(),member_high)
- and member_high=greatest(public.snowballz_current_member_id(),member_high)
+ member_low=public.snowballz_current_member_id() or member_high=public.snowballz_current_member_id()
 );
 drop policy if exists "Friends can remove friendship" on public.snowballz_friendships;
 create policy "Friends can remove friendship" on public.snowballz_friendships
@@ -159,6 +193,10 @@ for insert to authenticated with check (
      and f.member_high=greatest(sender_id,recipient_id)
  )
 );
+drop policy if exists "Recipients can mark direct messages read" on public.snowballz_dm_messages;
+create policy "Recipients can mark direct messages read" on public.snowballz_dm_messages
+for update to authenticated using(recipient_id=public.snowballz_current_member_id())
+with check(recipient_id=public.snowballz_current_member_id());
 drop policy if exists "Senders can edit their direct messages" on public.snowballz_dm_messages;
 create policy "Senders can edit their direct messages" on public.snowballz_dm_messages
 for update to authenticated using(sender_id=public.snowballz_current_member_id())
