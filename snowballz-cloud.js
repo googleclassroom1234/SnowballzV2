@@ -615,14 +615,20 @@
 
   window.snowballzCloudAi = {
     request: async function(provider, model, prompt, imageDataUrl, history) {
-      if (imageDataUrl) throw new Error('Image understanding is not enabled for these providers yet. Remove the image and try again.');
-      var messages = [{role:'system',content:'You are Snowballz AI, a helpful, accurate assistant. Be clear, practical, and honest about uncertainty.'}];
-      (Array.isArray(history)?history.slice(-10):[]).forEach(function(item){if(item&&(item.role==='user'||item.role==='assistant')&&typeof item.content==='string')messages.push({role:item.role,content:item.content.slice(0,12000)});});
-      if(prompt)messages.push({role:'user',content:String(prompt).slice(0,12000)});
-      var result=await client.functions.invoke('snowballz-ai',{body:{provider:provider,model:model,messages:messages}});
-      if(result.error)throw new Error(result.error.message||'AI function request failed.');
-      if(!result.data||!result.data.success)throw new Error(result.data&&result.data.error||'AI request failed.');
-      return result.data;
+      var bar=document.getElementById('sz-site-loader');
+      if(bar){bar.classList.remove('done');bar.classList.add('active');}
+      try {
+        if (imageDataUrl) throw new Error('Image understanding is not enabled for these providers yet. Remove the image and try again.');
+        var messages = [{role:'system',content:'You are Snowballz AI, a helpful, accurate assistant. Be clear, practical, and honest about uncertainty.'}];
+        (Array.isArray(history)?history.slice(-10):[]).forEach(function(item){if(item&&(item.role==='user'||item.role==='assistant')&&typeof item.content==='string')messages.push({role:item.role,content:item.content.slice(0,12000)});});
+        if(prompt)messages.push({role:'user',content:String(prompt).slice(0,12000)});
+        var result=await client.functions.invoke('snowballz-ai',{body:{provider:provider,model:model,messages:messages}});
+        if(result.error)throw new Error(result.error.message||'AI function request failed.');
+        if(!result.data||!result.data.success)throw new Error(result.data&&result.data.error||'AI request failed.');
+        return result.data;
+      } finally {
+        if(bar){bar.classList.remove('active');bar.classList.add('done');}
+      }
     }
   };
 
