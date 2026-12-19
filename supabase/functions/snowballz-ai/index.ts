@@ -10,6 +10,8 @@ const cors = {
 };
 const providers: Record<string,{url:string;key:string;defaultModel:string}> = {
   groq:{url:"https://api.groq.com/openai/v1/chat/completions",key:"GROQ_API_KEY",defaultModel:"llama-3.3-70b-versatile"},
+  gemini:{url:"https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",key:"GEMINI_API_KEY",defaultModel:"gemini-2.5-flash"},
+  mistral:{url:"https://api.mistral.ai/v1/chat/completions",key:"MISTRAL_API_KEY",defaultModel:"mistral-small-latest"},
   openrouter:{url:"https://openrouter.ai/api/v1/chat/completions",key:"OPENROUTER_API_KEY",defaultModel:"deepseek/deepseek-chat-v3-0324:free"},
   deepseek:{url:"https://api.deepseek.com/chat/completions",key:"DEEPSEEK_API_KEY",defaultModel:"deepseek-chat"},
   chatgpt:{url:"https://api.openai.com/v1/chat/completions",key:"OPENAI_API_KEY",defaultModel:"gpt-4.1-mini"},
