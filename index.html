@@ -19199,15 +19199,13 @@ document.addEventListener('keydown', function (ev) {
       applyLoadedProfiles(bootList);
       return Promise.resolve();
     }
-    if (!authToken && window.snowballzProfiles && window.snowballzProfiles.load) {
-      return window.snowballzProfiles.load().then(function () {
-        return hasCloudProfileAccount() ? applyCloudProfiles() : loadGuestProfiles();
-      }).catch(function (err) {
-        console.warn('Could not refresh the cloud profile before loading:', err);
-        return hasCloudProfileAccount() ? applyCloudProfiles() : loadGuestProfiles();
+    if (!authToken) {
+      if (!hasCloudProfileAccount()) return loadGuestProfiles();
+      return applyCloudProfiles().catch(function (err) {
+        console.warn('Could not load cloud profiles; using local guest profiles:', err);
+        return loadGuestProfiles();
       });
     }
-    if (!authToken) return loadGuestProfiles();
     return applyCloudProfiles().catch(function (err) {
       console.error('Failed to load profiles:', err);
     });
