@@ -12,7 +12,7 @@
 <script src="https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js" fetchpriority="high"></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"NumberPath","description":"K-12 math learning modules, algebra practice, geometry lessons, and scientific calculation tools."}</script>
 <meta name="google-adsense-account" content="ca-pub-2213947555561870">
 <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2213947555561870" crossorigin="anonymous" data-checked-head="true"></script>
-<link rel="manifest" href="./manifest.webmanifest">
+<link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#020308">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="icon" id="fav" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1.5l12.5 7.25v14.5L16 30.5 3.5 23.25V8.75z' fill='%233367d6'/%3E%3Crect x='10.5' y='12.2' width='11' height='2.6' rx='1.1' fill='%23fff'/%3E%3Crect x='10.5' y='17.2' width='11' height='2.6' rx='1.1' fill='%23fff'/%3E%3C/svg%3E">
@@ -22944,53 +22944,11 @@ document.addEventListener('keydown', function (ev) {
       } else {
         setTimeout(function () { loading(false); }, 1500);
       }
-      var proxy = window.SnowballzProxy;
-
-if (!proxy) {
-  fail(
-    "Scramjet proxy unavailable",
-    "The Snowballz proxy loader has not initialized. Reload the page and try again."
-  );
-  return;
-}
-
-var frame;
-
-try {
-  // Attach Scramjet to this tab's existing viewer.
-  frame = proxy.mount(curTab.viewEl);
-
-  frame.onload = function () {
-    if (getActiveTab() === curTab) {
-      loading(false);
-      clearTimeout(slowTimer);
-      clearTimeout(diagTimer);
-
-      current = url;
-      addr.value = url;
-      hideDiag();
-    }
-  };
-
-  proxy.navigate(url, curTab.viewEl).then(function () {
-    curTab.url = url;
-    curTab.title = getCleanTitle(url);
-
-    renderTabsList();
-  }).catch(function (err) {
-    loading(false);
-    clearTimeout(slowTimer);
-
-    fail(
-      "Couldn't load this website",
-      err && err.message ? err.message : "The Scramjet proxy failed to navigate."
-    );
-  });
-
-} catch (err) {
-  loading(false);
-  fail("Proxy error", err.message || "Unable to open the website.");
-}
+      e.open(url, curTab.viewEl);
+    }).catch(function (err) {
+      fail('Couldn\u2019t start the proxy', (err && err.message ? err.message + ' ' : '') +
+        'If the server was asleep, wait a minute and try again. Your browser also needs service workers enabled.');
+    });
   }
 
   function goHome() {
@@ -23062,9 +23020,8 @@ try {
       field.style.setProperty('--glow-alpha', '0');
     }, { passive: true });
   }
-  function online() {
-    return !!(window.SnowballzProxy && window.SnowballzProxy.getStatus().ready);
-  }
+
+  function online() { return !!window.snowballzEngine; }
   function shake(el) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
   function syncField() {
     var on = online();
@@ -23112,11 +23069,7 @@ try {
   bRel.onclick = function () { var e = window.snowballzEngine; if (e && e.reload) { hideDiag(); loading(true); e.reload(); } };
   document.getElementById('btn-newtab').onclick = openTab;
   document.getElementById('diag-x').onclick = hideDiag;
-  document.getElementById('diag-reload').onclick = function () {
-    var tab = getActiveTab();
-    hideDiag();
-    if (tab && tab.url) openUrl(tab.url);
-  };  
+  document.getElementById('diag-reload').onclick = function () { var e = window.snowballzEngine; hideDiag(); if (e && e.reload) { loading(true); e.reload(); } };
   document.getElementById('diag-tab').onclick = openTab;
   document.getElementById('diag-report').addEventListener('click', function () {
     try { if (navigator.clipboard && current) navigator.clipboard.writeText(current); } catch (e) {}
