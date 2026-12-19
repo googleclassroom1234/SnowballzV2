@@ -7966,6 +7966,10 @@ html[data-theme="light"] #settings .setting-control input[type="password"],html[
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
           <span>Motion &amp; sound</span>
         </button>
+        <button type="button" data-settings-target="settings-proxy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M7 8h10M7 12h6M7 16h3"></path></svg>
+          <span>Proxy</span>
+        </button>
         <button type="button" data-settings-target="settings-data" class="active" aria-current="location">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
           <span>Data &amp; privacy</span>
@@ -8248,6 +8252,35 @@ html[data-theme="light"] #settings .setting-control input[type="password"],html[
                   <span class="settings-mono-val" id="set-rain-vol-val">40%</span>
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="settings-section" data-section="settings-proxy">
+          <div class="settings-section-head"><h3 class="settings-group" id="settings-proxy">Proxy</h3></div>
+          <div class="setting-list">
+            <div class="setting-row" data-search="proxy engine scramjet ultraviolet ultra violet coming soon">
+              <div class="setting-info"><span class="setting-label">Proxy engine</span><p class="setting-hint">Choose which proxy engine Snowballz uses.</p></div>
+              <div class="setting-control"><select id="set-proxy-engine" aria-label="Proxy engine"><option value="scramjet" selected>Scramjet</option><option value="ultraviolet" disabled>Ultraviolet — Coming soon</option></select></div>
+            </div>
+            <div class="setting-row setting-row-stack" data-search="wisp server connection endpoint switch server automatic fallback">
+              <div class="setting-info"><span class="setting-label">WISP server</span><p class="setting-hint">Choose a server or use automatic fallback. Your preference is saved on this device.</p></div>
+              <div class="setting-control">
+                <select id="set-proxy-server" aria-label="WISP server">
+                  <option value="auto">Automatic (configured fallback order)</option>
+                  <option value="wss://webmc.xyz/api/wisp">WebMC France</option>
+                  <option value="wss://holyunblocker.org/wisp/">Holy Unblocker</option>
+                  <option value="wss://fern.best/wisp/">Fern</option>
+                  <option value="wss://eu-central.wisp.q13x.com/">Q13X EU Central</option>
+                  <option value="wss://se-asia.wisp.q13x.com/">Q13X Southeast Asia</option>
+                  <option value="wss://us-east.wisp.q13x.com/">Q13X US East</option>
+                  <option value="wss://wisp.webmc.xyz/">WebMC</option>
+                  <option value="wss://anura.pro/wisp/">Anura</option>
+                  <option value="wss://snowballzv2.onrender.com/">Snowballz Render (your server)</option>
+                </select>
+                <button type="button" class="settings-btn" id="set-proxy-reconnect">Reconnect</button>
+              </div>
+              <p class="settings-inline-status" id="set-proxy-status" role="status" aria-live="polite">Checking proxy connection…</p>
             </div>
           </div>
         </section>
@@ -16877,7 +16910,41 @@ var STATUS_NOTICE = '';
     return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
       '<title>' + titleEsc + '</title><link rel="icon" href="' + iconEsc + '">' +
       '<style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#05070f}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}</style>' +
-      '</head><body><iframe src="' + srcEsc + '" title="' + titleEsc + '" allow="fullscreen;autoplay;clipboard-read;clipboard-write;microphone;camera;picture-in-picture" allowfullscreen></iframe></body></html>';
+      '</head><body><iframe src="' + srcEsc + '" title="' + titleEsc + '" allow="fullscreen;autoplay;clipboard-read;clipboard-write;microphone;camera;picture-in-picture" allowfullscreen></iframe><script id="snowballz-proxy-settings">
+(function(){
+  var root=document.getElementById('settings');
+  if(!root||root.dataset.proxySettingsReady)return;
+  root.dataset.proxySettingsReady='1';
+  var engineSelect=document.getElementById('set-proxy-engine');
+  var serverSelect=document.getElementById('set-proxy-server');
+  var status=document.getElementById('set-proxy-status');
+  var reconnect=document.getElementById('set-proxy-reconnect');
+  var key='snowballz.proxy.server';
+  if(engineSelect)engineSelect.addEventListener('change',function(){engineSelect.value='scramjet';if(status)status.textContent='Ultraviolet is coming soon. Scramjet remains active.';});
+  function render(){
+    var p=window.SnowballzProxy,s=p&&p.getStatus?p.getStatus():null;
+    if(status)status.textContent=s&&s.ready?'Connected · '+(s.activeWisp||'WISP server'):'Proxy is initializing or disconnected. Current server: '+((s&&s.activeWisp)||'not connected yet');
+  }
+  try{var saved=localStorage.getItem(key)||'auto';if(serverSelect&&Array.from(serverSelect.options).some(function(o){return o.value===saved;}))serverSelect.value=saved;}catch(e){}
+  if(serverSelect)serverSelect.addEventListener('change',async function(){
+    var p=window.SnowballzProxy,choice=serverSelect.value;
+    if(!p||!p.setServer){if(status)status.textContent='Proxy controls are not ready yet. Try again shortly.';return;}
+    serverSelect.disabled=true;if(status)status.textContent=choice==='auto'?'Restoring automatic fallback…':'Switching WISP server…';
+    try{await p.setServer(choice);try{localStorage.setItem(key,choice);}catch(e){}render();}
+    catch(e){if(status)status.textContent='Could not switch server: '+(e&&e.message?e.message:'connection failed');}
+    finally{serverSelect.disabled=false;}
+  });
+  if(reconnect)reconnect.addEventListener('click',async function(){
+    var p=window.SnowballzProxy;if(!p)return;reconnect.disabled=true;if(status)status.textContent='Reconnecting…';
+    try{await p.reconnect();render();}catch(e){if(status)status.textContent='Reconnect failed: '+(e&&e.message?e.message:'unknown error');}
+    finally{reconnect.disabled=false;}
+  });
+  function bind(){var p=window.SnowballzProxy;if(p&&p.onStatus)p.onStatus(render);render();}
+  bind();var tries=0,wait=setInterval(function(){if(window.SnowballzProxy||++tries>30){clearInterval(wait);bind();}},500);
+})();
+</script>
+
+</body></html>';
   }
 
   function triggerRedirectIfConfigured() {
