@@ -495,7 +495,7 @@
       if(sent.error)throw sent.error;
       return {success:true,status:'pending',friend:{friendId:otherId,username:profileResult.data.username,status:'pending'}};
     }
-    var acceptMatch=path.match(/^\\/api\\/friends\\/accept\\/(\\d+)$/);
+    var acceptMatch=path.match(/^\/api\/friends\/accept\/(\d+)$/);
     if(acceptMatch && verb==='POST'){
       var requester=Number(acceptMatch[1]);
       var upd=await client.from('snowballz_friend_requests').update({status:'accepted',updated_at:new Date().toISOString()}).eq('requester_id',requester).eq('recipient_id',me).eq('status','pending');
@@ -504,20 +504,20 @@
       if(pair.error)throw pair.error;
       return {success:true};
     }
-    var declineMatch=path.match(/^\\/api\\/friends\\/decline\\/(\\d+)$/);
+    var declineMatch=path.match(/^\/api\/friends\/decline\/(\d+)$/);
     if(declineMatch && verb==='POST'){
       var declined=await client.from('snowballz_friend_requests').update({status:'declined',updated_at:new Date().toISOString()}).eq('requester_id',Number(declineMatch[1])).eq('recipient_id',me).eq('status','pending');
       if(declined.error)throw declined.error;
       return {success:true};
     }
-    var removeMatch=path.match(/^\\/api\\/friends\\/(\\d+)$/);
+    var removeMatch=path.match(/^\/api\/friends\/(\d+)$/);
     if(removeMatch && verb==='DELETE'){
       var removeId=Number(removeMatch[1]);
       var removed=await client.from('snowballz_friendships').delete().eq('member_low',Math.min(me,removeId)).eq('member_high',Math.max(me,removeId));
       if(removed.error)throw removed.error;
       return {success:true};
     }
-    var dmGet=path.match(/^\\/api\\/messages\\/(\\d+)$/);
+    var dmGet=path.match(/^\/api\/messages\/(\d+)$/);
     if(dmGet && verb==='GET'){
       var friendId=Number(dmGet[1]);
       var frProfile=await client.from('snowballz_chat_members').select('id,username').eq('id',friendId).maybeSingle();
@@ -527,7 +527,7 @@
       await client.from('snowballz_dm_messages').update({read_at:new Date().toISOString()}).eq('sender_id',friendId).eq('recipient_id',me).is('read_at',null);
       return {success:true,messages:(msgs.data||[]).map(function(row){return mapDmRow(row,frProfile.data);})};
     }
-    var dmPost=path.match(/^\\/api\\/messages\\/(\\d+)$/);
+    var dmPost=path.match(/^\/api\/messages\/(\d+)$/);
     if(dmPost && verb==='POST'){
       var to=Number(dmPost[1]),content=String(body&&body.content||'').trim().slice(0,1000);
       if(!content)throw new Error('Write a message first.');
@@ -536,7 +536,7 @@
       var recipient=await client.from('snowballz_chat_members').select('id,username').eq('id',to).maybeSingle();
       return {success:true,message:mapDmRow(inserted.data,recipient.data)};
     }
-    var dmItem=path.match(/^\\/api\\/messages\\/(\\d+)$/);
+    var dmItem=path.match(/^\/api\/messages\/(\d+)$/);
     if(dmItem && verb==='PUT'){
       var edit=await client.from('snowballz_dm_messages').update({content:String(body&&body.content||'').trim().slice(0,1000),edited_at:new Date().toISOString()}).eq('id',Number(dmItem[1])).eq('sender_id',me).select('id').maybeSingle();
       if(edit.error)throw edit.error;
