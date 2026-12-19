@@ -18498,6 +18498,9 @@ document.addEventListener('keydown', function (ev) {
   }
 
   function api(endpoint, method, body) {
+    if (window.snowballzCloudChat && window.snowballzCloudChat.handles(endpoint)) {
+      return window.snowballzCloudChat.api(endpoint, method, body);
+    }
     var headers = {
       'x-client-id': clientId
     };
