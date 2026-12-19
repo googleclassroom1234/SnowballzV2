@@ -44,7 +44,7 @@
       "id": "2048-cupcakes",
       "name": "2048 Cupcakes",
       "file": "2048-Cupcakes",
-      "image": "assets/games/2048-Cupakes.png",
+      "image": "assets/games/2048-cupakes.png",
       "ranking": 5,
       "categories": [
         "Puzzle"
@@ -54,7 +54,7 @@
       "id": "99-nights-in-the-forest",
       "name": "99 Nights in the Forest",
       "file": "99-Nights-In-The-Forest",
-      "image": "assets/games/99-Nights-In-The-Forest.png",
+      "image": "assets/games/99-nights-in-the-forest.png",
       "ranking": 6,
       "categories": [
         "Adventure",
@@ -65,7 +65,7 @@
       "id": "a-dance-of-fire-and-ice",
       "name": "A Dance of Fire and Ice",
       "file": "A-Dance-Of-Fire-And-Ice",
-      "image": "assets/games/A-Dance-Of-Fire-And-Ice.png",
+      "image": "assets/games/a-dance-of-fire-and-ice.png",
       "ranking": 7,
       "categories": [
         "Rhythm"
@@ -75,7 +75,7 @@
       "id": "a-dark-room",
       "name": "A Dark Room",
       "file": "A-Dark-Room",
-      "image": "assets/games/A-Dark-Room.png",
+      "image": "assets/games/a-dark-room.png",
       "ranking": 8,
       "categories": [
         "Adventure"
@@ -85,7 +85,7 @@
       "id": "a-game-about-feeding-a-black-hole",
       "name": "A Game About Feeding a Black Hole",
       "file": "A-Game-About-Feeding-A-Black-Hole",
-      "image": "assets/games/A-Game-About-Feeding-A-Black-Hole.png",
+      "image": "assets/games/a-game-about-feeding-a-black-hole.png",
       "ranking": 9,
       "categories": [
         "Arcade"
