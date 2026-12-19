@@ -839,7 +839,6 @@
         return { success: true, authenticated: !!user, user: user, profiles: profile ? [profile] : [] };
       }
       if (endpoint === '/api/profiles' && m === 'GET') {
-        await refreshAuth();
         return { success: true, profiles: profile ? [profile] : [] };
       }
       if (endpoint.indexOf('/api/users/profile') === 0 && m === 'GET' && user) {
