@@ -146,6 +146,7 @@
   function report(state, detail = {}) {
     const status = { state, detail, activeWisp, ready };
 
+    updateBoot(state, detail);
     console.info("[Snowballz Proxy]", status);
 
     listeners.forEach(callback => {
@@ -509,8 +510,18 @@
 
   window.snowballzEngine = engine;
 
-  // Start the proxy.
-  initialize().catch(error => {
-    console.error("[Snowballz Proxy] Startup failed:", error);
-  });
+  // Show the Snowballz loading screen before starting the proxy.
+  // Wait for the document body when this module is loaded from the page head.
+  function startProxy() {
+    buildBootScreen();
+    initialize().catch(error => {
+      console.error("[Snowballz Proxy] Startup failed:", error);
+    });
+  }
+
+  if (document.body) {
+    startProxy();
+  } else {
+    document.addEventListener("DOMContentLoaded", startProxy, { once: true });
+  }
 })();
