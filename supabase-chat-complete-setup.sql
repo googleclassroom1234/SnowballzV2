@@ -1,7 +1,8 @@
 -- Snowballz complete chat setup
--- Run this ONE file in the Supabase SQL Editor for project ltmdfhcbldhyahmranzy.
--- Includes public channels, chat member IDs, friend requests, friendships,
--- direct messages, read receipts, profile lookup, and playtime leaderboard RPCs.
+-- Target project: ltmdfhcbldhyahmranzy (Snowballz V2).
+-- Prerequisites: run supabase-setup.sql and admin-setup.sql first.
+-- This combined migration installs public chat, friends, DMs, media, play sessions,
+-- and all three playtime leaderboard RPCs. It is safe to re-run.
 -- Safe to re-run: the source migrations use IF NOT EXISTS / CREATE OR REPLACE
 -- and drop/recreate their named policies and triggers.
 
@@ -134,8 +135,8 @@ create policy "Users delete own Snowballz profile media"
 -- SOCIAL CHAT, FRIENDS, DIRECT MESSAGES, AND LEADERBOARDS
 -- ============================================================
 
--- Snowballz social + leaderboards migration
--- Run AFTER supabase-chat-setup.sql and admin-setup.sql in Supabase SQL Editor.
+-- Combined Snowballz social migration. The base public-chat table is created above;
+-- admin-setup.sql provides snowballz_is_admin() for the King-only moderation policies.
 -- Chat member IDs are numeric because the existing chat UI expects numeric friend/message IDs.
 -- Supabase auth/profile IDs remain UUIDs and are never replaced.
 
