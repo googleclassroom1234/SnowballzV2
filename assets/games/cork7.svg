@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#182c48"/><stop offset="1" stop-color="#79b9d8"/></linearGradient><linearGradient id="snow" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b7d9e8"/></linearGradient></defs>
+<rect width="640" height="360" fill="url(#sky)"/>
+<circle cx="510" cy="72" r="34" fill="#ffe7a6"/>
+<path d="M0 245 150 85l92 106L355 58l285 228v74H0Z" fill="#d8eaf0"/>
+<path d="m150 85 32 36-29-9-28 24Zm205-27 48 53-43-17-33 29Z" fill="#fff"/>
+<path d="M0 270 155 177l100 83 150-105 235 118v87H0Z" fill="url(#snow)"/>
+<path d="M330 360 430 185l45 175Z" fill="#79a9c4" opacity=".55"/>
+<path d="M0 318q135-48 254-10t386-9v61H0Z" fill="#eef8fc"/>
+<g transform="translate(350 205) rotate(22)"><circle cx="0" cy="-18" r="9" fill="#182333"/><path d="M-3-8 10 23l-8 20M3 3-14 19" fill="none" stroke="#e94e5d" stroke-width="9" stroke-linecap="round"/><path d="m-20 46 48 7" stroke="#17283c" stroke-width="5" stroke-linecap="round"/><path d="m-6 10 27 7" stroke="#182333" stroke-width="5" stroke-linecap="round"/></g>
+<text x="28" y="48" fill="#fff" font-family="Arial,sans-serif" font-size="28" font-weight="800" letter-spacing="2">CORK7</text>
+<text x="30" y="73" fill="#e5f5ff" font-family="Arial,sans-serif" font-size="12" letter-spacing="3">FREESKI</text>
+</svg>
