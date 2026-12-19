@@ -12,16 +12,18 @@
   const CONFIG = {
     prefix: BASE.pathname + "scramjet/",
 
+    // Prefer Snowballz's own WISP endpoint first; it was previously confirmed
+    // active in the live site. Public endpoints remain as fallbacks.
     wispServers: [
+      "wss://snowballzv2.onrender.com/",
+      "wss://anura.pro/wisp/",
       "wss://webmc.xyz/api/wisp",
       "wss://holyunblocker.org/wisp/",
       "wss://fern.best/wisp/",
       "wss://eu-central.wisp.q13x.com/",
       "wss://se-asia.wisp.q13x.com/",
       "wss://us-east.wisp.q13x.com/",
-      "wss://wisp.webmc.xyz/",
-      "wss://anura.pro/wisp/",
-      "wss://snowballzv2.onrender.com/"
+      "wss://wisp.webmc.xyz/"
     ],
 
     transport: "libcurl",
