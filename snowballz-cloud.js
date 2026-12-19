@@ -443,6 +443,14 @@
       return {success:true,entries:(publicLb.data||[]).map(function(x){return {rank:Number(x.rank),username:x.username,displayName:x.display_name,totalSeconds:Number(x.total_seconds),gamesPlayed:Number(x.games_played)};})};
     }
     var me = await ensureSnowballzChatMember();
+    var memberProfileMatch=path.match(/^\/api\/users\/(\d+)\/profile$/);
+    if(memberProfileMatch && verb==='GET'){
+      var publicProfile=await client.rpc('snowballz_public_chat_profile',{p_member_id:Number(memberProfileMatch[1])});
+      if(publicProfile.error)throw publicProfile.error;
+      var p=publicProfile.data&&publicProfile.data[0];
+      if(!p)return {success:false,error:'Member profile not found.'};
+      return {success:true,profile:{id:Number(p.member_id),username:p.username,displayName:p.display_name||p.username,name:p.display_name||p.username,bio:p.bio||'',profilePicture:p.avatar_url||'',profileBanner:'',createdAt:p.created_at,roles:[],role:'user'}};
+    }
     if (path === '/api/friends' && verb === 'GET') {
       var fr = await client.from('snowballz_friendships').select('member_low,member_high').or('member_low.eq.'+me+',member_high.eq.'+me);
       if (fr.error) throw fr.error;
@@ -563,7 +571,7 @@
 
   window.snowballzCloudChat = {
     handles: function (endpoint) {
-      return typeof endpoint === 'string' && (endpoint.indexOf('/api/public-messages') === 0 || endpoint.indexOf('/api/friends') === 0 || endpoint.indexOf('/api/messages/') === 0 || endpoint.indexOf('/api/chat/notifications') === 0 || endpoint.indexOf('/api/leaderboards/') === 0);
+      return typeof endpoint === 'string' && (endpoint.indexOf('/api/public-messages') === 0 || endpoint.indexOf('/api/friends') === 0 || endpoint.indexOf('/api/messages/') === 0 || endpoint.indexOf('/api/chat/notifications') === 0 || endpoint.indexOf('/api/leaderboards/') === 0 || endpoint.indexOf('/api/users/') === 0);
     },
     getMemberId: function () { return snowballzChatMemberId; },
     api: async function (endpoint, method, body) {
