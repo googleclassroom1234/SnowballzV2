@@ -21178,24 +21178,21 @@ document.addEventListener('keydown', function (ev) {
         aiModelsLastLoaded = Date.now();
         aiCatalog = cachedProviders;
         renderAiSwitcher();
-        return;
       }
     }
-    if (window.snowballzIsRateLimited && window.snowballzIsRateLimited()) return;
-    fetch('/api/ai/models', { cache: 'default' })
-      .then(function (r) {
-        if (r.status === 429 && window.snowballzTriggerRateBackoff) window.snowballzTriggerRateBackoff(r.headers.get('retry-after'), 429);
-        return r.ok ? r.json() : null;
-      })
-      .then(function (data) {
-        if (data && data.success && Array.isArray(data.providers) && data.providers.length) {
-          aiModelsLastLoaded = Date.now();
-          aiCatalog = data.providers;
-          if (window.snowballzWriteCache) window.snowballzWriteCache('snowballz.ai_models_v1', data.providers, true);
-          renderAiSwitcher();
-        }
-      })
-      .catch(function () {});
+    if (window.snowballzCloudAi && typeof window.snowballzCloudAi.getProviders === 'function') {
+      window.snowballzCloudAi.getProviders().then(function (data) {
+        if (!data || !data.success || !Array.isArray(data.configured)) return;
+        aiCatalog = aiCatalog.map(function (provider) {
+          return Object.assign({}, provider, { available: provider.id === 'pollinations' || data.configured.indexOf(provider.id) !== -1 });
+        });
+        aiModelsLastLoaded = Date.now();
+        if (window.snowballzWriteCache) window.snowballzWriteCache('snowballz.ai_models_v1', aiCatalog, true);
+        renderAiSwitcher();
+      }).catch(function (err) {
+        console.info('[Snowballz AI] Optional provider status unavailable; free AI remains ready.', err && err.message || err);
+      });
+    }
   }
 
   // Architectural Studio Canvas: precision micro-dot matrix + slow hairline topographic contours.
