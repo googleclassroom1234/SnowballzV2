@@ -11348,10 +11348,10 @@ body:not(.sidebar-collapsed) #leaderboard-app{left:236px}
 var $=id=>document.getElementById(id), period='all', games=[];
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function duration(n){n=Math.max(0,Number(n)||0);var h=Math.floor(n/3600),m=Math.floor(n%3600/60);return h? h+'h '+m+'m':m+'m';}
-function setLoading(){ $('entries').innerHTML='<div class="loading"><div class="spinner"></div>Loading rankings…</div>'; }
+function setLoading(){ $('entries').innerHTML='<div class="lb-state"><div class="lb-spinner"></div>Loading rankings…</div>'; }
 function render(rows){
- if(!rows||!rows.length){$('entries').innerHTML='<div class="empty">No playtime has been recorded here yet. Be the first to make the leaderboard!</div>';return;}
- $('entries').innerHTML=rows.map(r=>'<div class="entry"><div class="rank">#'+Number(r.rank)+'</div><div class="person"><div class="avatar">'+esc((r.username||'?').charAt(0).toUpperCase())+'</div><div style="min-width:0"><div class="username">@'+esc(r.username)+'</div><div class="display">'+esc(r.displayName||'Snowballz player')+'</div></div></div><div class="hours">'+duration(r.totalSeconds)+'</div><div class="games">'+Number(r.gamesPlayed||1)+' games</div></div>').join('');
+ if(!rows||!rows.length){$('entries').innerHTML='<div class="lb-state">No playtime has been recorded here yet. Be the first to make the leaderboard!</div>';return;}
+ $('entries').innerHTML=rows.map(r=>'<div class="lb-row"><div class="lb-rank">#'+Number(r.rank)+'</div><div class="lb-person"><div class="lb-avatar">'+esc((r.username||'?').charAt(0).toUpperCase())+'</div><div style="min-width:0"><div class="lb-name">@'+esc(r.username)+'</div><div class="lb-display">'+esc(r.displayName||'Snowballz player')+'</div></div></div><div class="lb-hours">'+duration(r.totalSeconds)+'</div><div class="lb-games">'+Number(r.gamesPlayed||1)+' games</div></div>').join('');
 }
 async function load(){
  setLoading();
@@ -11361,7 +11361,7 @@ async function load(){
   var result;
   if(period==='game'){
    var id=$('game-select').value;
-   if(!id){$('entries').innerHTML='<div class="empty">Choose a game to see its top players.</div>';return;}
+   if(!id){$('entries').innerHTML='<div class="lb-state">Choose a game to see its top players.</div>';return;}
    result=await api.api('/api/leaderboards/game/'+encodeURIComponent(id),'GET');
    $('table-caption').textContent='Top players in '+(($('game-select').selectedOptions[0]||{}).textContent||'this game');
   }else{
@@ -11369,7 +11369,7 @@ async function load(){
    $('table-caption').textContent=period==='weekly'?'Top players by playtime this week':'Top players by total tracked playtime';
   }
   render(result.entries||[]);
- }catch(e){$('entries').innerHTML='<div class="error">'+esc(e.message||'Could not load rankings.')+'</div>';}
+ }catch(e){$('entries').innerHTML='<div class="lb-state">'+esc(e.message||'Could not load rankings.')+'</div>';}
 }
 function choose(next){
  period=next;
