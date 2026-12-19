@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090d12">
+  <title>Cork7 · Snowballz</title>
+  <style>
+    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090d12;color:#f4f7fb;font:14px system-ui,sans-serif}
+    .shell{height:100%;display:flex;flex-direction:column}.bar{height:46px;flex:0 0 46px;display:flex;align-items:center;gap:12px;padding:0 14px;background:#111821;border-bottom:1px solid #263241}
+    .brand{font-weight:750;letter-spacing:.2px}.hint{color:#9eacbd;font-size:12px;flex:1}.open{color:#fff;text-decoration:none;background:#293849;border:1px solid #40536a;padding:7px 11px;border-radius:8px}
+    iframe{border:0;width:100%;height:calc(100% - 46px);background:#05080c;flex:1}
+    @media(max-width:600px){.hint{display:none}.bar{height:42px;flex-basis:42px}iframe{height:calc(100% - 42px)}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="bar">
+      <span class="brand">⛷ Cork7</span>
+      <span class="hint">Loading the official Cork7 game through Snowballz Proxy…</span>
+      <a class="open" href="https://cork7.com/" target="_blank" rel="noopener noreferrer">Open official site ↗</a>
+    </header>
+    <iframe
+      title="Cork7 game"
+      src="../../scramjet/https%3A%2F%2Fcork7.com%2F"
+      allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope; clipboard-read; clipboard-write"
+      allowfullscreen
+      referrerpolicy="strict-origin-when-cross-origin">
+    </iframe>
+  </main>
+</body>
+</html>
