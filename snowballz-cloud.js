@@ -491,6 +491,16 @@
       };})};
     }
     var me = await ensureSnowballzChatMember();
+
+    var reactionMatch=path.match(/^\/api\/chat\/reactions\/(public|dm)\/(\d+)$/);
+    if(reactionMatch && verb==='POST'){
+      var reactionResult=await client.rpc('snowballz_toggle_chat_reaction',{
+        p_type:reactionMatch[1],p_message_id:Number(reactionMatch[2]),p_emoji:String(body&&body.emoji||'')
+      });
+      if(reactionResult.error)throw reactionResult.error;
+      return {success:true,reactions:reactionResult.data||[]};
+    }
+
     var memberProfileMatch=path.match(/^\/api\/users\/(\d+)\/profile$/);
     if(memberProfileMatch && verb==='GET'){
       var publicProfile=await client.rpc('snowballz_public_chat_profile',{p_member_id:Number(memberProfileMatch[1])});
@@ -601,7 +611,17 @@
       if(msgs.error)throw msgs.error;
       var readResult=await client.rpc('snowballz_mark_dms_read',{p_sender_id:friendId});
       if(readResult.error)throw readResult.error;
-      return {success:true,messages:(msgs.data||[]).map(function(row){return mapDmRow(row,frProfile.data);})};
+      var dmRows=(msgs.data||[]).map(function(row){return mapDmRow(row,frProfile.data);});
+      if(dmRows.length){
+        var dmReactions=await client.rpc('snowballz_get_chat_reactions',{
+          p_type:'dm',p_message_ids:dmRows.map(function(row){return Number(row.id);})
+        });
+        if(dmReactions.error)throw dmReactions.error;
+        var dmReactionMap={};
+        (dmReactions.data||[]).forEach(function(entry){dmReactionMap[String(entry.message_id)]=entry.reactions||[];});
+        dmRows.forEach(function(row){row.reactions=dmReactionMap[String(row.id)]||[];});
+      }
+      return {success:true,messages:dmRows};
     }
     var dmPost=path.match(/^\/api\/messages\/(\d+)$/);
     if(dmPost && verb==='POST'){
@@ -696,7 +716,7 @@
 
   window.snowballzCloudChat = {
     handles: function (endpoint) {
-      return typeof endpoint === 'string' && (endpoint.indexOf('/api/public-messages') === 0 || endpoint.indexOf('/api/friends') === 0 || endpoint.indexOf('/api/messages/') === 0 || endpoint.indexOf('/api/chat/notifications') === 0 || endpoint.indexOf('/api/chat/media') === 0 || endpoint.indexOf('/api/leaderboards/') === 0 || endpoint.indexOf('/api/users/') === 0);
+      return typeof endpoint === 'string' && (endpoint.indexOf('/api/public-messages') === 0 || endpoint.indexOf('/api/friends') === 0 || endpoint.indexOf('/api/messages/') === 0 || endpoint.indexOf('/api/chat/notifications') === 0 || endpoint.indexOf('/api/chat/media') === 0 || endpoint.indexOf('/api/chat/reactions/') === 0 || endpoint.indexOf('/api/leaderboards/') === 0 || endpoint.indexOf('/api/users/') === 0);
     },
     getMemberId: function () { return snowballzChatMemberId; },
     startPlaySession: startPlaySession,
@@ -716,6 +736,16 @@
         var result = await query;
         if (result.error) throw result.error;
         var rows = (result.data || []).map(mapCloudChatMessage);
+        if (rows.length && user) {
+          await ensureSnowballzChatMember();
+          var publicReactions = await client.rpc('snowballz_get_chat_reactions', {
+            p_type: 'public', p_message_ids: rows.map(function (row) { return Number(row.id); })
+          });
+          if (publicReactions.error) throw publicReactions.error;
+          var publicReactionMap = {};
+          (publicReactions.data || []).forEach(function (entry) { publicReactionMap[String(entry.message_id)] = entry.reactions || []; });
+          rows.forEach(function (row) { row.reactions = publicReactionMap[String(row.id)] || []; });
+        }
         if (channel) return { success: true, messages: rows };
         var grouped = { 'chat-1': [], 'chat-2': [], media: [], announcements: [] };
         rows.forEach(function (row) { if (grouped[row.channel]) grouped[row.channel].push(row); });
