@@ -20705,21 +20705,7 @@ document.addEventListener('keydown', function (ev) {
       var cid = (window.snowballzProfiles && window.snowballzProfiles.getClientId) ? window.snowballzProfiles.getClientId() : (localStorage.getItem('snowballz.client_id') || '');
       if (cid) headers['x-client-id'] = cid;
 
-      var response = await fetch('/api/ai/chat', {
-        method: 'POST',
-        headers: headers,
-        body: JSON.stringify({
-          model: provider.id,
-          version: version ? version.id : '',
-          prompt: modelPrompt,
-          imageDataUrl: imageDataUrl,
-          history: aiConversationHistory.slice(-8)
-        })
-      });
-      var result = await response.json();
-      if (!response.ok || !result.success) {
-        throw new Error(result.error || 'AI request failed. Please try again.');
-      }
+      var result = await requestSnowballzAi(provider, version, modelPrompt, imageDataUrl, aiConversationHistory);
 
       var replyText = String(result.reply || '').trim() || 'No response returned.';
       turnItem.pending = false;
@@ -20927,67 +20913,16 @@ document.addEventListener('keydown', function (ev) {
 
   var aiCatalog = [
     {
-      id: 'gemini',
-      label: 'Gemini',
-      builtIn: true,
-      envKeyName: 'GEMINI_API_KEY',
-      noticeName: 'Google Gemini',
+      id: 'pollinations',
+      label: 'Free AI',
+      noticeName: 'Pollinations AI',
       available: true,
       versions: [
-        { id: 'gemini-3.5-flash-lite', label: '3.5 Flash Lite', badge: 'Fast', isDefault: true },
-        { id: 'gemini-4-hydrogen', label: '4 Hydrogen', badge: 'Balanced' },
-        { id: 'gemini-4-hydrogen:high', label: '4 Hydrogen · Deep', badge: 'Reasoning' }
-      ]
-    },
-    {
-      id: 'coder',
-      label: 'Code & STEM',
-      builtIn: true,
-      envKeyName: 'GEMINI_API_KEY',
-      noticeName: 'Google Gemini',
-      available: true,
-      versions: [
-        { id: 'coder-deep', label: 'Deep Debug', badge: 'Reasoning', isDefault: true },
-        { id: 'coder-fast', label: 'Fast Code', badge: 'Instant' },
-        { id: 'coder-math', label: 'Math & Proofs', badge: 'Step-by-Step' }
-      ]
-    },
-    {
-      id: 'tutor',
-      label: 'Study Tutor',
-      builtIn: true,
-      envKeyName: 'GEMINI_API_KEY',
-      noticeName: 'Google Gemini',
-      available: true,
-      versions: [
-        { id: 'tutor-step', label: 'Step-by-Step', badge: 'Homework', isDefault: true },
-        { id: 'tutor-summary', label: 'Quick Notes', badge: 'Concise' },
-        { id: 'tutor-quiz', label: 'Quiz & Practice', badge: 'Practice' }
-      ]
-    },
-    {
-      id: 'web',
-      label: 'Web Reader',
-      builtIn: true,
-      envKeyName: 'GEMINI_API_KEY',
-      noticeName: 'Google Gemini',
-      available: true,
-      versions: [
-        { id: 'web-reader', label: 'Link Reader', badge: 'Reads URLs', isDefault: true },
-        { id: 'web-research', label: 'Deep Brief', badge: 'Detailed' }
-      ]
-    },
-    {
-      id: 'creative',
-      label: 'Creative',
-      builtIn: true,
-      envKeyName: 'GEMINI_API_KEY',
-      noticeName: 'Google Gemini',
-      available: true,
-      versions: [
-        { id: 'creative-write', label: 'Writer', badge: 'Stories', isDefault: true },
-        { id: 'creative-ideas', label: 'Brainstorm', badge: 'Fast Ideas' },
-        { id: 'creative-edit', label: 'Polish & Edit', badge: 'Rewriter' }
+        { id: 'general', label: 'General Assistant', badge: 'Free · No key', isDefault: true },
+        { id: 'coder', label: 'Code & STEM', badge: 'Coding' },
+        { id: 'tutor', label: 'Study Tutor', badge: 'Step-by-step' },
+        { id: 'web', label: 'Link & Research Helper', badge: 'Text only' },
+        { id: 'creative', label: 'Creative Writer', badge: 'Ideas' }
       ]
     },
     {
@@ -21057,8 +20992,8 @@ document.addEventListener('keydown', function (ev) {
     }
   ];
 
-  var aiSelectedModel = store.get('snowballz.ai.provider', 'gemini') || 'gemini';
-  var aiSelectedVersion = store.get('snowballz.ai.version', 'gemini-3.5-flash-lite') || 'gemini-3.5-flash-lite';
+  var aiSelectedModel = store.get('snowballz.ai.provider', 'pollinations') || 'pollinations';
+  var aiSelectedVersion = store.get('snowballz.ai.version', 'general') || 'general';
   var aiConversationHistory = [];
   var aiBusy = false;
 
@@ -21071,6 +21006,49 @@ document.addEventListener('keydown', function (ev) {
       provider.versions.find(function (v) { return v.isDefault; }) ||
       provider.versions[0];
   }
+
+  async function requestSnowballzAi(provider, version, prompt, imageDataUrl, history) {
+    if (provider && provider.id === 'pollinations') {
+      if (imageDataUrl) throw new Error('Free AI currently supports text only. Turn off screen sharing or remove the image, then send your question again.');
+      var mode = version ? version.id : 'general';
+      var instructions = {
+        general: 'You are Snowballz AI, a friendly, accurate, concise assistant. Explain clearly and ask a useful follow-up only when needed.',
+        coder: 'You are Snowballz Code & STEM, an expert programming and math assistant. Give correct, practical code and explain the reasoning step by step.',
+        tutor: 'You are Snowballz Study Tutor. Teach patiently, guide the learner through steps, and help them understand instead of only giving answers.',
+        web: 'You are Snowballz Research Helper. Help analyze text and links the user provides. Be clear when you cannot access or verify a live webpage.',
+        creative: 'You are Snowballz Creative, an imaginative writing and brainstorming partner. Offer original ideas and polished writing.'
+      };
+      var messages = [{ role: 'system', content: instructions[mode] || instructions.general }];
+      (Array.isArray(history) ? history.slice(-10) : []).forEach(function (item) {
+        if (item && (item.role === 'user' || item.role === 'assistant') && typeof item.content === 'string') messages.push({ role: item.role, content: item.content.slice(0, 12000) });
+      });
+      if (prompt) messages.push({ role: 'user', content: String(prompt).slice(0, 12000) });
+      var freeResponse = await fetch('https://text.pollinations.ai/openai', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ model: 'openai', messages: messages, temperature: 0.7 })
+      });
+      var raw = await freeResponse.text(), payload = null;
+      try { payload = raw ? JSON.parse(raw) : null; } catch (e) {}
+      if (!freeResponse.ok) {
+        var detail = payload && payload.error && (payload.error.message || payload.error) || payload && payload.message || raw;
+        throw new Error(String(detail || ('Free AI request failed (' + freeResponse.status + ').')).slice(0, 260));
+      }
+      var answer = payload && payload.choices && payload.choices[0] && payload.choices[0].message && payload.choices[0].message.content;
+      if (!answer && typeof payload === 'string') answer = payload;
+      if (!answer && raw && !payload) answer = raw;
+      if (!answer) throw new Error('The free AI provider returned an empty response. Please try again.');
+      return { success: true, reply: String(answer).trim(), modelLabel: 'Free AI · ' + (version && version.label || 'General Assistant') };
+    }
+    var legacyResponse = await fetch('/api/ai/chat', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: provider && provider.id || 'gemini', version: version ? version.id : '', prompt: prompt, imageDataUrl: imageDataUrl, history: Array.isArray(history) ? history.slice(-10) : [] })
+    });
+    var legacyResult = await legacyResponse.json();
+    if (!legacyResponse.ok || !legacyResult.success) throw new Error(legacyResult.error || 'AI request failed. Please try again.');
+    return legacyResult;
+  }
+
 
   function renderAiSwitcher() {
     var provider = getAiProvider(aiSelectedModel);
@@ -21771,19 +21749,7 @@ document.addEventListener('keydown', function (ev) {
       var cid = (window.snowballzProfiles && window.snowballzProfiles.getClientId) ? window.snowballzProfiles.getClientId() : (localStorage.getItem('snowballz.client_id') || '');
       if (cid) headers['x-client-id'] = cid;
 
-      var response = await fetch('/api/ai/chat', {
-        method: 'POST',
-        headers: headers,
-        body: JSON.stringify({
-          model: provider.id,
-          version: version ? version.id : '',
-          prompt: prompt,
-          imageDataUrl: imageDataUrl,
-          history: aiConversationHistory.slice(-10)
-        })
-      });
-      var result = await response.json();
-      if (!response.ok || !result.success) throw new Error(result.error || 'AI request failed. Please try again later.');
+      var result = await requestSnowballzAi(provider, version, prompt, imageDataUrl, aiConversationHistory);
       aiConversationHistory.push({ role: 'user', content: prompt || (wasUpload ? '[Attached image]' : '[Shared screen]') });
       aiConversationHistory.push({ role: 'assistant', content: result.reply });
       if (aiConversationHistory.length > 20) aiConversationHistory = aiConversationHistory.slice(-20);
