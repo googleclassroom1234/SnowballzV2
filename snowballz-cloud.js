@@ -671,7 +671,7 @@
         var messages = [{role:'system',content:'You are Snowballz AI, a helpful, accurate assistant. Be clear, practical, and honest about uncertainty.'}];
         (Array.isArray(history)?history.slice(-10):[]).forEach(function(item){if(item&&(item.role==='user'||item.role==='assistant')&&typeof item.content==='string')messages.push({role:item.role,content:item.content.slice(0,12000)});});
         if(prompt)messages.push({role:'user',content:String(prompt).slice(0,12000)});
-        if(imageDataUrl){var last=messages[messages.length-1];if(last&&last.role==='user'){last.content=[{type:'text',text:typeof last.content==='string'?last.content:'Please analyze this image.'},{type:'image_url',image_url:{url:imageDataUrl}}];}}
+        if(imageDataUrl){if(!prompt)messages.push({role:'user',content:'Please analyze this image.'});var last=messages[messages.length-1];if(last&&last.role==='user'){last.content=[{type:'text',text:typeof last.content==='string'?last.content:'Please analyze this image.'},{type:'image_url',image_url:{url:imageDataUrl}}];}}
         var result=await client.functions.invoke('snowballz-ai',{body:{provider:provider,model:model,messages:messages}});
         if(result.error)throw new Error(result.error.message||'AI function request failed.');
         if(!result.data||!result.data.success)throw new Error(result.data&&result.data.error||'AI request failed.');
