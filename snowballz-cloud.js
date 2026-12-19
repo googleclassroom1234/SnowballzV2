@@ -441,8 +441,8 @@
   async function socialApi(endpoint, method, body) {
     var verb = (method || 'GET').toUpperCase();
     var path = String(endpoint || '').split('?')[0];
-    if (path === '/api/leaderboards/playtime' && verb === 'GET') {
-      var publicLb = await client.rpc('snowballz_leaderboard_playtime');
+    if ((path === '/api/leaderboards/playtime' || path === '/api/leaderboards/weekly') && verb === 'GET') {
+      var publicLb = await client.rpc(path.endsWith('/weekly') ? 'snowballz_leaderboard_weekly_playtime' : 'snowballz_leaderboard_playtime');
       if (publicLb.error) throw publicLb.error;
       return {success:true,entries:(publicLb.data||[]).map(function(x){return {rank:Number(x.rank),username:x.username,displayName:x.display_name,totalSeconds:Number(x.total_seconds),gamesPlayed:Number(x.games_played)};})};
     }
