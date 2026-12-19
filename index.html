@@ -7202,7 +7202,41 @@ html[data-theme="light"] #settings .setting-control input[type="password"],html[
 #np-privacy-cover .np-note strong{display:block;color:#46566b;margin-bottom:3px}
 #np-privacy-cover .np-footer{font-size:10px;color:#a0a8b2;text-align:center;padding:10px 0 0}
 @media(max-width:760px){#np-privacy-cover .np-wrap{grid-template-columns:1fr}#np-privacy-cover .np-side{display:none}#np-privacy-cover .np-grid{grid-template-columns:1fr}#np-privacy-cover .np-main{padding:22px 15px}#np-privacy-cover .np-welcome{align-items:start;flex-direction:column}#np-privacy-cover .np-term{display:none}}
-@media(max-width:420px){#np-privacy-cover .np-top{padding:0 14px}#np-privacy-cover .np-topright>span:first-child{display:none}#np-privacy-cover .np-card{padding:14px}}</style></head>
+@media(max-width:420px){#np-privacy-cover .np-top{padding:0 14px}#np-privacy-cover .np-topright>span:first-child{display:none}#np-privacy-cover .np-card{padding:14px}}</style><style>
+/* Snowballz V2: compact icon-only collapsed sidebar */
+body.sidebar-collapsed #sidebar{width:60px;padding:.65rem .35rem;align-items:center}
+body.sidebar-collapsed #sidebar>*{max-width:100%}
+body.sidebar-collapsed .sb-tabs-section,body.sidebar-collapsed .sb-menu{width:100%;align-items:center}
+body.sidebar-collapsed .sb-menu{gap:.28rem}
+body.sidebar-collapsed .sb-menu-item{width:2.45rem;height:2.45rem;padding:0;justify-content:center;gap:0;margin:0 auto;font-size:0}
+body.sidebar-collapsed .sb-menu-item .sb-label,body.sidebar-collapsed .sb-menu-item .ai-soon-pill,
+body.sidebar-collapsed .sb-folder-header .sb-tab-label,body.sidebar-collapsed .sb-subtab .sb-tab-label,
+body.sidebar-collapsed .sb-subtab-badge{display:none!important}
+body.sidebar-collapsed .sb-menu-icon,body.sidebar-collapsed .sb-folder-icon,body.sidebar-collapsed .sb-subtab-icon{width:1.3rem;height:1.3rem;display:grid;place-items:center;flex:none}
+body.sidebar-collapsed .sb-menu-icon svg,body.sidebar-collapsed .sb-folder-icon svg,body.sidebar-collapsed .sb-subtab-icon svg{width:1.2rem;height:1.2rem}
+body.sidebar-collapsed .sb-subtab{width:2.4rem;height:2.4rem;padding:0;justify-content:center;margin:.12rem auto;border-radius:10px}
+body.sidebar-collapsed .sb-folder-section{width:100%;display:flex;justify-content:center}
+body.sidebar-collapsed .sb-folder-header{width:2.4rem;height:2.4rem;padding:0;justify-content:center}
+body.sidebar-collapsed .sb-spacer{min-height:.5rem}
+body.sidebar-collapsed .sb-tab{width:2.4rem;min-width:2.4rem;padding:0;justify-content:center}
+body.sidebar-collapsed .sb-tab .sb-tab-label,body.sidebar-collapsed .sb-tab .sb-tab-close{display:none!important}
+body.sidebar-collapsed .sb-tab-icon{margin:0}
+body.sidebar-collapsed #sidebar .sb-icon-btn{width:2.35rem;height:2.35rem}
+body.sidebar-collapsed #sidebar .sb-top-bar{width:100%;justify-content:center}
+body.sidebar-collapsed #sidebar .sb-tabs-section{gap:.32rem}
+/* USA 250 celebration theme */
+html[data-theme="usa250"]{color-scheme:dark;--void:#070b18;--panel:#101a30;--edge:rgba(220,230,255,.16);--steel:#b5c4dc;--ink:#f7f8ff;--blue:#d83b4d;--blue-dim:#7b2639;--blue-hi:#f1b84b}
+html[data-theme="usa250"] body{background:radial-gradient(ellipse at 50% -20%,rgba(40,85,160,.3),transparent 58%),#070b18}
+html[data-theme="usa250"] #sidebar{background:linear-gradient(180deg,#101c36,#080e1c 70%);border-right-color:rgba(220,230,255,.16)}
+html[data-theme="usa250"] .sb-tab.active{background:linear-gradient(100deg,#fff 0 34%,#d83b4d 34% 67%,#244c91 67%);color:#101a30}
+html[data-theme="usa250"] .sb-tab.active .sb-tab-icon{color:#101a30}
+html[data-theme="usa250"] .settings-primary-btn,html[data-theme="usa250"] .primary{background:linear-gradient(100deg,#c92f45,#244c91);color:white}
+html[data-theme="usa250"] .settings-swatch-btn.active{outline-color:#f1b84b}
+#snowballz-usa250-fireworks{position:fixed;inset:0;width:100%;height:100%;z-index:9990;pointer-events:none;opacity:0;transition:opacity .35s}
+html[data-theme="usa250"] #snowballz-usa250-fireworks{opacity:1}
+@media(prefers-reduced-motion:reduce){#snowballz-usa250-fireworks{display:none}}
+</style>
+</head>
 <body class="sidebar-collapsed">
 
 <section id="numberpath-curriculum" hidden="" aria-hidden="true">
@@ -7973,6 +8007,23 @@ html[data-theme="light"] #settings .setting-control input[type="password"],html[
       </nav>
       <div class="pbody f settings-content">
 
+        <section class="settings-section" data-section="settings-proxy">
+          <div class="settings-section-head"><h3 class="settings-group" id="settings-proxy">Proxy engines &amp; servers</h3></div>
+          <div class="setting-list">
+            <div class="setting-row setting-row-stack" data-search="proxy engine ultraviolet uv scramjet">
+              <div class="setting-info"><label class="setting-label" for="set-proxy-engine">Proxy engine</label><p class="settings-inline-status">Choose the browser engine. Scramjet is currently installed and active.</p></div>
+              <div class="setting-control"><select id="set-proxy-engine"><option value="scramjet">Scramjet (installed)</option><option value="ultraviolet" disabled>Ultraviolet (not installed yet)</option></select></div>
+            </div>
+            <div class="setting-row setting-row-stack" data-search="wisp proxy server snowballz render anura q13x webmc">
+              <div class="setting-info"><label class="setting-label" for="set-proxy-server">Scramjet Wisp server</label><p class="settings-inline-status" id="set-proxy-status" role="status" aria-live="polite">Checking proxy connection…</p></div>
+              <div class="setting-control"><select id="set-proxy-server"><option value="auto">Automatic (recommended)</option><option value="wss://snowballzv2.onrender.com/">Snowballz · Render</option><option value="wss://anura.pro/wisp/">Anura</option><option value="wss://webmc.xyz/api/wisp">WebMC</option><option value="wss://holyunblocker.org/wisp/">Holy Unblocker</option><option value="wss://fern.best/wisp/">Fern</option><option value="wss://eu-central.wisp.q13x.com/">Q13x · Europe</option><option value="wss://se-asia.wisp.q13x.com/">Q13x · Asia</option><option value="wss://us-east.wisp.q13x.com/">Q13x · US East</option><option value="wss://wisp.webmc.xyz/">WebMC · Alternate</option></select><button type="button" class="settings-btn" id="set-proxy-reconnect">Reconnect</button></div>
+            </div>
+            <div class="setting-row" data-search="proxy status ultraviolet setup">
+              <div class="setting-info"><span class="setting-label">Ultraviolet availability</span><p class="settings-inline-status">Ultraviolet's client bundle, service worker, and routing files are not in this repository yet. It will become selectable after those assets are installed and tested.</p></div>
+            </div>
+          </div>
+        </section>
+
         <section class="settings-section" data-section="settings-browsing">
           <div class="settings-section-head">
             <h3 class="settings-group" id="settings-browsing">Browsing</h3>
@@ -8123,9 +8174,9 @@ html[data-theme="light"] #settings .setting-control input[type="password"],html[
               <div class="setting-control">
                 <div class="settings-segmented" role="group" aria-label="Theme mode">
                   <button type="button" class="settings-seg-btn active" data-seg-for="theme" data-seg-val="dark" aria-pressed="true">Dark</button>
-                  <button type="button" class="settings-seg-btn" data-seg-for="theme" data-seg-val="light" aria-pressed="false">Light</button>
+                  <button type="button" class="settings-seg-btn" data-seg-for="theme" data-seg-val="light" aria-pressed="false">Light</button><button type="button" class="settings-seg-btn" data-seg-for="theme" data-seg-val="usa250" aria-pressed="false">USA 250</button>
                 </div>
-                <select id="set-theme" hidden="" aria-hidden="true"><option value="dark">Dark (default)</option><option value="light">Light mode</option></select>
+                <select id="set-theme" hidden="" aria-hidden="true"><option value="dark">Dark (default)</option><option value="light">Light mode</option><option value="usa250">America 250</option></select>
               </div>
             </div>
             <div class="setting-row" data-search="panel menu type standard glass blur">
@@ -16808,7 +16859,7 @@ var STATUS_NOTICE = '';
   if (!ACCENTS[cfg.accent]) cfg.accent = 'holiday';
   if (['standard', 'glass'].indexOf(cfg.panel) < 0) cfg.panel = 'standard';
   if (['12', '24', 'off'].indexOf(cfg.clock) < 0) cfg.clock = '12';
-  if (['dark', 'light'].indexOf(cfg.theme) < 0) cfg.theme = 'dark';
+  if (['dark', 'light', 'usa250'].indexOf(cfg.theme) < 0) cfg.theme = 'dark';
   if (['calculator', 'docs', 'classroom', 'offline'].indexOf(cfg.cloakPreset) < 0) cfg.cloakPreset = 'calculator';
   if (typeof cfg.cloakKey !== 'string') cfg.cloakKey = '`';
   if (typeof cfg.cloakPin !== 'string' || !/^\d{3,8}$/.test(cfg.cloakPin)) cfg.cloakPin = '2026';
@@ -17253,7 +17304,7 @@ var STATUS_NOTICE = '';
       if (seg) {
         var key = seg.getAttribute('data-seg-for');
         var val = seg.getAttribute('data-seg-val');
-        if (key === 'theme' && ['dark', 'light'].indexOf(val) >= 0) {
+        if (key === 'theme' && ['dark', 'light', 'usa250'].indexOf(val) >= 0) {
           if ($('set-theme')) $('set-theme').value = val;
           put('theme', val);
         } else if (key === 'panel' && ['standard', 'glass'].indexOf(val) >= 0) {
@@ -33966,4 +34017,42 @@ document.addEventListener('keydown', function (ev) {
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./snowballz-cloud.js?v=20261219-account-save-v2"></script>
 <script src="./snowballz-social.js"></script>
+<script>
+  // Proxy engine/server preferences. Scramjet is the installed runtime; UV stays disabled until its assets exist.
+  (function () {
+    var engineSelect = $('set-proxy-engine'), serverSelect = $('set-proxy-server');
+    var status = $('set-proxy-status');
+    function paintProxyStatus() {
+      if (!status) return;
+      var p = window.SnowballzProxy;
+      if (!p) { status.textContent = 'Scramjet is loading. Refresh this page if it stays here.'; return; }
+      var st = p.getStatus ? p.getStatus() : {};
+      status.textContent = st.ready ? 'Connected · ' + (st.activeWisp || 'server active') : 'Not connected yet · Automatic failover will try the available servers.';
+    }
+    if (engineSelect) engineSelect.value = 'scramjet';
+    if (serverSelect) {
+      try { serverSelect.value = localStorage.getItem('snowballz.proxy.server') || 'auto'; } catch (e) {}
+      serverSelect.addEventListener('change', async function () {
+        var p = window.SnowballzProxy;
+        if (!p || typeof p.setServer !== 'function') { if(status)status.textContent='Proxy runtime is not ready yet.'; return; }
+        if(status)status.textContent='Switching server…';
+        try {
+          await p.setServer(this.value);
+          if(status)status.textContent='Connected · ' + (p.getStatus().activeWisp || 'automatic selection');
+        } catch(e) { if(status)status.textContent='Could not switch server: ' + (e.message || 'connection failed'); }
+      });
+    }
+    var reconnect = $('set-proxy-reconnect');
+    if (reconnect) reconnect.addEventListener('click', async function () {
+      var p=window.SnowballzProxy;
+      if(!p){if(status)status.textContent='Proxy runtime is not ready yet.';return;}
+      if(status)status.textContent='Reconnecting…';
+      try { await p.reconnect(); paintProxyStatus(); } catch(e) { if(status)status.textContent='Reconnect failed: '+(e.message||'unknown error'); }
+    });
+    if(window.SnowballzProxy && window.SnowballzProxy.onStatus) window.SnowballzProxy.onStatus(paintProxyStatus);
+    window.addEventListener('snowballz-proxy-ready', paintProxyStatus);
+    setTimeout(paintProxyStatus, 1200);
+  })();
+
+</script>
 </body><iframe id="google_esf" name="google_esf" src="https://googleads.g.doubleclick.net/pagead/html/r20261217/r20190131/zrt_lookup_fy2021.html" style="display: none;"></iframe></html>
