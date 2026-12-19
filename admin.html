@@ -58,6 +58,7 @@ h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.04em;margin:0 0 6px}.sub{colo
       <section class="panel"><div class="section-head"><h2>Accounts</h2><span id="user-count">Loading…</span></div><div class="table-wrap"><table><thead><tr><th>USERNAME</th><th>CREATED</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="users-body"><tr><td colspan="4" class="muted">Loading accounts…</td></tr></tbody></table></div></section>
       <section class="panel"><div class="section-head"><h2>Public chat moderation</h2><span>Latest 50 messages</span></div><div id="messages-list"><div class="empty">Loading messages…</div></div></section>
     </div>
+    <section class="panel" style="margin-top:16px"><div class="section-head"><h2>Direct message moderation</h2><span>Latest 50 private messages</span></div><div id="dm-messages-list"><div class="empty">Loading private messages…</div></div></section>
     <section class="panel" style="margin-top:16px"><div class="section-head"><h2>Recent visits</h2><span>Latest 20 recorded pageviews</span></div><div class="table-wrap"><table><thead><tr><th>PAGE</th><th>REFERRER HOST</th><th>TIME</th></tr></thead><tbody id="visits-body"><tr><td colspan="3" class="muted">Loading visits…</td></tr></tbody></table></div></section>
     <div class="status" id="dashboard-status"></div>
   </main>
@@ -123,13 +124,15 @@ h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.04em;margin:0 0 6px}.sub{colo
       client.from('snowballz_visits').select('visitor_id').gte('visited_at',week).limit(10000),
       client.from('snowballz_visits').select('path,referrer_host,visited_at').order('visited_at',{ascending:false}).limit(20),
       client.from('profiles').select('id,username,display_name,created_at,is_banned').order('created_at',{ascending:false}).limit(250),
-      client.from('snowballz_chat_messages').select('id,username,channel,content,created_at').order('created_at',{ascending:false}).limit(50)
+      client.from('snowballz_chat_messages').select('id,username,channel,content,created_at').order('created_at',{ascending:false}).limit(50),
+      client.from('snowballz_dm_messages').select('id,sender_id,recipient_id,content,created_at').order('created_at',{ascending:false}).limit(50),
+      client.from('snowballz_chat_members').select('id,username').limit(1000)
     ]);
     var labels=['unique browsers','recent visits','accounts','chat messages'];
     for(var i=3;i<results.length;i++)if(results[i].error)throw results[i].error;
     $('stat-total').textContent=fmt(results[0]);$('stat-day').textContent=fmt(results[1]);$('stat-week').textContent=fmt(results[2]);
     var unique=new Set((results[3].data||[]).map(function(x){return x.visitor_id;}));$('stat-unique').textContent=fmt(unique.size);
-    renderVisits(results[4].data||[]);renderUsers(results[5].data||[]);renderMessages(results[6].data||[]);
+    renderVisits(results[4].data||[]);renderUsers(results[5].data||[]);renderMessages(results[6].data||[]);renderDmMessages(results[7].data||[],results[8].data||[]);
     showStatus('dashboard-status','Last refreshed '+new Date().toLocaleTimeString()+'.',false);
   }
   function renderVisits(rows){
@@ -156,6 +159,16 @@ h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.04em;margin:0 0 6px}.sub{colo
     $('messages-list').querySelectorAll('button[data-message-id]').forEach(function(btn){btn.addEventListener('click',async function(){
       btn.disabled=true;try{var r=await client.from('snowballz_chat_messages').delete().eq('id',btn.getAttribute('data-message-id'));if(r.error)throw r.error;await loadDashboard();}
       catch(err){showStatus('dashboard-status',err.message||'Could not delete message.',true);btn.disabled=false;}
+    });});
+  }
+  function renderDmMessages(rows,members){
+    var names={};(members||[]).forEach(function(m){names[m.id]=m.username;});
+    $('dm-messages-list').innerHTML=rows.length?rows.map(function(m){
+      return '<article class="message"><div class="message-top"><b>@'+escapeHtml(names[m.sender_id]||'member')+' → @'+escapeHtml(names[m.recipient_id]||'member')+'</b><button class="danger" data-dm-id="'+escapeHtml(m.id)+'">Delete</button></div><p>'+escapeHtml(m.content)+'</p><small class="muted">'+escapeHtml(dateLabel(m.created_at))+'</small></article>';
+    }).join(''):'<div class="empty">No private messages found.</div>';
+    $('dm-messages-list').querySelectorAll('button[data-dm-id]').forEach(function(btn){btn.addEventListener('click',async function(){
+      btn.disabled=true;try{var r=await client.from('snowballz_dm_messages').delete().eq('id',btn.getAttribute('data-dm-id'));if(r.error)throw r.error;await loadDashboard();}
+      catch(err){showStatus('dashboard-status',err.message||'Could not delete private message.',true);btn.disabled=false;}
     });});
   }
   client.auth.getSession().then(async function(r){if(r.error)throw r.error;var session=r.data&&r.data.session;window.__snowballzAdminUserId=session&&session.user&&session.user.id;await verifyAndOpen(session);}).catch(function(err){showStatus('login-status',err.message||'Could not verify session. Run admin-setup.sql first.',true);show('login');});
