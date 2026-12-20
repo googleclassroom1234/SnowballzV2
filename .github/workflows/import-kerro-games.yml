@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: kerro-catalog-import
+  group: kerro-catalog-maintenance
   cancel-in-progress: false
 
 jobs:
