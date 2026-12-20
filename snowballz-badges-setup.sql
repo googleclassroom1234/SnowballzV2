@@ -69,6 +69,9 @@ begin
   if p_badge_key='owner' and not exists(select 1 from public.profiles where id=auth.uid() and lower(username)='king') then
     raise exception 'Only the existing Owner account can assign the Owner badge.';
   end if;
+  if p_badge_key='owner' and not p_grant and exists(select 1 from public.profiles where id=p_user_id and lower(username)='king') then
+    raise exception 'The existing King account must retain its Owner badge.';
+  end if;
   if not exists(select 1 from public.profiles where id=p_user_id) then raise exception 'Account not found.'; end if;
   if not exists(select 1 from public.snowballz_badge_catalog where badge_key=p_badge_key) then raise exception 'Badge not found.'; end if;
   if p_grant then
