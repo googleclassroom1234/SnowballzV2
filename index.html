@@ -17672,7 +17672,9 @@ var snowballzCurrentGnm = { id: '', title: 'G@mes', url: '', domain: 'gn-math', 
 
   function coverUrlFor(item) {
     if (!item || !item.coverFile) return '';
-    return new URL(String(item.coverFile).replace(/^\/+/, ''), COVER_BASE + '/').href;
+    var cover = String(item.coverFile).trim();
+    if (/^https?:\/\//i.test(cover)) return cover;
+    return new URL(cover.replace(/^\/+/, ''), COVER_BASE + '/').href;
   }
 
   function formatCategoryTag(item) {
@@ -18172,9 +18174,9 @@ var snowballzCurrentGnm = { id: '', title: 'G@mes', url: '', domain: 'gn-math', 
             id: id,
             name: String(game.name || folder || ('G@me ' + (index + 1))).trim(),
             file: folder,
-            url: new URL('./Games/' + encodeURIComponent(folder) + '/index.html', document.baseURI).href,
-            coverFile: String(game.image || '').trim(),
-            author: 'Snowballz',
+            url: game.url ? new URL(String(game.url), document.baseURI).href : new URL('./Games/' + encodeURIComponent(folder) + '/index.html', document.baseURI).href,
+            coverFile: String(game.image || game.img || '').trim(),
+            author: String(game.author || (game.source === 'Kerro' ? 'Kerro' : 'Snowballz')),
             featured: Number(game.ranking) <= 12,
             ranking: Number(game.ranking) || index + 1,
             special: Array.isArray(game.categories) ? game.categories : [],
