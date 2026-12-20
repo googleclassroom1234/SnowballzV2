@@ -89,7 +89,8 @@
       "ranking": 9,
       "categories": [
         "Arcade"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "adventure-capitalist",
@@ -124,7 +125,7 @@
     {
       "id": "andy-s-apple-farm",
       "name": "Andy's Apple Farm",
-      "file": "Andy's-Apple-Farm",
+      "file": "Andys-Apple-Farm",
       "image": "assets/games/andy-s-apple-farm.png",
       "ranking": 13,
       "categories": [
@@ -199,7 +200,8 @@
       "ranking": 20,
       "categories": [
         "Shooter"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "baseball-bros",
@@ -334,7 +336,7 @@
     {
       "id": "chat-bot-ai",
       "name": "Chat Bot AI (A.I GPT)",
-      "file": "Chat-Bot-AI-(A.I-GPT)",
+      "file": "Chat-Bot-Ai-A-I-Gpt",
       "image": "assets/games/chat-bot-ai.png",
       "ranking": 34,
       "categories": [
@@ -349,7 +351,8 @@
       "ranking": 35,
       "categories": [
         "Puzzle"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "cookie-clicker",
@@ -364,7 +367,7 @@
     {
       "id": "core-ball",
       "name": "Core Ball",
-      "file": "Core-Ball",
+      "file": "Coreball",
       "image": "assets/games/core-ball.png",
       "ranking": 37,
       "categories": [
@@ -410,7 +413,8 @@
       "ranking": 40,
       "categories": [
         "Arcade"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "cuphead",
@@ -420,7 +424,8 @@
       "ranking": 41,
       "categories": [
         "Platformer"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "drift-boss",
@@ -430,7 +435,8 @@
       "ranking": 42,
       "categories": [
         "Driving"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "drift-hunters",
@@ -445,7 +451,7 @@
     {
       "id": "drive-mad",
       "name": "Drive Mad",
-      "file": "drive-mad",
+      "file": "Drive-Mad",
       "image": "assets/games/drive-mad.png",
       "ranking": 44,
       "categories": [
@@ -460,7 +466,8 @@
       "ranking": 45,
       "categories": [
         "Driving"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "escape-road-2",
@@ -470,7 +477,8 @@
       "ranking": 46,
       "categories": [
         "Driving"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "fears-to-fathom-home-alone",
@@ -480,12 +488,13 @@
       "ranking": 47,
       "categories": [
         "Horror"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "five-nights-at-epsteins",
       "name": "Five Nights at Epstein’s",
-      "file": "Five-Nights-At-Epstein’s",
+      "file": "Five-Nights-At-Epstein-S",
       "image": "assets/games/five-nights-at-epsteins.png",
       "ranking": 48,
       "categories": [
@@ -500,7 +509,8 @@
       "ranking": 49,
       "categories": [
         "Horror"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "fnaf-2",
@@ -510,7 +520,8 @@
       "ranking": 50,
       "categories": [
         "Horror"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "fnaf-3",
@@ -520,7 +531,8 @@
       "ranking": 51,
       "categories": [
         "Horror"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "fnaf-4",
@@ -530,7 +542,8 @@
       "ranking": 52,
       "categories": [
         "Horror"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "fnaf-4-halloween",
@@ -540,7 +553,8 @@
       "ranking": 53,
       "categories": [
         "Horror"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "fnaf-pizzeria-simulator",
@@ -550,7 +564,8 @@
       "ranking": 54,
       "categories": [
         "Horror"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "fnaf-ultimate-custom-night",
@@ -560,7 +575,8 @@
       "ranking": 55,
       "categories": [
         "Horror"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "form",
@@ -570,7 +586,8 @@
       "ranking": 56,
       "categories": [
         "Puzzle"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "geometry-dash",
@@ -590,7 +607,8 @@
       "ranking": 58,
       "categories": [
         "Platformer"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "geometry-dash-vibes",
@@ -600,7 +618,8 @@
       "ranking": 59,
       "categories": [
         "Platformer"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "get-yoked",
@@ -610,7 +629,8 @@
       "ranking": 60,
       "categories": [
         "Simulation"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "getaway-shootout",
@@ -620,7 +640,8 @@
       "ranking": 61,
       "categories": [
         "Action"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "getting-over-it",
@@ -630,7 +651,8 @@
       "ranking": 62,
       "categories": [
         "Platformer"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "hide-n-seek",
@@ -640,7 +662,8 @@
       "ranking": 63,
       "categories": [
         "Multiplayer"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "hollow-knight-demake",
@@ -650,7 +673,8 @@
       "ranking": 64,
       "categories": [
         "Platformer"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "hollow-knight-silksong",
@@ -660,12 +684,13 @@
       "ranking": 65,
       "categories": [
         "Platformer"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "hole-io",
       "name": "Hole.io",
-      "file": "Hole.Io",
+      "file": "Hole-Io",
       "image": "assets/games/hole-io.png",
       "ranking": 66,
       "categories": [
@@ -680,7 +705,8 @@
       "ranking": 67,
       "categories": [
         "Puzzle"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "jeffrey-epstein-basics-in-education-and-kidnapping",
@@ -690,7 +716,8 @@
       "ranking": 68,
       "categories": [
         "Horror"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "jelly-drift",
@@ -700,7 +727,8 @@
       "ranking": 69,
       "categories": [
         "Driving"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "jetpack-joyride",
@@ -720,7 +748,8 @@
       "ranking": 71,
       "categories": [
         "Action"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "karlson",
@@ -730,7 +759,8 @@
       "ranking": 72,
       "categories": [
         "Action"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "kindergarten",
@@ -740,7 +770,8 @@
       "ranking": 73,
       "categories": [
         "Adventure"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "madalin-stunt-cars-2",
@@ -750,7 +781,8 @@
       "ranking": 74,
       "categories": [
         "Driving"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "madalin-stunt-cars-multiplayer",
@@ -761,7 +793,8 @@
       "categories": [
         "Driving",
         "Multiplayer"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "mage-tower-idle-defense",
@@ -771,7 +804,8 @@
       "ranking": 76,
       "categories": [
         "Strategy"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "mari0",
@@ -781,7 +815,8 @@
       "ranking": 77,
       "categories": [
         "Platformer"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "mario-vs-luigi-online",
@@ -791,7 +826,8 @@
       "ranking": 78,
       "categories": [
         "Multiplayer"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "melon-playground",
@@ -801,7 +837,8 @@
       "ranking": 79,
       "categories": [
         "Sandbox"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "merge-round-racers",
@@ -811,12 +848,13 @@
       "ranking": 80,
       "categories": [
         "Driving"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "minecraft-1-8-8",
       "name": "Minecraft 1.8.8",
-      "file": "Minecraft-1.8.8",
+      "file": "Minecraft-1-8-8",
       "image": "assets/games/minecraft-1-8-8.png",
       "ranking": 81,
       "categories": [
@@ -831,7 +869,8 @@
       "ranking": 82,
       "categories": [
         "Sandbox"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "monkey-mart",
@@ -851,7 +890,8 @@
       "ranking": 84,
       "categories": [
         "Driving"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "moto-road-rash",
@@ -861,7 +901,8 @@
       "ranking": 85,
       "categories": [
         "Driving"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "motox3m",
@@ -871,12 +912,13 @@
       "ranking": 86,
       "categories": [
         "Driving"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "motox3m2",
       "name": "MotoX3m 2",
-      "file": "MotoX3m2",
+      "file": "Moto-X3m-2",
       "image": "assets/games/motox3m2.png",
       "ranking": 87,
       "categories": [
@@ -886,7 +928,7 @@
     {
       "id": "motox3m3",
       "name": "MotoX3m 3",
-      "file": "MotoX3m3",
+      "file": "Moto-X3m-3",
       "image": "assets/games/motox3m3.png",
       "ranking": 88,
       "categories": [
@@ -896,7 +938,7 @@
     {
       "id": "motox3m-pool-party",
       "name": "MotoX3m Pool Party",
-      "file": "MotoX3m-Pool-Party",
+      "file": "Moto-X3m-Pool-Party",
       "image": "assets/games/motox3m-pool-party.png",
       "ranking": 89,
       "categories": [
@@ -906,7 +948,7 @@
     {
       "id": "motox3m-spooky-land",
       "name": "MotoX3m Spooky Land",
-      "file": "MotoX3m-Spooky-Land",
+      "file": "Moto-X3m-Spooky-Land",
       "image": "assets/games/motox3m-spooky-land.png",
       "ranking": 90,
       "categories": [
@@ -921,7 +963,8 @@
       "ranking": 91,
       "categories": [
         "Driving"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "ovo",
@@ -931,7 +974,8 @@
       "ranking": 92,
       "categories": [
         "Platformer"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "ovo-2",
@@ -941,7 +985,8 @@
       "ranking": 93,
       "categories": [
         "Platformer"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "ovo-3-dimensions",
@@ -951,7 +996,8 @@
       "ranking": 94,
       "categories": [
         "Platformer"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "papas-bakeria",
@@ -961,12 +1007,13 @@
       "ranking": 95,
       "categories": [
         "Cooking"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "papas-burgeria",
       "name": "Papa’s Burgeria",
-      "file": "Papa’s-Burgeria",
+      "file": "Papasburgeria",
       "image": "assets/games/papas-burgeria.png",
       "ranking": 96,
       "categories": [
@@ -981,7 +1028,8 @@
       "ranking": 97,
       "categories": [
         "Cooking"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "papas-cupcakeria",
@@ -991,7 +1039,8 @@
       "ranking": 98,
       "categories": [
         "Cooking"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "papas-donuteria",
@@ -1001,12 +1050,13 @@
       "ranking": 99,
       "categories": [
         "Cooking"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "papas-freezeria",
       "name": "Papa’s Freezeria",
-      "file": "Papa’s-Freezeria",
+      "file": "Papa-S-Freezeria",
       "image": "assets/games/papas-freezeria.png",
       "ranking": 100,
       "categories": [
@@ -1021,7 +1071,8 @@
       "ranking": 101,
       "categories": [
         "Cooking"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "papas-pancakeria",
@@ -1031,7 +1082,8 @@
       "ranking": 102,
       "categories": [
         "Cooking"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "papas-pastaria",
@@ -1041,12 +1093,13 @@
       "ranking": 103,
       "categories": [
         "Cooking"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "papas-pizzeria",
       "name": "Papa’s Pizzeria",
-      "file": "Papa’s-Pizzeria",
+      "file": "Papaspizzeria",
       "image": "assets/games/papas-pizzeria.png",
       "ranking": 104,
       "categories": [
@@ -1061,7 +1114,8 @@
       "ranking": 105,
       "categories": [
         "Cooking"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "papas-sushiria",
@@ -1071,7 +1125,8 @@
       "ranking": 106,
       "categories": [
         "Cooking"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "papas-taco-mia",
@@ -1081,7 +1136,8 @@
       "ranking": 107,
       "categories": [
         "Cooking"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "papas-wingeria",
@@ -1091,12 +1147,13 @@
       "ranking": 108,
       "categories": [
         "Cooking"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "paper-io",
       "name": "Paper.io",
-      "file": "Paper.Io",
+      "file": "Paper-Io",
       "image": "assets/games/paper-io.png",
       "ranking": 109,
       "categories": [
@@ -1111,7 +1168,8 @@
       "ranking": 110,
       "categories": [
         "Arcade"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "ragdoll-archers",
@@ -1121,7 +1179,8 @@
       "ranking": 111,
       "categories": [
         "Action"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "ragdoll-hit",
@@ -1131,12 +1190,13 @@
       "ranking": 112,
       "categories": [
         "Action"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "retro-bowl",
       "name": "Retro Bowl",
-      "file": "Retro-Bowl",
+      "file": "Retrobowl",
       "image": "assets/games/retro-bowl.png",
       "ranking": 113,
       "categories": [
@@ -1166,7 +1226,7 @@
     {
       "id": "slither-io",
       "name": "Slither.io",
-      "file": "Slither.Io",
+      "file": "Slitherio",
       "image": "assets/games/slither-io.png",
       "ranking": 116,
       "categories": [
@@ -1176,7 +1236,7 @@
     {
       "id": "slow-roads",
       "name": "Slow Roads",
-      "file": "Slow-Roads",
+      "file": "Slowroads",
       "image": "assets/games/images",
       "ranking": 117,
       "categories": [
@@ -1186,7 +1246,7 @@
     {
       "id": "snow-rider-3d",
       "name": "Snow Rider 3D",
-      "file": "Snow-Rider-3D",
+      "file": "Snow-Rider-3d",
       "image": "assets/games/snow-rider-3d.png",
       "ranking": 118,
       "categories": [
@@ -1201,7 +1261,8 @@
       "ranking": 119,
       "categories": [
         "Multiplayer"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "soundboard",
@@ -1211,7 +1272,8 @@
       "ranking": 120,
       "categories": [
         "Other"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "space-waves",
@@ -1221,7 +1283,8 @@
       "ranking": 121,
       "categories": [
         "Arcade"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "slope",
@@ -1231,7 +1294,8 @@
       "ranking": 122,
       "categories": [
         "Arcade"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "slope-2",
@@ -1251,7 +1315,8 @@
       "ranking": 124,
       "categories": [
         "Puzzle"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "tag",
@@ -1261,7 +1326,8 @@
       "ranking": 125,
       "categories": [
         "Multiplayer"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "terraria",
@@ -1271,7 +1337,8 @@
       "ranking": 126,
       "categories": [
         "Sandbox"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "tiny-fishing",
@@ -1291,7 +1358,8 @@
       "ranking": 128,
       "categories": [
         "Arcade"
-      ]
+      ],
+      "available": false
     },
     {
       "id": "highway-swerve",
@@ -1315,12 +1383,13 @@
         "Sandbox",
         "Story"
       ],
-      "added": "2026-12-2"
+      "added": "2026-12-2",
+      "available": false
     },
     {
       "id": "poly-track",
       "name": "Poly Track",
-      "file": "Poly-Track",
+      "file": "Polytrack",
       "image": "assets/games/Poly-Track.png",
       "ranking": 131,
       "categories": [
