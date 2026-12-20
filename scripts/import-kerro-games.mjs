@@ -11,6 +11,8 @@ if (!Array.isArray(catalog.games)) throw new Error('Kerro catalog has no games a
 
 const games = Array.isArray(existing.games) ? existing.games : [];
 const known = new Set(games.map(g => String(g.id || '').toLowerCase()));
+const slug = value => String(value || 'game').normalize('NFKD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80) || 'game';
+const folderName = value => slug(value).split('-').filter(Boolean).map(part => part.charAt(0).toUpperCase() + part.slice(1)).join('-');
 let added = 0;
 let skipped = 0;
 
@@ -26,8 +28,8 @@ for (let i = 0; i < catalog.games.length; i++) {
     const relative = String(g.path || (id + '/')).replace(/^\/+/, '');
     playUrl = new URL('/vault' + encodeURIComponent(String(g.site)) + '/' + relative, KERRO_ORIGIN).href;
   } else {
-    skipped++;
-    continue;
+    const relative = String(g.path || (id + '/')).replace(/^\\/+/, '');
+    playUrl = new URL('/games/' + relative, KERRO_ORIGIN).href;
   }
 
   const image = g.img ? new URL(String(g.img), KERRO_ORIGIN).href : '';
@@ -35,7 +37,7 @@ for (let i = 0; i < catalog.games.length; i++) {
   games.push({
     id,
     name: String(g.name || id),
-    file: 'kerro-' + id,
+    file: folderName(g.name || id),
     image,
     ranking: Number.isFinite(ranking) && ranking > 0 ? ranking : 10000 + i,
     categories: Array.isArray(g.categories) ? g.categories : [],
