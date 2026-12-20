@@ -56,6 +56,7 @@
     var cloudExtra = authAccount && authAccount.user_metadata && authAccount.user_metadata.snowballz_profile || {};
     return {
       id: row.id,
+      badges: Array.isArray(row.badges) ? row.badges : [],
       name: row.display_name || row.username,
       username: row.username,
       avatar: cloudExtra.avatar || extra.avatar || 'letter',
@@ -94,6 +95,12 @@
       .eq('id', authUser.id).maybeSingle();
     if (result.error) throw result.error;
     if (!result.data) throw new Error('Your account profile was not created. Run the Snowballz Supabase setup SQL first.');
+    var badgeRows = await client.from('snowballz_user_badges').select('badge_key,snowballz_badge_catalog(label,category,color)').eq('user_id', authUser.id);
+    if (badgeRows.error) throw badgeRows.error;
+    result.data.badges = (badgeRows.data || []).map(function (item) {
+      var meta = item.snowballz_badge_catalog || {};
+      return { id: item.badge_key, label: meta.label || item.badge_key, description: meta.category || '', icon: item.badge_key, color: meta.color || '#75b7ff', unlocked: true };
+    });
     if (result.data.is_banned) {
       setUser(null);
       client.auth.signOut().catch(function () {});
@@ -471,6 +478,7 @@
     return {
       id: row.id,
       userId: row.member_id || row.user_id,
+      authUserId: row.user_id || null,
       username: row.username || 'member',
       content: row.content || '',
       createdAt: row.created_at,
@@ -827,6 +835,17 @@
         var result = await query;
         if (result.error) throw result.error;
         var rows = (result.data || []).map(mapCloudChatMessage);
+        var badgeUserIds = Array.from(new Set(rows.map(function (row) { return row.authUserId; }).filter(Boolean)));
+        if (badgeUserIds.length) {
+          var badgeRows = await client.from('snowballz_user_badges').select('user_id,badge_key,snowballz_badge_catalog(label)').in('user_id', badgeUserIds);
+          if (badgeRows.error) throw badgeRows.error;
+          var badgeMap = {};
+          (badgeRows.data || []).forEach(function (item) {
+            var label = item.snowballz_badge_catalog && item.snowballz_badge_catalog.label || item.badge_key;
+            (badgeMap[item.user_id] || (badgeMap[item.user_id] = [])).push(label);
+          });
+          rows.forEach(function (row) { row.roles = badgeMap[row.authUserId] || []; row.role = row.roles[0] || 'user'; });
+        }
         if (rows.length && user) {
           await ensureSnowballzChatMember();
           var publicReactions = await client.rpc('snowballz_get_chat_reactions', {
