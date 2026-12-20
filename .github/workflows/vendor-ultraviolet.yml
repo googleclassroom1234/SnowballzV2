@@ -1,0 +1,60 @@
+name: Vendor Ultraviolet assets
+
+on:
+  push:
+    paths:
+      - ".github/workflows/vendor-ultraviolet.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  vendor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Snowballz
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download pinned Ultraviolet release
+        run: |
+          npm pack @titaniumnetwork-dev/ultraviolet@3.2.10
+          mkdir -p package-tmp ultraviolet
+          tar -xzf titaniumnetwork-dev-ultraviolet-3.2.10.tgz -C package-tmp
+          cp package-tmp/package/dist/uv.bundle.js ultraviolet/
+          cp package-tmp/package/dist/uv.client.js ultraviolet/
+          cp package-tmp/package/dist/uv.handler.js ultraviolet/
+          cp package-tmp/package/dist/uv.sw.js ultraviolet/
+          cat > ultraviolet/uv.config.js <<'EOF'
+          (() => {
+            const configUrl = typeof document !== "undefined" && document.currentScript
+              ? document.currentScript.src
+              : new URL("./ultraviolet/uv.config.js", self.location.href).href;
+            const base = new URL("./", configUrl);
+            self.__uv$config = {
+              prefix: new URL("service/", base).pathname,
+              encodeUrl: Ultraviolet.codec.xor.encode,
+              decodeUrl: Ultraviolet.codec.xor.decode,
+              handler: new URL("uv.handler.js", base).pathname,
+              client: new URL("uv.client.js", base).pathname,
+              bundle: new URL("uv.bundle.js", base).pathname,
+              config: new URL("uv.config.js", base).pathname,
+              sw: new URL("uv.sw.js", base).pathname
+            };
+          })();
+          EOF
+      - name: Commit vendored assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ultraviolet/
+          if git diff --cached --quiet; then
+            echo "Ultraviolet assets are already current."
+          else
+            git commit -m "Vendor Ultraviolet 3.2.10 assets"
+            git push origin main
+          fi
