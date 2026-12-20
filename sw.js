@@ -1,10 +1,14 @@
-// Keep the active Scramjet worker lightweight. Ultraviolet is loaded only
-// if a request actually targets its legacy /service/ route.
+// Keep normal Snowballz pages and game assets completely independent
+// from proxy initialization. Only requests under /scramjet/ use Scramjet.
+// Ultraviolet's legacy /service/ route is loaded only when requested.
 importScripts("./scramjet-engine/scramjet-all.js");
 
 const { ScramjetServiceWorker } = $scramjetLoadWorker();
 const scramjet = new ScramjetServiceWorker();
 let ultraviolet = null;
+
+const scramjetPrefix = new URL("./scramjet/", self.location.href).pathname;
+const ultravioletPrefix = new URL("./ultraviolet/service/", self.location.href).pathname;
 
 function getUltraviolet() {
   if (ultraviolet) return ultraviolet;
@@ -31,35 +35,28 @@ self.addEventListener("activate", event => {
   })());
 });
 
-async function handleRequest(event) {
-  const url = event.request.url;
+async function handleProxyRequest(event) {
+  const requestUrl = new URL(event.request.url);
 
-  const requestUrl = new URL(url);
-  const uvPrefix = new URL("./ultraviolet/service/", self.location.href).pathname;
-  if (requestUrl.pathname.startsWith(uvPrefix)) {
+  if (requestUrl.pathname.startsWith(ultravioletPrefix)) {
     const uv = getUltraviolet();
-    console.log("[Snowballz SW] Ultraviolet handling:", url);
+    console.log("[Snowballz SW] Ultraviolet handling:", event.request.url);
     return uv.fetch(event);
   }
 
   await scramjet.loadConfig();
-  const matches = scramjet.route(event);
+  if (!scramjet.route(event)) {
+    return fetch(event.request);
+  }
 
-  console.log("[Snowballz SW] Fetch:", {
-    url,
-    matches,
-    method: event.request.method
-  });
-
-  if (!matches) return fetch(event.request);
-
-  console.log("[Snowballz SW] Scramjet handling:", url);
+  console.log("[Snowballz SW] Scramjet handling:", event.request.url);
   return scramjet.fetch(event);
 }
 
 self.addEventListener("fetch", event => {
   const url = new URL(event.request.url);
 
+  // Never intercept third-party requests.
   if (url.origin !== self.location.origin) return;
 
   if (url.pathname.endsWith("/__sw_test__")) {
@@ -69,5 +66,12 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  event.respondWith(handleRequest(event));
+  // Game pages, game assets, catalog files, images, and all other ordinary
+  // same-origin requests must not depend on the proxy engine being ready.
+  if (!url.pathname.startsWith(scramjetPrefix) &&
+      !url.pathname.startsWith(ultravioletPrefix)) {
+    return;
+  }
+
+  event.respondWith(handleProxyRequest(event));
 });
