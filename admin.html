@@ -150,12 +150,12 @@ th,td,.message{border-bottom-color:#263a2d}.stat em{color:#d9b77a}
   <section id="login-view" class="panel login">
     <h1>Admin sign in</h1><p class="sub">Admin access is granted by trusted Snowballz staff badges.</p>
     <form id="login-form">
-      <div class="field"><label for="username">USERNAME</label><input id="username" autocomplete="username" maxlength="32" required placeholder="King"></div>
+      <div class="field"><label for="username">USERNAME</label><input id="username" autocomplete="username" maxlength="32" required placeholder="Your staff username"></div>
       <div class="field"><label for="password">PASSWORD</label><input id="password" type="password" autocomplete="current-password" required placeholder="Your account password"></div>
       <button class="primary" id="login-button" type="submit" style="width:100%">Sign in</button>
     </form><div class="status" id="login-status" role="status"></div>
   </section>
-  <section id="denied-view" class="panel login hidden"><h1>Admin access denied</h1><p class="sub" id="denied-copy">This signed-in account is not the King account.</p><button class="secondary" id="signout-button">Sign out and use another account</button><div class="status" id="denied-status"></div></section>
+  <section id="denied-view" class="panel login hidden"><h1>Admin access denied</h1><p class="sub" id="denied-copy">This signed-in account does not have an Owner or Admin badge.</p><button class="secondary" id="signout-button">Sign out and use another account</button><div class="status" id="denied-status"></div></section>
   <main id="dashboard" class="hidden">
     <h1>Dashboard</h1><p class="sub">Signed in as <b id="admin-name">King</b> · Admin permissions verified by Supabase</p>
     <div class="admin-tools">
@@ -174,7 +174,7 @@ th,td,.message{border-bottom-color:#263a2d}.stat em{color:#d9b77a}
       <div class="panel stat"><small>Pending friend requests</small><strong id="stat-requests">—</strong><em>Awaiting a response</em></div>
     </div>
     <section class="panel">
-      <div class="section-head"><h2>Admin permissions</h2><span>ACTIVE FOR KING</span></div>
+      <div class="section-head"><h2>Admin permissions</h2><span>BADGE-BASED ACCESS</span></div>
       <div class="permissions">
         <div class="permission"><b>Visitor analytics</b><small>View pageviews, unique browsers and recent paths.</small></div>
         <div class="permission"><b>Account management</b><small>View profiles and ban or unban accounts.</small></div>
