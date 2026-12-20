@@ -34374,7 +34374,7 @@
       "id": "submachine-8",
       "name": "Submachine 8: The Plan",
       "file": "kerro-submachine-8",
-      "image": "https://kerro.me/thumbs/submachine-8.webp",
+      "image": "./assets/games/submachine-8-the-plan.webp",
       "ranking": 2206,
       "categories": [
         "Puzzle",
@@ -34390,7 +34390,7 @@
       "id": "submachine-9",
       "name": "Submachine 9: The Temple",
       "file": "kerro-submachine-9",
-      "image": "https://kerro.me/thumbs/submachine-9.webp",
+      "image": "./assets/games/submachine-9-the-temple.webp",
       "ranking": 2207,
       "categories": [
         "Puzzle",
@@ -34406,7 +34406,7 @@
       "id": "submachine-10",
       "name": "Submachine 10: The Exit",
       "file": "kerro-submachine-10",
-      "image": "https://kerro.me/thumbs/submachine-10.webp",
+      "image": "./assets/games/submachine-10-the-exit.webp",
       "ranking": 2208,
       "categories": [
         "Puzzle",
@@ -34422,7 +34422,7 @@
       "id": "submachine-0",
       "name": "Submachine Zero: Ancient Adventure",
       "file": "kerro-submachine-0",
-      "image": "https://kerro.me/thumbs/submachine-0.webp",
+      "image": "./assets/games/submachine-zero-ancient-adventure.webp",
       "ranking": 2209,
       "categories": [
         "Puzzle",
@@ -34438,7 +34438,7 @@
       "id": "submachine-32-chambers",
       "name": "Submachine: 32 Chambers",
       "file": "kerro-submachine-32-chambers",
-      "image": "https://kerro.me/thumbs/submachine-32-chambers.webp",
+      "image": "./assets/games/submachine-32-chambers.webp",
       "ranking": 2210,
       "categories": [
         "Puzzle",
@@ -34454,7 +34454,7 @@
       "id": "submachine-flf",
       "name": "Submachine: Future Loop Foundation",
       "file": "kerro-submachine-flf",
-      "image": "https://kerro.me/thumbs/submachine-flf.webp",
+      "image": "./assets/games/submachine-future-loop-foundation.webp",
       "ranking": 2211,
       "categories": [
         "Puzzle",
@@ -34470,7 +34470,7 @@
       "id": "doge-miner-2",
       "name": "Doge Miner 2",
       "file": "kerro-doge-miner-2",
-      "image": "https://kerro.me/thumbs/doge-miner-2.webp",
+      "image": "./assets/games/doge-miner-2.webp",
       "ranking": 2212,
       "categories": [
         "Idle"
@@ -34485,7 +34485,7 @@
       "id": "doodle-cricket",
       "name": "Doodle Cricket",
       "file": "kerro-doodle-cricket",
-      "image": "https://kerro.me/thumbs/doodle-cricket.webp",
+      "image": "./assets/games/doodle-cricket.webp",
       "ranking": 2213,
       "categories": [
         "Sports",
@@ -34501,7 +34501,7 @@
       "id": "awesome-pirates",
       "name": "Awesome Pirates",
       "file": "kerro-awesome-pirates",
-      "image": "https://kerro.me/thumbs/awesome-pirates.webp",
+      "image": "./assets/games/awesome-pirates.webp",
       "ranking": 2214,
       "categories": [
         "Strategy",
@@ -34517,7 +34517,7 @@
       "id": "shell-shockers",
       "name": "Shell Shockers",
       "file": "kerro-shell-shockers",
-      "image": "https://kerro.me/thumbs/shell-shockers.webp",
+      "image": "./assets/games/shell-shockers.webp",
       "ranking": 2215,
       "categories": [
         "Shooter",
@@ -34533,7 +34533,7 @@
       "id": "the-last-stand",
       "name": "The Last Stand",
       "file": "kerro-the-last-stand",
-      "image": "https://kerro.me/thumbs/the-last-stand.webp",
+      "image": "./assets/games/the-last-stand.webp",
       "ranking": 2216,
       "categories": [
         "Shooter"
@@ -34548,7 +34548,7 @@
       "id": "tasty-planet",
       "name": "Tasty Planet",
       "file": "kerro-tasty-planet",
-      "image": "https://kerro.me/thumbs/tasty-planet.webp",
+      "image": "./assets/games/tasty-planet.webp",
       "ranking": 2217,
       "categories": [
         "Arcade"
@@ -34563,7 +34563,7 @@
       "id": "dont-splash",
       "name": "Don't Splash",
       "file": "kerro-dont-splash",
-      "image": "https://kerro.me/thumbs/dont-splash.webp",
+      "image": "./assets/games/don-t-splash.webp",
       "ranking": 2218,
       "categories": [
         "Horror",
@@ -34579,7 +34579,7 @@
       "id": "chicken-wars",
       "name": "Chicken Wars",
       "file": "kerro-chicken-wars",
-      "image": "https://kerro.me/thumbs/chicken-wars.webp",
+      "image": "./assets/games/chicken-wars.webp",
       "ranking": 2219,
       "categories": [
         "Shooter",
@@ -34595,7 +34595,7 @@
       "id": "chicken-wars-merge-guns",
       "name": "Chicken Wars: Merge Guns",
       "file": "kerro-chicken-wars-merge-guns",
-      "image": "https://kerro.me/thumbs/chicken-wars-merge-guns.webp",
+      "image": "./assets/games/chicken-wars-merge-guns.webp",
       "ranking": 2220,
       "categories": [
         "Strategy",
@@ -34611,7 +34611,7 @@
       "id": "polytrack",
       "name": "PolyTrack",
       "file": "Polytrack",
-      "image": "https://kerro.me/thumbs/polytrack.webp",
+      "image": "./assets/games/polytrack.webp",
       "ranking": 10000,
       "categories": [
         "Racing"
