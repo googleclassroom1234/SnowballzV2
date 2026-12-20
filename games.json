@@ -2730,7 +2730,7 @@
     {
       "id": "paperio",
       "name": "Paper.io",
-      "file": "kerro-paperio",
+      "file": "Paper-Io",
       "image": "https://kerro.me/thumbs/paperio.webp",
       "ranking": 84,
       "categories": [
@@ -2738,45 +2738,60 @@
         "Multiplayer"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/paperio/",
+      "url": "./Games/Paper-Io/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault3/paperio/",
+      "localDownloaded": true,
+      "localFileCount": 5,
+      "localBytes": 725254,
+      "localImportedAt": "2026-12-20T02:06:34.272Z"
     },
     {
       "id": "pixel-gun-survival",
       "name": "Pixel Gun Survival",
-      "file": "kerro-pixel-gun-survival",
+      "file": "Pixel-Gun-Survival",
       "image": "https://kerro.me/thumbs/pixel-gun-survival.webp",
       "ranking": 85,
       "categories": [
         "Action"
       ],
       "added": "",
-      "url": "https://kerro.me/vault49/pixel-gun-survival/",
+      "url": "./Games/Pixel-Gun-Survival/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault49/pixel-gun-survival/",
+      "localDownloaded": true,
+      "localFileCount": 10,
+      "localBytes": 20292,
+      "localImportedAt": "2026-12-20T02:06:34.696Z"
     },
     {
       "id": "plants-vs-zombies",
       "name": "Plants VS Zombies",
-      "file": "kerro-plants-vs-zombies",
+      "file": "Plants-Vs-Zombies",
       "image": "https://kerro.me/thumbs/plants-vs-zombies.webp",
       "ranking": 86,
       "categories": [
         "Action"
       ],
       "added": "",
-      "url": "https://kerro.me/vault49/plants-vs-zombies/",
+      "url": "./Games/Plants-Vs-Zombies/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault49/plants-vs-zombies/",
+      "localDownloaded": true,
+      "localFileCount": 5,
+      "localBytes": 2572621,
+      "localImportedAt": "2026-12-20T02:06:34.475Z"
     },
     {
       "id": "worldhardestgame2",
       "name": "\"World's Hardest Title 2\"",
-      "file": "kerro-worldhardestgame2",
+      "file": "World-S-Hardest-Title-2",
       "image": "https://kerro.me/thumbs/worldhardestgame2.webp",
       "ranking": 87,
       "categories": [
@@ -2784,30 +2799,40 @@
         "Skill"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/worldhardestgame2/",
+      "url": "./Games/World-S-Hardest-Title-2/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault3/worldhardestgame2/",
+      "localDownloaded": true,
+      "localFileCount": 36,
+      "localBytes": 511917,
+      "localImportedAt": "2026-12-20T02:06:36.548Z"
     },
     {
       "id": "riddleschool",
       "name": "Riddle School",
-      "file": "kerro-riddleschool",
+      "file": "Riddle-School",
       "image": "https://kerro.me/thumbs/riddleschool.webp",
       "ranking": 88,
       "categories": [
         "Puzzle"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/riddleschool/",
+      "url": "./Games/Riddle-School/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault3/riddleschool/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 696090,
+      "localImportedAt": "2026-12-20T02:06:34.358Z"
     },
     {
       "id": "minecraft",
       "name": "Minecraft",
-      "file": "kerro-minecraft",
+      "file": "Minecraft",
       "image": "https://upload.wikimedia.org/wikipedia/en/thumb/6/6d/Minecraft_cover.png/330px-Minecraft_cover.png",
       "ranking": 91,
       "categories": [
@@ -2815,60 +2840,80 @@
         "Sandbox"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/minecraft/",
+      "url": "./Games/Minecraft/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault3/minecraft/",
+      "localDownloaded": true,
+      "localFileCount": 4,
+      "localBytes": 17148903,
+      "localImportedAt": "2026-12-20T02:06:34.825Z"
     },
     {
       "id": "baldis-basics",
       "name": "\"Baldi's Basics\"",
-      "file": "kerro-baldis-basics",
+      "file": "Baldi-S-Basics",
       "image": "https://kerro.me/thumbs/baldis-basics.webp",
       "ranking": 92,
       "categories": [
         "Horror"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/baldis-basics/",
+      "url": "./Games/Baldi-S-Basics/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault3/baldis-basics/",
+      "localDownloaded": true,
+      "localFileCount": 12,
+      "localBytes": 333886,
+      "localImportedAt": "2026-12-20T02:06:35.492Z"
     },
     {
       "id": "steal-brainrot-online",
       "name": "Steal Brainrot Online",
-      "file": "kerro-steal-brainrot-online",
+      "file": "Steal-Brainrot-Online",
       "image": "https://kerro.me/thumbs/steal-brainrot-online.webp",
       "ranking": 93,
       "categories": [
         "Action"
       ],
       "added": "",
-      "url": "https://kerro.me/vault9/steal-brainrot-online/",
+      "url": "./Games/Steal-Brainrot-Online/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault9/steal-brainrot-online/",
+      "localDownloaded": true,
+      "localFileCount": 4,
+      "localBytes": 36074,
+      "localImportedAt": "2026-12-20T02:06:34.527Z"
     },
     {
       "id": "stickmangolf",
       "name": "Stickman Golf",
-      "file": "kerro-stickmangolf",
+      "file": "Stickman-Golf",
       "image": "https://kerro.me/thumbs/stickmangolf.webp",
       "ranking": 94,
       "categories": [
         "Sports"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/stickmangolf/",
+      "url": "./Games/Stickman-Golf/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault3/stickmangolf/",
+      "localDownloaded": true,
+      "localFileCount": 12,
+      "localBytes": 1612850,
+      "localImportedAt": "2026-12-20T02:06:35.590Z"
     },
     {
       "id": "time-shooter-1",
       "name": "Time Shooter 1",
-      "file": "kerro-time-shooter-1",
+      "file": "Time-Shooter-1",
       "image": "https://kerro.me/thumbs/time-shooter-1.webp",
       "ranking": 95,
       "categories": [
@@ -2876,30 +2921,40 @@
         "Shooter"
       ],
       "added": "",
-      "url": "https://kerro.me/vault9/time-shooter-1/",
+      "url": "./Games/Time-Shooter-1/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault9/time-shooter-1/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 1595648,
+      "localImportedAt": "2026-12-20T02:06:35.276Z"
     },
     {
       "id": "time-shooter-3-swat",
       "name": "Time Shooter 3 Swat",
-      "file": "kerro-time-shooter-3-swat",
+      "file": "Time-Shooter-3-Swat",
       "image": "https://kerro.me/thumbs/time-shooter-3-swat.webp",
       "ranking": 96,
       "categories": [
         "Action"
       ],
       "added": "",
-      "url": "https://kerro.me/vault9/time-shooter-3-swat/",
+      "url": "./Games/Time-Shooter-3-Swat/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault9/time-shooter-3-swat/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 177003,
+      "localImportedAt": "2026-12-20T02:06:35.232Z"
     },
     {
       "id": "timeshooter3",
       "name": "Time Shooter 3",
-      "file": "kerro-timeshooter3",
+      "file": "Time-Shooter-3",
       "image": "https://kerro.me/thumbs/timeshooter3.webp",
       "ranking": 97,
       "categories": [
@@ -2907,75 +2962,100 @@
         "Shooter"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/timeshooter3/",
+      "url": "./Games/Time-Shooter-3/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault3/timeshooter3/",
+      "localDownloaded": true,
+      "localFileCount": 7,
+      "localBytes": 157728,
+      "localImportedAt": "2026-12-20T02:06:35.286Z"
     },
     {
       "id": "sort-the-court",
       "name": "Sort the Court",
-      "file": "kerro-sort-the-court",
+      "file": "Sort-The-Court",
       "image": "https://kerro.me/thumbs/sort-the-court.webp",
       "ranking": 98,
       "categories": [
         "Simulation"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/sort-the-court/",
+      "url": "./Games/Sort-The-Court/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault3/sort-the-court/",
+      "localDownloaded": true,
+      "localFileCount": 11,
+      "localBytes": 95647,
+      "localImportedAt": "2026-12-20T02:06:35.844Z"
     },
     {
       "id": "a-bite-at-freddys",
       "name": "A Bite At Freddys",
-      "file": "kerro-a-bite-at-freddys",
+      "file": "A-Bite-At-Freddys",
       "image": "https://kerro.me/thumbs/a-bite-at-freddys.webp",
       "ranking": 99,
       "categories": [
         "Horror"
       ],
       "added": "",
-      "url": "https://kerro.me/vault9/a-bite-at-freddys/",
+      "url": "./Games/A-Bite-At-Freddys/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault9/a-bite-at-freddys/",
+      "localDownloaded": true,
+      "localFileCount": 8,
+      "localBytes": 483570,
+      "localImportedAt": "2026-12-20T02:06:35.694Z"
     },
     {
       "id": "a-small-world-cup",
       "name": "A Small World Cup",
-      "file": "kerro-a-small-world-cup",
+      "file": "A-Small-World-Cup",
       "image": "https://kerro.me/thumbs/a-small-world-cup.webp",
       "ranking": 102,
       "categories": [
         "Multiplayer"
       ],
       "added": "",
-      "url": "https://kerro.me/vault10/a-small-world-cup/",
+      "url": "./Games/A-Small-World-Cup/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault10/a-small-world-cup/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 861090,
+      "localImportedAt": "2026-12-20T02:06:35.630Z"
     },
     {
       "id": "adofai",
       "name": "ADOFAI",
-      "file": "kerro-adofai",
+      "file": "Adofai",
       "image": "https://kerro.me/thumbs/adofai.webp",
       "ranking": 103,
       "categories": [
         "Rhythm"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/adofai/",
+      "url": "./Games/Adofai/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault3/adofai/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 170065,
+      "localImportedAt": "2026-12-20T02:06:35.813Z"
     },
     {
       "id": "ages-of-conflict",
       "name": "Ages of Conflict",
-      "file": "kerro-ages-of-conflict",
+      "file": "Ages-Of-Conflict",
       "image": "https://kerro.me/thumbs/ages-of-conflict.webp",
       "ranking": 105,
       "categories": [
@@ -2983,10 +3063,15 @@
         "Simulation"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/ages-of-conflict/",
+      "url": "./Games/Ages-Of-Conflict/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault3/ages-of-conflict/",
+      "localDownloaded": true,
+      "localFileCount": 11,
+      "localBytes": 27234,
+      "localImportedAt": "2026-12-20T02:06:36.408Z"
     },
     {
       "id": "angry-birds",
@@ -3001,42 +3086,53 @@
       "url": "https://kerro.me/iframe/63.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localImportError": "Source did not return an HTML page"
     },
     {
       "id": "angry-birds-chrome",
       "name": "Angry Birds Chrome",
-      "file": "kerro-angry-birds-chrome",
+      "file": "Angry-Birds-Chrome",
       "image": "https://kerro.me/thumbs/angry-birds-chrome.webp",
       "ranking": 107,
       "categories": [
         "Action"
       ],
       "added": "",
-      "url": "https://kerro.me/vault10/angry-birds-chrome/",
+      "url": "./Games/Angry-Birds-Chrome/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault10/angry-birds-chrome/",
+      "localDownloaded": true,
+      "localFileCount": 14,
+      "localBytes": 1234178,
+      "localImportedAt": "2026-12-20T02:06:37.715Z"
     },
     {
       "id": "animal-crossing-gamecube",
       "name": "Animal Crossing Gamecube",
-      "file": "kerro-animal-crossing-gamecube",
+      "file": "Animal-Crossing-Gamecube",
       "image": "https://kerro.me/thumbs/animal-crossing-gamecube.webp",
       "ranking": 108,
       "categories": [
         "Simulation"
       ],
       "added": "",
-      "url": "https://kerro.me/vault10/animal-crossing-gamecube/",
+      "url": "./Games/Animal-Crossing-Gamecube/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault10/animal-crossing-gamecube/",
+      "localDownloaded": true,
+      "localFileCount": 4,
+      "localBytes": 60575,
+      "localImportedAt": "2026-12-20T02:06:35.841Z"
     },
     {
       "id": "awesometanks",
       "name": "Awesome Tanks",
-      "file": "kerro-awesometanks",
+      "file": "Awesome-Tanks",
       "image": "https://kerro.me/thumbs/awesometanks.webp",
       "ranking": 109,
       "categories": [
@@ -3044,15 +3140,20 @@
         "Shooter"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/awesometanks/",
+      "url": "./Games/Awesome-Tanks/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault3/awesometanks/",
+      "localDownloaded": true,
+      "localFileCount": 5,
+      "localBytes": 5907756,
+      "localImportedAt": "2026-12-20T02:06:36.230Z"
     },
     {
       "id": "ballisticchickens",
       "name": "Ballistic Chickens",
-      "file": "kerro-ballisticchickens",
+      "file": "Ballistic-Chickens",
       "image": "https://kerro.me/thumbs/ballisticchickens.webp",
       "ranking": 110,
       "categories": [
@@ -3060,10 +3161,15 @@
         "Shooter"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/ballisticchickens/",
+      "url": "./Games/Ballistic-Chickens/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault3/ballisticchickens/",
+      "localDownloaded": true,
+      "localFileCount": 12,
+      "localBytes": 226468,
+      "localImportedAt": "2026-12-20T02:06:36.474Z"
     },
     {
       "id": "big-neon-tower-tiny-square",
