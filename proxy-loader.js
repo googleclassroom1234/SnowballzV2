@@ -143,7 +143,8 @@
           prefix: CONFIG.prefix,
           files: CONFIG.files
         });
-        await controller.init();
+        // Do not call controller.init() yet: it sends the Scramjet config
+        // to the active service worker. Register and gain control first.
       }
 
       report("registering-service-worker", { engine: activeEngine });
@@ -180,6 +181,13 @@
       }
       try { sessionStorage.removeItem("snowballz.sw.first-control-reload"); } catch (error) {}
       if (!navigator.serviceWorker.controller) throw new Error("Page is not controlled by the service worker.");
+
+      // The page is now controlled, so Scramjet's init() can deliver its
+      // runtime config to this worker. Doing this before registration leaves
+      // the worker without a config and makes every proxied request fail.
+      if (activeEngine === "scramjet") {
+        await controller.init();
+      }
 
       console.log(
         "[Snowballz Proxy] Worker controlling page:",
