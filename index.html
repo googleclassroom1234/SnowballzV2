@@ -17630,9 +17630,7 @@ var snowballzCurrentGnm = { id: '', title: 'G@mes', url: '', domain: 'gn-math', 
 
   function coverUrlFor(item) {
     if (!item || !item.coverFile) return '';
-    var cover = String(item.coverFile).trim();
-    if (/^https?:\/\//i.test(cover)) return cover;
-    return new URL(cover.replace(/^\/+/, ''), COVER_BASE + '/').href;
+    return new URL(String(item.coverFile).replace(/^\/+/, ''), COVER_BASE + '/').href;
   }
 
   function formatCategoryTag(item) {
@@ -18120,7 +18118,7 @@ var snowballzCurrentGnm = { id: '', title: 'G@mes', url: '', domain: 'gn-math', 
     if (catalogLoading) return;
     if (catalogLoaded && !force) return;
     if (!force && window.snowballzReadCache) {
-      var cached = window.snowballzReadCache('snowballz.games_json_catalog_v3', 3600000, true);
+      var cached = window.snowballzReadCache('snowballz.games_json_catalog_v4', 3600000, true);
       if (Array.isArray(cached) && cached.length) {
         catalogLoaded = true; allGnmItems = cached; buildSpotlightPool(); syncHeaderState(); applyFilter(); return;
       }
@@ -18140,20 +18138,19 @@ var snowballzCurrentGnm = { id: '', title: 'G@mes', url: '', domain: 'gn-math', 
             id: id,
             name: String(game.name || folder || ('G@me ' + (index + 1))).trim(),
             file: folder,
-            url: game.url ? new URL(String(game.url), document.baseURI).href : new URL('./Games/' + encodeURIComponent(folder) + '/index.html', document.baseURI).href,
-            coverFile: String(game.image || game.img || '').trim(),
-            author: String(game.author || (game.source === 'Kerro' ? 'Kerro' : 'Snowballz')),
+            url: new URL('./Games/' + encodeURIComponent(folder) + '/index.html', document.baseURI).href,
+            coverFile: String(game.image || '').trim(),
+            author: 'Snowballz',
             featured: Number(game.ranking) <= 12,
             ranking: Number(game.ranking) || index + 1,
             special: Array.isArray(game.categories) ? game.categories : [],
             added: game.added || '',
-            available: game.available !== false
           };
-        }).filter(function (game) { return !!game.file && game.available; });
+        }).filter(function (game) { return !!game.file; });
       })
       .then(function (items) {
         catalogLoading = false; catalogLoaded = true; allGnmItems = items;
-        if (window.snowballzWriteCache && items.length) window.snowballzWriteCache('snowballz.games_json_catalog_v3', items, true);
+        if (window.snowballzWriteCache && items.length) window.snowballzWriteCache('snowballz.games_json_catalog_v4', items, true);
         buildSpotlightPool(); syncHeaderState(); applyFilter();
       })
       .catch(function (error) {

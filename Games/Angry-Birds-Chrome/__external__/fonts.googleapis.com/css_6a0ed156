@@ -1,6 +1,0 @@
-@font-face {
-  font-family: 'Terminal Dosis';
-  font-style: normal;
-  font-weight: 800;
-  src: url("../fonts.gstatic.com/s/terminaldosis/v21/BXRxvFbejejHgENDQMs-nhycKth3042xiRg.ttf") format('truetype');
-}
