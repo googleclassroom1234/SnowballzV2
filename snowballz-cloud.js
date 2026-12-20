@@ -218,28 +218,62 @@
     signOut().catch(function (e) { console.error('[Snowballz] Sign out failed', e); });
   }, true);
 
+  function isSnowballzStorageKey(key) {
+    return !key || key.indexOf('snowballz') === 0 || key.indexOf('sz.') === 0 || key.indexOf('sz_') === 0;
+  }
   function localSnapshot() {
     var values = {};
     try {
       for (var i = 0; i < localStorage.length; i++) {
         var key = localStorage.key(i);
-        if (!key || key.indexOf('snowballz.') === 0 || key.indexOf('sz.') === 0) continue;
+        if (isSnowballzStorageKey(key)) continue;
         values[key] = localStorage.getItem(key);
       }
-    } catch (e) {}
+    } catch (e) {
+      console.warn('[Snowballz saves] Could not read browser storage:', e.message || e);
+    }
     return values;
   }
-  function diffSnapshot() {
-    var now = localSnapshot();
-    var values = {};
-    var removed = [];
-    Object.keys(now).forEach(function (key) {
-      if (!baseline || baseline[key] !== now[key]) values[key] = now[key];
-    });
-    Object.keys(baseline || {}).forEach(function (key) {
-      if (!Object.prototype.hasOwnProperty.call(now, key)) removed.push(key);
-    });
-    return { values: values, removed: removed };
+  function localSaveKey(gameId) {
+    return 'snowballz.game_save.local.v2.' + encodeURIComponent(String(gameId));
+  }
+  function readLocalGameSave(gameId) {
+    try {
+      var raw = localStorage.getItem(localSaveKey(gameId));
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      return parsed && parsed.version === 2 && parsed.values && typeof parsed.values === 'object' ? parsed : null;
+    } catch (e) { return null; }
+  }
+  function writeLocalGameSave(gameId, values) {
+    try {
+      localStorage.setItem(localSaveKey(gameId), JSON.stringify({
+        version: 2,
+        values: values,
+        updated_at: new Date().toISOString()
+      }));
+      return true;
+    } catch (e) {
+      console.warn('[Snowballz saves] Local save could not be written:', e.message || e);
+      return false;
+    }
+  }
+  function applyGameSnapshot(values) {
+    try {
+      var keys = [];
+      for (var i = 0; i < localStorage.length; i++) {
+        var key = localStorage.key(i);
+        if (!isSnowballzStorageKey(key)) keys.push(key);
+      }
+      keys.forEach(function (key) { localStorage.removeItem(key); });
+      Object.keys(values || {}).forEach(function (key) {
+        if (!isSnowballzStorageKey(key) && typeof values[key] === 'string') {
+          localStorage.setItem(key, values[key]);
+        }
+      });
+    } catch (e) {
+      console.warn('[Snowballz saves] Could not restore browser storage:', e.message || e);
+    }
   }
   async function loadCloudSave(gameId) {
     if (!user || !gameId) return null;
@@ -249,68 +283,94 @@
     return result.data || null;
   }
   async function restoreCloudSave(gameId) {
+    if (!gameId) return false;
+    var values = null;
     try {
-      var row = await loadCloudSave(gameId);
+      var row = user ? await loadCloudSave(gameId) : null;
       var data = row && row.save_data;
-      if (!data || data.version !== 1 || !data.values) return;
-      Object.keys(data.values).forEach(function (key) {
-        if (key.indexOf('snowballz.') !== 0 && key.indexOf('sz.') !== 0) {
-          try { localStorage.setItem(key, data.values[key]); } catch (e) {}
-        }
-      });
-      (data.removed || []).forEach(function (key) {
-        if (key.indexOf('snowballz.') !== 0 && key.indexOf('sz.') !== 0) {
-          try { localStorage.removeItem(key); } catch (e) {}
-        }
-      });
-      console.info('[Snowballz saves] Restored cloud progress for', gameId);
+      if (data && data.version === 2 && data.values && typeof data.values === 'object') {
+        values = data.values;
+      } else if (data && data.version === 1 && data.values && typeof data.values === 'object') {
+        // Backward compatibility with the old delta-based save format.
+        values = Object.assign({}, data.values);
+        (data.removed || []).forEach(function (key) { delete values[key]; });
+      }
     } catch (e) {
-      console.warn('[Snowballz saves] Could not restore cloud save:', e.message || e);
+      console.warn('[Snowballz saves] Cloud restore unavailable; checking local backup:', e.message || e);
     }
+    if (!values) {
+      var localSave = readLocalGameSave(gameId);
+      if (localSave) values = localSave.values;
+    }
+    applyGameSnapshot(values || {});
+    console.info('[Snowballz saves] Restored', values ? 'saved progress' : 'a clean game storage area', 'for', gameId);
+    return !!values;
   }
   async function saveCloudProgress() {
-    if (!user || !activeGame || !baseline || saveBusy) return;
-    var delta = diffSnapshot();
-    if (!Object.keys(delta.values).length && !delta.removed.length) return;
+    if (!activeGame) return false;
+    var game = activeGame;
+    var values = localSnapshot();
     var signature;
-    try { signature = JSON.stringify(delta); } catch (e) { return; }
-    if (signature === lastSaveSignature) return;
+    try { signature = JSON.stringify(values); } catch (e) { return false; }
+    if (signature !== lastLocalSaveSignature) {
+      if (writeLocalGameSave(game.id, values)) lastLocalSaveSignature = signature;
+    }
+    if (!user || signature === lastSaveSignature || saveBusy) return true;
+    var byteLength = new Blob([signature]).size;
+    if (byteLength > 2500000) {
+      console.warn('[Snowballz saves] Cloud save is too large (over 2.5 MB); the local browser backup is still saved.');
+      return false;
+    }
     saveBusy = true;
     try {
       var result = await client.from('game_saves').upsert({
         user_id: user.id,
-        game_id: String(activeGame.id),
+        game_id: String(game.id),
         save_slot: CFG.saveSlot,
-        save_data: { version: 1, values: delta.values, removed: delta.removed },
+        save_data: { version: 2, values: values },
         updated_at: new Date().toISOString()
       }, { onConflict: 'user_id,game_id,save_slot' });
       if (result.error) throw result.error;
       lastSaveSignature = signature;
-      baseline = localSnapshot();
-      console.info('[Snowballz saves] Cloud progress saved for', activeGame.id);
+      console.info('[Snowballz saves] Complete progress snapshot synced for', game.id);
+      return true;
     } catch (e) {
-      console.warn('[Snowballz saves] Save failed:', e.message || e);
-    } finally { saveBusy = false; }
+      console.warn('[Snowballz saves] Cloud save failed; local backup remains available:', e.message || e);
+      return false;
+    } finally {
+      saveBusy = false;
+    }
   }
-  function stopSaveLoop() {
+  async function stopSaveLoop() {
     if (saveTimer) clearInterval(saveTimer);
     saveTimer = null;
-    if (activeGame && user) saveCloudProgress();
+    document.removeEventListener('visibilitychange', saveOnHidden);
+    window.removeEventListener('pagehide', saveOnHidden);
+    if (activeGame) await saveCloudProgress();
     activeGame = null;
-    baseline = null;
+    lastLocalSaveSignature = '';
     lastSaveSignature = '';
+  }
+  function saveOnHidden() {
+    if (document.visibilityState === 'hidden') saveCloudProgress();
   }
   function startSaveLoop(game) {
     if (saveTimer) clearInterval(saveTimer);
     activeGame = game;
-    baseline = localSnapshot();
+    lastLocalSaveSignature = '';
     lastSaveSignature = '';
+    document.removeEventListener('visibilitychange', saveOnHidden);
+    window.removeEventListener('pagehide', saveOnHidden);
+    document.addEventListener('visibilitychange', saveOnHidden);
+    window.addEventListener('pagehide', saveOnHidden);
+    saveCloudProgress();
     saveTimer = setInterval(saveCloudProgress, CFG.saveEveryMs);
-    window.addEventListener('pagehide', saveCloudProgress);
   }
   async function loadCloudSaveIfGameOpen() {
-    if (!user || !window.snowballzCurrentGnm || !window.snowballzCurrentGnm.id) return;
-    await restoreCloudSave(window.snowballzCurrentGnm.id);
+    if (!window.snowballzCurrentGnm || !window.snowballzCurrentGnm.id) return;
+    var gameId = String(window.snowballzCurrentGnm.id);
+    await restoreCloudSave(gameId);
+    if (activeGame && String(activeGame.id) === gameId) startSaveLoop(activeGame);
   }
   if (typeof window.openEmbeddedGnm === 'function') {
     var originalOpenGame = window.openEmbeddedGnm;
@@ -320,24 +380,32 @@
         var match = window.snowballzGnmCatalog.find(function (g) { return g.url === url || g.file === file; });
         if (match) gameId = String(match.id);
       }
-      stopSaveLoop();
-      if (user && gameId) await restoreCloudSave(gameId);
+      await stopSaveLoop();
+      gameId = gameId || String(url || title || 'unknown-game');
+      await restoreCloudSave(gameId);
       var result = originalOpenGame.apply(this, arguments);
-      startSaveLoop({ id: gameId || url || title, title: title || 'Game' });
       var frame = document.getElementById('nite-gnm-frame');
-      if (frame) frame.addEventListener('load', function () {
-        try {
-          if (frame.contentWindow.location.origin === location.origin) baseline = localSnapshot();
-        } catch (e) {
-          console.info('[Snowballz saves] This game is cross-origin; automatic browser-storage saves are unavailable.');
-        }
-      }, { once: true });
+      if (frame) {
+        frame.addEventListener('load', function () {
+          try {
+            if (frame.contentWindow.location.origin !== location.origin) {
+              console.info('[Snowballz saves] This game is cross-origin. Browser storage cannot be read by the parent tab, so automatic saves are unavailable for this title.');
+              return;
+            }
+            startSaveLoop({ id: gameId, title: title || 'Game' });
+            console.info('[Snowballz saves] Same-origin game storage detected for', gameId);
+          } catch (e) {
+            console.info('[Snowballz saves] This game is cross-origin. Automatic browser-storage saves are unavailable.');
+          }
+        }, { once: true });
+      }
       return result;
     };
   }
   window.snowballzGameSaves = {
     saveNow: saveCloudProgress,
     load: loadCloudSave,
+    restore: restoreCloudSave,
     getActiveGame: function () { return activeGame; }
   };
 
