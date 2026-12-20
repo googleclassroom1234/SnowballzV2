@@ -391,13 +391,15 @@
       }
       await stopSaveLoop();
       gameId = gameId || String(url || title || 'unknown-game');
+      var pausedGame = window.__snowballzPausedGame;
+      var resumePaused = !!(pausedGame && pausedGame.id === gameId && pausedGame.url === url);
       var sameOrigin = false;
       try { sameOrigin = new URL(url, location.href).origin === location.origin; } catch (e) {}
       if (sameOrigin) await restoreCloudSave(gameId);
       var result = originalOpenGame.apply(this, arguments);
       var frame = document.getElementById('nite-gnm-frame');
       if (sameOrigin && frame) {
-        frame.addEventListener('load', function () {
+        function beginSaveTracking() {
           try {
             if (frame.contentWindow.location.origin !== location.origin) {
               console.info('[Snowballz saves] Game redirected off-site; automatic browser-storage saves are unavailable.');
@@ -408,7 +410,9 @@
           } catch (e) {
             console.info('[Snowballz saves] Game storage is cross-origin; automatic browser-storage saves are unavailable.');
           }
-        }, { once: true });
+        }
+        if (resumePaused) beginSaveTracking();
+        else frame.addEventListener('load', beginSaveTracking, { once: true });
       } else if (!sameOrigin) {
         console.info('[Snowballz saves] Skipping browser-storage hooks for external game:', gameId);
       }
