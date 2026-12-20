@@ -4,7 +4,8 @@ import crypto from 'node:crypto';
 
 const ROOT = process.cwd();
 const GAMES_DIR = path.join(ROOT, 'Games');
-const BATCH_SIZE = Math.max(1, Math.min(20, Number(process.env.BATCH_SIZE || 8)));
+const BATCH_SIZE = Math.max(1, Math.min(30, Number(process.env.BATCH_SIZE || 24)));
+const CONCURRENCY = Math.max(1, Math.min(8, Number(process.env.CONCURRENCY || 6)));
 const MAX_GAME_BYTES = 30 * 1024 * 1024;
 const MAX_FILE_BYTES = 20 * 1024 * 1024;
 const UA = 'Snowballz-Game-Archive/1.0 (authorized catalog import)';
@@ -114,16 +115,24 @@ const pending = games.filter(g => g && g.source === 'Kerro' && (g.url || g.remot
 const batch = pending.slice(0, BATCH_SIZE);
 if (!batch.length) console.log('No pending Kerro games remain.');
 let ok = 0, failed = 0;
-for (const game of batch) {
-  try {
-    const result = await archiveGame(game);
-    ok++;
-    console.log('IMPORTED ' + game.name + ': ' + result.files + ' files, ' + result.bytes + ' bytes');
-  } catch (error) {
-    failed++;
-    game.localImportError = String(error.message || error).slice(0, 500);
-    console.error('FAILED ' + game.name + ': ' + game.localImportError);
+let nextIndex = 0;
+async function worker() {
+  while (true) {
+    const index = nextIndex++;
+    if (index >= batch.length) return;
+    const game = batch[index];
+    try {
+      const result = await archiveGame(game);
+      ok++;
+      console.log('IMPORTED ' + game.name + ': ' + result.files + ' files, ' + result.bytes + ' bytes');
+    } catch (error) {
+      failed++;
+      game.localImportError = String(error.message || error).slice(0, 500);
+      console.error('FAILED ' + game.name + ': ' + game.localImportError);
+    }
   }
 }
+console.log('Archiving ' + batch.length + ' games with ' + Math.min(CONCURRENCY, batch.length) + ' concurrent workers.');
+await Promise.all(Array.from({ length: Math.min(CONCURRENCY, batch.length) }, () => worker()));
 await fs.writeFile(path.join(ROOT, 'games.json'), JSON.stringify(catalog, null, 2) + '\n');
 console.log('Batch complete: ' + ok + ' imported, ' + failed + ' failed, ' + (pending.length - batch.length) + ' pending before this run.');
