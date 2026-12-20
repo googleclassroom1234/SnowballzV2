@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+
+<html>
+<head lang="en">
+<script src="./__external__/kerro.me/js/mimicry.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, minimal-ui" name="viewport"/>
+<title>Highway Rider Extreme</title>
+<meta content="Put on a helmet and ride your motorbike in the super fast-paced racing game Highway Rider Extreme! Your time per level is limited, so don't crash and reach the finish line as fast as you can." name="description">
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="true" name="HandheldFriendly"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="classroom6x.gitlab.io" name="website">
+<link href="./app.css" rel="stylesheet" type="text/css"/>
+<script src="./js/api.js"></script>
+</meta></meta></head>
+<body style="overflow:hidden;">
+<body style="overflow:hidden;">
+<div id="canvas-wrapper" style="overflow:hidden; width:100%; height:100%; margin:0; padding:0; position:absolute;">
+<canvas id="canvas" moz-opaque=""></canvas>
+</div>
+</body>
+<!-- COMMENT OUT BELOW SCRIPTS BEFORE LAUNCH-->
+<!--<script src="./TweenMax.min.js"></script>
+    <script src="./Howler.min.js"></script>
+    <script src="./VisibilityManager.js"></script>
+    <script src="./app.js"></script>-->
+<script>
+            window.famobi_gameID = "highway-rider-extreme";
+            // the actual GAMEID is added to the final version by Famobi
+            window.famobi_gameJS = ['js/all.js', function() {
+                extGameLoad();
+            }
+            ];
+            (function(document, url, fgJS, firstJS) {
+                fgJS = document.createElement('script');
+                firstJS = document.getElementsByTagName('script')[0];
+
+                fgJS.src = url + encodeURIComponent(document.location.href);
+                firstJS.parentNode.insertBefore(fgJS, firstJS);
+            }
+            )(document, 'js/v1.js?e=');
+        </script>
+</body>
+</html>
