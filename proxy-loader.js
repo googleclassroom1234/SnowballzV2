@@ -15,21 +15,10 @@
     // Prefer Snowballz's own WISP endpoint first; it was previously confirmed
     // active in the live site. Public endpoints remain as fallbacks.
     wispServers: [
+      // Keep the list short and dependable: Snowballz's own WISP first,
+      // with Anura as the fallback instead of cycling through stale endpoints.
       "wss://snowballzv2.onrender.com/",
-      "wss://anura.pro/wisp/",
-      "wss://webmc.xyz/api/wisp",
-      "wss://holyunblocker.org/wisp/",
-      "wss://fern.best/wisp/",
-      "wss://eu-central.wisp.q13x.com/",
-      "wss://se-asia.wisp.q13x.com/",
-      "wss://us-east.wisp.q13x.com/",
-      "wss://wisp.webmc.xyz/",
-      "wss://glseries.net/wisp/",
-      "wss://nebulaproxy.io/wisp/",
-      "wss://backend.crllect.dev/wisp/",
-      "wss://anyproxy.site/wisp/",
-      "wss://wisp.mercurywork.shop/",
-      "wss://crllect.dev/wisp/"
+      "wss://anura.pro/wisp/"
     ],
 
     transport: "libcurl",
@@ -57,6 +46,38 @@
   let ready = false;
   let initialization = null;
   let loadCallback = null;
+  let keepAliveInterval = null;
+  let keepAliveBound = false;
+
+  // Scramjet's worker can be terminated by the browser while idle. Its
+  // route table is in worker memory, so a 15s message keeps it warm and
+  // prevents the next navigation from falling through to GitHub Pages.
+  function pingServiceWorker() {
+    const worker = navigator.serviceWorker?.controller;
+    if (!worker) return false;
+    try {
+      worker.postMessage("keepalive");
+      return true;
+    } catch (error) {
+      console.warn("[Snowballz Proxy] Worker keepalive failed:", error);
+      return false;
+    }
+  }
+
+  function startServiceWorkerKeepAlive() {
+    if (!("serviceWorker" in navigator)) return;
+    if (keepAliveInterval !== null) clearInterval(keepAliveInterval);
+    pingServiceWorker();
+    keepAliveInterval = setInterval(pingServiceWorker, 15000);
+    if (!keepAliveBound) {
+      navigator.serviceWorker.addEventListener("controllerchange", pingServiceWorker);
+      window.addEventListener("pageshow", pingServiceWorker);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) pingServiceWorker();
+      });
+      keepAliveBound = true;
+    }
+  }
 
   const listeners = new Set();
   const frames = new WeakMap();
@@ -181,6 +202,9 @@
       }
       try { sessionStorage.removeItem("snowballz.sw.first-control-reload"); } catch (error) {}
       if (!navigator.serviceWorker.controller) throw new Error("Page is not controlled by the service worker.");
+
+      // Start the keepalive only after the page is controlled by our worker.
+      startServiceWorkerKeepAlive();
 
       // The page is now controlled, so Scramjet's init() can deliver its
       // runtime config to this worker. Doing this before registration leaves
@@ -536,20 +560,7 @@
     if (serverSelect) {
       const labels = [
         "Snowballz Render (recommended)",
-        "Anura",
-        "WebMC API",
-        "Holy Unblocker",
-        "Fern",
-        "Q13x Europe",
-        "Q13x Southeast Asia",
-        "Q13x US East",
-        "WebMC",
-        "GLSeries",
-        "Nebula",
-        "Crllect Backend",
-        "AnyProxy",
-        "Mercury Workshop",
-        "Crllect"
+        "Anura (fallback)"
       ];
       serverSelect.innerHTML = '<option value="auto">Automatic (try servers in order)</option>' +
         CONFIG.wispServers.map((server, index) =>
