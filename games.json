@@ -1485,7 +1485,7 @@
     {
       "id": "drifthunters",
       "name": "Drift Hunters",
-      "file": "kerro-drifthunters",
+      "file": "Drift-Hunters",
       "image": "https://kerro.me/thumbs/drifthunters.webp",
       "ranking": 14,
       "categories": [
@@ -1493,15 +1493,19 @@
         "Driving"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault97/drifthunters/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault97/drifthunters/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 294678,
+      "localImportedAt": "2026-12-20T02:00:23.915Z"
     },
     {
       "id": "angry-sharks",
       "name": "Angry Sharks",
-      "file": "kerro-angry-sharks",
+      "file": "Angry-Sharks",
       "image": "https://kerro.me/thumbs/angry-sharks.webp",
       "ranking": 15,
       "categories": [
@@ -1509,30 +1513,38 @@
         "Action"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault2/angry-sharks/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault2/angry-sharks/",
+      "localDownloaded": true,
+      "localFileCount": 11,
+      "localBytes": 1537137,
+      "localImportedAt": "2026-12-20T02:00:25.268Z"
     },
     {
       "id": "wordle",
       "name": "Wordle",
-      "file": "kerro-wordle",
+      "file": "Wordle",
       "image": "https://kerro.me/thumbs/wordle.webp",
       "ranking": 16,
       "categories": [
         "Puzzle"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault2/wordle/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault2/wordle/",
+      "localDownloaded": true,
+      "localFileCount": 11,
+      "localBytes": 230643,
+      "localImportedAt": "2026-12-20T02:00:26.105Z"
     },
     {
       "id": "aquapark-slides",
       "name": "Aquapark Slides",
-      "file": "kerro-aquapark-slides",
+      "file": "Aquapark-Slides",
       "image": "https://kerro.me/thumbs/aquapark-slides.webp",
       "ranking": 17,
       "categories": [
@@ -1540,15 +1552,19 @@
         "Racing"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault2/aquapark-slides/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault2/aquapark-slides/",
+      "localDownloaded": true,
+      "localFileCount": 11,
+      "localBytes": 475811,
+      "localImportedAt": "2026-12-20T02:00:28.006Z"
     },
     {
       "id": "subway-surfers",
       "name": "Subway Surfers",
-      "file": "kerro-subway-surfers",
+      "file": "Subway-Surfers",
       "image": "https://kerro.me/thumbs/subway-surfers.webp",
       "ranking": 19,
       "categories": [
@@ -1556,30 +1572,38 @@
         "Arcade"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault2/subway-surfers/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault2/subway-surfers/",
+      "localDownloaded": true,
+      "localFileCount": 7,
+      "localBytes": 951972,
+      "localImportedAt": "2026-12-20T02:00:28.524Z"
     },
     {
       "id": "backrooms",
       "name": "The Backrooms",
-      "file": "kerro-backrooms",
+      "file": "The-Backrooms",
       "image": "https://kerro.me/thumbs/backrooms.webp",
       "ranking": 21,
       "categories": [
         "Horror"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault2/backrooms/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault2/backrooms/",
+      "localDownloaded": true,
+      "localFileCount": 13,
+      "localBytes": 182048,
+      "localImportedAt": "2026-12-20T02:00:29.524Z"
     },
     {
       "id": "slope2",
       "name": "Slope 2",
-      "file": "kerro-slope2",
+      "file": "Slope-2",
       "image": "https://kerro.me/thumbs/slope2.webp",
       "ranking": 22,
       "categories": [
@@ -1587,15 +1611,19 @@
         "Skill"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault2/slope2/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault2/slope2/",
+      "localDownloaded": true,
+      "localFileCount": 12,
+      "localBytes": 19962,
+      "localImportedAt": "2026-12-20T02:00:30.204Z"
     },
     {
       "id": "cluster-rush",
       "name": "Cluster Rush",
-      "file": "kerro-cluster-rush",
+      "file": "Cluster-Rush",
       "image": "https://kerro.me/thumbs/cluster-rush.webp",
       "ranking": 23,
       "categories": [
@@ -1603,10 +1631,14 @@
         "Skill"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault2/cluster-rush/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault2/cluster-rush/",
+      "localDownloaded": true,
+      "localFileCount": 7,
+      "localBytes": 94317,
+      "localImportedAt": "2026-12-20T02:00:30.725Z"
     },
     {
       "id": "fifa-11",
