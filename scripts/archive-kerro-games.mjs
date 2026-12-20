@@ -101,7 +101,7 @@ async function archiveGame(game) {
   await fs.writeFile(path.join(folder, 'index.html'), rewritten);
   await fs.writeFile(path.join(folder, 'SOURCE.txt'), 'Game: ' + (game.name || game.id) + '\nOriginal page: ' + entryUrl + '\nCatalog credit: Kerro — https://kerro.me/library/\nDownloaded by Snowballz automated importer. Some games may still require external services or dynamically loaded assets.\n');
   game.remoteUrl = entryUrl;
-  delete game.url;
+  game.url = './Games/' + encodeURIComponent(folderName) + '/index.html';
   game.file = folderName;
   game.localDownloaded = true;
   game.localFileCount = saved.size + 2;
