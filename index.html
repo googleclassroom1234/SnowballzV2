@@ -24304,10 +24304,8 @@ document.addEventListener('keydown', function (ev) {
     row.setAttribute('data-msg-key', 'public:' + m.id);
     if (String(m.id || '').indexOf('temp_') === 0) row.id = String(m.id);
 
-    var issnowballz = m.username && (m.username === 'snowballz' || m.username.includes('Official'));
     var isOwner = Array.isArray(m.roles) && m.roles.some(function (r) { return String(r).toLowerCase() === 'owner'; });
     var rolesData = m.roles || m.role;
-    if (issnowballz && (!rolesData || (Array.isArray(rolesData) && rolesData.length === 0))) rolesData = ['Official'];
     var badgeHtml = renderRoleBadgesHtml(rolesData, isOwner, true);
     var editedTag = m.isEdited ? ' <span style="font-size:.68rem;color:#949ba4;font-style:italic;">(edited)</span>' : '';
     var hoverBarHtml = buildMsgHoverBarHtml('public', m.id);
