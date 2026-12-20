@@ -2,6 +2,9 @@ name: Import Kerro games
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/import-kerro-games.mjs'
 
 permissions:
   contents: write
