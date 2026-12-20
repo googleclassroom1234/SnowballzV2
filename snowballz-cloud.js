@@ -202,9 +202,9 @@
     return await fetchProfile(authUser);
   }
   async function signOut() {
+    await stopSaveLoop();
     await client.auth.signOut();
     setUser(null);
-    stopSaveLoop();
   }
   var form = document.getElementById('auth-form');
   if (form) form.addEventListener('submit', submitAuth, true);
@@ -404,6 +404,7 @@
   }
   window.snowballzGameSaves = {
     saveNow: saveCloudProgress,
+    stop: stopSaveLoop,
     load: loadCloudSave,
     restore: restoreCloudSave,
     getActiveGame: function () { return activeGame; }
