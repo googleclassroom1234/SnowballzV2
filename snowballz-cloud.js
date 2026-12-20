@@ -355,6 +355,7 @@
     window.removeEventListener('pagehide', saveOnHidden);
     if (activeGame) await saveCloudProgress();
     if (savePromise) await savePromise;
+    if (activeGame && user) await saveCloudProgress();
     activeGame = null;
     lastLocalSaveSignature = '';
     lastSaveSignature = '';
