@@ -1,0 +1,4 @@
+Game: Doge 2048
+Original page: https://kerro.me/vault46/doge-2048/
+Catalog credit: Kerro — https://kerro.me/library/
+Downloaded by Snowballz automated importer. Some games may still require external services or dynamically loaded assets.

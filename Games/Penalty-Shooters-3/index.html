@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+  <head><script src="./__external__/kerro.me/js/game-ready_033ea8ef.js"></script><script>/* Kerro: run every request from this site's copy */(function(){var H=["274105583-163826330694719375.preview.editmysite.com", "517352059-274610048362274831.preview.editmysite.com", "63345095-642850127579431232.preview.editmysite.com", "accounts.google.com", "ajax.googleapis.com", "apis.google.com", "cdn.jsdelivr.net", "cdnjs.cloudflare.com", "config.services.api.unity.com", "fonts.googleapis.com", "fonts.gstatic.com", "i520.photobucket.com", "icons-6.us", "player-auth.services.api.unity.com", "raw.githubusercontent.com", "rawcdn.githack.com", "www.gstatic.com"],P="/vault110/_ext/";function r(u){if(typeof u!=="string"&&!(u instanceof URL))return u;var s=String(u),m=/^(?:https?:)?\/\/([^\/?#]+)(.*)$/.exec(s);if(m&&H.indexOf(m[1].toLowerCase())>=0)return P+m[1].toLowerCase()+(m[2]||"/");return u}var f=window.fetch;if(f)window.fetch=function(i,o){if(i&&typeof i==="object"&&i.url&&!(i instanceof URL)){var n=r(i.url);if(n!==i.url)i=new Request(n,i)}else i=r(i);return f.call(this,i,o)};var x=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(){arguments[1]=r(arguments[1]);return x.apply(this,arguments)};function p(C,a){var d=C&&Object.getOwnPropertyDescriptor(C.prototype,a);if(d&&d.set)Object.defineProperty(C.prototype,a,{get:d.get,set:function(v){d.set.call(this,r(v))},configurable:true})}[HTMLScriptElement,HTMLImageElement,HTMLMediaElement,HTMLSourceElement,HTMLIFrameElement,HTMLEmbedElement].forEach(function(C){p(C,"src")});p(HTMLLinkElement,"href");p(window.HTMLObjectElement,"data");var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if(/^(src|href|data|value)$/i.test(n))v=r(v);return sa.call(this,n,v)};if(window.Worker){var W=window.Worker;window.Worker=function(u,o){return new W(r(u),o)};window.Worker.prototype=W.prototype}})();</script>
+    <meta charset="UTF-8" />
+    <title>Penalty Shooters 3 | MacVG</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no"
+    />
+
+    <meta name="generator" content="Scirra Construct" />
+    <meta
+      name="description"
+      content="Fun and addictive online soccer game that puts your penalty shooting and defending skills to the test."
+    />
+    <link rel="manifest" href="./appmanifest.json" />
+    <link rel="apple-touch-icon" sizes="128x128" href="./icons/icon-128.png" />
+    <link rel="apple-touch-icon" sizes="256x256" href="./icons/icon-256.png" />
+    <link rel="apple-touch-icon" sizes="512x512" href="./icons/icon-512.png" />
+    <link rel="icon" type="image/png" href="./icons/icon-512.png" />
+
+    <link rel="stylesheet" href="./style.css" />
+
+    <style>
+      body {
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        -khtml-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+      }
+    </style>
+  </head>
+  <body style="overflow: hidden">
+    <script>
+      if (location.protocol.substr(0, 4) === "file") {
+        alert(
+          "Web exports won't work until you upload them. (When running on the file: protocol, browsers block many features from working for security reasons.)"
+        );
+      }
+    </script>
+    <script src="./gl-matrix.js"></script>
+    <script src="./gltfdata.js"></script>
+    <script src="./gltfmodel.js"></script>
+    <script src="./gltfmodelw.js"></script>
+    <noscript>
+      <div id="notSupportedWrap">
+        <h2 id="notSupportedTitle">This content requires JavaScript</h2>
+        <p class="notSupportedMessage">
+          JavaScript appears to be disabled. Please enable it to view this
+          content.
+        </p>
+      </div>
+    </noscript>
+    <script src="./scripts/supportcheck.js"></script>
+    <script src="./scripts/offlineclient.js" type="module"></script>
+    <script src="./scripts/main.js" type="module"></script>
+    <script src="./scripts/register-sw.js" type="module"></script>
+  </body>
+</html>
