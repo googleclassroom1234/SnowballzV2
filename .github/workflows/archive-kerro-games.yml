@@ -13,6 +13,9 @@ on:
         default: "8"
   schedule:
     - cron: "*/15 * * * *"
+  workflow_run:
+    workflows: ["Import Kerro games"]
+    types: [completed]
 
 permissions:
   contents: write
@@ -23,6 +26,7 @@ concurrency:
 
 jobs:
   archive:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 14
     steps:
