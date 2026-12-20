@@ -601,7 +601,13 @@
       if(publicProfile.error)throw publicProfile.error;
       var p=publicProfile.data&&publicProfile.data[0];
       if(!p)return {success:false,error:'Member profile not found.'};
-      return {success:true,profile:{id:Number(p.member_id),username:p.username,displayName:p.display_name||p.username,name:p.display_name||p.username,bio:p.bio||'',profilePicture:p.avatar_url||'',profileBanner:'',createdAt:p.created_at,roles:[],role:'user'}};
+      var memberAccount=await client.from('snowballz_chat_members').select('user_id').eq('id',Number(p.member_id)).maybeSingle();
+      if(memberAccount.error)throw memberAccount.error;
+      var publicBadgeRows=memberAccount.data?await client.from('snowballz_user_badges').select('badge_key,snowballz_badge_catalog(label,category,color)').eq('user_id',memberAccount.data.user_id):{data:[],error:null};
+      if(publicBadgeRows.error)throw publicBadgeRows.error;
+      var publicBadges=(publicBadgeRows.data||[]).map(function(item){var meta=item.snowballz_badge_catalog||{};return{id:item.badge_key,label:meta.label||item.badge_key,description:meta.category||'',icon:item.badge_key,color:meta.color||'#75b7ff',unlocked:true};});
+      var publicRoles=publicBadges.map(function(item){return item.label;});
+      return {success:true,profile:{id:Number(p.member_id),username:p.username,displayName:p.display_name||p.username,name:p.display_name||p.username,bio:p.bio||'',profilePicture:p.avatar_url||'',profileBanner:'',createdAt:p.created_at,roles:publicRoles,role:publicRoles[0]||'user',badges:publicBadges}};
     }
     if(path==='/api/chat/media' && verb==='POST'){
       var dataUrl=String(body&&body.dataUrl||'');
