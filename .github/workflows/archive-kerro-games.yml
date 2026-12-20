@@ -47,7 +47,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add games.json Games/
+          git add games.json Games/ assets/games/
           git commit -m "Archive next batch of Kerro games locally"
           git pull --rebase origin main
           git push
