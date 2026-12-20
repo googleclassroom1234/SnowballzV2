@@ -1331,7 +1331,7 @@
       "id": "amazing-rope-police",
       "name": "Amazing Rope Police",
       "file": "Amazing-Rope-Police",
-      "image": "https://kerro.me/thumbs/amazing-rope-police.webp",
+      "image": "./assets/games/amazing-rope-police.webp",
       "ranking": 2,
       "categories": [
         "Action"
@@ -1350,7 +1350,7 @@
       "id": "ice-dodo",
       "name": "Ice Dodo",
       "file": "Ice-Dodo",
-      "image": "https://kerro.me/thumbs/ice-dodo.webp",
+      "image": "./assets/games/ice-dodo.webp",
       "ranking": 3,
       "categories": [
         "Arcade",
@@ -1370,7 +1370,7 @@
       "id": "adrenalinechallenge2",
       "name": "Adrenaline Challenge 2",
       "file": "Adrenaline-Challenge-2",
-      "image": "https://kerro.me/thumbs/adrenalinechallenge2.webp",
+      "image": "./assets/games/adrenaline-challenge-2.webp",
       "ranking": 4,
       "categories": [
         "Action",
@@ -1390,7 +1390,7 @@
       "id": "stickman-hook",
       "name": "Stickman Hook",
       "file": "Stickman-Hook",
-      "image": "https://kerro.me/thumbs/stickman-hook.webp",
+      "image": "./assets/games/stickman-hook.webp",
       "ranking": 5,
       "categories": [
         "Action",
@@ -1410,7 +1410,7 @@
       "id": "crossyroad",
       "name": "Crossy Road",
       "file": "Crossy-Road",
-      "image": "https://kerro.me/thumbs/crossyroad.webp",
+      "image": "./assets/games/crossy-road.webp",
       "ranking": 6,
       "categories": [
         "Arcade"
@@ -1429,7 +1429,7 @@
       "id": "retrobowlcollege",
       "name": "Retro Bowl College",
       "file": "Retro-Bowl-College",
-      "image": "https://kerro.me/thumbs/retrobowlcollege.webp",
+      "image": "./assets/games/retro-bowl-college.webp",
       "ranking": 7,
       "categories": [
         "Sports"
@@ -1448,7 +1448,7 @@
       "id": "rocketleague",
       "name": "Rocket League",
       "file": "Rocket-League",
-      "image": "https://kerro.me/thumbs/rocketleague.webp",
+      "image": "./assets/games/rocket-league.webp",
       "ranking": 9,
       "categories": [
         "Sports"
@@ -1467,7 +1467,7 @@
       "id": "clash-of-vikings",
       "name": "Clash Of Vikings",
       "file": "Clash-Of-Vikings",
-      "image": "https://kerro.me/thumbs/clash-of-vikings.webp",
+      "image": "./assets/games/clash-of-vikings.webp",
       "ranking": 13,
       "categories": [
         "Strategy"
@@ -1486,7 +1486,7 @@
       "id": "drifthunters",
       "name": "Drift Hunters",
       "file": "Drift-Hunters",
-      "image": "https://kerro.me/thumbs/drifthunters.webp",
+      "image": "./assets/games/drift-hunters.webp",
       "ranking": 14,
       "categories": [
         "Racing",
@@ -1506,7 +1506,7 @@
       "id": "angry-sharks",
       "name": "Angry Sharks",
       "file": "Angry-Sharks",
-      "image": "https://kerro.me/thumbs/angry-sharks.webp",
+      "image": "./assets/games/angry-sharks.webp",
       "ranking": 15,
       "categories": [
         "Arcade",
@@ -1526,7 +1526,7 @@
       "id": "wordle",
       "name": "Wordle",
       "file": "Wordle",
-      "image": "https://kerro.me/thumbs/wordle.webp",
+      "image": "./assets/games/wordle.webp",
       "ranking": 16,
       "categories": [
         "Puzzle"
@@ -1545,7 +1545,7 @@
       "id": "aquapark-slides",
       "name": "Aquapark Slides",
       "file": "Aquapark-Slides",
-      "image": "https://kerro.me/thumbs/aquapark-slides.webp",
+      "image": "./assets/games/aquapark-slides.webp",
       "ranking": 17,
       "categories": [
         "Arcade",
@@ -1565,7 +1565,7 @@
       "id": "subway-surfers",
       "name": "Subway Surfers",
       "file": "Subway-Surfers",
-      "image": "https://kerro.me/thumbs/subway-surfers.webp",
+      "image": "./assets/games/subway-surfers.webp",
       "ranking": 19,
       "categories": [
         "Action",
@@ -1585,7 +1585,7 @@
       "id": "backrooms",
       "name": "The Backrooms",
       "file": "The-Backrooms",
-      "image": "https://kerro.me/thumbs/backrooms.webp",
+      "image": "./assets/games/the-backrooms.webp",
       "ranking": 21,
       "categories": [
         "Horror"
@@ -1604,7 +1604,7 @@
       "id": "slope2",
       "name": "Slope 2",
       "file": "Slope-2",
-      "image": "https://kerro.me/thumbs/slope2.webp",
+      "image": "./assets/games/slope-2.webp",
       "ranking": 22,
       "categories": [
         "Action",
@@ -1624,7 +1624,7 @@
       "id": "cluster-rush",
       "name": "Cluster Rush",
       "file": "Cluster-Rush",
-      "image": "https://kerro.me/thumbs/cluster-rush.webp",
+      "image": "./assets/games/cluster-rush.webp",
       "ranking": 23,
       "categories": [
         "Action",
@@ -1644,7 +1644,7 @@
       "id": "fifa-11",
       "name": "Fifa 11",
       "file": "Fifa-11",
-      "image": "https://kerro.me/thumbs/fifa-11.webp",
+      "image": "./assets/games/fifa-11.webp",
       "ranking": 24,
       "categories": [
         "Action"
@@ -1663,7 +1663,7 @@
       "id": "motox3m-spooky",
       "name": "Moto X3M Spooky Land",
       "file": "Moto-X3m-Spooky-Land",
-      "image": "https://kerro.me/thumbs/motox3m-spooky.webp",
+      "image": "./assets/games/moto-x3m-spooky-land.webp",
       "ranking": 25,
       "categories": [
         "Racing",
@@ -1683,7 +1683,7 @@
       "id": "big-neon-tower",
       "name": "Big Neon Tower",
       "file": "Big-Neon-Tower",
-      "image": "https://kerro.me/thumbs/big-neon-tower.webp",
+      "image": "./assets/games/big-neon-tower.webp",
       "ranking": 26,
       "categories": [
         "Platformer"
@@ -1702,7 +1702,7 @@
       "id": "drivemad",
       "name": "Drive Mad",
       "file": "Drive-Mad",
-      "image": "https://kerro.me/thumbs/drivemad.webp",
+      "image": "./assets/games/drive-mad.webp",
       "ranking": 27,
       "categories": [
         "Racing",
@@ -1722,7 +1722,7 @@
       "id": "bitlife",
       "name": "BitLife",
       "file": "Bitlife",
-      "image": "https://kerro.me/thumbs/bitlife.webp",
+      "image": "./assets/games/bitlife.webp",
       "ranking": 28,
       "categories": [
         "Simulation"
@@ -1741,7 +1741,7 @@
       "id": "a-difficult-game-about-climbing",
       "name": "A Difficult Title About Climbing",
       "file": "A-Difficult-Title-About-Climbing",
-      "image": "https://kerro.me/thumbs/a-difficult-game-about-climbing.webp",
+      "image": "./assets/games/a-difficult-title-about-climbing.webp",
       "ranking": 29,
       "categories": [
         "Platformer"
@@ -1760,7 +1760,7 @@
       "id": "madalincars",
       "name": "Madalin Cars",
       "file": "Madalin-Cars",
-      "image": "https://kerro.me/thumbs/madalincars.webp",
+      "image": "./assets/games/madalin-cars.webp",
       "ranking": 30,
       "categories": [
         "Racing",
@@ -1780,7 +1780,7 @@
       "id": "snowrider3d",
       "name": "Snow Rider 3D",
       "file": "Snow-Rider-3d",
-      "image": "https://kerro.me/thumbs/snowrider3d.webp",
+      "image": "./assets/games/snow-rider-3d.webp",
       "ranking": 31,
       "categories": [
         "Action",
@@ -1800,7 +1800,7 @@
       "id": "badtimesimulator",
       "name": "Bad Time Simulator",
       "file": "Bad-Time-Simulator",
-      "image": "https://kerro.me/thumbs/badtimesimulator.webp",
+      "image": "./assets/games/bad-time-simulator.webp",
       "ranking": 32,
       "categories": [
         "Action",
@@ -1836,7 +1836,7 @@
       "id": "fifa-10",
       "name": "Fifa 10",
       "file": "Fifa-10",
-      "image": "https://kerro.me/thumbs/fifa-10.webp",
+      "image": "./assets/games/fifa-10.webp",
       "ranking": 34,
       "categories": [
         "Action"
@@ -1855,7 +1855,7 @@
       "id": "2drocketleague",
       "name": "2D Rocket League",
       "file": "2d-Rocket-League",
-      "image": "https://kerro.me/thumbs/2drocketleague.webp",
+      "image": "./assets/games/2d-rocket-league.webp",
       "ranking": 35,
       "categories": [
         "Sports"
@@ -1874,7 +1874,7 @@
       "id": "flappyplane",
       "name": "Flappy Plane",
       "file": "Flappy-Plane",
-      "image": "https://kerro.me/thumbs/flappyplane.webp",
+      "image": "./assets/games/flappy-plane.webp",
       "ranking": 37,
       "categories": [
         "Arcade",
@@ -1894,7 +1894,7 @@
       "id": "1v1lol",
       "name": "1v1.LOL",
       "file": "1v1-Lol",
-      "image": "https://kerro.me/thumbs/1v1lol.webp",
+      "image": "./assets/games/1v1-lol.webp",
       "ranking": 39,
       "categories": [
         "Action",
@@ -1914,7 +1914,7 @@
       "id": "awesometanks2",
       "name": "Awesome Tanks 2",
       "file": "Awesome-Tanks-2",
-      "image": "https://kerro.me/thumbs/awesometanks2.webp",
+      "image": "./assets/games/awesome-tanks-2.webp",
       "ranking": 40,
       "categories": [
         "Action",
@@ -1934,7 +1934,7 @@
       "id": "60sburgerrun",
       "name": "60s Burger Run",
       "file": "60s-Burger-Run",
-      "image": "https://kerro.me/thumbs/60sburgerrun.webp",
+      "image": "./assets/games/60s-burger-run.webp",
       "ranking": 41,
       "categories": [
         "Arcade"
@@ -1953,7 +1953,7 @@
       "id": "vex7",
       "name": "Vex 7",
       "file": "Vex-7",
-      "image": "https://kerro.me/thumbs/vex7.webp",
+      "image": "./assets/games/vex-7.webp",
       "ranking": 42,
       "categories": [
         "Platformer"
@@ -1988,7 +1988,7 @@
       "id": "timeshooter2",
       "name": "Time Shooter 2",
       "file": "Time-Shooter-2",
-      "image": "https://kerro.me/thumbs/timeshooter2.webp",
+      "image": "./assets/games/time-shooter-2.webp",
       "ranking": 44,
       "categories": [
         "Action",
@@ -2008,7 +2008,7 @@
       "id": "1v1space",
       "name": "1v1 Space",
       "file": "1v1-Space",
-      "image": "https://kerro.me/thumbs/1v1space.webp",
+      "image": "./assets/games/1v1-space.webp",
       "ranking": 46,
       "categories": [
         "Action",
@@ -2028,7 +2028,7 @@
       "id": "8ball",
       "name": "8 Ball Pool",
       "file": "8-Ball-Pool",
-      "image": "https://kerro.me/thumbs/8ball.webp",
+      "image": "./assets/games/8-ball-pool.webp",
       "ranking": 47,
       "categories": [
         "Sports"
@@ -2047,7 +2047,7 @@
       "id": "draw-the-hill",
       "name": "Draw the Hill",
       "file": "Draw-The-Hill",
-      "image": "https://kerro.me/thumbs/draw-the-hill.webp",
+      "image": "./assets/games/draw-the-hill.webp",
       "ranking": 48,
       "categories": [
         "Puzzle",
@@ -2067,7 +2067,7 @@
       "id": "thisistheonlylevel2",
       "name": "This Is The Only Level 2",
       "file": "This-Is-The-Only-Level-2",
-      "image": "https://kerro.me/thumbs/thisistheonlylevel2.webp",
+      "image": "./assets/games/this-is-the-only-level-2.webp",
       "ranking": 49,
       "categories": [
         "Platformer"
@@ -2105,7 +2105,7 @@
       "id": "geometrydash",
       "name": "Geometry Dash",
       "file": "Geometry-Dash",
-      "image": "https://kerro.me/thumbs/geometrydash.webp",
+      "image": "./assets/games/geometry-dash.webp",
       "ranking": 51,
       "categories": [
         "Platformer",
@@ -2125,7 +2125,7 @@
       "id": "1on1soccer",
       "name": "1 on 1 Soccer",
       "file": "1-On-1-Soccer",
-      "image": "https://kerro.me/thumbs/1on1soccer.webp",
+      "image": "./assets/games/1-on-1-soccer.webp",
       "ranking": 53,
       "categories": [
         "Sports"
@@ -2144,7 +2144,7 @@
       "id": "basketball-frvr",
       "name": "Basketball Frvr",
       "file": "Basketball-Frvr",
-      "image": "https://kerro.me/thumbs/basketball-frvr.webp",
+      "image": "./assets/games/basketball-frvr.webp",
       "ranking": 54,
       "categories": [
         "Sports"
@@ -2163,7 +2163,7 @@
       "id": "basket-battle",
       "name": "Basket Battle",
       "file": "Basket-Battle",
-      "image": "https://kerro.me/thumbs/basket-battle.webp",
+      "image": "./assets/games/basket-battle.webp",
       "ranking": 55,
       "categories": [
         "Sports"
@@ -2182,7 +2182,7 @@
       "id": "adventure-drivers",
       "name": "Adventure Drivers",
       "file": "Adventure-Drivers",
-      "image": "https://kerro.me/thumbs/adventure-drivers.webp",
+      "image": "./assets/games/adventure-drivers.webp",
       "ranking": 56,
       "categories": [
         "Racing",
@@ -2202,7 +2202,7 @@
       "id": "slope-ball",
       "name": "Slope Ball",
       "file": "Slope-Ball",
-      "image": "https://kerro.me/thumbs/slope-ball.webp",
+      "image": "./assets/games/slope-ball.webp",
       "ranking": 57,
       "categories": [
         "Action",
@@ -2241,7 +2241,7 @@
       "id": "slime-rancher",
       "name": "Slime Rancher",
       "file": "Slime-Rancher",
-      "image": "https://kerro.me/thumbs/slime-rancher.webp",
+      "image": "./assets/games/slime-rancher.webp",
       "ranking": 59,
       "categories": [
         "Simulation"
@@ -2260,7 +2260,7 @@
       "id": "russiancardriver",
       "name": "Russian Car Driver",
       "file": "Russian-Car-Driver",
-      "image": "https://kerro.me/thumbs/russiancardriver.webp",
+      "image": "./assets/games/russian-car-driver.webp",
       "ranking": 60,
       "categories": [
         "Racing",
@@ -2279,7 +2279,7 @@
       "id": "chibiknight",
       "name": "Chibi Knight",
       "file": "Chibi-Knight",
-      "image": "https://kerro.me/thumbs/chibiknight.webp",
+      "image": "./assets/games/chibi-knight.webp",
       "ranking": 62,
       "categories": [
         "Action",
@@ -2298,7 +2298,7 @@
       "id": "mindustry",
       "name": "Mindustry",
       "file": "Mindustry",
-      "image": "https://kerro.me/thumbs/mindustry.webp",
+      "image": "./assets/games/mindustry.webp",
       "ranking": 63,
       "categories": [
         "Strategy"
@@ -2316,7 +2316,7 @@
       "id": "big-tower-tiny-square",
       "name": "Big Tower Tiny Square",
       "file": "Big-Tower-Tiny-Square",
-      "image": "https://kerro.me/thumbs/big-tower-tiny-square.webp",
+      "image": "./assets/games/big-tower-tiny-square.webp",
       "ranking": 64,
       "categories": [
         "Platformer"
@@ -2334,7 +2334,7 @@
       "id": "motox3m-pool",
       "name": "Moto X3M Pool Party",
       "file": "Moto-X3m-Pool-Party",
-      "image": "https://kerro.me/thumbs/motox3m-pool.webp",
+      "image": "./assets/games/moto-x3m-pool-party.webp",
       "ranking": 65,
       "categories": [
         "Racing",
@@ -2353,7 +2353,7 @@
       "id": "tu95",
       "name": "TU-95",
       "file": "Tu-95",
-      "image": "https://kerro.me/thumbs/tu95.webp",
+      "image": "./assets/games/tu-95.webp",
       "ranking": 66,
       "categories": [
         "Simulation"
@@ -2371,7 +2371,7 @@
       "id": "gunmayhem2",
       "name": "Gun Mayhem 2",
       "file": "Gun-Mayhem-2",
-      "image": "https://kerro.me/thumbs/gunmayhem2.webp",
+      "image": "./assets/games/gun-mayhem-2.webp",
       "ranking": 67,
       "categories": [
         "Action",
@@ -2408,7 +2408,7 @@
       "id": "riddleschool2",
       "name": "Riddle School 2",
       "file": "Riddle-School-2",
-      "image": "https://kerro.me/thumbs/riddleschool2.webp",
+      "image": "./assets/games/riddle-school-2.webp",
       "ranking": 69,
       "categories": [
         "Puzzle"
@@ -2426,7 +2426,7 @@
       "id": "tron",
       "name": "Tron",
       "file": "Tron",
-      "image": "https://kerro.me/thumbs/tron.webp",
+      "image": "./assets/games/tron.webp",
       "ranking": 70,
       "categories": [
         "Arcade",
@@ -2445,7 +2445,7 @@
       "id": "pokemon-emerald",
       "name": "Pokémon Emerald",
       "file": "Pokemon-Emerald",
-      "image": "https://kerro.me/thumbs/pokemon-emerald.webp",
+      "image": "./assets/games/pokemon-emerald.webp",
       "ranking": 71,
       "categories": [
         "RPG",
@@ -2464,7 +2464,7 @@
       "id": "timeshooter1",
       "name": "Time Shooter",
       "file": "Time-Shooter",
-      "image": "https://kerro.me/thumbs/timeshooter1.webp",
+      "image": "./assets/games/time-shooter.webp",
       "ranking": 72,
       "categories": [
         "Action",
@@ -2483,7 +2483,7 @@
       "id": "ninja-vs-evilcorp",
       "name": "Ninja vs EvilCorp",
       "file": "Ninja-Vs-Evilcorp",
-      "image": "https://kerro.me/thumbs/ninja-vs-evilcorp.webp",
+      "image": "./assets/games/ninja-vs-evilcorp.webp",
       "ranking": 73,
       "categories": [
         "Action"
@@ -2501,7 +2501,7 @@
       "id": "fluidsim",
       "name": "Fluid Simulation",
       "file": "Fluid-Simulation",
-      "image": "https://kerro.me/thumbs/fluidsim.webp",
+      "image": "./assets/games/fluid-simulation.webp",
       "ranking": 74,
       "categories": [
         "Simulation"
@@ -2519,7 +2519,7 @@
       "id": "riddleschool3",
       "name": "Riddle School 3",
       "file": "Riddle-School-3",
-      "image": "https://kerro.me/thumbs/riddleschool3.webp",
+      "image": "./assets/games/riddle-school-3.webp",
       "ranking": 75,
       "categories": [
         "Puzzle"
@@ -2537,7 +2537,7 @@
       "id": "slope3",
       "name": "Slope 3",
       "file": "Slope-3",
-      "image": "https://kerro.me/vault3/slope3/cover.svg",
+      "image": "./assets/games/slope-3.png",
       "ranking": 76,
       "categories": [
         "Action"
@@ -2555,7 +2555,7 @@
       "id": "need-for-speed-most-wanted",
       "name": "Need For Speed Most Wanted",
       "file": "Need-For-Speed-Most-Wanted",
-      "image": "https://kerro.me/thumbs/need-for-speed-most-wanted.webp",
+      "image": "./assets/games/need-for-speed-most-wanted.webp",
       "ranking": 77,
       "categories": [
         "Racing"
@@ -2573,7 +2573,7 @@
       "id": "big-ice-tower-tiny-square-2",
       "name": "Big Ice Tower Tiny Square 2",
       "file": "Big-Ice-Tower-Tiny-Square-2",
-      "image": "https://kerro.me/thumbs/big-ice-tower-tiny-square-2.webp",
+      "image": "./assets/games/big-ice-tower-tiny-square-2.webp",
       "ranking": 79,
       "categories": [
         "Platformer"
@@ -2591,7 +2591,7 @@
       "id": "big-ice-tower-tiny-square",
       "name": "Big ICE Tower Tiny Square",
       "file": "Big-Ice-Tower-Tiny-Square",
-      "image": "https://kerro.me/thumbs/big-ice-tower-tiny-square.webp",
+      "image": "./assets/games/big-ice-tower-tiny-square.webp",
       "ranking": 80,
       "categories": [
         "Strategy"
@@ -2609,7 +2609,7 @@
       "id": "cannon-basketball",
       "name": "Cannon Basketball",
       "file": "Cannon-Basketball",
-      "image": "https://kerro.me/thumbs/cannon-basketball.webp",
+      "image": "./assets/games/cannon-basketball.webp",
       "ranking": 81,
       "categories": [
         "Sports"
@@ -2627,7 +2627,7 @@
       "id": "guess-their-answer",
       "name": "Guess Their Answer",
       "file": "Guess-Their-Answer",
-      "image": "https://kerro.me/thumbs/guess-their-answer.webp",
+      "image": "./assets/games/guess-their-answer.webp",
       "ranking": 82,
       "categories": [
         "Action"
@@ -2645,7 +2645,7 @@
       "id": "thisistheonlylevel",
       "name": "This Is The Only Level",
       "file": "This-Is-The-Only-Level",
-      "image": "https://kerro.me/thumbs/thisistheonlylevel.webp",
+      "image": "./assets/games/this-is-the-only-level.webp",
       "ranking": 83,
       "categories": [
         "Platformer"
@@ -2663,7 +2663,7 @@
       "id": "paperio",
       "name": "Paper.io",
       "file": "Paper-Io",
-      "image": "https://kerro.me/thumbs/paperio.webp",
+      "image": "./assets/games/paper-io.webp",
       "ranking": 84,
       "categories": [
         "Arcade",
@@ -2683,7 +2683,7 @@
       "id": "pixel-gun-survival",
       "name": "Pixel Gun Survival",
       "file": "Pixel-Gun-Survival",
-      "image": "https://kerro.me/thumbs/pixel-gun-survival.webp",
+      "image": "./assets/games/pixel-gun-survival.webp",
       "ranking": 85,
       "categories": [
         "Action"
@@ -2702,7 +2702,7 @@
       "id": "plants-vs-zombies",
       "name": "Plants VS Zombies",
       "file": "Plants-Vs-Zombies",
-      "image": "https://kerro.me/thumbs/plants-vs-zombies.webp",
+      "image": "./assets/games/plants-vs-zombies.webp",
       "ranking": 86,
       "categories": [
         "Action"
@@ -2721,7 +2721,7 @@
       "id": "worldhardestgame2",
       "name": "\"World's Hardest Title 2\"",
       "file": "World-S-Hardest-Title-2",
-      "image": "https://kerro.me/thumbs/worldhardestgame2.webp",
+      "image": "./assets/games/world-s-hardest-title-2.webp",
       "ranking": 87,
       "categories": [
         "Platformer",
@@ -2741,7 +2741,7 @@
       "id": "riddleschool",
       "name": "Riddle School",
       "file": "Riddle-School",
-      "image": "https://kerro.me/thumbs/riddleschool.webp",
+      "image": "./assets/games/riddle-school.webp",
       "ranking": 88,
       "categories": [
         "Puzzle"
@@ -2780,7 +2780,7 @@
       "id": "baldis-basics",
       "name": "\"Baldi's Basics\"",
       "file": "Baldi-S-Basics",
-      "image": "https://kerro.me/thumbs/baldis-basics.webp",
+      "image": "./assets/games/baldi-s-basics.webp",
       "ranking": 92,
       "categories": [
         "Horror"
@@ -2799,7 +2799,7 @@
       "id": "steal-brainrot-online",
       "name": "Steal Brainrot Online",
       "file": "Steal-Brainrot-Online",
-      "image": "https://kerro.me/thumbs/steal-brainrot-online.webp",
+      "image": "./assets/games/steal-brainrot-online.webp",
       "ranking": 93,
       "categories": [
         "Action"
@@ -2818,7 +2818,7 @@
       "id": "stickmangolf",
       "name": "Stickman Golf",
       "file": "Stickman-Golf",
-      "image": "https://kerro.me/thumbs/stickmangolf.webp",
+      "image": "./assets/games/stickman-golf.webp",
       "ranking": 94,
       "categories": [
         "Sports"
@@ -2837,7 +2837,7 @@
       "id": "time-shooter-1",
       "name": "Time Shooter 1",
       "file": "Time-Shooter-1",
-      "image": "https://kerro.me/thumbs/time-shooter-1.webp",
+      "image": "./assets/games/time-shooter-1.webp",
       "ranking": 95,
       "categories": [
         "Action",
@@ -2857,7 +2857,7 @@
       "id": "time-shooter-3-swat",
       "name": "Time Shooter 3 Swat",
       "file": "Time-Shooter-3-Swat",
-      "image": "https://kerro.me/thumbs/time-shooter-3-swat.webp",
+      "image": "./assets/games/time-shooter-3-swat.webp",
       "ranking": 96,
       "categories": [
         "Action"
@@ -2876,7 +2876,7 @@
       "id": "timeshooter3",
       "name": "Time Shooter 3",
       "file": "Time-Shooter-3",
-      "image": "https://kerro.me/thumbs/timeshooter3.webp",
+      "image": "./assets/games/time-shooter-3.webp",
       "ranking": 97,
       "categories": [
         "Action",
@@ -2896,7 +2896,7 @@
       "id": "sort-the-court",
       "name": "Sort the Court",
       "file": "Sort-The-Court",
-      "image": "https://kerro.me/thumbs/sort-the-court.webp",
+      "image": "./assets/games/sort-the-court.webp",
       "ranking": 98,
       "categories": [
         "Simulation"
@@ -2915,7 +2915,7 @@
       "id": "a-bite-at-freddys",
       "name": "A Bite At Freddys",
       "file": "A-Bite-At-Freddys",
-      "image": "https://kerro.me/thumbs/a-bite-at-freddys.webp",
+      "image": "./assets/games/a-bite-at-freddys.webp",
       "ranking": 99,
       "categories": [
         "Horror"
@@ -2934,7 +2934,7 @@
       "id": "a-small-world-cup",
       "name": "A Small World Cup",
       "file": "A-Small-World-Cup",
-      "image": "https://kerro.me/thumbs/a-small-world-cup.webp",
+      "image": "./assets/games/a-small-world-cup.webp",
       "ranking": 102,
       "categories": [
         "Multiplayer"
@@ -2953,7 +2953,7 @@
       "id": "adofai",
       "name": "ADOFAI",
       "file": "Adofai",
-      "image": "https://kerro.me/thumbs/adofai.webp",
+      "image": "./assets/games/adofai.webp",
       "ranking": 103,
       "categories": [
         "Rhythm"
@@ -2972,7 +2972,7 @@
       "id": "ages-of-conflict",
       "name": "Ages of Conflict",
       "file": "Ages-Of-Conflict",
-      "image": "https://kerro.me/thumbs/ages-of-conflict.webp",
+      "image": "./assets/games/ages-of-conflict.webp",
       "ranking": 105,
       "categories": [
         "Strategy",
@@ -3008,7 +3008,7 @@
       "id": "angry-birds-chrome",
       "name": "Angry Birds Chrome",
       "file": "Angry-Birds-Chrome",
-      "image": "https://kerro.me/thumbs/angry-birds-chrome.webp",
+      "image": "./assets/games/angry-birds-chrome.webp",
       "ranking": 107,
       "categories": [
         "Action"
@@ -3027,7 +3027,7 @@
       "id": "animal-crossing-gamecube",
       "name": "Animal Crossing Gamecube",
       "file": "Animal-Crossing-Gamecube",
-      "image": "https://kerro.me/thumbs/animal-crossing-gamecube.webp",
+      "image": "./assets/games/animal-crossing-gamecube.webp",
       "ranking": 108,
       "categories": [
         "Simulation"
@@ -3046,7 +3046,7 @@
       "id": "awesometanks",
       "name": "Awesome Tanks",
       "file": "Awesome-Tanks",
-      "image": "https://kerro.me/thumbs/awesometanks.webp",
+      "image": "./assets/games/awesome-tanks.webp",
       "ranking": 109,
       "categories": [
         "Action",
@@ -3066,7 +3066,7 @@
       "id": "ballisticchickens",
       "name": "Ballistic Chickens",
       "file": "Ballistic-Chickens",
-      "image": "https://kerro.me/thumbs/ballisticchickens.webp",
+      "image": "./assets/games/ballistic-chickens.webp",
       "ranking": 110,
       "categories": [
         "Action",
@@ -3086,7 +3086,7 @@
       "id": "big-neon-tower-tiny-square",
       "name": "Big Neon Tower Tiny Square",
       "file": "Big-Neon-Tower-Tiny-Square",
-      "image": "https://kerro.me/thumbs/big-neon-tower-tiny-square.webp",
+      "image": "./assets/games/big-neon-tower-tiny-square.webp",
       "ranking": 113,
       "categories": [
         "Platformer"
@@ -3105,7 +3105,7 @@
       "id": "bitgunio",
       "name": "BitGun.io",
       "file": "Bitgun-Io",
-      "image": "https://kerro.me/thumbs/bitgunio.webp",
+      "image": "./assets/games/bitgun-io.webp",
       "ranking": 114,
       "categories": [
         "Action"
@@ -3124,7 +3124,7 @@
       "id": "bloodtournament",
       "name": "Blood Tournament",
       "file": "Blood-Tournament",
-      "image": "https://kerro.me/thumbs/bloodtournament.webp",
+      "image": "./assets/games/blood-tournament.webp",
       "ranking": 115,
       "categories": [
         "Action"
@@ -3143,7 +3143,7 @@
       "id": "bobtherobber2",
       "name": "Bob the Robber 2",
       "file": "Bob-The-Robber-2",
-      "image": "https://kerro.me/thumbs/bobtherobber2.webp",
+      "image": "./assets/games/bob-the-robber-2.webp",
       "ranking": 116,
       "categories": [
         "Platformer",
@@ -3163,7 +3163,7 @@
       "id": "bottle-flip-3d",
       "name": "Bottle Flip 3D",
       "file": "Bottle-Flip-3d",
-      "image": "https://kerro.me/thumbs/bottle-flip-3d.webp",
+      "image": "./assets/games/bottle-flip-3d.webp",
       "ranking": 117,
       "categories": [
         "Arcade",
@@ -3202,7 +3202,7 @@
       "id": "btd5",
       "name": "Bloons TD 5",
       "file": "Bloons-Td-5",
-      "image": "https://kerro.me/thumbs/btd5.webp",
+      "image": "./assets/games/bloons-td-5.webp",
       "ranking": 120,
       "categories": [
         "Strategy"
@@ -3221,7 +3221,7 @@
       "id": "buster-jam",
       "name": "Buster Jam",
       "file": "Buster-Jam",
-      "image": "https://kerro.me/thumbs/buster-jam.webp",
+      "image": "./assets/games/buster-jam.webp",
       "ranking": 121,
       "categories": [
         "Action"
@@ -3240,7 +3240,7 @@
       "id": "cannon-basketball-2",
       "name": "Cannon Basketball 2",
       "file": "Cannon-Basketball-2",
-      "image": "https://kerro.me/thumbs/cannon-basketball-2.webp",
+      "image": "./assets/games/cannon-basketball-2.webp",
       "ranking": 122,
       "categories": [
         "Sports"
@@ -3259,7 +3259,7 @@
       "id": "carrom-clash",
       "name": "Carrom Clash",
       "file": "Carrom-Clash",
-      "image": "https://kerro.me/thumbs/carrom-clash.webp",
+      "image": "./assets/games/carrom-clash.webp",
       "ranking": 123,
       "categories": [
         "Action"
@@ -3278,7 +3278,7 @@
       "id": "championisland",
       "name": "Champion Island",
       "file": "Champion-Island",
-      "image": "https://kerro.me/thumbs/championisland.webp",
+      "image": "./assets/games/champion-island.webp",
       "ranking": 125,
       "categories": [
         "Arcade",
@@ -3298,7 +3298,7 @@
       "id": "chat-bot-ai-ai-gpt",
       "name": "Chat Bot AI (A.I GPT)",
       "file": "Chat-Bot-Ai-A-I-Gpt",
-      "image": "https://kerro.me/thumbs/chat-bot-ai-ai-gpt.webp",
+      "image": "./assets/games/chat-bot-ai-a-i-gpt.webp",
       "ranking": 126,
       "categories": [
         "Action"
@@ -3317,7 +3317,7 @@
       "id": "city-defense",
       "name": "City Defense",
       "file": "City-Defense",
-      "image": "https://kerro.me/thumbs/city-defense.webp",
+      "image": "./assets/games/city-defense.webp",
       "ranking": 127,
       "categories": [
         "Strategy"
@@ -3336,7 +3336,7 @@
       "id": "colorswitch",
       "name": "Color Switch",
       "file": "Color-Switch",
-      "image": "https://kerro.me/thumbs/colorswitch.webp",
+      "image": "./assets/games/color-switch.webp",
       "ranking": 128,
       "categories": [
         "Arcade",
@@ -3356,7 +3356,7 @@
       "id": "craftmine",
       "name": "Craftmine",
       "file": "Craftmine",
-      "image": "https://kerro.me/thumbs/craftmine.webp",
+      "image": "./assets/games/craftmine.webp",
       "ranking": 129,
       "categories": [
         "Simulation",
@@ -3376,7 +3376,7 @@
       "id": "csgoclicker",
       "name": "CSGO Clicker",
       "file": "Csgo-Clicker",
-      "image": "https://kerro.me/thumbs/csgoclicker.webp",
+      "image": "./assets/games/csgo-clicker.webp",
       "ranking": 130,
       "categories": [
         "Idle"
@@ -3395,7 +3395,7 @@
       "id": "cuttherope",
       "name": "Cut the Rope",
       "file": "Cut-The-Rope",
-      "image": "https://kerro.me/thumbs/cuttherope.webp",
+      "image": "./assets/games/cut-the-rope.webp",
       "ranking": 131,
       "categories": [
         "Puzzle"
@@ -3414,7 +3414,7 @@
       "id": "dimension-incident",
       "name": "Dimension Incident",
       "file": "Dimension-Incident",
-      "image": "https://kerro.me/thumbs/dimension-incident.webp",
+      "image": "./assets/games/dimension-incident.webp",
       "ranking": 132,
       "categories": [
         "Action"
@@ -3433,7 +3433,7 @@
       "id": "doki-doki-literature-club",
       "name": "Doki Doki Literature Club",
       "file": "Doki-Doki-Literature-Club",
-      "image": "https://kerro.me/thumbs/doki-doki-literature-club.webp",
+      "image": "./assets/games/doki-doki-literature-club.webp",
       "ranking": 133,
       "categories": [
         "Action"
@@ -3469,7 +3469,7 @@
       "id": "ducklife5",
       "name": "Duck Life 5",
       "file": "Duck-Life-5",
-      "image": "https://kerro.me/thumbs/ducklife5.webp",
+      "image": "./assets/games/duck-life-5.webp",
       "ranking": 135,
       "categories": [
         "Simulation"
@@ -3487,1471 +3487,1855 @@
     {
       "id": "ducklife6",
       "name": "Duck Life 6",
-      "file": "kerro-ducklife6",
-      "image": "https://kerro.me/thumbs/ducklife6.webp",
+      "file": "Duck-Life-6",
+      "image": "./assets/games/duck-life-6.webp",
       "ranking": 136,
       "categories": [
         "Simulation"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault107/ducklife6/",
+      "url": "./Games/Duck-Life-6/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 7,
+      "localBytes": 259272,
+      "localImportedAt": "2026-12-20T02:10:17.087Z"
     },
     {
       "id": "factoryballs",
       "name": "Factory Balls",
-      "file": "kerro-factoryballs",
-      "image": "https://kerro.me/thumbs/factoryballs.webp",
+      "file": "Factory-Balls",
+      "image": "./assets/games/factory-balls.webp",
       "ranking": 137,
       "categories": [
         "Puzzle"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/factoryballs/",
+      "url": "./Games/Factory-Balls/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 1023488,
+      "localImportedAt": "2026-12-20T02:10:17.380Z"
     },
     {
       "id": "fancy-pants-adventure-2",
       "name": "Fancy Pants Adventure 2",
-      "file": "kerro-fancy-pants-adventure-2",
-      "image": "https://kerro.me/thumbs/fancy-pants-adventure-2.webp",
+      "file": "Fancy-Pants-Adventure-2",
+      "image": "./assets/games/fancy-pants-adventure-2.webp",
       "ranking": 138,
       "categories": [
         "Platformer"
       ],
       "added": "",
-      "url": "https://kerro.me/vault63/fancy-pants-adventure-2/",
+      "url": "./Games/Fancy-Pants-Adventure-2/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 11358290,
+      "localImportedAt": "2026-12-20T02:10:17.347Z"
     },
     {
       "id": "fancy-pants-adventure-4-part-1",
       "name": "Fancy Pants Adventure 4 Part 1",
-      "file": "kerro-fancy-pants-adventure-4-part-1",
-      "image": "https://kerro.me/thumbs/fancy-pants-adventure-4-part-1.webp",
+      "file": "Fancy-Pants-Adventure-4-Part-1",
+      "image": "./assets/games/fancy-pants-adventure-4-part-1.webp",
       "ranking": 139,
       "categories": [
         "Platformer"
       ],
       "added": "",
-      "url": "https://kerro.me/vault110/fancy-pants-adventure-4-part-1/",
+      "url": "./Games/Fancy-Pants-Adventure-4-Part-1/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 4,
+      "localBytes": 357109,
+      "localImportedAt": "2026-12-20T02:12:52.043Z"
     },
     {
       "id": "flappybird",
       "name": "Flappy Bird",
-      "file": "kerro-flappybird",
-      "image": "https://kerro.me/thumbs/flappybird.webp",
+      "file": "Flappy-Bird",
+      "image": "./assets/games/flappy-bird.webp",
       "ranking": 141,
       "categories": [
         "Arcade",
         "Skill"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/flappybird/",
+      "url": "./Games/Flappy-Bird/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 11,
+      "localBytes": 1399637,
+      "localImportedAt": "2026-12-20T02:10:17.536Z"
     },
     {
       "id": "funnyshooter",
       "name": "Funny Shooter",
-      "file": "kerro-funnyshooter",
-      "image": "https://kerro.me/thumbs/funnyshooter.webp",
+      "file": "Funny-Shooter",
+      "image": "./assets/games/funny-shooter.webp",
       "ranking": 143,
       "categories": [
         "Action",
         "Shooter"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/funnyshooter/",
+      "url": "./Games/Funny-Shooter/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 7,
+      "localBytes": 30779,
+      "localImportedAt": "2026-12-20T02:10:17.274Z"
     },
     {
       "id": "funnyshooter2",
       "name": "Funny Shooter 2",
-      "file": "kerro-funnyshooter2",
-      "image": "https://kerro.me/thumbs/funnyshooter2.webp",
+      "file": "Funny-Shooter-2",
+      "image": "./assets/games/funny-shooter-2.webp",
       "ranking": 144,
       "categories": [
         "Action",
         "Shooter"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault106/funnyshooter2/",
+      "url": "./Games/Funny-Shooter-2/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 7,
+      "localBytes": 49248,
+      "localImportedAt": "2026-12-20T02:10:17.166Z"
     },
     {
       "id": "fused-240",
       "name": "Fused 240",
-      "file": "kerro-fused-240",
-      "image": "https://kerro.me/thumbs/fused-240.webp",
+      "file": "Fused-240",
+      "image": "./assets/games/fused-240.webp",
       "ranking": 145,
       "categories": [
         "Action"
       ],
       "added": "",
-      "url": "https://kerro.me/vault110/fused-240/",
+      "url": "./Games/Fused-240/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 4,
+      "localBytes": 297142,
+      "localImportedAt": "2026-12-20T02:10:17.349Z"
     },
     {
       "id": "giant-wanted",
       "name": "Giant Wanted",
-      "file": "kerro-giant-wanted",
-      "image": "https://kerro.me/thumbs/giant-wanted.webp",
+      "file": "Giant-Wanted",
+      "image": "./assets/games/giant-wanted.webp",
       "ranking": 146,
       "categories": [
         "Action"
       ],
       "added": "",
-      "url": "https://kerro.me/vault11/giant-wanted/",
+      "url": "./Games/Giant-Wanted/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 7,
+      "localBytes": 366648,
+      "localImportedAt": "2026-12-20T02:10:17.491Z"
     },
     {
       "id": "google-baseball",
       "name": "Google Baseball",
-      "file": "kerro-google-baseball",
-      "image": "https://kerro.me/thumbs/google-baseball.webp",
+      "file": "Google-Baseball",
+      "image": "./assets/games/google-baseball.webp",
       "ranking": 147,
       "categories": [
         "Sports"
       ],
       "added": "",
-      "url": "https://kerro.me/vault110/google-baseball/",
+      "url": "./Games/Google-Baseball/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 3,
+      "localBytes": 21054,
+      "localImportedAt": "2026-12-20T02:10:17.426Z"
     },
     {
       "id": "google-solitaire",
       "name": "Google Solitaire",
-      "file": "kerro-google-solitaire",
-      "image": "https://kerro.me/thumbs/google-solitaire.webp",
+      "file": "Google-Solitaire",
+      "image": "./assets/games/google-solitaire.webp",
       "ranking": 148,
       "categories": [
         "Puzzle"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/google-solitaire/",
+      "url": "./Games/Google-Solitaire/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 11,
+      "localBytes": 589956,
+      "localImportedAt": "2026-12-20T02:10:18.078Z"
     },
     {
       "id": "gunmayhemredux",
       "name": "Gun Mayhem Redux",
-      "file": "kerro-gunmayhemredux",
-      "image": "https://kerro.me/thumbs/gunmayhemredux.webp",
+      "file": "Gun-Mayhem-Redux",
+      "image": "./assets/games/gun-mayhem-redux.webp",
       "ranking": 149,
       "categories": [
         "Action",
         "Shooter"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/gunmayhemredux/",
+      "url": "./Games/Gun-Mayhem-Redux/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 696090,
+      "localImportedAt": "2026-12-20T02:10:17.779Z"
     },
     {
       "id": "happywheels",
       "name": "Happy Wheels",
-      "file": "kerro-happywheels",
-      "image": "https://kerro.me/thumbs/happywheels.webp",
+      "file": "Happy-Wheels",
+      "image": "./assets/games/happy-wheels.webp",
       "ranking": 150,
       "categories": [
         "Action",
         "Platformer"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/happywheels/",
+      "url": "./Games/Happy-Wheels/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 696084,
+      "localImportedAt": "2026-12-20T02:10:17.737Z"
     },
     {
       "id": "helixjump",
       "name": "Helix Jump",
-      "file": "kerro-helixjump",
-      "image": "https://kerro.me/thumbs/helixjump.webp",
+      "file": "Helix-Jump",
+      "image": "./assets/games/helix-jump.webp",
       "ranking": 151,
       "categories": [
         "Arcade",
         "Skill"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/helixjump/",
+      "url": "./Games/Helix-Jump/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 9,
+      "localBytes": 2421328,
+      "localImportedAt": "2026-12-20T02:10:17.958Z"
     },
     {
       "id": "hobo-7",
       "name": "Hobo 7",
-      "file": "kerro-hobo-7",
-      "image": "https://kerro.me/thumbs/hobo-7.webp",
+      "file": "Hobo-7",
+      "image": "./assets/games/hobo-7.webp",
       "ranking": 152,
       "categories": [
         "Action"
       ],
       "added": "",
-      "url": "https://kerro.me/vault63/hobo-7/",
+      "url": "./Games/Hobo-7/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 7534744,
+      "localImportedAt": "2026-12-20T02:10:18.037Z"
     },
     {
       "id": "hollow-knight",
       "name": "Hollow Knight",
-      "file": "kerro-hollow-knight",
-      "image": "https://kerro.me/thumbs/hollow-knight.webp",
+      "file": "Hollow-Knight",
+      "image": "./assets/games/hollow-knight.webp",
       "ranking": 153,
       "categories": [
         "RPG"
       ],
       "added": "",
-      "url": "https://genizymath.github.io/iframe/468-f.html",
+      "url": "./Games/Hollow-Knight/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 3,
+      "localBytes": 580093,
+      "localImportedAt": "2026-12-20T02:10:18.334Z"
     },
     {
       "id": "i-wanna-be-the-guy",
       "name": "I Wanna Be The Guy",
-      "file": "kerro-i-wanna-be-the-guy",
-      "image": "https://kerro.me/thumbs/i-wanna-be-the-guy.webp",
+      "file": "I-Wanna-Be-The-Guy",
+      "image": "./assets/games/i-wanna-be-the-guy.webp",
       "ranking": 154,
       "categories": [
         "Action"
       ],
       "added": "",
-      "url": "https://kerro.me/vault11/i-wanna-be-the-guy/",
+      "url": "./Games/I-Wanna-Be-The-Guy/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 7,
+      "localBytes": 132191,
+      "localImportedAt": "2026-12-20T02:10:17.820Z"
     },
     {
       "id": "justfalllol",
       "name": "JustFall.lol",
-      "file": "kerro-justfalllol",
-      "image": "https://kerro.me/thumbs/justfalllol.webp",
+      "file": "Justfall-Lol",
+      "image": "./assets/games/justfall-lol.webp",
       "ranking": 156,
       "categories": [
         "Multiplayer"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/justfalllol/",
+      "url": "./Games/Justfall-Lol/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 13,
+      "localBytes": 548096,
+      "localImportedAt": "2026-12-20T02:10:18.375Z"
     },
     {
       "id": "knifehit",
       "name": "Knife Hit",
-      "file": "kerro-knifehit",
-      "image": "https://kerro.me/thumbs/knifehit.webp",
+      "file": "Knife-Hit",
+      "image": "./assets/games/knife-hit.webp",
       "ranking": 157,
       "categories": [
         "Arcade",
         "Skill"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/knifehit/",
+      "url": "./Games/Knife-Hit/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 8,
+      "localBytes": 897105,
+      "localImportedAt": "2026-12-20T02:10:18.164Z"
     },
     {
       "id": "learn-to-fly-3",
       "name": "Learn To Fly 3",
-      "file": "kerro-learn-to-fly-3",
-      "image": "https://kerro.me/thumbs/learn-to-fly-3.webp",
+      "file": "Learn-To-Fly-3",
+      "image": "./assets/games/learn-to-fly-3.webp",
       "ranking": 158,
       "categories": [
         "Action"
       ],
       "added": "",
-      "url": "https://kerro.me/vault109/learn-to-fly-3/",
+      "url": "./Games/Learn-To-Fly-3/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 17832285,
+      "localImportedAt": "2026-12-20T02:10:18.336Z"
     },
     {
       "id": "learntofly",
       "name": "Learn to Fly",
-      "file": "kerro-learntofly",
-      "image": "https://kerro.me/thumbs/learntofly.webp",
+      "file": "Learn-To-Fly",
+      "image": "./assets/games/learn-to-fly.webp",
       "ranking": 159,
       "categories": [
         "Simulation",
         "Arcade"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/learntofly/",
+      "url": "./Games/Learn-To-Fly/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 696076,
+      "localImportedAt": "2026-12-20T02:10:18.262Z"
     },
     {
       "id": "learntoflyidle",
       "name": "Learn to Fly Idle",
-      "file": "kerro-learntoflyidle",
-      "image": "https://kerro.me/thumbs/learntoflyidle.webp",
+      "file": "Learn-To-Fly-Idle",
+      "image": "./assets/games/learn-to-fly-idle.webp",
       "ranking": 160,
       "categories": [
         "Idle"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/learntoflyidle/",
+      "url": "./Games/Learn-To-Fly-Idle/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 696086,
+      "localImportedAt": "2026-12-20T02:10:18.353Z"
     },
     {
       "id": "lethal-ape",
       "name": "Lethal Ape",
-      "file": "kerro-lethal-ape",
-      "image": "https://kerro.me/thumbs/lethal-ape.webp",
+      "file": "Lethal-Ape",
+      "image": "./assets/games/lethal-ape.webp",
       "ranking": 161,
       "categories": [
         "Action"
       ],
       "added": "",
-      "url": "https://kerro.me/vault12/lethal-ape/",
+      "url": "./Games/Lethal-Ape/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 5,
+      "localBytes": 48014,
+      "localImportedAt": "2026-12-20T02:10:18.248Z"
     },
     {
       "id": "mario",
       "name": "Mario",
-      "file": "kerro-mario",
-      "image": "https://kerro.me/thumbs/mario.webp",
+      "file": "Mario",
+      "image": "./assets/games/mario.webp",
       "ranking": 162,
       "categories": [
         "Platformer"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/mario/",
+      "url": "./Games/Mario/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 93,
+      "localBytes": 1713840,
+      "localImportedAt": "2026-12-20T02:10:22.728Z"
     },
     {
       "id": "mc-classic",
       "name": "Minecraft Classic",
-      "file": "kerro-mc-classic",
-      "image": "https://kerro.me/thumbs/mc-classic.webp",
+      "file": "Minecraft-Classic",
+      "image": "./assets/games/minecraft-classic.webp",
       "ranking": 163,
       "categories": [
         "Simulation",
         "Sandbox"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/mc-classic/",
+      "url": "./Games/Minecraft-Classic/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 5853877,
+      "localImportedAt": "2026-12-20T02:10:18.693Z"
     },
     {
       "id": "minecraft-pocket-edition",
       "name": "Minecraft Pocket Edition",
-      "file": "kerro-minecraft-pocket-edition",
+      "file": "Minecraft-Pocket-Edition",
       "image": "https://upload.wikimedia.org/wikipedia/en/thumb/6/6d/Minecraft_cover.png/330px-Minecraft_cover.png",
       "ranking": 164,
       "categories": [
         "Simulation"
       ],
       "added": "",
-      "url": "https://kerro.me/vault12/minecraft-pocket-edition/",
+      "url": "./Games/Minecraft-Pocket-Edition/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 4,
+      "localBytes": 32799,
+      "localImportedAt": "2026-12-20T02:10:18.397Z"
     },
     {
       "id": "newgrounds-rumble",
       "name": "Newgrounds Rumble",
-      "file": "kerro-newgrounds-rumble",
-      "image": "https://kerro.me/thumbs/newgrounds-rumble.webp",
+      "file": "Newgrounds-Rumble",
+      "image": "./assets/games/newgrounds-rumble.webp",
       "ranking": 165,
       "categories": [
         "Action"
       ],
       "added": "",
-      "url": "https://kerro.me/vault63/newgrounds-rumble/",
+      "url": "./Games/Newgrounds-Rumble/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 10581992,
+      "localImportedAt": "2026-12-20T02:10:18.793Z"
     },
     {
       "id": "osu",
       "name": "osu!",
-      "file": "kerro-osu",
-      "image": "https://kerro.me/thumbs/osu.webp",
+      "file": "Osu",
+      "image": "./assets/games/osu.webp",
       "ranking": 166,
       "categories": [
         "Rhythm"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault108/osu/",
+      "url": "./Games/Osu/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 2570812,
+      "localImportedAt": "2026-12-20T02:10:18.627Z"
     },
     {
       "id": "paperio2",
       "name": "Paper.io 2",
-      "file": "kerro-paperio2",
-      "image": "https://kerro.me/thumbs/paperio2.webp",
+      "file": "Paper-Io-2",
+      "image": "./assets/games/paper-io-2.webp",
       "ranking": 167,
       "categories": [
         "Arcade",
         "Multiplayer"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/paperio2/",
+      "url": "./Games/Paper-Io-2/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 18,
+      "localBytes": 1255196,
+      "localImportedAt": "2026-12-20T02:10:19.361Z"
     },
     {
       "id": "picos-school",
       "name": "Picos School",
-      "file": "kerro-picos-school",
+      "file": "Picos-School",
       "image": "https://upload.wikimedia.org/wikipedia/en/thumb/5/52/Pico%27s_School_%281999%29_screenshot.png/330px-Pico%27s_School_%281999%29_screenshot.png",
       "ranking": 168,
       "categories": [
         "Horror"
       ],
       "added": "",
-      "url": "https://kerro.me/vault12/picos-school/",
+      "url": "./Games/Picos-School/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 7,
+      "localBytes": 2490793,
+      "localImportedAt": "2026-12-20T02:10:18.632Z"
     },
     {
       "id": "plague-inc",
       "name": "Plague Inc",
-      "file": "kerro-plague-inc",
-      "image": "https://kerro.me/thumbs/plague-inc.webp",
+      "file": "Plague-Inc",
+      "image": "./assets/games/plague-inc.webp",
       "ranking": 169,
       "categories": [
         "Strategy"
       ],
       "added": "",
-      "url": "https://kerro.me/vault90/plague-inc/",
+      "url": "./Games/Plague-Inc/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 5,
+      "localBytes": 54527,
+      "localImportedAt": "2026-12-20T02:10:18.579Z"
     },
     {
       "id": "pokemon-fire",
       "name": "Pokémon FireRed",
-      "file": "kerro-pokemon-fire",
-      "image": "https://kerro.me/thumbs/pokemon-fire.webp",
+      "file": "Pokemon-Firered",
+      "image": "./assets/games/pokemon-firered.webp",
       "ranking": 171,
       "categories": [
         "RPG",
         "Adventure"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/pokemon-fire/",
+      "url": "./Games/Pokemon-Firered/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 5,
+      "localBytes": 55146,
+      "localImportedAt": "2026-12-20T02:10:18.790Z"
     },
     {
       "id": "pokey-ball",
       "name": "Pokey Ball",
-      "file": "kerro-pokey-ball",
-      "image": "https://kerro.me/thumbs/pokey-ball.webp",
+      "file": "Pokey-Ball",
+      "image": "./assets/games/pokey-ball.webp",
       "ranking": 172,
       "categories": [
         "Action"
       ],
       "added": "",
-      "url": "https://kerro.me/vault12/pokey-ball/",
+      "url": "./Games/Pokey-Ball/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 7,
+      "localBytes": 2633000,
+      "localImportedAt": "2026-12-20T02:10:19.002Z"
     },
     {
       "id": "portaboy",
       "name": "Portaboy",
-      "file": "kerro-portaboy",
-      "image": "https://kerro.me/thumbs/portaboy.webp",
+      "file": "Portaboy",
+      "image": "./assets/games/portaboy.webp",
       "ranking": 173,
       "categories": [
         "Simulation"
       ],
       "added": "",
-      "url": "https://kerro.me/vault12/portaboy/",
+      "url": "./Games/Portaboy/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 5,
+      "localBytes": 2142855,
+      "localImportedAt": "2026-12-20T02:10:18.873Z"
     },
     {
       "id": "pou",
       "name": "Pou",
-      "file": "kerro-pou",
-      "image": "https://kerro.me/thumbs/pou.webp",
+      "file": "Pou",
+      "image": "./assets/games/pou.webp",
       "ranking": 174,
       "categories": [
         "Action"
       ],
       "added": "",
-      "url": "https://kerro.me/vault49/pou/",
+      "url": "./Games/Pou/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 5,
+      "localBytes": 14589,
+      "localImportedAt": "2026-12-20T02:10:19.030Z"
     },
     {
       "id": "protektor",
       "name": "Protektor",
-      "file": "kerro-protektor",
-      "image": "https://kerro.me/thumbs/protektor.webp",
+      "file": "Protektor",
+      "image": "./assets/games/protektor.webp",
       "ranking": 175,
       "categories": [
         "Action"
       ],
       "added": "",
-      "url": "https://kerro.me/vault49/protektor/",
+      "url": "./Games/Protektor/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 8,
+      "localBytes": 1892582,
+      "localImportedAt": "2026-12-20T02:10:19.181Z"
     },
     {
       "id": "quake-iii-arena",
       "name": "Quake Iii Arena",
-      "file": "kerro-quake-iii-arena",
-      "image": "https://kerro.me/thumbs/quake-iii-arena.webp",
+      "file": "Quake-Iii-Arena",
+      "image": "./assets/games/quake-iii-arena.webp",
       "ranking": 176,
       "categories": [
         "Action"
       ],
       "added": "",
-      "url": "https://kerro.me/vault12/quake-iii-arena/",
+      "url": "./Games/Quake-Iii-Arena/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 45483,
+      "localImportedAt": "2026-12-20T02:10:19.070Z"
     },
     {
       "id": "raldis-crackhouse",
       "name": "Raldis Crackhouse",
-      "file": "kerro-raldis-crackhouse",
-      "image": "https://kerro.me/thumbs/raldis-crackhouse.webp",
+      "file": "Raldis-Crackhouse",
+      "image": "./assets/games/raldis-crackhouse.webp",
       "ranking": 177,
       "categories": [
         "Horror"
       ],
       "added": "",
-      "url": "https://kerro.me/vault12/raldis-crackhouse/",
+      "url": "./Games/Raldis-Crackhouse/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 9,
+      "localBytes": 43286,
+      "localImportedAt": "2026-12-20T02:10:19.241Z"
     },
     {
       "id": "red-ball-4-vol-2",
       "name": "Red Ball 4 Vol 2",
-      "file": "kerro-red-ball-4-vol-2",
-      "image": "https://kerro.me/thumbs/red-ball-4-vol-2.webp",
+      "file": "Red-Ball-4-Vol-2",
+      "image": "./assets/games/red-ball-4-vol-2.webp",
       "ranking": 178,
       "categories": [
         "Action",
         "Platformer"
       ],
       "added": "",
-      "url": "https://kerro.me/vault69/red-ball-4-vol-2/",
+      "url": "./Games/Red-Ball-4-Vol-2/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 6629012,
+      "localImportedAt": "2026-12-20T02:10:19.349Z"
     },
     {
       "id": "repo",
       "name": "R.E.P.O",
-      "file": "kerro-repo",
-      "image": "https://kerro.me/thumbs/repo.webp",
+      "file": "R-E-P-O",
+      "image": "./assets/games/r-e-p-o.webp",
       "ranking": 179,
       "categories": [
         "Action"
       ],
       "added": "",
-      "url": "https://kerro.me/iframe/195.html",
+      "url": "./Games/R-E-P-O/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 2,
+      "localBytes": 6687,
+      "localImportedAt": "2026-12-20T02:10:19.419Z"
     },
     {
       "id": "resident-evil-2",
       "name": "Resident Evil 2",
-      "file": "kerro-resident-evil-2",
-      "image": "https://kerro.me/thumbs/resident-evil-2.webp",
+      "file": "Resident-Evil-2",
+      "image": "./assets/games/resident-evil-2.webp",
       "ranking": 180,
       "categories": [
         "Horror"
       ],
       "added": "",
-      "url": "https://genizymath.github.io/iframe/742.html",
+      "url": "./Games/Resident-Evil-2/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 4,
+      "localBytes": 581683,
+      "localImportedAt": "2026-12-20T02:10:19.339Z"
     },
     {
       "id": "riddleschool4",
       "name": "Riddle School 4",
-      "file": "kerro-riddleschool4",
-      "image": "https://kerro.me/thumbs/riddleschool4.webp",
+      "file": "Riddle-School-4",
+      "image": "./assets/games/riddle-school-4.webp",
       "ranking": 181,
       "categories": [
         "Puzzle"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/riddleschool4/",
+      "url": "./Games/Riddle-School-4/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 696093,
+      "localImportedAt": "2026-12-20T02:10:19.467Z"
     },
     {
       "id": "riddleschool5",
       "name": "Riddle School 5",
-      "file": "kerro-riddleschool5",
-      "image": "https://kerro.me/thumbs/riddleschool5.webp",
+      "file": "Riddle-School-5",
+      "image": "./assets/games/riddle-school-5.webp",
       "ranking": 182,
       "categories": [
         "Puzzle"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/riddleschool5/",
+      "url": "./Games/Riddle-School-5/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 696093,
+      "localImportedAt": "2026-12-20T02:10:19.556Z"
     },
     {
       "id": "rooftop-snipers",
       "name": "Rooftop Snipers",
-      "file": "kerro-rooftop-snipers",
-      "image": "https://kerro.me/thumbs/rooftop-snipers.webp",
+      "file": "Rooftop-Snipers",
+      "image": "./assets/games/rooftop-snipers.webp",
       "ranking": 183,
       "categories": [
         "Action",
         "Shooter"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/rooftop-snipers/",
+      "url": "./Games/Rooftop-Snipers/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 12,
+      "localBytes": 795817,
+      "localImportedAt": "2026-12-20T02:10:20.255Z"
     },
     {
       "id": "scrapmetal3",
       "name": "Scrap Metal 3",
-      "file": "kerro-scrapmetal3",
-      "image": "https://kerro.me/thumbs/scrapmetal3.webp",
+      "file": "Scrap-Metal-3",
+      "image": "./assets/games/scrap-metal-3.webp",
       "ranking": 184,
       "categories": [
         "Racing",
         "Driving"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/scrapmetal3/",
+      "url": "./Games/Scrap-Metal-3/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 16,
+      "localBytes": 205646,
+      "localImportedAt": "2026-12-20T02:10:20.007Z"
     },
     {
       "id": "shift-at-midnight",
       "name": "Shift At Midnight",
-      "file": "kerro-shift-at-midnight",
-      "image": "https://kerro.me/thumbs/shift-at-midnight.webp",
+      "file": "Shift-At-Midnight",
+      "image": "./assets/games/shift-at-midnight.webp",
       "ranking": 185,
       "categories": [
         "Horror"
       ],
       "added": "",
-      "url": "https://kerro.me/vault13/shift-at-midnight/",
+      "url": "./Games/Shift-At-Midnight/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 4,
+      "localBytes": 37031,
+      "localImportedAt": "2026-12-20T02:10:19.481Z"
     },
     {
       "id": "snake",
       "name": "Snake",
-      "file": "kerro-snake",
-      "image": "https://kerro.me/thumbs/snake.webp",
+      "file": "Snake",
+      "image": "./assets/games/snake.webp",
       "ranking": 187,
       "categories": [
         "Arcade"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/snake/",
+      "url": "./Games/Snake/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 7,
+      "localBytes": 26074,
+      "localImportedAt": "2026-12-20T02:10:19.654Z"
     },
     {
       "id": "soccer-random",
       "name": "Soccer Random",
-      "file": "kerro-soccer-random",
-      "image": "https://kerro.me/thumbs/soccer-random.webp",
+      "file": "Soccer-Random",
+      "image": "./assets/games/soccer-random.webp",
       "ranking": 188,
       "categories": [
         "Sports"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/soccer-random/",
+      "url": "./Games/Soccer-Random/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 11,
+      "localBytes": 388729,
+      "localImportedAt": "2026-12-20T02:10:19.963Z"
     },
     {
       "id": "sprinter",
       "name": "Sprinter",
-      "file": "kerro-sprinter",
-      "image": "https://kerro.me/thumbs/sprinter.webp",
+      "file": "Sprinter",
+      "image": "./assets/games/sprinter.webp",
       "ranking": 189,
       "categories": [
         "Sports"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/sprinter/",
+      "url": "./Games/Sprinter/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 696081,
+      "localImportedAt": "2026-12-20T02:10:19.767Z"
     },
     {
       "id": "steal-a-brainrot",
       "name": "Steal A Brainrot",
-      "file": "kerro-steal-a-brainrot",
-      "image": "https://kerro.me/thumbs/steal-a-brainrot.webp",
+      "file": "Steal-A-Brainrot",
+      "image": "./assets/games/steal-a-brainrot.webp",
       "ranking": 190,
       "categories": [
         "Action"
       ],
       "added": "",
-      "url": "https://kerro.me/vault110/steal-a-brainrot/",
+      "url": "./Games/Steal-A-Brainrot/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 4,
+      "localBytes": 196138,
+      "localImportedAt": "2026-12-20T02:10:19.824Z"
     },
     {
       "id": "tug-of-war-with-cars",
       "name": "Tug Of War With Cars",
-      "file": "kerro-tug-of-war-with-cars",
-      "image": "https://kerro.me/thumbs/tug-of-war-with-cars.webp",
+      "file": "Tug-Of-War-With-Cars",
+      "image": "./assets/games/tug-of-war-with-cars.webp",
       "ranking": 191,
       "categories": [
         "Action"
       ],
       "added": "",
-      "url": "https://kerro.me/vault110/tug-of-war-with-cars/",
+      "url": "./Games/Tug-Of-War-With-Cars/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 5,
+      "localBytes": 225450,
+      "localImportedAt": "2026-12-20T02:10:19.968Z"
     },
     {
       "id": "uvuvwevwevweonyetenvewveugwemubwemossas",
       "name": "Uvuvwevwevwe...",
-      "file": "kerro-uvuvwevwevweonyetenvewveugwemubwemossas",
-      "image": "https://kerro.me/thumbs/uvuvwevwevweonyetenvewveugwemubwemossas.webp",
+      "file": "Uvuvwevwevwe",
+      "image": "./assets/games/uvuvwevwevwe.webp",
       "ranking": 192,
       "categories": [
         "Action"
       ],
       "added": "",
-      "url": "https://kerro.me/vault13/uvuvwevwevweonyetenvewveugwemubwemossas/",
+      "url": "./Games/Uvuvwevwevwe/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 12,
+      "localBytes": 55522,
+      "localImportedAt": "2026-12-20T02:10:20.289Z"
     },
     {
       "id": "vex4",
       "name": "Vex 4",
-      "file": "kerro-vex4",
-      "image": "https://kerro.me/thumbs/vex4.webp",
+      "file": "Vex-4",
+      "image": "./assets/games/vex-4.webp",
       "ranking": 193,
       "categories": [
         "Platformer"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/vex4/",
+      "url": "./Games/Vex-4/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 5,
+      "localBytes": 15086,
+      "localImportedAt": "2026-12-20T02:10:20.043Z"
     },
     {
       "id": "universal-paperclips",
       "name": "Universal Paperclips",
-      "file": "kerro-universal-paperclips",
-      "image": "https://kerro.me/thumbs/universal-paperclips.webp",
+      "file": "Universal-Paperclips",
+      "image": "./assets/games/universal-paperclips.webp",
       "ranking": 194,
       "categories": [
         "Idle"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/universal-paperclips/",
+      "url": "./Games/Universal-Paperclips/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 10,
+      "localBytes": 375122,
+      "localImportedAt": "2026-12-20T02:10:20.561Z"
     },
     {
       "id": "cuttherope-holiday",
       "name": "Cut the Rope Holiday",
-      "file": "kerro-cuttherope-holiday",
-      "image": "https://kerro.me/thumbs/cuttherope-holiday.webp",
+      "file": "Cut-The-Rope-Holiday",
+      "image": "./assets/games/cut-the-rope-holiday.webp",
       "ranking": 195,
       "categories": [
         "Puzzle"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/cuttherope-holiday/",
+      "url": "./Games/Cut-The-Rope-Holiday/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 68,
+      "localBytes": 2858502,
+      "localImportedAt": "2026-12-20T02:10:24.257Z"
     },
     {
       "id": "ageofwar",
       "name": "Age of War",
-      "file": "kerro-ageofwar",
-      "image": "https://kerro.me/thumbs/ageofwar.webp",
+      "file": "Age-Of-War",
+      "image": "./assets/games/age-of-war.webp",
       "ranking": 196,
       "categories": [
         "Strategy"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/ageofwar/",
+      "url": "./Games/Age-Of-War/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 696138,
+      "localImportedAt": "2026-12-20T02:10:20.341Z"
     },
     {
       "id": "temple-run-2",
       "name": "Temple Run 2",
-      "file": "kerro-temple-run-2",
-      "image": "https://kerro.me/thumbs/temple-run-2.webp",
+      "file": "Temple-Run-2",
+      "image": "./assets/games/temple-run-2.webp",
       "ranking": 197,
       "categories": [
         "Action",
         "Arcade"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/temple-run-2/",
+      "url": "./Games/Temple-Run-2/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 13,
+      "localBytes": 13000570,
+      "localImportedAt": "2026-12-20T02:10:21.054Z"
     },
     {
       "id": "stack",
       "name": "Stack",
-      "file": "kerro-stack",
-      "image": "https://kerro.me/thumbs/stack.webp",
+      "file": "Stack",
+      "image": "./assets/games/stack.webp",
       "ranking": 198,
       "categories": [
         "Puzzle",
         "Skill"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/stack/",
+      "url": "./Games/Stack/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 4,
+      "localBytes": 632530,
+      "localImportedAt": "2026-12-20T02:10:20.383Z"
     },
     {
       "id": "race-master-3d",
       "name": "Race Master 3D",
-      "file": "kerro-race-master-3d",
-      "image": "https://kerro.me/thumbs/race-master-3d.webp",
+      "file": "Race-Master-3d",
+      "image": "./assets/games/race-master-3d.webp",
       "ranking": 199,
       "categories": [
         "Racing"
       ],
       "added": "",
-      "url": "https://kerro.me/vault83/race-master-3d/",
+      "url": "./Games/Race-Master-3d/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 8,
+      "localBytes": 110437,
+      "localImportedAt": "2026-12-20T02:10:20.667Z"
     },
     {
       "id": "2048-multitask",
       "name": "2048 Multitask",
-      "file": "kerro-2048-multitask",
-      "image": "https://kerro.me/thumbs/2048-multitask.webp",
+      "file": "2048-Multitask",
+      "image": "./assets/games/2048-multitask.webp",
       "ranking": 204,
       "categories": [
         "Puzzle"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/2048-multitask/",
+      "url": "./Games/2048-Multitask/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 32,
+      "localBytes": 620501,
+      "localImportedAt": "2026-12-20T02:10:21.961Z"
     },
     {
       "id": "9007199254740992",
       "name": "9007199254740992",
-      "file": "kerro-9007199254740992",
-      "image": "https://kerro.me/thumbs/9007199254740992.webp",
+      "file": "9007199254740992",
+      "image": "./assets/games/9007199254740992.webp",
       "ranking": 208,
       "categories": [
         "Puzzle"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/9007199254740992/",
+      "url": "./Games/9007199254740992/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 18,
+      "localBytes": 685725,
+      "localImportedAt": "2026-12-20T02:10:21.309Z"
     },
     {
       "id": "achieveunlocked",
       "name": "Achieve Unlocked",
-      "file": "kerro-achieveunlocked",
-      "image": "https://kerro.me/thumbs/achieveunlocked.webp",
+      "file": "Achieve-Unlocked",
+      "image": "./assets/games/achieve-unlocked.webp",
       "ranking": 211,
       "categories": [
         "Puzzle",
         "Platformer"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/achieveunlocked/",
+      "url": "./Games/Achieve-Unlocked/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 696161,
+      "localImportedAt": "2026-12-20T02:10:20.866Z"
     },
     {
       "id": "achieveunlocked2",
       "name": "Achieve Unlocked 2",
-      "file": "kerro-achieveunlocked2",
-      "image": "https://kerro.me/thumbs/achieveunlocked2.webp",
+      "file": "Achieve-Unlocked-2",
+      "image": "./assets/games/achieve-unlocked-2.webp",
       "ranking": 212,
       "categories": [
         "Puzzle",
         "Platformer"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/achieveunlocked2/",
+      "url": "./Games/Achieve-Unlocked-2/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 696164,
+      "localImportedAt": "2026-12-20T02:10:20.996Z"
     },
     {
       "id": "alienhominid",
       "name": "Alien Hominid",
-      "file": "kerro-alienhominid",
-      "image": "https://kerro.me/thumbs/alienhominid.webp",
+      "file": "Alien-Hominid",
+      "image": "./assets/games/alien-hominid.webp",
       "ranking": 219,
       "categories": [
         "Action",
         "Shooter"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/alienhominid/",
+      "url": "./Games/Alien-Hominid/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 208019,
+      "localImportedAt": "2026-12-20T02:10:21.221Z"
     },
     {
       "id": "align-4",
       "name": "Align 4",
-      "file": "kerro-align-4",
-      "image": "https://kerro.me/thumbs/align-4.webp",
+      "file": "Align-4",
+      "image": "./assets/games/align-4.webp",
       "ranking": 220,
       "categories": [
         "Puzzle",
         "Strategy"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/align-4/",
+      "url": "./Games/Align-4/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 12,
+      "localBytes": 326773,
+      "localImportedAt": "2026-12-20T02:10:21.932Z"
     },
     {
       "id": "amidst-the-clouds",
       "name": "Amidst the Clouds",
-      "file": "kerro-amidst-the-clouds",
-      "image": "https://kerro.me/thumbs/amidst-the-clouds.webp",
+      "file": "Amidst-The-Clouds",
+      "image": "./assets/games/amidst-the-clouds.webp",
       "ranking": 222,
       "categories": [
         "Platformer"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/amidst-the-clouds/",
+      "url": "./Games/Amidst-The-Clouds/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 7,
+      "localBytes": 6868335,
+      "localImportedAt": "2026-12-20T02:10:21.515Z"
     },
     {
       "id": "amongus",
       "name": "Among Us",
-      "file": "kerro-amongus",
-      "image": "https://kerro.me/thumbs/amongus.webp",
+      "file": "Among-Us",
+      "image": "./assets/games/among-us.webp",
       "ranking": 223,
       "categories": [
         "Multiplayer"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/amongus/",
+      "url": "./Games/Among-Us/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 12,
+      "localBytes": 349448,
+      "localImportedAt": "2026-12-20T02:10:21.740Z"
     },
     {
       "id": "astray",
       "name": "Astray",
-      "file": "kerro-astray",
-      "image": "https://kerro.me/thumbs/astray.webp",
+      "file": "Astray",
+      "image": "./assets/games/astray.webp",
       "ranking": 226,
       "categories": [
         "Puzzle"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/astray/",
+      "url": "./Games/Astray/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 9,
+      "localBytes": 720846,
+      "localImportedAt": "2026-12-20T02:10:21.753Z"
     },
     {
       "id": "avalanche",
       "name": "Avalanche",
-      "file": "kerro-avalanche",
-      "image": "https://kerro.me/thumbs/avalanche.webp",
+      "file": "Avalanche",
+      "image": "./assets/games/avalanche.webp",
       "ranking": 227,
       "categories": [
         "Arcade",
         "Skill"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/avalanche/",
+      "url": "./Games/Avalanche/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 696079,
+      "localImportedAt": "2026-12-20T02:10:21.839Z"
     },
     {
       "id": "badicecream",
       "name": "Bad Ice Cream",
-      "file": "kerro-badicecream",
-      "image": "https://kerro.me/thumbs/badicecream.webp",
+      "file": "Bad-Ice-Cream",
+      "image": "./assets/games/bad-ice-cream.webp",
       "ranking": 231,
       "categories": [
         "Arcade",
         "Puzzle"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/badicecream/",
+      "url": "./Games/Bad-Ice-Cream/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 9,
+      "localBytes": 322765,
+      "localImportedAt": "2026-12-20T02:10:22.109Z"
     },
     {
       "id": "badicecream2",
       "name": "Bad Ice Cream 2",
-      "file": "kerro-badicecream2",
-      "image": "https://kerro.me/thumbs/badicecream2.webp",
+      "file": "Bad-Ice-Cream-2",
+      "image": "./assets/games/bad-ice-cream-2.webp",
       "ranking": 232,
       "categories": [
         "Arcade",
         "Puzzle"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/badicecream2/",
+      "url": "./Games/Bad-Ice-Cream-2/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 9,
+      "localBytes": 324010,
+      "localImportedAt": "2026-12-20T02:10:22.075Z"
     },
     {
       "id": "badicecream3",
       "name": "Bad Ice Cream 3",
-      "file": "kerro-badicecream3",
-      "image": "https://kerro.me/thumbs/badicecream3.webp",
+      "file": "Bad-Ice-Cream-3",
+      "image": "./assets/games/bad-ice-cream-3.webp",
       "ranking": 233,
       "categories": [
         "Arcade",
         "Puzzle"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/badicecream3/",
+      "url": "./Games/Bad-Ice-Cream-3/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 9,
+      "localBytes": 324074,
+      "localImportedAt": "2026-12-20T02:10:22.227Z"
     },
     {
       "id": "badpiggies",
       "name": "Bad Piggies",
-      "file": "kerro-badpiggies",
-      "image": "https://kerro.me/thumbs/badpiggies.webp",
+      "file": "Bad-Piggies",
+      "image": "./assets/games/bad-piggies.webp",
       "ranking": 234,
       "categories": [
         "Puzzle"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/badpiggies/",
+      "url": "./Games/Bad-Piggies/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 696081,
+      "localImportedAt": "2026-12-20T02:10:22.246Z"
     },
     {
       "id": "black-hole-square",
       "name": "Black Hole Square",
-      "file": "kerro-black-hole-square",
-      "image": "https://kerro.me/thumbs/black-hole-square.webp",
+      "file": "Black-Hole-Square",
+      "image": "./assets/games/black-hole-square.webp",
       "ranking": 246,
       "categories": [
         "Puzzle",
         "Skill"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/black-hole-square/",
+      "url": "./Games/Black-Hole-Square/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 5,
+      "localBytes": 53182,
+      "localImportedAt": "2026-12-20T02:10:22.183Z"
     },
     {
       "id": "bloxorz",
       "name": "Bloxorz",
-      "file": "kerro-bloxorz",
-      "image": "https://kerro.me/thumbs/bloxorz.webp",
+      "file": "Bloxorz",
+      "image": "./assets/games/bloxorz.webp",
       "ranking": 248,
       "categories": [
         "Puzzle"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/bloxorz/",
+      "url": "./Games/Bloxorz/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 2929913,
+      "localImportedAt": "2026-12-20T02:10:22.492Z"
     },
     {
       "id": "bounce-back",
       "name": "Bounce Back",
-      "file": "kerro-bounce-back",
-      "image": "https://kerro.me/thumbs/bounce-back.webp",
+      "file": "Bounce-Back",
+      "image": "./assets/games/bounce-back.webp",
       "ranking": 251,
       "categories": [
         "Arcade",
         "Action"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/bounce-back/",
+      "url": "./Games/Bounce-Back/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 7,
+      "localBytes": 113192,
+      "localImportedAt": "2026-12-20T02:10:22.469Z"
     },
     {
       "id": "boxing-random",
       "name": "Boxing Random",
-      "file": "kerro-boxing-random",
-      "image": "https://kerro.me/thumbs/boxing-random.webp",
+      "file": "Boxing-Random",
+      "image": "./assets/games/boxing-random.webp",
       "ranking": 252,
       "categories": [
         "Sports"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/boxing-random/",
+      "url": "./Games/Boxing-Random/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 10,
+      "localBytes": 393019,
+      "localImportedAt": "2026-12-20T02:10:22.610Z"
     },
     {
       "id": "boxingphysics2",
       "name": "Boxing Physics 2",
-      "file": "kerro-boxingphysics2",
-      "image": "https://kerro.me/thumbs/boxingphysics2.webp",
+      "file": "Boxing-Physics-2",
+      "image": "./assets/games/boxing-physics-2.webp",
       "ranking": 253,
       "categories": [
         "Sports"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/boxingphysics2/",
+      "url": "./Games/Boxing-Physics-2/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 11,
+      "localBytes": 87672,
+      "localImportedAt": "2026-12-20T02:10:22.756Z"
     },
     {
       "id": "breakingthebank",
       "name": "Breaking the Bank",
-      "file": "kerro-breakingthebank",
-      "image": "https://kerro.me/thumbs/breakingthebank.webp",
+      "file": "Breaking-The-Bank",
+      "image": "./assets/games/breaking-the-bank.webp",
       "ranking": 254,
       "categories": [
         "Action",
         "Adventure"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/breakingthebank/",
+      "url": "./Games/Breaking-The-Bank/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 696129,
+      "localImportedAt": "2026-12-20T02:10:22.558Z"
     },
     {
       "id": "btd",
       "name": "Bloons Tower Defense",
-      "file": "kerro-btd",
-      "image": "https://kerro.me/thumbs/btd.webp",
+      "file": "Bloons-Tower-Defense",
+      "image": "./assets/games/bloons-tower-defense.webp",
       "ranking": 255,
       "categories": [
         "Strategy"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/btd/",
+      "url": "./Games/Bloons-Tower-Defense/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 696083,
+      "localImportedAt": "2026-12-20T02:10:22.839Z"
     },
     {
       "id": "btd2",
       "name": "Bloons TD 2",
-      "file": "kerro-btd2",
-      "image": "https://kerro.me/thumbs/btd2.webp",
+      "file": "Bloons-Td-2",
+      "image": "./assets/games/bloons-td-2.webp",
       "ranking": 256,
       "categories": [
         "Strategy"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/btd2/",
+      "url": "./Games/Bloons-Td-2/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 696086,
+      "localImportedAt": "2026-12-20T02:10:22.805Z"
     },
     {
       "id": "btd3",
       "name": "Bloons TD 3",
-      "file": "kerro-btd3",
-      "image": "https://kerro.me/thumbs/btd3.webp",
+      "file": "Bloons-Td-3",
+      "image": "./assets/games/bloons-td-3.webp",
       "ranking": 257,
       "categories": [
         "Strategy"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/btd3/",
+      "url": "./Games/Bloons-Td-3/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 696091,
+      "localImportedAt": "2026-12-20T02:10:22.899Z"
     },
     {
       "id": "btd4",
       "name": "Bloons TD 4",
-      "file": "kerro-btd4",
-      "image": "https://kerro.me/thumbs/btd4.webp",
+      "file": "Bloons-Td-4",
+      "image": "./assets/games/bloons-td-4.webp",
       "ranking": 258,
       "categories": [
         "Strategy"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/btd4/",
+      "url": "./Games/Bloons-Td-4/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 696086,
+      "localImportedAt": "2026-12-20T02:10:22.908Z"
     },
     {
       "id": "btd6",
       "name": "Bloons TD 6",
-      "file": "kerro-btd6",
-      "image": "https://kerro.me/thumbs/btd6.webp",
+      "file": "Bloons-Td-6",
+      "image": "./assets/games/bloons-td-6.webp",
       "ranking": 260,
       "categories": [
         "Strategy"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault93/btd6/",
+      "url": "./Games/Bloons-Td-6/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 3002249,
+      "localImportedAt": "2026-12-20T02:10:23.052Z"
     },
     {
       "id": "bubble-tower-3d",
       "name": "Bubble Tower 3D",
-      "file": "kerro-bubble-tower-3d",
-      "image": "https://kerro.me/thumbs/bubble-tower-3d.webp",
+      "file": "Bubble-Tower-3d",
+      "image": "./assets/games/bubble-tower-3d.webp",
       "ranking": 261,
       "categories": [
         "Puzzle"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/bubble-tower-3d/",
+      "url": "./Games/Bubble-Tower-3d/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 5,
+      "localBytes": 13895,
+      "localImportedAt": "2026-12-20T02:10:23.124Z"
     },
     {
       "id": "bubbleshooter",
       "name": "Bubble Shooter",
-      "file": "kerro-bubbleshooter",
+      "file": "Bubble-Shooter",
       "image": "https://upload.wikimedia.org/wikipedia/en/thumb/8/82/Bubble_Shooter_Logo.png/330px-Bubble_Shooter_Logo.png",
       "ranking": 262,
       "categories": [
         "Puzzle"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/bubbleshooter/",
+      "url": "./Games/Bubble-Shooter/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 5,
+      "localBytes": 6417412,
+      "localImportedAt": "2026-12-20T02:10:23.209Z"
     },
     {
       "id": "burgerandfrights",
       "name": "Burger & Frights",
-      "file": "kerro-burgerandfrights",
-      "image": "https://kerro.me/thumbs/burgerandfrights.webp",
+      "file": "Burger-Frights",
+      "image": "./assets/games/burger-frights.webp",
       "ranking": 263,
       "categories": [
         "Horror"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/burgerandfrights/",
+      "url": "./Games/Burger-Frights/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 7,
+      "localBytes": 88550,
+      "localImportedAt": "2026-12-20T02:10:23.366Z"
     },
     {
       "id": "burritobison",
       "name": "Burrito Bison",
-      "file": "kerro-burritobison",
-      "image": "https://kerro.me/thumbs/burritobison.webp",
+      "file": "Burrito-Bison",
+      "image": "./assets/games/burrito-bison.webp",
       "ranking": 264,
       "categories": [
         "Action"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/burritobison/",
+      "url": "./Games/Burrito-Bison/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 9,
+      "localBytes": 326270,
+      "localImportedAt": "2026-12-20T02:10:23.347Z"
     },
     {
       "id": "candy-crush",
       "name": "Candy Crush",
-      "file": "kerro-candy-crush",
-      "image": "https://kerro.me/thumbs/candy-crush.webp",
+      "file": "Candy-Crush",
+      "image": "./assets/games/candy-crush.webp",
       "ranking": 265,
       "categories": [
         "Puzzle"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/candy-crush/",
+      "url": "./Games/Candy-Crush/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 5050420,
+      "localImportedAt": "2026-12-20T02:10:23.272Z"
     },
     {
       "id": "cell-machine",
       "name": "Cell Machine",
-      "file": "kerro-cell-machine",
-      "image": "https://kerro.me/thumbs/cell-machine.webp",
+      "file": "Cell-Machine",
+      "image": "./assets/games/cell-machine.webp",
       "ranking": 267,
       "categories": [
         "Puzzle",
         "Simulation"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/cell-machine/",
+      "url": "./Games/Cell-Machine/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 12,
+      "localBytes": 187160,
+      "localImportedAt": "2026-12-20T02:10:23.790Z"
     },
     {
       "id": "chess",
       "name": "Chess",
-      "file": "kerro-chess",
-      "image": "https://kerro.me/thumbs/chess.webp",
+      "file": "Chess",
+      "image": "./assets/games/chess.webp",
       "ranking": 269,
       "categories": [
         "Puzzle",
         "Strategy"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/chess/",
+      "url": "./Games/Chess/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 29,
+      "localBytes": 309669,
+      "localImportedAt": "2026-12-20T02:10:24.589Z"
     },
     {
       "id": "chrome-dino",
       "name": "Chrome Dino",
-      "file": "kerro-chrome-dino",
-      "image": "https://kerro.me/thumbs/chrome-dino.webp",
+      "file": "Chrome-Dino",
+      "image": "./assets/games/chrome-dino.webp",
       "ranking": 271,
       "categories": [
         "Arcade"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/chrome-dino/",
+      "url": "./Games/Chrome-Dino/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 12,
+      "localBytes": 148401,
+      "localImportedAt": "2026-12-20T02:10:23.843Z"
     },
     {
       "id": "circloo",
       "name": "Circloo",
-      "file": "kerro-circloo",
-      "image": "https://kerro.me/thumbs/circloo.webp",
+      "file": "Circloo",
+      "image": "./assets/games/circloo.webp",
       "ranking": 272,
       "categories": [
         "Puzzle"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/circloo/",
+      "url": "./Games/Circloo/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 1057538,
+      "localImportedAt": "2026-12-20T02:10:23.628Z"
     },
     {
       "id": "civiballs",
       "name": "Civiballs",
-      "file": "kerro-civiballs",
-      "image": "https://kerro.me/thumbs/civiballs.webp",
+      "file": "Civiballs",
+      "image": "./assets/games/civiballs.webp",
       "ranking": 273,
       "categories": [
         "Puzzle"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/civiballs/",
+      "url": "./Games/Civiballs/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 2684199,
+      "localImportedAt": "2026-12-20T02:10:23.700Z"
     },
     {
       "id": "civiballs-2",
       "name": "Civiballs 2",
-      "file": "kerro-civiballs-2",
-      "image": "https://kerro.me/thumbs/civiballs-2.webp",
+      "file": "Civiballs-2",
+      "image": "./assets/games/civiballs-2.webp",
       "ranking": 274,
       "categories": [
         "Puzzle"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/civiballs-2/",
+      "url": "./Games/Civiballs-2/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 4471208,
+      "localImportedAt": "2026-12-20T02:10:23.740Z"
     },
     {
       "id": "clickerheroes",
       "name": "Clicker Heroes",
-      "file": "kerro-clickerheroes",
-      "image": "https://kerro.me/thumbs/clickerheroes.webp",
+      "file": "Clicker-Heroes",
+      "image": "./assets/games/clicker-heroes.webp",
       "ranking": 275,
       "categories": [
         "Idle"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault4/clickerheroes/",
+      "url": "./Games/Clicker-Heroes/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 14,
+      "localBytes": 295197,
+      "localImportedAt": "2026-12-20T02:10:24.323Z"
     },
     {
       "id": "commodoreclicker",
