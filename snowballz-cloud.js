@@ -79,12 +79,38 @@
     var uname = document.getElementById('member-username');
     var buttonName = document.getElementById('prof-btn-name');
     var avatar = document.getElementById('member-avatar');
+    var roleBadge = document.getElementById('member-role-badge');
+    var badgePreview = document.getElementById('member-badges-preview');
+    var assignedBadges = user && Array.isArray(row.badges) ? row.badges : [];
     if (signedOut) signedOut.hidden = !!user;
     if (signedIn) signedIn.hidden = !user;
     if (name) name.textContent = user ? (row.display_name || row.username) : '';
     if (uname) uname.textContent = user ? '@' + row.username : '';
     if (buttonName) buttonName.textContent = user ? (row.display_name || row.username) : 'Sign In';
     if (avatar) avatar.textContent = user ? row.username.charAt(0).toUpperCase() : '';
+    // Render Supabase-assigned badges directly; the legacy profile cache does not own these.
+    if (roleBadge) {
+      roleBadge.innerHTML = '';
+      if (assignedBadges.length && typeof window.snowballzRenderRoleBadgesHtml === 'function') {
+        roleBadge.innerHTML = window.snowballzRenderRoleBadgesHtml(assignedBadges.map(function (b) { return b.label || b.id; }), false, false);
+      } else if (!assignedBadges.length && user) {
+        var memberPill = document.createElement('span');
+        memberPill.className = 'prof-role-badge user';
+        memberPill.textContent = 'snowballz User';
+        roleBadge.appendChild(memberPill);
+      }
+    }
+    if (badgePreview) {
+      badgePreview.innerHTML = '';
+      assignedBadges.forEach(function (badge) {
+        var chip = document.createElement('span');
+        chip.className = 'prof-badge-chip';
+        chip.style.borderColor = badge.color || '#75b7ff';
+        chip.style.color = badge.color || '#75b7ff';
+        chip.textContent = badge.label || badge.id || 'Badge';
+        badgePreview.appendChild(chip);
+      });
+    }
     try {
       window.dispatchEvent(new CustomEvent('snowballz-auth-changed', { detail: { user: user } }));
     } catch (e) {}
@@ -483,8 +509,8 @@
       content: row.content || '',
       createdAt: row.created_at,
       channel: row.channel,
-      role: 'user',
-      roles: [],
+      role: user && row.user_id === user.id && Array.isArray(user.badges) && user.badges.length ? user.badges[0].label : 'user',
+      roles: user && row.user_id === user.id && Array.isArray(user.badges) ? user.badges.map(function (badge) { return badge.label || badge.id; }) : [],
       isEdited: false,
       reactions: [],
       profilePicture: null,
