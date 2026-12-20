@@ -8,9 +8,9 @@ on:
   workflow_dispatch:
     inputs:
       batch_size:
-        description: Games to attempt in this run (1-30)
+        description: Games to attempt in this run (1-100)
         required: false
-        default: "24"
+        default: "100"
   schedule:
     - cron: "*/15 * * * *"
   workflow_run:
@@ -28,7 +28,7 @@ jobs:
   archive:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -36,8 +36,8 @@ jobs:
           node-version: 22
       - name: Download a batch of game files
         env:
-          BATCH_SIZE: ${{ github.event.inputs.batch_size || '24' }}
-          CONCURRENCY: '6'
+          BATCH_SIZE: ${{ github.event.inputs.batch_size || '100' }}
+          CONCURRENCY: '8'
         run: node scripts/archive-kerro-games.mjs
       - name: Commit archived games
         run: |
