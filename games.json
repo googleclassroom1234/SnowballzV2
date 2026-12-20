@@ -1643,22 +1643,26 @@
     {
       "id": "fifa-11",
       "name": "Fifa 11",
-      "file": "kerro-fifa-11",
+      "file": "Fifa-11",
       "image": "https://kerro.me/thumbs/fifa-11.webp",
       "ranking": 24,
       "categories": [
         "Action"
       ],
       "added": "",
-      "url": "https://kerro.me/vault109/fifa-11/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault109/fifa-11/",
+      "localDownloaded": true,
+      "localFileCount": 5,
+      "localBytes": 23950,
+      "localImportedAt": "2026-12-20T02:01:40.382Z"
     },
     {
       "id": "motox3m-spooky",
       "name": "Moto X3M Spooky Land",
-      "file": "kerro-motox3m-spooky",
+      "file": "Moto-X3m-Spooky-Land",
       "image": "https://kerro.me/thumbs/motox3m-spooky.webp",
       "ranking": 25,
       "categories": [
@@ -1666,30 +1670,38 @@
         "Driving"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault2/motox3m-spooky/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault2/motox3m-spooky/",
+      "localDownloaded": true,
+      "localFileCount": 12,
+      "localBytes": 3897723,
+      "localImportedAt": "2026-12-20T02:01:41.489Z"
     },
     {
       "id": "big-neon-tower",
       "name": "Big Neon Tower",
-      "file": "kerro-big-neon-tower",
+      "file": "Big-Neon-Tower",
       "image": "https://kerro.me/thumbs/big-neon-tower.webp",
       "ranking": 26,
       "categories": [
         "Platformer"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault2/big-neon-tower/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault2/big-neon-tower/",
+      "localDownloaded": true,
+      "localFileCount": 5,
+      "localBytes": 720779,
+      "localImportedAt": "2026-12-20T02:01:41.776Z"
     },
     {
       "id": "drivemad",
       "name": "Drive Mad",
-      "file": "kerro-drivemad",
+      "file": "Drive-Mad",
       "image": "https://kerro.me/thumbs/drivemad.webp",
       "ranking": 27,
       "categories": [
@@ -1697,45 +1709,57 @@
         "Driving"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault2/drivemad/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault2/drivemad/",
+      "localDownloaded": true,
+      "localFileCount": 10,
+      "localBytes": 280991,
+      "localImportedAt": "2026-12-20T02:01:42.189Z"
     },
     {
       "id": "bitlife",
       "name": "BitLife",
-      "file": "kerro-bitlife",
+      "file": "Bitlife",
       "image": "https://kerro.me/thumbs/bitlife.webp",
       "ranking": 28,
       "categories": [
         "Simulation"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault2/bitlife/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault2/bitlife/",
+      "localDownloaded": true,
+      "localFileCount": 8,
+      "localBytes": 302956,
+      "localImportedAt": "2026-12-20T02:01:42.506Z"
     },
     {
       "id": "a-difficult-game-about-climbing",
       "name": "A Difficult Title About Climbing",
-      "file": "kerro-a-difficult-game-about-climbing",
+      "file": "A-Difficult-Title-About-Climbing",
       "image": "https://kerro.me/thumbs/a-difficult-game-about-climbing.webp",
       "ranking": 29,
       "categories": [
         "Platformer"
       ],
       "added": "",
-      "url": "https://genizymath.github.io/iframe/672-2.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://genizymath.github.io/iframe/672-2.html",
+      "localDownloaded": true,
+      "localFileCount": 3,
+      "localBytes": 577620,
+      "localImportedAt": "2026-12-20T02:01:46.360Z"
     },
     {
       "id": "madalincars",
       "name": "Madalin Cars",
-      "file": "kerro-madalincars",
+      "file": "Madalin-Cars",
       "image": "https://kerro.me/thumbs/madalincars.webp",
       "ranking": 30,
       "categories": [
@@ -1743,15 +1767,19 @@
         "Driving"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault2/madalincars/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault2/madalincars/",
+      "localDownloaded": true,
+      "localFileCount": 14,
+      "localBytes": 191095,
+      "localImportedAt": "2026-12-20T02:01:47.447Z"
     },
     {
       "id": "snowrider3d",
       "name": "Snow Rider 3D",
-      "file": "kerro-snowrider3d",
+      "file": "Snow-Rider-3d",
       "image": "https://kerro.me/thumbs/snowrider3d.webp",
       "ranking": 31,
       "categories": [
@@ -1759,10 +1787,14 @@
         "Driving"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault2/snowrider3d/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault2/snowrider3d/",
+      "localDownloaded": true,
+      "localFileCount": 8,
+      "localBytes": 178186,
+      "localImportedAt": "2026-12-20T02:01:48.121Z"
     },
     {
       "id": "badtimesimulator",
