@@ -2,6 +2,8 @@ name: Import Kerro games
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "*/30 * * * *"
   push:
     paths:
       - 'scripts/import-kerro-games.mjs'
@@ -9,15 +11,20 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: kerro-catalog-import
+  cancel-in-progress: false
+
 jobs:
   import:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Import catalog
+      - name: Import new catalog entries
         run: node scripts/import-kerro-games.mjs
       - name: Commit catalog
         run: |
@@ -28,5 +35,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add games.json
-          git commit -m "Import Kerro game catalog with attribution"
+          git commit -m "Import new Kerro games with attribution"
           git push
