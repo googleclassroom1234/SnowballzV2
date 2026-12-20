@@ -1,8 +1,11 @@
-
 importScripts("./scramjet-engine/scramjet-all.js");
+importScripts("./ultraviolet/uv.bundle.js");
+importScripts("./ultraviolet/uv.config.js");
+importScripts("./ultraviolet/uv.sw.js");
 
 const { ScramjetServiceWorker } = $scramjetLoadWorker();
 const scramjet = new ScramjetServiceWorker();
+const ultraviolet = new UVServiceWorker();
 
 self.addEventListener("install", event => {
   event.waitUntil(self.skipWaiting());
@@ -16,9 +19,14 @@ self.addEventListener("activate", event => {
 });
 
 async function handleRequest(event) {
-  await scramjet.loadConfig();
-
   const url = event.request.url;
+
+  if (ultraviolet.route(event)) {
+    console.log("[Snowballz SW] Ultraviolet handling:", url);
+    return ultraviolet.fetch(event);
+  }
+
+  await scramjet.loadConfig();
   const matches = scramjet.route(event);
 
   console.log("[Snowballz SW] Fetch:", {
@@ -27,12 +35,9 @@ async function handleRequest(event) {
     method: event.request.method
   });
 
-  if (!matches) {
-    return fetch(event.request);
-  }
+  if (!matches) return fetch(event.request);
 
   console.log("[Snowballz SW] Scramjet handling:", url);
-
   return scramjet.fetch(event);
 }
 
@@ -41,15 +46,10 @@ self.addEventListener("fetch", event => {
 
   if (url.origin !== self.location.origin) return;
 
-  // Temporary service-worker interception test
   if (url.pathname.endsWith("/__sw_test__")) {
-    event.respondWith(
-      new Response("SNOWBALLZ_SERVICE_WORKER_WORKS", {
-        headers: {
-          "Content-Type": "text/plain"
-        }
-      })
-    );
+    event.respondWith(new Response("SNOWBALLZ_SERVICE_WORKER_WORKS", {
+      headers: { "Content-Type": "text/plain" }
+    }));
     return;
   }
 
