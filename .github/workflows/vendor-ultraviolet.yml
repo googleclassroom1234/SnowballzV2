@@ -56,6 +56,7 @@ jobs:
             echo "Ultraviolet assets are already current."
           else
             git commit -m "Vendor Ultraviolet 3.2.10 assets"
+            git pull --rebase origin main
             git push origin main
           fi
 
