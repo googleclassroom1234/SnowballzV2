@@ -955,7 +955,7 @@
       if (endpoint.indexOf('/api/users/profile') === 0 && m === 'GET' && user) {
         var requestedId = (endpoint.match(/[?&]id=([^&]+)/) || [])[1];
         if (requestedId && decodeURIComponent(requestedId) !== user.id) throw new Error('You can only view your own account details here.');
-        return { success: true, profile: { id: user.id, username: user.username, name: user.display_name || user.username, displayName: user.display_name || user.username, bio: user.bio || '', profilePicture: user.avatar_url || '', profileBanner: '', badges: [] } };
+        return { success: true, profile: { id: user.id, username: user.username, name: user.display_name || user.username, displayName: user.display_name || user.username, bio: user.bio || '', profilePicture: user.avatar_url || '', profileBanner: '', badges: Array.isArray(user.badges) ? user.badges : [] } };
       }
       if (endpoint === '/api/users/me/bio' && m === 'PUT' && user) {
         body = Object.assign({}, body || {}, { bio: String(body && body.bio || '').slice(0, 300) });
