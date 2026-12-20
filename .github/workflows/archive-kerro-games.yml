@@ -32,7 +32,7 @@ jobs:
           node-version: 22
       - name: Download a batch of game files
         env:
-          BATCH_SIZE: \${{ github.event.inputs.batch_size || '8' }}
+          BATCH_SIZE: ${{ github.event.inputs.batch_size || '8' }}
         run: node scripts/archive-kerro-games.mjs
       - name: Commit archived games
         run: |
