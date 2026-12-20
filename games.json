@@ -2305,7 +2305,7 @@
     {
       "id": "russiancardriver",
       "name": "Russian Car Driver",
-      "file": "kerro-russiancardriver",
+      "file": "Russian-Car-Driver",
       "image": "https://kerro.me/thumbs/russiancardriver.webp",
       "ranking": 60,
       "categories": [
@@ -2313,15 +2313,19 @@
         "Driving"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault106/russiancardriver/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault106/russiancardriver/",
+      "localDownloaded": true,
+      "localFileCount": 7,
+      "localBytes": 264618,
+      "localImportedAt": "2026-12-20T02:03:51.082Z"
     },
     {
       "id": "chibiknight",
       "name": "Chibi Knight",
-      "file": "kerro-chibiknight",
+      "file": "Chibi-Knight",
       "image": "https://kerro.me/thumbs/chibiknight.webp",
       "ranking": 62,
       "categories": [
@@ -2329,45 +2333,57 @@
         "Adventure"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/chibiknight/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault3/chibiknight/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 696084,
+      "localImportedAt": "2026-12-20T02:03:50.827Z"
     },
     {
       "id": "mindustry",
       "name": "Mindustry",
-      "file": "kerro-mindustry",
+      "file": "Mindustry",
       "image": "https://kerro.me/thumbs/mindustry.webp",
       "ranking": 63,
       "categories": [
         "Strategy"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/mindustry/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault3/mindustry/",
+      "localDownloaded": true,
+      "localFileCount": 8,
+      "localBytes": 73095,
+      "localImportedAt": "2026-12-20T02:03:50.804Z"
     },
     {
       "id": "big-tower-tiny-square",
       "name": "Big Tower Tiny Square",
-      "file": "kerro-big-tower-tiny-square",
+      "file": "Big-Tower-Tiny-Square",
       "image": "https://kerro.me/thumbs/big-tower-tiny-square.webp",
       "ranking": 64,
       "categories": [
         "Platformer"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/big-tower-tiny-square/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault3/big-tower-tiny-square/",
+      "localDownloaded": true,
+      "localFileCount": 8,
+      "localBytes": 977086,
+      "localImportedAt": "2026-12-20T02:03:51.024Z"
     },
     {
       "id": "motox3m-pool",
       "name": "Moto X3M Pool Party",
-      "file": "kerro-motox3m-pool",
+      "file": "Moto-X3m-Pool-Party",
       "image": "https://kerro.me/thumbs/motox3m-pool.webp",
       "ranking": 65,
       "categories": [
@@ -2375,30 +2391,38 @@
         "Driving"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/motox3m-pool/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault3/motox3m-pool/",
+      "localDownloaded": true,
+      "localFileCount": 9,
+      "localBytes": 2913892,
+      "localImportedAt": "2026-12-20T02:03:51.165Z"
     },
     {
       "id": "tu95",
       "name": "TU-95",
-      "file": "kerro-tu95",
+      "file": "Tu-95",
       "image": "https://kerro.me/thumbs/tu95.webp",
       "ranking": 66,
       "categories": [
         "Simulation"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/tu95/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault3/tu95/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 696070,
+      "localImportedAt": "2026-12-20T02:03:51.031Z"
     },
     {
       "id": "gunmayhem2",
       "name": "Gun Mayhem 2",
-      "file": "kerro-gunmayhem2",
+      "file": "Gun-Mayhem-2",
       "image": "https://kerro.me/thumbs/gunmayhem2.webp",
       "ranking": 67,
       "categories": [
@@ -2406,45 +2430,57 @@
         "Shooter"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/gunmayhem2/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault3/gunmayhem2/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 696083,
+      "localImportedAt": "2026-12-20T02:03:51.085Z"
     },
     {
       "id": "spelunky-classic-hd",
       "name": "Spelunky Classic HD",
-      "file": "kerro-spelunky-classic-hd",
+      "file": "Spelunky-Classic-Hd",
       "image": "https://upload.wikimedia.org/wikipedia/en/thumb/5/5b/Spelunky.jpg/330px-Spelunky.jpg",
       "ranking": 68,
       "categories": [
         "Platformer"
       ],
       "added": "",
-      "url": "https://kerro.me/vault9/spelunky-classic-hd/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault9/spelunky-classic-hd/",
+      "localDownloaded": true,
+      "localFileCount": 9,
+      "localBytes": 300209,
+      "localImportedAt": "2026-12-20T02:03:51.121Z"
     },
     {
       "id": "riddleschool2",
       "name": "Riddle School 2",
-      "file": "kerro-riddleschool2",
+      "file": "Riddle-School-2",
       "image": "https://kerro.me/thumbs/riddleschool2.webp",
       "ranking": 69,
       "categories": [
         "Puzzle"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/riddleschool2/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault3/riddleschool2/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 696093,
+      "localImportedAt": "2026-12-20T02:03:51.258Z"
     },
     {
       "id": "tron",
       "name": "Tron",
-      "file": "kerro-tron",
+      "file": "Tron",
       "image": "https://kerro.me/thumbs/tron.webp",
       "ranking": 70,
       "categories": [
@@ -2452,15 +2488,19 @@
         "Multiplayer"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/tron/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault3/tron/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 696069,
+      "localImportedAt": "2026-12-20T02:03:51.314Z"
     },
     {
       "id": "pokemon-emerald",
       "name": "Pokémon Emerald",
-      "file": "kerro-pokemon-emerald",
+      "file": "Pokemon-Emerald",
       "image": "https://kerro.me/thumbs/pokemon-emerald.webp",
       "ranking": 71,
       "categories": [
@@ -2468,15 +2508,19 @@
         "Adventure"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/pokemon-emerald/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault3/pokemon-emerald/",
+      "localDownloaded": true,
+      "localFileCount": 5,
+      "localBytes": 55149,
+      "localImportedAt": "2026-12-20T02:03:51.212Z"
     },
     {
       "id": "timeshooter1",
       "name": "Time Shooter",
-      "file": "kerro-timeshooter1",
+      "file": "Time-Shooter",
       "image": "https://kerro.me/thumbs/timeshooter1.webp",
       "ranking": 72,
       "categories": [
@@ -2484,160 +2528,204 @@
         "Shooter"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/timeshooter1/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault3/timeshooter1/",
+      "localDownloaded": true,
+      "localFileCount": 8,
+      "localBytes": 1589581,
+      "localImportedAt": "2026-12-20T02:03:51.407Z"
     },
     {
       "id": "ninja-vs-evilcorp",
       "name": "Ninja vs EvilCorp",
-      "file": "kerro-ninja-vs-evilcorp",
+      "file": "Ninja-Vs-Evilcorp",
       "image": "https://kerro.me/thumbs/ninja-vs-evilcorp.webp",
       "ranking": 73,
       "categories": [
         "Action"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/ninja-vs-evilcorp/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault3/ninja-vs-evilcorp/",
+      "localDownloaded": true,
+      "localFileCount": 3,
+      "localBytes": 71080,
+      "localImportedAt": "2026-12-20T02:03:51.211Z"
     },
     {
       "id": "fluidsim",
       "name": "Fluid Simulation",
-      "file": "kerro-fluidsim",
+      "file": "Fluid-Simulation",
       "image": "https://kerro.me/thumbs/fluidsim.webp",
       "ranking": 74,
       "categories": [
         "Simulation"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/fluidsim/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault3/fluidsim/",
+      "localDownloaded": true,
+      "localFileCount": 10,
+      "localBytes": 209060,
+      "localImportedAt": "2026-12-20T02:03:51.507Z"
     },
     {
       "id": "riddleschool3",
       "name": "Riddle School 3",
-      "file": "kerro-riddleschool3",
+      "file": "Riddle-School-3",
       "image": "https://kerro.me/thumbs/riddleschool3.webp",
       "ranking": 75,
       "categories": [
         "Puzzle"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/riddleschool3/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault3/riddleschool3/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 696093,
+      "localImportedAt": "2026-12-20T02:03:51.512Z"
     },
     {
       "id": "slope3",
       "name": "Slope 3",
-      "file": "kerro-slope3",
+      "file": "Slope-3",
       "image": "https://kerro.me/vault3/slope3/cover.svg",
       "ranking": 76,
       "categories": [
         "Action"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/slope3/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault3/slope3/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 360065,
+      "localImportedAt": "2026-12-20T02:03:51.462Z"
     },
     {
       "id": "need-for-speed-most-wanted",
       "name": "Need For Speed Most Wanted",
-      "file": "kerro-need-for-speed-most-wanted",
+      "file": "Need-For-Speed-Most-Wanted",
       "image": "https://kerro.me/thumbs/need-for-speed-most-wanted.webp",
       "ranking": 77,
       "categories": [
         "Racing"
       ],
       "added": "",
-      "url": "https://kerro.me/vault63/need-for-speed-most-wanted/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault63/need-for-speed-most-wanted/",
+      "localDownloaded": true,
+      "localFileCount": 5,
+      "localBytes": 20858,
+      "localImportedAt": "2026-12-20T02:03:51.401Z"
     },
     {
       "id": "big-ice-tower-tiny-square-2",
       "name": "Big Ice Tower Tiny Square 2",
-      "file": "kerro-big-ice-tower-tiny-square-2",
+      "file": "Big-Ice-Tower-Tiny-Square-2",
       "image": "https://kerro.me/thumbs/big-ice-tower-tiny-square-2.webp",
       "ranking": 79,
       "categories": [
         "Platformer"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/big-ice-tower-tiny-square-2/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault3/big-ice-tower-tiny-square-2/",
+      "localDownloaded": true,
+      "localFileCount": 5,
+      "localBytes": 720776,
+      "localImportedAt": "2026-12-20T02:03:51.730Z"
     },
     {
       "id": "big-ice-tower-tiny-square",
       "name": "Big ICE Tower Tiny Square",
-      "file": "kerro-big-ice-tower-tiny-square",
+      "file": "Big-Ice-Tower-Tiny-Square",
       "image": "https://kerro.me/thumbs/big-ice-tower-tiny-square.webp",
       "ranking": 80,
       "categories": [
         "Strategy"
       ],
       "added": "",
-      "url": "https://kerro.me/iframe/69.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/iframe/69.html",
+      "localDownloaded": true,
+      "localFileCount": 4,
+      "localBytes": 547288,
+      "localImportedAt": "2026-12-20T02:03:52.090Z"
     },
     {
       "id": "cannon-basketball",
       "name": "Cannon Basketball",
-      "file": "kerro-cannon-basketball",
+      "file": "Cannon-Basketball",
       "image": "https://kerro.me/thumbs/cannon-basketball.webp",
       "ranking": 81,
       "categories": [
         "Sports"
       ],
       "added": "",
-      "url": "https://kerro.me/vault110/cannon-basketball/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault110/cannon-basketball/",
+      "localDownloaded": true,
+      "localFileCount": 5,
+      "localBytes": 4529918,
+      "localImportedAt": "2026-12-20T02:03:51.592Z"
     },
     {
       "id": "guess-their-answer",
       "name": "Guess Their Answer",
-      "file": "kerro-guess-their-answer",
+      "file": "Guess-Their-Answer",
       "image": "https://kerro.me/thumbs/guess-their-answer.webp",
       "ranking": 82,
       "categories": [
         "Action"
       ],
       "added": "",
-      "url": "https://kerro.me/vault9/guess-their-answer/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault9/guess-their-answer/",
+      "localDownloaded": true,
+      "localFileCount": 7,
+      "localBytes": 83133,
+      "localImportedAt": "2026-12-20T02:03:51.769Z"
     },
     {
       "id": "thisistheonlylevel",
       "name": "This Is The Only Level",
-      "file": "kerro-thisistheonlylevel",
+      "file": "This-Is-The-Only-Level",
       "image": "https://kerro.me/thumbs/thisistheonlylevel.webp",
       "ranking": 83,
       "categories": [
         "Platformer"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault3/thisistheonlylevel/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault3/thisistheonlylevel/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 696105,
+      "localImportedAt": "2026-12-20T02:03:51.739Z"
     },
     {
       "id": "paperio",
