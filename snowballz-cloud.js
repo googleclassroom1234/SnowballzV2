@@ -27,6 +27,8 @@
   var baseline = null;
   var saveTimer = null;
   var saveBusy = false;
+  var savePromise = null;
+  var lastLocalSaveSignature = '';
   var lastSaveSignature = '';
   var localProfileKey = 'snowballz.cloud_profile_extras.v1';
 
@@ -315,31 +317,36 @@
     if (signature !== lastLocalSaveSignature) {
       if (writeLocalGameSave(game.id, values)) lastLocalSaveSignature = signature;
     }
-    if (!user || signature === lastSaveSignature || saveBusy) return true;
+    if (!user || signature === lastSaveSignature) return true;
+    if (saveBusy && savePromise) return await savePromise;
     var byteLength = new Blob([signature]).size;
     if (byteLength > 2500000) {
       console.warn('[Snowballz saves] Cloud save is too large (over 2.5 MB); the local browser backup is still saved.');
       return false;
     }
     saveBusy = true;
-    try {
-      var result = await client.from('game_saves').upsert({
-        user_id: user.id,
-        game_id: String(game.id),
-        save_slot: CFG.saveSlot,
-        save_data: { version: 2, values: values },
-        updated_at: new Date().toISOString()
-      }, { onConflict: 'user_id,game_id,save_slot' });
-      if (result.error) throw result.error;
-      lastSaveSignature = signature;
-      console.info('[Snowballz saves] Complete progress snapshot synced for', game.id);
-      return true;
-    } catch (e) {
-      console.warn('[Snowballz saves] Cloud save failed; local backup remains available:', e.message || e);
-      return false;
-    } finally {
-      saveBusy = false;
-    }
+    savePromise = (async function () {
+      try {
+        var result = await client.from('game_saves').upsert({
+          user_id: user.id,
+          game_id: String(game.id),
+          save_slot: CFG.saveSlot,
+          save_data: { version: 2, values: values },
+          updated_at: new Date().toISOString()
+        }, { onConflict: 'user_id,game_id,save_slot' });
+        if (result.error) throw result.error;
+        lastSaveSignature = signature;
+        console.info('[Snowballz saves] Complete progress snapshot synced for', game.id);
+        return true;
+      } catch (e) {
+        console.warn('[Snowballz saves] Cloud save failed; local backup remains available:', e.message || e);
+        return false;
+      } finally {
+        saveBusy = false;
+        savePromise = null;
+      }
+    })();
+    return await savePromise;
   }
   async function stopSaveLoop() {
     if (saveTimer) clearInterval(saveTimer);
@@ -347,6 +354,7 @@
     document.removeEventListener('visibilitychange', saveOnHidden);
     window.removeEventListener('pagehide', saveOnHidden);
     if (activeGame) await saveCloudProgress();
+    if (savePromise) await savePromise;
     activeGame = null;
     lastLocalSaveSignature = '';
     lastSaveSignature = '';
@@ -382,22 +390,26 @@
       }
       await stopSaveLoop();
       gameId = gameId || String(url || title || 'unknown-game');
-      await restoreCloudSave(gameId);
+      var sameOrigin = false;
+      try { sameOrigin = new URL(url, location.href).origin === location.origin; } catch (e) {}
+      if (sameOrigin) await restoreCloudSave(gameId);
       var result = originalOpenGame.apply(this, arguments);
       var frame = document.getElementById('nite-gnm-frame');
-      if (frame) {
+      if (sameOrigin && frame) {
         frame.addEventListener('load', function () {
           try {
             if (frame.contentWindow.location.origin !== location.origin) {
-              console.info('[Snowballz saves] This game is cross-origin. Browser storage cannot be read by the parent tab, so automatic saves are unavailable for this title.');
+              console.info('[Snowballz saves] Game redirected off-site; automatic browser-storage saves are unavailable.');
               return;
             }
             startSaveLoop({ id: gameId, title: title || 'Game' });
             console.info('[Snowballz saves] Same-origin game storage detected for', gameId);
           } catch (e) {
-            console.info('[Snowballz saves] This game is cross-origin. Automatic browser-storage saves are unavailable.');
+            console.info('[Snowballz saves] Game storage is cross-origin; automatic browser-storage saves are unavailable.');
           }
         }, { once: true });
+      } else if (!sameOrigin) {
+        console.info('[Snowballz saves] Skipping browser-storage hooks for external game:', gameId);
       }
       return result;
     };
