@@ -1,0 +1,43 @@
+name: Archive Kerro game files
+
+on:
+  workflow_dispatch:
+    inputs:
+      batch_size:
+        description: Games to attempt in this run (1-20)
+        required: false
+        default: "8"
+  schedule:
+    - cron: "*/15 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kerro-game-archiver
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download a batch of game files
+        env:
+          BATCH_SIZE: \${{ github.event.inputs.batch_size || '8' }}
+        run: node scripts/archive-kerro-games.mjs
+      - name: Commit archived games
+        run: |
+          if git diff --quiet; then
+            echo "No archive changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add games.json Games/
+          git commit -m "Archive next batch of Kerro games locally"
+          git push
