@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>NBA Jam · Snowballz</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#090b0e;color:#f5f7fa;font-family:Arial,Helvetica,sans-serif}
+.shell{height:100%;min-height:100dvh;display:flex;flex-direction:column;background:radial-gradient(ellipse at top,#171d28 0,#090b0e 65%)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid #252a33}
+h1{font-size:16px;margin:0;font-weight:700;letter-spacing:.2px}
+.actions{display:flex;gap:8px;align-items:center}
+a{color:#fff;text-decoration:none;font-size:13px;font-weight:600;padding:9px 12px;border-radius:9px;background:#242a34}
+a.primary{background:#c4122f}
+main{flex:1;min-height:0;display:flex;flex-direction:column;padding:12px;gap:10px}
+.player{flex:1;min-height:300px;position:relative;overflow:hidden;border:1px solid #303743;border-radius:12px;background:#000}
+iframe{display:block;border:0;width:100%;height:100%;min-height:300px;background:#000}
+footer{font-size:12px;color:#aab3c0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:600px){header{padding:10px}main{padding:8px}.actions a{font-size:11px;padding:8px}.player,iframe{min-height:260px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><h1>NBA Jam</h1><div class="actions"><a class="primary" href="https://www.arcadespot.com/game/nba-jam-sports/" target="_blank" rel="noopener noreferrer">Open NBA Jam</a><a href="javascript:location.reload()">Reload</a></div></header>
+<main><section class="player"><iframe src="https://www.arcadespot.com/game/nba-jam-sports/" title="NBA Jam" allow="autoplay; fullscreen; gamepad; clipboard-read; clipboard-write" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe></section><footer><span>Arrow keys to move · Z / X for action · Enter to start · Space to select</span><span>If the embedded player does not load, use Open NBA Jam to launch the game on its host site.</span></footer></main>
+</div>
+</body>
+</html>
