@@ -42,6 +42,26 @@ async function fetchBuffer(url) {
   if (data.length > MAX_FILE_BYTES) throw new Error('File too large (' + data.length + ' bytes): ' + url);
   return { data, type: response.headers.get('content-type') || '' };
 }
+async function archiveCover(game, folderName) {
+  const raw = game.image || game.img;
+  if (!raw || !/^https?:/i.test(raw) || !/kerro\\.me$/i.test(new URL(raw).hostname)) return;
+  try {
+    const result = await fetchBuffer(raw);
+    if (!result.type.startsWith('image/')) throw new Error('Cover URL did not return an image');
+    const extFromType = ({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','image/avif':'avif'})[result.type.split(';')[0]] || '';
+    const extFromUrl = path.extname(new URL(raw).pathname).replace(/^\\./, '').toLowerCase();
+    const ext = /^(jpg|jpeg|png|webp|gif|avif)$/.test(extFromUrl) ? extFromUrl : (extFromType || 'img');
+    const filename = 'cover.' + ext;
+    const folder = path.join(GAMES_DIR, folderName);
+    await fs.mkdir(folder, { recursive: true });
+    await fs.writeFile(path.join(folder, filename), result.data);
+    game.image = './Games/' + encodeURIComponent(folderName) + '/' + filename;
+  } catch (error) {
+    console.warn('  cover skipped for ' + (game.name || game.id) + ': ' + error.message);
+    delete game.image;
+  }
+  delete game.img;
+}
 async function archiveGame(game) {
   const folderName = slug(game.name || game.id).split('-').filter(Boolean).map(part => part.charAt(0).toUpperCase() + part.slice(1)).join('-');
   const folder = path.join(GAMES_DIR, folderName);
@@ -134,5 +154,11 @@ async function worker() {
 }
 console.log('Archiving ' + batch.length + ' games with ' + Math.min(CONCURRENCY, batch.length) + ' concurrent workers.');
 await Promise.all(Array.from({ length: Math.min(CONCURRENCY, batch.length) }, () => worker()));
+// Localize covers for every already archived Kerro game before writing the catalog.
+for (const game of games.filter(g => g && g.source === 'Kerro' && g.localDownloaded)) {
+  const folderName = slug(game.file || game.name || game.id).split('-').filter(Boolean).map(part => part.charAt(0).toUpperCase() + part.slice(1)).join('-');
+  await archiveCover(game, folderName);
+  delete game.remoteUrl;
+}
 await fs.writeFile(path.join(ROOT, 'games.json'), JSON.stringify(catalog, null, 2) + '\n');
 console.log('Batch complete: ' + ok + ' imported, ' + failed + ' failed, ' + (pending.length - batch.length) + ' pending before this run.');
