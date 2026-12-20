@@ -44,12 +44,16 @@ async function fetchBuffer(url) {
 }
 async function archiveCover(game, folderName) {
   const raw = game.image || game.img;
-  if (!raw || !/^https?:/i.test(raw) || !/kerro\\.me$/i.test(new URL(raw).hostname)) return;
+  if (!raw) { delete game.img; return; }
+  if (!/^https?:/i.test(raw)) { delete game.img; return; }
+  let parsed;
+  try { parsed = new URL(raw); } catch { delete game.img; return; }
+  if (!/(^|\\.)kerro\\.me$/i.test(parsed.hostname)) { delete game.img; return; }
   try {
     const result = await fetchBuffer(raw);
     if (!result.type.startsWith('image/')) throw new Error('Cover URL did not return an image');
     const extFromType = ({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','image/avif':'avif'})[result.type.split(';')[0]] || '';
-    const extFromUrl = path.extname(new URL(raw).pathname).replace(/^\\./, '').toLowerCase();
+    const extFromUrl = path.extname(parsed.pathname).replace(/^\\./, '').toLowerCase();
     const ext = /^(jpg|jpeg|png|webp|gif|avif)$/.test(extFromUrl) ? extFromUrl : (extFromType || 'img');
     const filename = 'cover.' + ext;
     const folder = path.join(GAMES_DIR, folderName);
