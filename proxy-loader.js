@@ -225,7 +225,7 @@
       ready = true;
       document.documentElement.dataset.proxyReady = "true";
 
-      report("ready", { server: activeWisp });
+      report("ready", { server: activeWisp, engine: activeEngine });
 
       return window.SnowballzProxy;
     })();
