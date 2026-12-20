@@ -17903,6 +17903,9 @@ var snowballzCurrentGnm = { id: '', title: 'G@mes', url: '', domain: 'gn-math', 
   }
 
   function showLibraryView() {
+    if (window.snowballzGameSaves && window.snowballzGameSaves.stop) {
+      window.snowballzGameSaves.stop().catch(function (e) { console.warn('[Snowballz saves] Could not finish save on game exit:', e.message || e); });
+    }
     if (window.snowballzCloudChat && window.snowballzCloudChat.stopPlaySession) {
       window.snowballzCloudChat.stopPlaySession().catch(function (e) { console.error('[Snowballz playtime] Stop failed:', e.message || e); });
     }
