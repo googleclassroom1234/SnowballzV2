@@ -23,7 +23,13 @@
       "wss://eu-central.wisp.q13x.com/",
       "wss://se-asia.wisp.q13x.com/",
       "wss://us-east.wisp.q13x.com/",
-      "wss://wisp.webmc.xyz/"
+      "wss://wisp.webmc.xyz/",
+      "wss://glseries.net/wisp/",
+      "wss://nebulaproxy.io/wisp/",
+      "wss://backend.crllect.dev/wisp/",
+      "wss://anyproxy.site/wisp/",
+      "wss://wisp.mercurywork.shop/",
+      "wss://crllect.dev/wisp/"
     ],
 
     transport: "libcurl",
@@ -44,6 +50,10 @@
   let connection;
   let activeWisp = null;
   let activeFrame = null;
+  let activeEngine = (() => {
+    try { return localStorage.getItem("snowballz.proxy.engine") === "ultraviolet" ? "ultraviolet" : "scramjet"; }
+    catch (_) { return "scramjet"; }
+  })();
   let ready = false;
   let initialization = null;
   let loadCallback = null;
@@ -66,6 +76,33 @@
     });
 
     document.documentElement.dataset.proxyState = state;
+  }
+
+  function loadScript(url) {
+    return new Promise((resolve, reject) => {
+      const existing = Array.from(document.scripts).find(script => script.src === url);
+      if (existing) {
+        if (existing.dataset.loaded === "true") return resolve();
+        existing.addEventListener("load", resolve, { once: true });
+        existing.addEventListener("error", () => reject(new Error("Failed to load " + url)), { once: true });
+        return;
+      }
+      const script = document.createElement("script");
+      script.src = url;
+      script.async = false;
+      script.onload = () => { script.dataset.loaded = "true"; resolve(); };
+      script.onerror = () => reject(new Error("Failed to load " + url));
+      document.head.appendChild(script);
+    });
+  }
+
+  async function loadUltraviolet() {
+    await loadScript(PATH("ultraviolet/uv.bundle.js"));
+    await loadScript(PATH("ultraviolet/uv.config.js"));
+    await loadScript(PATH("ultraviolet/uv.client.js"));
+    if (!window.Ultraviolet || !window.__uv$config) {
+      throw new Error("Ultraviolet assets did not initialize correctly");
+    }
   }
 
   async function loadBareMux() {
@@ -93,20 +130,23 @@
     initialization = (async () => {
       report("initializing");
 
+      document.documentElement.dataset.proxyReady = "false";
       await loadBareMux();
-      await import(CONFIG.engine);
 
-      const { ScramjetController } =
-        window.$scramjetLoadController();
+      if (activeEngine === "ultraviolet") {
+        await loadUltraviolet();
+        controller = null;
+      } else {
+        await import(CONFIG.engine);
+        const { ScramjetController } = window.$scramjetLoadController();
+        controller = new ScramjetController({
+          prefix: CONFIG.prefix,
+          files: CONFIG.files
+        });
+        await controller.init();
+      }
 
-      controller = new ScramjetController({
-        prefix: CONFIG.prefix,
-        files: CONFIG.files
-      });
-
-      await controller.init();
-
-      report("registering-service-worker");
+      report("registering-service-worker", { engine: activeEngine });
 
       await navigator.serviceWorker.register(
         CONFIG.worker,
@@ -300,7 +340,9 @@
     const url = normalizeUrl(input);
     if (!url) return;
 
-    const encoded = controller.encodeUrl(url);
+    const encoded = activeEngine === "ultraviolet"
+      ? window.__uv$config.prefix + window.__uv$config.encodeUrl(url)
+      : controller.encodeUrl(url);
 
     frame.dataset.proxyUrl = url;
     frame.src = encoded;
@@ -350,6 +392,22 @@
     return initialize();
   }
 
+  async function setEngine(engineName) {
+    if (!["scramjet", "ultraviolet"].includes(engineName)) {
+      throw new Error("Unknown proxy engine");
+    }
+    if (engineName === activeEngine && ready) return getStatus();
+    const previousUrl = activeFrame?.dataset?.proxyUrl || null;
+    activeEngine = engineName;
+    try { localStorage.setItem("snowballz.proxy.engine", engineName); } catch (_) {}
+    ready = false;
+    initialization = null;
+    controller = null;
+    const result = await initialize();
+    if (previousUrl && activeFrame) await navigate(previousUrl);
+    return result;
+  }
+
   async function setServer(server) {
     if (server === "auto") {
       try { localStorage.setItem("snowballz.proxy.server", "auto"); } catch (_) {}
@@ -373,12 +431,15 @@
     reconnect,
     setServer,
     getServers() { return CONFIG.wispServers.slice(); },
+    getEngine() { return activeEngine; },
+    setEngine,
     setActiveContainer,
 
     getStatus() {
       return {
         ready,
         activeWisp,
+        engine: activeEngine,
         frame: activeFrame
       };
     },
@@ -417,6 +478,84 @@
   });
 
   window.snowballzEngine = engine;
+
+  function bindSettingsControls() {
+    const engineSelect = document.getElementById("set-proxy-engine");
+    const serverSelect = document.getElementById("set-proxy-server");
+    const status = document.getElementById("set-proxy-status");
+
+    if (engineSelect) {
+      engineSelect.value = activeEngine;
+      engineSelect.addEventListener("change", async () => {
+        engineSelect.disabled = true;
+        if (status) status.textContent = "Switching proxy engine…";
+        try {
+          await setEngine(engineSelect.value);
+          if (status) status.textContent = "Using " + (activeEngine === "ultraviolet" ? "Ultraviolet (legacy)" : "Scramjet") + ".";
+        } catch (error) {
+          engineSelect.value = activeEngine;
+          if (status) status.textContent = "Engine switch failed: " + error.message;
+          if (typeof window.snowballzToast === "function") window.snowballzToast("Proxy engine failed to load. See Settings.", "error");
+        } finally {
+          engineSelect.disabled = false;
+        }
+      });
+    }
+
+    if (serverSelect) {
+      const labels = [
+        "Snowballz Render (recommended)",
+        "Anura",
+        "WebMC API",
+        "Holy Unblocker",
+        "Fern",
+        "Q13x Europe",
+        "Q13x Southeast Asia",
+        "Q13x US East",
+        "WebMC",
+        "GLSeries",
+        "Nebula",
+        "Crllect Backend",
+        "AnyProxy",
+        "Mercury Workshop",
+        "Crllect"
+      ];
+      serverSelect.innerHTML = '<option value="auto">Automatic (try servers in order)</option>' +
+        CONFIG.wispServers.map((server, index) =>
+          '<option value="' + server.replace(/&/g, "&amp;").replace(/"/g, "&quot;") + '">' +
+          labels[index] + (index === 0 ? " · own server" : " · community") + '</option>'
+        ).join("");
+      let saved = "auto";
+      try { saved = localStorage.getItem("snowballz.proxy.server") || "auto"; } catch (_) {}
+      serverSelect.value = CONFIG.wispServers.includes(saved) ? saved : "auto";
+      serverSelect.addEventListener("change", async () => {
+        serverSelect.disabled = true;
+        if (status) status.textContent = "Connecting to selected WISP server…";
+        try {
+          await setServer(serverSelect.value);
+          if (status) status.textContent = "Connected to " + (serverSelect.options[serverSelect.selectedIndex]?.textContent || "selected server") + ".";
+        } catch (error) {
+          if (status) status.textContent = "Server switch failed; check the server or choose Automatic.";
+        } finally {
+          serverSelect.disabled = false;
+        }
+      });
+    }
+
+    if (status) {
+      onStatus(info => {
+        if (info.state === "ready") status.textContent =
+          (info.detail?.engine || activeEngine) + " · connected to " + (info.activeWisp || "WISP");
+        else if (info.state === "error") status.textContent = "Proxy failed to load. See Settings.";
+      });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bindSettingsControls, { once: true });
+  } else {
+    bindSettingsControls();
+  }
 
   // Start the proxy.
   initialize().catch(error => {
