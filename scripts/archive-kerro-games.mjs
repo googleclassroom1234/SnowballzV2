@@ -54,7 +54,11 @@ async function archiveGame(game) {
   const saved = new Map();
   const queue = [];
   const attrPattern = /\b(src|href|poster|data-src|data-url)\s*=\s*(["'])(.*?)\2/gi;
-  const rewritten = html.replace(attrPattern, (whole, attr, quote, raw) => {
+  const rewritten = html.replace(attrPattern, (whole, attr, quote, raw, offset, source) => {
+    if (attr.toLowerCase() === 'href') {
+      const before = source.slice(0, offset).toLowerCase();
+      if (before.lastIndexOf('<link') < before.lastIndexOf('<a')) return whole;
+    }
     if (!isFetchable(raw)) return whole;
     let absolute;
     try { absolute = new URL(raw, entryUrl).href; } catch { return whole; }
