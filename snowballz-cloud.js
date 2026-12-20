@@ -93,6 +93,15 @@
       roleBadge.innerHTML = '';
       if (assignedBadges.length && typeof window.snowballzRenderRoleBadgesHtml === 'function') {
         roleBadge.innerHTML = window.snowballzRenderRoleBadgesHtml(assignedBadges.map(function (b) { return b.label || b.id; }), false, false);
+      } else if (assignedBadges.length) {
+        assignedBadges.forEach(function (badge) {
+          var pill = document.createElement('span');
+          pill.className = 'prof-role-badge custom';
+          pill.textContent = badge.label || badge.id || 'Badge';
+          pill.style.border = '1px solid ' + (badge.color || '#75b7ff');
+          pill.style.color = badge.color || '#75b7ff';
+          roleBadge.appendChild(pill);
+        });
       } else if (!assignedBadges.length && user) {
         var memberPill = document.createElement('span');
         memberPill.className = 'prof-role-badge user';
