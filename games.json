@@ -29583,7 +29583,7 @@
       "id": "room-clicker",
       "name": "Room Clicker",
       "file": "kerro-room-clicker",
-      "image": "https://kerro.me/thumbs/room-clicker.webp",
+      "image": "./assets/games/room-clicker.webp",
       "ranking": 1905,
       "categories": [
         "Idle"
@@ -29598,7 +29598,7 @@
       "id": "ping-pong-chaos",
       "name": "Ping Pong Chaos",
       "file": "kerro-ping-pong-chaos",
-      "image": "https://kerro.me/thumbs/ping-pong-chaos.webp",
+      "image": "./assets/games/ping-pong-chaos.webp",
       "ranking": 1906,
       "categories": [
         "Sports"
@@ -29613,7 +29613,7 @@
       "id": "death-run",
       "name": "Death Run",
       "file": "kerro-death-run",
-      "image": "https://kerro.me/thumbs/death-run.webp",
+      "image": "./assets/games/death-run.webp",
       "ranking": 1907,
       "categories": [
         "Platformer"
@@ -29628,7 +29628,7 @@
       "id": "mirror-madness",
       "name": "Mirror Madness",
       "file": "kerro-mirror-madness",
-      "image": "https://kerro.me/thumbs/mirror-madness.webp",
+      "image": "./assets/games/mirror-madness.webp",
       "ranking": 1908,
       "categories": [
         "Puzzle"
@@ -29643,7 +29643,7 @@
       "id": "red-vs-blue",
       "name": "Red vs Blue",
       "file": "kerro-red-vs-blue",
-      "image": "https://kerro.me/thumbs/red-vs-blue.webp",
+      "image": "./assets/games/red-vs-blue.webp",
       "ranking": 1909,
       "categories": [
         "Action"
@@ -29658,7 +29658,7 @@
       "id": "fishing-and-lines",
       "name": "Fishing And Lines",
       "file": "kerro-fishing-and-lines",
-      "image": "https://kerro.me/thumbs/fishing-and-lines.webp",
+      "image": "./assets/games/fishing-and-lines.webp",
       "ranking": 1910,
       "categories": [
         "Skill"
@@ -29673,7 +29673,7 @@
       "id": "ngu-idle",
       "name": "NGU Idle",
       "file": "kerro-ngu-idle",
-      "image": "https://kerro.me/thumbs/ngu-idle.webp",
+      "image": "./assets/games/ngu-idle.webp",
       "ranking": 1911,
       "categories": [
         "Idle"
@@ -29688,7 +29688,7 @@
       "id": "golf-orbit",
       "name": "Golf Orbit",
       "file": "kerro-golf-orbit",
-      "image": "https://kerro.me/thumbs/golf-orbit.webp",
+      "image": "./assets/games/golf-orbit.webp",
       "ranking": 1912,
       "categories": [
         "Sports"
@@ -29703,7 +29703,7 @@
       "id": "tanked-up",
       "name": "Tanked Up",
       "file": "kerro-tanked-up",
-      "image": "https://kerro.me/thumbs/tanked-up.webp",
+      "image": "./assets/games/tanked-up.webp",
       "ranking": 1913,
       "categories": [
         "Shooter"
@@ -29718,7 +29718,7 @@
       "id": "backgammon",
       "name": "Backgammon",
       "file": "kerro-backgammon",
-      "image": "https://kerro.me/thumbs/backgammon.webp",
+      "image": "./assets/games/backgammon.webp",
       "ranking": 1914,
       "categories": [
         "Puzzle"
@@ -29733,7 +29733,7 @@
       "id": "rogue-soul",
       "name": "Rogue Soul",
       "file": "kerro-rogue-soul",
-      "image": "https://kerro.me/thumbs/rogue-soul.webp",
+      "image": "./assets/games/rogue-soul.webp",
       "ranking": 1915,
       "categories": [
         "Platformer"
@@ -29748,7 +29748,7 @@
       "id": "rogue-soul-2",
       "name": "Rogue Soul 2",
       "file": "kerro-rogue-soul-2",
-      "image": "https://kerro.me/thumbs/rogue-soul-2.webp",
+      "image": "./assets/games/rogue-soul-2.webp",
       "ranking": 1916,
       "categories": [
         "Platformer"
@@ -29763,7 +29763,7 @@
       "id": "arrow",
       "name": "Arrow",
       "file": "kerro-arrow",
-      "image": "https://kerro.me/thumbs/arrow.webp",
+      "image": "./assets/games/arrow.webp",
       "ranking": 1917,
       "categories": [
         "Puzzle"
@@ -29778,7 +29778,7 @@
       "id": "assembloid",
       "name": "Assembloid",
       "file": "kerro-assembloid",
-      "image": "https://kerro.me/thumbs/assembloid.webp",
+      "image": "./assets/games/assembloid.webp",
       "ranking": 1918,
       "categories": [
         "Puzzle"
@@ -29793,7 +29793,7 @@
       "id": "cities-of-babylon",
       "name": "Cities Of Babylon",
       "file": "kerro-cities-of-babylon",
-      "image": "https://kerro.me/thumbs/cities-of-babylon.webp",
+      "image": "./assets/games/cities-of-babylon.webp",
       "ranking": 1919,
       "categories": [
         "Strategy"
@@ -29808,7 +29808,7 @@
       "id": "tower-defense-2d",
       "name": "Tower Defense 2D",
       "file": "kerro-tower-defense-2d",
-      "image": "https://kerro.me/thumbs/tower-defense-2d.webp",
+      "image": "./assets/games/tower-defense-2d.webp",
       "ranking": 1920,
       "categories": [
         "Strategy"
@@ -29823,7 +29823,7 @@
       "id": "push-the-box",
       "name": "Push The Box",
       "file": "kerro-push-the-box",
-      "image": "https://kerro.me/thumbs/push-the-box.webp",
+      "image": "./assets/games/push-the-box.webp",
       "ranking": 1921,
       "categories": [
         "Puzzle"
@@ -29838,7 +29838,7 @@
       "id": "moto-maniac-3",
       "name": "Moto Maniac 3",
       "file": "kerro-moto-maniac-3",
-      "image": "https://kerro.me/thumbs/moto-maniac-3.webp",
+      "image": "./assets/games/moto-maniac-3.webp",
       "ranking": 1922,
       "categories": [
         "Driving"
@@ -29853,7 +29853,7 @@
       "id": "sausage-flipping",
       "name": "Sausage Flipping",
       "file": "kerro-sausage-flipping",
-      "image": "https://kerro.me/thumbs/sausage-flipping.webp",
+      "image": "./assets/games/sausage-flipping.webp",
       "ranking": 1923,
       "categories": [
         "Skill"
@@ -29868,7 +29868,7 @@
       "id": "cannon-basketball-3",
       "name": "Cannon Basketball 3",
       "file": "kerro-cannon-basketball-3",
-      "image": "https://kerro.me/thumbs/cannon-basketball-3.webp",
+      "image": "./assets/games/cannon-basketball-3.webp",
       "ranking": 1924,
       "categories": [
         "Sports"
@@ -29883,7 +29883,7 @@
       "id": "trafficmania",
       "name": "Trafficmania",
       "file": "kerro-trafficmania",
-      "image": "https://kerro.me/thumbs/trafficmania.webp",
+      "image": "./assets/games/trafficmania.webp",
       "ranking": 1925,
       "categories": [
         "Driving"
@@ -29898,7 +29898,7 @@
       "id": "candy-clicker",
       "name": "Candy Clicker",
       "file": "kerro-candy-clicker",
-      "image": "https://kerro.me/thumbs/candy-clicker.webp",
+      "image": "./assets/games/candy-clicker.webp",
       "ranking": 1926,
       "categories": [
         "Idle"
@@ -29913,7 +29913,7 @@
       "id": "top-speed-3d",
       "name": "Top Speed 3D",
       "file": "kerro-top-speed-3d",
-      "image": "https://kerro.me/thumbs/top-speed-3d.webp",
+      "image": "./assets/games/top-speed-3d.webp",
       "ranking": 1927,
       "categories": [
         "Racing"
@@ -29928,7 +29928,7 @@
       "id": "timber-man",
       "name": "Timber Man",
       "file": "kerro-timber-man",
-      "image": "https://kerro.me/thumbs/timber-man.webp",
+      "image": "./assets/games/timber-man.webp",
       "ranking": 1928,
       "categories": [
         "Arcade"
@@ -29943,7 +29943,7 @@
       "id": "idle-ants",
       "name": "Idle Ants",
       "file": "kerro-idle-ants",
-      "image": "https://kerro.me/thumbs/idle-ants.webp",
+      "image": "./assets/games/idle-ants.webp",
       "ranking": 1929,
       "categories": [
         "Idle"
@@ -29958,7 +29958,7 @@
       "id": "zompocalypse",
       "name": "Zompocalypse",
       "file": "kerro-zompocalypse",
-      "image": "https://kerro.me/thumbs/zompocalypse.webp",
+      "image": "./assets/games/zompocalypse.webp",
       "ranking": 1930,
       "categories": [
         "Action"
@@ -29973,7 +29973,7 @@
       "id": "crossy-cat",
       "name": "Crossy Cat",
       "file": "kerro-crossy-cat",
-      "image": "https://kerro.me/thumbs/crossy-cat.webp",
+      "image": "./assets/games/crossy-cat.webp",
       "ranking": 1931,
       "categories": [
         "Arcade"
@@ -29988,7 +29988,7 @@
       "id": "twin-shot-2",
       "name": "Twin Shot 2",
       "file": "kerro-twin-shot-2",
-      "image": "https://kerro.me/thumbs/twin-shot-2.webp",
+      "image": "./assets/games/twin-shot-2.webp",
       "ranking": 1932,
       "categories": [
         "Platformer"
@@ -30003,7 +30003,7 @@
       "id": "block-shooter-frenzy",
       "name": "Block Shooter Frenzy",
       "file": "kerro-block-shooter-frenzy",
-      "image": "https://kerro.me/thumbs/block-shooter-frenzy.webp",
+      "image": "./assets/games/block-shooter-frenzy.webp",
       "ranking": 1933,
       "categories": [
         "Shooter"
@@ -30018,7 +30018,7 @@
       "id": "super-pickleball-adventure",
       "name": "Super Pickleball Adventure",
       "file": "kerro-super-pickleball-adventure",
-      "image": "https://kerro.me/thumbs/super-pickleball-adventure.webp",
+      "image": "./assets/games/super-pickleball-adventure.webp",
       "ranking": 1934,
       "categories": [
         "Sports"
@@ -30033,7 +30033,7 @@
       "id": "squarex",
       "name": "SquareX",
       "file": "kerro-squarex",
-      "image": "https://kerro.me/thumbs/squarex.webp",
+      "image": "./assets/games/squarex.webp",
       "ranking": 1935,
       "categories": [
         "Platformer"
@@ -30048,7 +30048,7 @@
       "id": "metrocubevania",
       "name": "Metrocubevania",
       "file": "kerro-metrocubevania",
-      "image": "https://kerro.me/thumbs/metrocubevania.webp",
+      "image": "./assets/games/metrocubevania.webp",
       "ranking": 1936,
       "categories": [
         "Platformer"
@@ -30063,7 +30063,7 @@
       "id": "knightin",
       "name": "Knightin'",
       "file": "kerro-knightin",
-      "image": "https://kerro.me/thumbs/knightin.webp",
+      "image": "./assets/games/knightin.webp",
       "ranking": 1937,
       "categories": [
         "RPG"
@@ -30078,7 +30078,7 @@
       "id": "delia-the-traveling-witch",
       "name": "Delia The Traveling Witch",
       "file": "kerro-delia-the-traveling-witch",
-      "image": "https://kerro.me/thumbs/delia-the-traveling-witch.webp",
+      "image": "./assets/games/delia-the-traveling-witch.webp",
       "ranking": 1938,
       "categories": [
         "Adventure"
@@ -30093,7 +30093,7 @@
       "id": "dark-tomb",
       "name": "Dark Tomb",
       "file": "kerro-dark-tomb",
-      "image": "https://kerro.me/thumbs/dark-tomb.webp",
+      "image": "./assets/games/dark-tomb.webp",
       "ranking": 1939,
       "categories": [
         "Horror"
@@ -30108,7 +30108,7 @@
       "id": "another-gentlemans-adventure",
       "name": "Another Gentleman's Adventure",
       "file": "kerro-another-gentlemans-adventure",
-      "image": "https://kerro.me/thumbs/another-gentlemans-adventure.webp",
+      "image": "./assets/games/another-gentleman-s-adventure.webp",
       "ranking": 1940,
       "categories": [
         "Adventure"
@@ -30123,7 +30123,7 @@
       "id": "throw-a-potato",
       "name": "Throw a Potato",
       "file": "kerro-throw-a-potato",
-      "image": "https://kerro.me/thumbs/throw-a-potato.webp",
+      "image": "./assets/games/throw-a-potato.webp",
       "ranking": 1941,
       "categories": [
         "Skill"
@@ -30138,7 +30138,7 @@
       "id": "westoon",
       "name": "Westoon",
       "file": "kerro-westoon",
-      "image": "https://kerro.me/thumbs/westoon.webp",
+      "image": "./assets/games/westoon.webp",
       "ranking": 1942,
       "categories": [
         "Shooter"
@@ -30153,7 +30153,7 @@
       "id": "thumb-fighter-christmas",
       "name": "Thumb Fighter Christmas",
       "file": "kerro-thumb-fighter-christmas",
-      "image": "https://kerro.me/thumbs/thumb-fighter-christmas.webp",
+      "image": "./assets/games/thumb-fighter-christmas.webp",
       "ranking": 1943,
       "categories": [
         "Action"
@@ -30168,7 +30168,7 @@
       "id": "poker",
       "name": "Poker",
       "file": "kerro-poker",
-      "image": "https://kerro.me/thumbs/poker.webp",
+      "image": "./assets/games/poker.webp",
       "ranking": 1944,
       "categories": [
         "Puzzle"
@@ -30183,7 +30183,7 @@
       "id": "leader-strike",
       "name": "Leader Strike",
       "file": "kerro-leader-strike",
-      "image": "https://kerro.me/thumbs/leader-strike.webp",
+      "image": "./assets/games/leader-strike.webp",
       "ranking": 1945,
       "categories": [
         "Shooter"
@@ -30198,7 +30198,7 @@
       "id": "idle-digging-tycoon",
       "name": "Idle Digging Tycoon",
       "file": "kerro-idle-digging-tycoon",
-      "image": "https://kerro.me/thumbs/idle-digging-tycoon.webp",
+      "image": "./assets/games/idle-digging-tycoon.webp",
       "ranking": 1946,
       "categories": [
         "Idle"
@@ -30213,7 +30213,7 @@
       "id": "bomber-royale",
       "name": "Bomber Royale",
       "file": "kerro-bomber-royale",
-      "image": "https://kerro.me/thumbs/bomber-royale.webp",
+      "image": "./assets/games/bomber-royale.webp",
       "ranking": 1947,
       "categories": [
         "Action"
@@ -30228,7 +30228,7 @@
       "id": "just-passing-2",
       "name": "Just Passing 2",
       "file": "kerro-just-passing-2",
-      "image": "https://kerro.me/thumbs/just-passing-2.webp",
+      "image": "./assets/games/just-passing-2.webp",
       "ranking": 1948,
       "categories": [
         "Puzzle"
@@ -30243,7 +30243,7 @@
       "id": "sheep-party",
       "name": "Sheep Party",
       "file": "kerro-sheep-party",
-      "image": "https://kerro.me/thumbs/sheep-party.webp",
+      "image": "./assets/games/sheep-party.webp",
       "ranking": 1949,
       "categories": [
         "Skill"
@@ -30258,7 +30258,7 @@
       "id": "tanko-io",
       "name": "Tanko.io",
       "file": "kerro-tanko-io",
-      "image": "https://kerro.me/thumbs/tanko-io.webp",
+      "image": "./assets/games/tanko-io.webp",
       "ranking": 1950,
       "categories": [
         "Multiplayer"
@@ -30273,7 +30273,7 @@
       "id": "level-devil",
       "name": "Level Devil",
       "file": "kerro-level-devil",
-      "image": "https://kerro.me/thumbs/level-devil.webp",
+      "image": "./assets/games/level-devil.webp",
       "ranking": 1951,
       "categories": [
         "Platformer"
@@ -30288,7 +30288,7 @@
       "id": "fireboy-and-watergirl-6",
       "name": "Fireboy and Watergirl 6",
       "file": "kerro-fireboy-and-watergirl-6",
-      "image": "https://kerro.me/thumbs/fireboy-and-watergirl-6.webp",
+      "image": "./assets/games/fireboy-and-watergirl-6.webp",
       "ranking": 1952,
       "categories": [
         "Puzzle"
@@ -30303,7 +30303,7 @@
       "id": "grindcraft",
       "name": "Grindcraft",
       "file": "kerro-grindcraft",
-      "image": "https://kerro.me/thumbs/grindcraft.webp",
+      "image": "./assets/games/grindcraft.webp",
       "ranking": 1953,
       "categories": [
         "Idle"
@@ -30318,7 +30318,7 @@
       "id": "pixwars-2",
       "name": "Pixwars 2",
       "file": "kerro-pixwars-2",
-      "image": "https://kerro.me/thumbs/pixwars-2.webp",
+      "image": "./assets/games/pixwars-2.webp",
       "ranking": 1954,
       "categories": [
         "Shooter"
@@ -30333,7 +30333,7 @@
       "id": "strike-force-heroes",
       "name": "Strike Force Heroes",
       "file": "kerro-strike-force-heroes",
-      "image": "https://kerro.me/thumbs/strike-force-heroes.webp",
+      "image": "./assets/games/strike-force-heroes.webp",
       "ranking": 1955,
       "categories": [
         "Shooter"
@@ -30348,7 +30348,7 @@
       "id": "burger-tycoon",
       "name": "Burger Tycoon",
       "file": "kerro-burger-tycoon",
-      "image": "https://kerro.me/thumbs/burger-tycoon.webp",
+      "image": "./assets/games/burger-tycoon.webp",
       "ranking": 1956,
       "categories": [
         "Idle"
@@ -30363,7 +30363,7 @@
       "id": "miragine-war",
       "name": "Miragine War",
       "file": "kerro-miragine-war",
-      "image": "https://kerro.me/thumbs/miragine-war.webp",
+      "image": "./assets/games/miragine-war.webp",
       "ranking": 1957,
       "categories": [
         "Strategy"
@@ -30378,7 +30378,7 @@
       "id": "superfighters",
       "name": "Superfighters",
       "file": "kerro-superfighters",
-      "image": "https://kerro.me/thumbs/superfighters.webp",
+      "image": "./assets/games/superfighters.webp",
       "ranking": 1958,
       "categories": [
         "Action"
@@ -30393,7 +30393,7 @@
       "id": "party-project",
       "name": "Party Project",
       "file": "kerro-party-project",
-      "image": "https://kerro.me/thumbs/party-project.webp",
+      "image": "./assets/games/party-project.webp",
       "ranking": 1959,
       "categories": [
         "Skill"
@@ -30408,7 +30408,7 @@
       "id": "ng-stars",
       "name": "NG Stars",
       "file": "kerro-ng-stars",
-      "image": "https://kerro.me/thumbs/ng-stars.webp",
+      "image": "./assets/games/ng-stars.webp",
       "ranking": 1960,
       "categories": [
         "Skill"
@@ -30423,7 +30423,7 @@
       "id": "die-in-the-dungeon",
       "name": "Die In The Dungeon",
       "file": "kerro-die-in-the-dungeon",
-      "image": "https://kerro.me/thumbs/die-in-the-dungeon.webp",
+      "image": "./assets/games/die-in-the-dungeon.webp",
       "ranking": 1961,
       "categories": [
         "RPG"
@@ -30438,7 +30438,7 @@
       "id": "bumpyball-io",
       "name": "Bumpyball.io",
       "file": "kerro-bumpyball-io",
-      "image": "https://kerro.me/thumbs/bumpyball-io.webp",
+      "image": "./assets/games/bumpyball-io.webp",
       "ranking": 1962,
       "categories": [
         "Multiplayer"
@@ -30453,7 +30453,7 @@
       "id": "super-santa-kicker",
       "name": "Super Santa Kicker",
       "file": "kerro-super-santa-kicker",
-      "image": "https://kerro.me/thumbs/super-santa-kicker.webp",
+      "image": "./assets/games/super-santa-kicker.webp",
       "ranking": 1963,
       "categories": [
         "Skill"
@@ -30468,7 +30468,7 @@
       "id": "sleepy-knight",
       "name": "Sleepy Knight",
       "file": "kerro-sleepy-knight",
-      "image": "https://kerro.me/thumbs/sleepy-knight.webp",
+      "image": "./assets/games/sleepy-knight.webp",
       "ranking": 1964,
       "categories": [
         "Platformer"
@@ -30483,7 +30483,7 @@
       "id": "greedy-mimic",
       "name": "Greedy Mimic",
       "file": "kerro-greedy-mimic",
-      "image": "https://kerro.me/thumbs/greedy-mimic.webp",
+      "image": "./assets/games/greedy-mimic.webp",
       "ranking": 1965,
       "categories": [
         "Skill"
@@ -30498,7 +30498,7 @@
       "id": "sticky-sorcerer",
       "name": "Sticky Sorcerer",
       "file": "kerro-sticky-sorcerer",
-      "image": "https://kerro.me/thumbs/sticky-sorcerer.webp",
+      "image": "./assets/games/sticky-sorcerer.webp",
       "ranking": 1966,
       "categories": [
         "Platformer"
@@ -30513,7 +30513,7 @@
       "id": "yarne",
       "name": "Yarne",
       "file": "kerro-yarne",
-      "image": "https://kerro.me/thumbs/yarne.webp",
+      "image": "./assets/games/yarne.webp",
       "ranking": 1967,
       "categories": [
         "Skill"
@@ -30528,7 +30528,7 @@
       "id": "sheep",
       "name": "Sheep",
       "file": "kerro-sheep",
-      "image": "https://kerro.me/thumbs/sheep.webp",
+      "image": "./assets/games/sheep.webp",
       "ranking": 1968,
       "categories": [
         "Skill"
@@ -30543,7 +30543,7 @@
       "id": "roll-merge-3d",
       "name": "Roll Merge 3D",
       "file": "kerro-roll-merge-3d",
-      "image": "https://kerro.me/thumbs/roll-merge-3d.webp",
+      "image": "./assets/games/roll-merge-3d.webp",
       "ranking": 1969,
       "categories": [
         "Skill"
@@ -30558,7 +30558,7 @@
       "id": "ordeals-of-december",
       "name": "Ordeals Of December",
       "file": "kerro-ordeals-of-december",
-      "image": "https://kerro.me/thumbs/ordeals-of-december.webp",
+      "image": "./assets/games/ordeals-of-december.webp",
       "ranking": 1970,
       "categories": [
         "Skill"
@@ -30573,7 +30573,7 @@
       "id": "one-screen-run-2",
       "name": "One Screen Run 2",
       "file": "kerro-one-screen-run-2",
-      "image": "https://kerro.me/thumbs/one-screen-run-2.webp",
+      "image": "./assets/games/one-screen-run-2.webp",
       "ranking": 1971,
       "categories": [
         "Platformer"
@@ -30588,7 +30588,7 @@
       "id": "indestructotank-gb",
       "name": "Indestructotank GB",
       "file": "kerro-indestructotank-gb",
-      "image": "https://kerro.me/thumbs/indestructotank-gb.webp",
+      "image": "./assets/games/indestructotank-gb.webp",
       "ranking": 1972,
       "categories": [
         "Shooter"
@@ -30603,7 +30603,7 @@
       "id": "gaia",
       "name": "Gaia",
       "file": "kerro-gaia",
-      "image": "https://kerro.me/thumbs/gaia.webp",
+      "image": "./assets/games/gaia.webp",
       "ranking": 1973,
       "categories": [
         "Skill"
@@ -30618,7 +30618,7 @@
       "id": "bokdown",
       "name": "Bokdown",
       "file": "kerro-bokdown",
-      "image": "https://kerro.me/thumbs/bokdown.webp",
+      "image": "./assets/games/bokdown.webp",
       "ranking": 1974,
       "categories": [
         "Skill"
@@ -30633,7 +30633,7 @@
       "id": "yin-and-yang",
       "name": "Yin And Yang",
       "file": "kerro-yin-and-yang",
-      "image": "https://kerro.me/thumbs/yin-and-yang.webp",
+      "image": "./assets/games/yin-and-yang.webp",
       "ranking": 1975,
       "categories": [
         "Puzzle"
@@ -30648,7 +30648,7 @@
       "id": "top-outpost",
       "name": "Top Outpost",
       "file": "kerro-top-outpost",
-      "image": "https://kerro.me/thumbs/top-outpost.webp",
+      "image": "./assets/games/top-outpost.webp",
       "ranking": 1976,
       "categories": [
         "Strategy"
@@ -30663,7 +30663,7 @@
       "id": "pixel-tap-dungeon",
       "name": "Pixel Tap Dungeon",
       "file": "kerro-pixel-tap-dungeon",
-      "image": "https://kerro.me/thumbs/pixel-tap-dungeon.webp",
+      "image": "./assets/games/pixel-tap-dungeon.webp",
       "ranking": 1977,
       "categories": [
         "RPG"
@@ -30678,7 +30678,7 @@
       "id": "out-of-ctrl",
       "name": "Out Of Ctrl",
       "file": "kerro-out-of-ctrl",
-      "image": "https://kerro.me/thumbs/out-of-ctrl.webp",
+      "image": "./assets/games/out-of-ctrl.webp",
       "ranking": 1978,
       "categories": [
         "Skill"
@@ -30693,7 +30693,7 @@
       "id": "mad-pirate-skeleton",
       "name": "Mad Pirate Skeleton",
       "file": "kerro-mad-pirate-skeleton",
-      "image": "https://kerro.me/thumbs/mad-pirate-skeleton.webp",
+      "image": "./assets/games/mad-pirate-skeleton.webp",
       "ranking": 1979,
       "categories": [
         "Action"
@@ -30708,7 +30708,7 @@
       "id": "kity-builder-prototype",
       "name": "Kity Builder Prototype",
       "file": "kerro-kity-builder-prototype",
-      "image": "https://kerro.me/thumbs/kity-builder-prototype.webp",
+      "image": "./assets/games/kity-builder-prototype.webp",
       "ranking": 1980,
       "categories": [
         "Sandbox"
@@ -30723,7 +30723,7 @@
       "id": "jetscout-boot-camp",
       "name": "Jetscout Boot Camp",
       "file": "kerro-jetscout-boot-camp",
-      "image": "https://kerro.me/thumbs/jetscout-boot-camp.webp",
+      "image": "./assets/games/jetscout-boot-camp.webp",
       "ranking": 1981,
       "categories": [
         "Platformer"
@@ -30738,7 +30738,7 @@
       "id": "idle-fill-factory",
       "name": "Idle Fill Factory",
       "file": "kerro-idle-fill-factory",
-      "image": "https://kerro.me/thumbs/idle-fill-factory.webp",
+      "image": "./assets/games/idle-fill-factory.webp",
       "ranking": 1982,
       "categories": [
         "Idle"
@@ -30753,7 +30753,7 @@
       "id": "find-a-way-out",
       "name": "Find A Way Out",
       "file": "kerro-find-a-way-out",
-      "image": "https://kerro.me/thumbs/find-a-way-out.webp",
+      "image": "./assets/games/find-a-way-out.webp",
       "ranking": 1983,
       "categories": [
         "Puzzle"
@@ -30768,7 +30768,7 @@
       "id": "cursed-travels-flame-of-the-banshee",
       "name": "Cursed Travels: Flame Of The Banshee",
       "file": "kerro-cursed-travels-flame-of-the-banshee",
-      "image": "https://kerro.me/thumbs/cursed-travels-flame-of-the-banshee.webp",
+      "image": "./assets/games/cursed-travels-flame-of-the-banshee.webp",
       "ranking": 1984,
       "categories": [
         "Adventure"
@@ -30783,7 +30783,7 @@
       "id": "white-pen-road",
       "name": "White Pen Road",
       "file": "kerro-white-pen-road",
-      "image": "https://kerro.me/thumbs/white-pen-road.webp",
+      "image": "./assets/games/white-pen-road.webp",
       "ranking": 1985,
       "categories": [
         "Skill"
@@ -30798,7 +30798,7 @@
       "id": "space-cowboy",
       "name": "Space Cowboy",
       "file": "kerro-space-cowboy",
-      "image": "https://kerro.me/thumbs/space-cowboy.webp",
+      "image": "./assets/games/space-cowboy.webp",
       "ranking": 1986,
       "categories": [
         "Shooter"
@@ -30813,7 +30813,7 @@
       "id": "rail-connect",
       "name": "Rail Connect",
       "file": "kerro-rail-connect",
-      "image": "https://kerro.me/thumbs/rail-connect.webp",
+      "image": "./assets/games/rail-connect.webp",
       "ranking": 1987,
       "categories": [
         "Puzzle"
@@ -30828,7 +30828,7 @@
       "id": "put-a-ring-on-it",
       "name": "Put A Ring On It",
       "file": "kerro-put-a-ring-on-it",
-      "image": "https://kerro.me/thumbs/put-a-ring-on-it.webp",
+      "image": "./assets/games/put-a-ring-on-it.webp",
       "ranking": 1988,
       "categories": [
         "Puzzle"
@@ -30843,7 +30843,7 @@
       "id": "mini-bubbles",
       "name": "Mini Bubbles",
       "file": "kerro-mini-bubbles",
-      "image": "https://kerro.me/thumbs/mini-bubbles.webp",
+      "image": "./assets/games/mini-bubbles.webp",
       "ranking": 1989,
       "categories": [
         "Puzzle"
@@ -30858,7 +30858,7 @@
       "id": "leapoid",
       "name": "Leapoid",
       "file": "kerro-leapoid",
-      "image": "https://kerro.me/thumbs/leapoid.webp",
+      "image": "./assets/games/leapoid.webp",
       "ranking": 1990,
       "categories": [
         "Platformer"
@@ -30873,7 +30873,7 @@
       "id": "icy-north",
       "name": "Icy North",
       "file": "kerro-icy-north",
-      "image": "https://kerro.me/thumbs/icy-north.webp",
+      "image": "./assets/games/icy-north.webp",
       "ranking": 1991,
       "categories": [
         "Skill"
@@ -30888,7 +30888,7 @@
       "id": "evolutionary-psychology",
       "name": "Evolutionary Psychology",
       "file": "kerro-evolutionary-psychology",
-      "image": "https://kerro.me/thumbs/evolutionary-psychology.webp",
+      "image": "./assets/games/evolutionary-psychology.webp",
       "ranking": 1992,
       "categories": [
         "Skill"
@@ -30903,7 +30903,7 @@
       "id": "cursed-travels-the-shattered-labyrinth",
       "name": "Cursed Travels: The Shattered Labyrinth",
       "file": "kerro-cursed-travels-the-shattered-labyrinth",
-      "image": "https://kerro.me/thumbs/cursed-travels-the-shattered-labyrinth.webp",
+      "image": "./assets/games/cursed-travels-the-shattered-labyrinth.webp",
       "ranking": 1993,
       "categories": [
         "Adventure"
@@ -30918,7 +30918,7 @@
       "id": "crystal-wizards",
       "name": "Crystal Wizards",
       "file": "kerro-crystal-wizards",
-      "image": "https://kerro.me/thumbs/crystal-wizards.webp",
+      "image": "./assets/games/crystal-wizards.webp",
       "ranking": 1994,
       "categories": [
         "RPG"
@@ -30933,7 +30933,7 @@
       "id": "calturin",
       "name": "Calturin",
       "file": "kerro-calturin",
-      "image": "https://kerro.me/thumbs/calturin.webp",
+      "image": "./assets/games/calturin.webp",
       "ranking": 1995,
       "categories": [
         "Platformer"
@@ -30948,7 +30948,7 @@
       "id": "are-you-human",
       "name": "Are You Human",
       "file": "kerro-are-you-human",
-      "image": "https://kerro.me/thumbs/are-you-human.webp",
+      "image": "./assets/games/are-you-human.webp",
       "ranking": 1996,
       "categories": [
         "Skill"
@@ -30963,7 +30963,7 @@
       "id": "anyek-the-keyboard-puzzle",
       "name": "Anyek The Keyboard Puzzle",
       "file": "kerro-anyek-the-keyboard-puzzle",
-      "image": "https://kerro.me/thumbs/anyek-the-keyboard-puzzle.webp",
+      "image": "./assets/games/anyek-the-keyboard-puzzle.webp",
       "ranking": 1997,
       "categories": [
         "Puzzle"
@@ -30978,7 +30978,7 @@
       "id": "adventure-boy-jailbreak",
       "name": "Adventure Boy Jailbreak",
       "file": "kerro-adventure-boy-jailbreak",
-      "image": "https://kerro.me/thumbs/adventure-boy-jailbreak.webp",
+      "image": "./assets/games/adventure-boy-jailbreak.webp",
       "ranking": 1998,
       "categories": [
         "Adventure"
@@ -30993,7 +30993,7 @@
       "id": "shaky-structure",
       "name": "Shaky Structure",
       "file": "kerro-shaky-structure",
-      "image": "https://kerro.me/thumbs/shaky-structure.webp",
+      "image": "./assets/games/shaky-structure.webp",
       "ranking": 1999,
       "categories": [
         "Skill"
@@ -31008,7 +31008,7 @@
       "id": "orb-of-creation",
       "name": "Orb Of Creation",
       "file": "kerro-orb-of-creation",
-      "image": "https://kerro.me/thumbs/orb-of-creation.webp",
+      "image": "./assets/games/orb-of-creation.webp",
       "ranking": 2000,
       "categories": [
         "Idle"
@@ -31023,7 +31023,7 @@
       "id": "incub8",
       "name": "Incub8",
       "file": "kerro-incub8",
-      "image": "https://kerro.me/thumbs/incub8.webp",
+      "image": "./assets/games/incub8.webp",
       "ranking": 2001,
       "categories": [
         "Idle"
@@ -31038,7 +31038,7 @@
       "id": "tryh4rd",
       "name": "Tryh4rd",
       "file": "kerro-tryh4rd",
-      "image": "https://kerro.me/thumbs/tryh4rd.webp",
+      "image": "./assets/games/tryh4rd.webp",
       "ranking": 2002,
       "categories": [
         "Platformer"
@@ -31053,7 +31053,7 @@
       "id": "runick",
       "name": "Runick",
       "file": "kerro-runick",
-      "image": "https://kerro.me/thumbs/runick.webp",
+      "image": "./assets/games/runick.webp",
       "ranking": 2003,
       "categories": [
         "RPG"
@@ -31068,7 +31068,7 @@
       "id": "laqueus-escape-chapter-5",
       "name": "Laqueus Escape Chapter 5",
       "file": "kerro-laqueus-escape-chapter-5",
-      "image": "https://kerro.me/thumbs/laqueus-escape-chapter-5.webp",
+      "image": "./assets/games/laqueus-escape-chapter-5.webp",
       "ranking": 2004,
       "categories": [
         "Adventure"
@@ -31083,7 +31083,7 @@
       "id": "drag-box",
       "name": "Drag Box",
       "file": "kerro-drag-box",
-      "image": "https://kerro.me/thumbs/drag-box.webp",
+      "image": "./assets/games/drag-box.webp",
       "ranking": 2005,
       "categories": [
         "Puzzle"
@@ -31098,7 +31098,7 @@
       "id": "yarn-untangled",
       "name": "Yarn Untangled",
       "file": "kerro-yarn-untangled",
-      "image": "https://kerro.me/thumbs/yarn-untangled.webp",
+      "image": "./assets/games/yarn-untangled.webp",
       "ranking": 2006,
       "categories": [
         "Puzzle"
@@ -31113,7 +31113,7 @@
       "id": "towerland",
       "name": "Towerland",
       "file": "kerro-towerland",
-      "image": "https://kerro.me/thumbs/towerland.webp",
+      "image": "./assets/games/towerland.webp",
       "ranking": 2007,
       "categories": [
         "Strategy"
@@ -31128,7 +31128,7 @@
       "id": "the-mage",
       "name": "The Mage",
       "file": "kerro-the-mage",
-      "image": "https://kerro.me/thumbs/the-mage.webp",
+      "image": "./assets/games/the-mage.webp",
       "ranking": 2008,
       "categories": [
         "RPG"
@@ -31143,7 +31143,7 @@
       "id": "telepobox-2",
       "name": "Telepobox 2",
       "file": "kerro-telepobox-2",
-      "image": "https://kerro.me/thumbs/telepobox-2.webp",
+      "image": "./assets/games/telepobox-2.webp",
       "ranking": 2009,
       "categories": [
         "Puzzle"
@@ -31158,7 +31158,7 @@
       "id": "snail-trail",
       "name": "Snail Trail",
       "file": "kerro-snail-trail",
-      "image": "https://kerro.me/thumbs/snail-trail.webp",
+      "image": "./assets/games/snail-trail.webp",
       "ranking": 2010,
       "categories": [
         "Arcade"
@@ -31173,7 +31173,7 @@
       "id": "robox",
       "name": "Robox",
       "file": "kerro-robox",
-      "image": "https://kerro.me/thumbs/robox.webp",
+      "image": "./assets/games/robox.webp",
       "ranking": 2011,
       "categories": [
         "Puzzle"
@@ -31188,7 +31188,7 @@
       "id": "reel-deep",
       "name": "Reel Deep",
       "file": "kerro-reel-deep",
-      "image": "https://kerro.me/thumbs/reel-deep.webp",
+      "image": "./assets/games/reel-deep.webp",
       "ranking": 2012,
       "categories": [
         "Skill"
@@ -31203,7 +31203,7 @@
       "id": "planet-d4rk",
       "name": "Planet D4rk",
       "file": "kerro-planet-d4rk",
-      "image": "https://kerro.me/thumbs/planet-d4rk.webp",
+      "image": "./assets/games/planet-d4rk.webp",
       "ranking": 2013,
       "categories": [
         "Skill"
@@ -31218,7 +31218,7 @@
       "id": "moosha",
       "name": "Moosha",
       "file": "kerro-moosha",
-      "image": "https://kerro.me/thumbs/moosha.webp",
+      "image": "./assets/games/moosha.webp",
       "ranking": 2014,
       "categories": [
         "Skill"
@@ -31233,7 +31233,7 @@
       "id": "may-i-have-your-attention-please",
       "name": "May I Have Your Attention, Please",
       "file": "kerro-may-i-have-your-attention-please",
-      "image": "https://kerro.me/thumbs/may-i-have-your-attention-please.webp",
+      "image": "./assets/games/may-i-have-your-attention-please.webp",
       "ranking": 2015,
       "categories": [
         "Skill"
@@ -31248,7 +31248,7 @@
       "id": "laqueus-escape-chapter-6",
       "name": "Laqueus Escape Chapter 6",
       "file": "kerro-laqueus-escape-chapter-6",
-      "image": "https://kerro.me/thumbs/laqueus-escape-chapter-6.webp",
+      "image": "./assets/games/laqueus-escape-chapter-6.webp",
       "ranking": 2016,
       "categories": [
         "Adventure"
@@ -31263,7 +31263,7 @@
       "id": "house-pusher",
       "name": "House Pusher",
       "file": "kerro-house-pusher",
-      "image": "https://kerro.me/thumbs/house-pusher.webp",
+      "image": "./assets/games/house-pusher.webp",
       "ranking": 2017,
       "categories": [
         "Puzzle"
@@ -31278,7 +31278,7 @@
       "id": "gobo-desert-of-cubes",
       "name": "Gobo Desert Of Cubes",
       "file": "kerro-gobo-desert-of-cubes",
-      "image": "https://kerro.me/thumbs/gobo-desert-of-cubes.webp",
+      "image": "./assets/games/gobo-desert-of-cubes.webp",
       "ranking": 2018,
       "categories": [
         "Skill"
@@ -31293,7 +31293,7 @@
       "id": "forward-winds",
       "name": "Forward Winds",
       "file": "kerro-forward-winds",
-      "image": "https://kerro.me/thumbs/forward-winds.webp",
+      "image": "./assets/games/forward-winds.webp",
       "ranking": 2019,
       "categories": [
         "Action"
@@ -31308,7 +31308,7 @@
       "id": "fluctuoid",
       "name": "Fluctuoid",
       "file": "kerro-fluctuoid",
-      "image": "https://kerro.me/thumbs/fluctuoid.webp",
+      "image": "./assets/games/fluctuoid.webp",
       "ranking": 2020,
       "categories": [
         "Skill"
@@ -31323,7 +31323,7 @@
       "id": "cursed-travels-a-forgotten-seal",
       "name": "Cursed Travels: A Forgotten Seal",
       "file": "kerro-cursed-travels-a-forgotten-seal",
-      "image": "https://kerro.me/thumbs/cursed-travels-a-forgotten-seal.webp",
+      "image": "./assets/games/cursed-travels-a-forgotten-seal.webp",
       "ranking": 2021,
       "categories": [
         "Adventure"
@@ -31338,7 +31338,7 @@
       "id": "blacken-slash-demo",
       "name": "Blacken Slash Demo",
       "file": "kerro-blacken-slash-demo",
-      "image": "https://kerro.me/thumbs/blacken-slash-demo.webp",
+      "image": "./assets/games/blacken-slash-demo.webp",
       "ranking": 2022,
       "categories": [
         "Action"
@@ -31353,7 +31353,7 @@
       "id": "magirune",
       "name": "Magirune",
       "file": "kerro-magirune",
-      "image": "https://kerro.me/thumbs/magirune.webp",
+      "image": "./assets/games/magirune.webp",
       "ranking": 2023,
       "categories": [
         "Skill"
@@ -31368,7 +31368,7 @@
       "id": "logica-emotica",
       "name": "Logica Emotica",
       "file": "kerro-logica-emotica",
-      "image": "https://kerro.me/thumbs/logica-emotica.webp",
+      "image": "./assets/games/logica-emotica.webp",
       "ranking": 2024,
       "categories": [
         "Puzzle"
@@ -31383,7 +31383,7 @@
       "id": "hall-of-palettes",
       "name": "Hall Of Palettes",
       "file": "kerro-hall-of-palettes",
-      "image": "https://kerro.me/thumbs/hall-of-palettes.webp",
+      "image": "./assets/games/hall-of-palettes.webp",
       "ranking": 2025,
       "categories": [
         "Puzzle"
@@ -31398,7 +31398,7 @@
       "id": "nova-cloudwalkers",
       "name": "Nova Cloudwalkers",
       "file": "kerro-nova-cloudwalkers",
-      "image": "https://kerro.me/thumbs/nova-cloudwalkers.webp",
+      "image": "./assets/games/nova-cloudwalkers.webp",
       "ranking": 2026,
       "categories": [
         "Skill"
@@ -31413,7 +31413,7 @@
       "id": "gods-of-defense",
       "name": "Gods Of Defense",
       "file": "kerro-gods-of-defense",
-      "image": "https://kerro.me/thumbs/gods-of-defense.webp",
+      "image": "./assets/games/gods-of-defense.webp",
       "ranking": 2027,
       "categories": [
         "Strategy"
@@ -31428,7 +31428,7 @@
       "id": "slide-box",
       "name": "Slide Box",
       "file": "kerro-slide-box",
-      "image": "https://kerro.me/thumbs/slide-box.webp",
+      "image": "./assets/games/slide-box.webp",
       "ranking": 2028,
       "categories": [
         "Puzzle"
@@ -31443,7 +31443,7 @@
       "id": "sector-01",
       "name": "Sector 01",
       "file": "kerro-sector-01",
-      "image": "https://kerro.me/thumbs/sector-01.webp",
+      "image": "./assets/games/sector-01.webp",
       "ranking": 2029,
       "categories": [
         "Skill"
@@ -31458,7 +31458,7 @@
       "id": "strg-snek",
       "name": "Strg Snek",
       "file": "kerro-strg-snek",
-      "image": "https://kerro.me/thumbs/strg-snek.webp",
+      "image": "./assets/games/strg-snek.webp",
       "ranking": 2030,
       "categories": [
         "Arcade"
@@ -31473,7 +31473,7 @@
       "id": "rotate-box",
       "name": "Rotate Box",
       "file": "kerro-rotate-box",
-      "image": "https://kerro.me/thumbs/rotate-box.webp",
+      "image": "./assets/games/rotate-box.webp",
       "ranking": 2031,
       "categories": [
         "Puzzle"
@@ -31488,7 +31488,7 @@
       "id": "red-scarf-platformer",
       "name": "Red Scarf Platformer",
       "file": "kerro-red-scarf-platformer",
-      "image": "https://kerro.me/thumbs/red-scarf-platformer.webp",
+      "image": "./assets/games/red-scarf-platformer.webp",
       "ranking": 2032,
       "categories": [
         "Platformer"
@@ -31503,7 +31503,7 @@
       "id": "peeper-reaper",
       "name": "Peeper Reaper",
       "file": "kerro-peeper-reaper",
-      "image": "https://kerro.me/thumbs/peeper-reaper.webp",
+      "image": "./assets/games/peeper-reaper.webp",
       "ranking": 2033,
       "categories": [
         "Skill"
@@ -31518,7 +31518,7 @@
       "id": "ninja-auto-run",
       "name": "Ninja Auto Run",
       "file": "kerro-ninja-auto-run",
-      "image": "https://kerro.me/thumbs/ninja-auto-run.webp",
+      "image": "./assets/games/ninja-auto-run.webp",
       "ranking": 2034,
       "categories": [
         "Platformer"
@@ -31533,7 +31533,7 @@
       "id": "mini-swim",
       "name": "Mini Swim",
       "file": "kerro-mini-swim",
-      "image": "https://kerro.me/thumbs/mini-swim.webp",
+      "image": "./assets/games/mini-swim.webp",
       "ranking": 2035,
       "categories": [
         "Skill"
@@ -31548,7 +31548,7 @@
       "id": "mini-flips",
       "name": "Mini Flips",
       "file": "kerro-mini-flips",
-      "image": "https://kerro.me/thumbs/mini-flips.webp",
+      "image": "./assets/games/mini-flips.webp",
       "ranking": 2036,
       "categories": [
         "Platformer"
@@ -31563,7 +31563,7 @@
       "id": "knights-blade",
       "name": "Knight's Blade",
       "file": "kerro-knights-blade",
-      "image": "https://kerro.me/thumbs/knights-blade.webp",
+      "image": "./assets/games/knight-s-blade.webp",
       "ranking": 2037,
       "categories": [
         "RPG"
@@ -31578,7 +31578,7 @@
       "id": "infinite-night-the-cunning-princess",
       "name": "Infinite Night: The Cunning Princess",
       "file": "kerro-infinite-night-the-cunning-princess",
-      "image": "https://kerro.me/thumbs/infinite-night-the-cunning-princess.webp",
+      "image": "./assets/games/infinite-night-the-cunning-princess.webp",
       "ranking": 2038,
       "categories": [
         "Adventure"
@@ -31593,7 +31593,7 @@
       "id": "hummin-out",
       "name": "Hummin' Out",
       "file": "kerro-hummin-out",
-      "image": "https://kerro.me/thumbs/hummin-out.webp",
+      "image": "./assets/games/hummin-out.webp",
       "ranking": 2039,
       "categories": [
         "Skill"
@@ -31608,7 +31608,7 @@
       "id": "haunted-rooms",
       "name": "Haunted Rooms",
       "file": "kerro-haunted-rooms",
-      "image": "https://kerro.me/thumbs/haunted-rooms.webp",
+      "image": "./assets/games/haunted-rooms.webp",
       "ranking": 2040,
       "categories": [
         "Horror"
@@ -31623,7 +31623,7 @@
       "id": "contractomaton",
       "name": "Contractomaton",
       "file": "kerro-contractomaton",
-      "image": "https://kerro.me/thumbs/contractomaton.webp",
+      "image": "./assets/games/contractomaton.webp",
       "ranking": 2041,
       "categories": [
         "Skill"
@@ -31638,7 +31638,7 @@
       "id": "arrow-box",
       "name": "Arrow Box",
       "file": "kerro-arrow-box",
-      "image": "https://kerro.me/thumbs/arrow-box.webp",
+      "image": "./assets/games/arrow-box.webp",
       "ranking": 2042,
       "categories": [
         "Puzzle"
@@ -31653,7 +31653,7 @@
       "id": "viscous-ventures",
       "name": "Viscous Ventures",
       "file": "kerro-viscous-ventures",
-      "image": "https://kerro.me/thumbs/viscous-ventures.webp",
+      "image": "./assets/games/viscous-ventures.webp",
       "ranking": 2043,
       "categories": [
         "Skill"
@@ -31668,7 +31668,7 @@
       "id": "slime-knight",
       "name": "Slime Knight",
       "file": "kerro-slime-knight",
-      "image": "https://kerro.me/thumbs/slime-knight.webp",
+      "image": "./assets/games/slime-knight.webp",
       "ranking": 2044,
       "categories": [
         "RPG"
@@ -31683,7 +31683,7 @@
       "id": "platformation",
       "name": "Platformation",
       "file": "kerro-platformation",
-      "image": "https://kerro.me/thumbs/platformation.webp",
+      "image": "./assets/games/platformation.webp",
       "ranking": 2045,
       "categories": [
         "Platformer"
@@ -31698,7 +31698,7 @@
       "id": "ninja-kite",
       "name": "Ninja Kite",
       "file": "kerro-ninja-kite",
-      "image": "https://kerro.me/thumbs/ninja-kite.webp",
+      "image": "./assets/games/ninja-kite.webp",
       "ranking": 2046,
       "categories": [
         "Action"
@@ -31713,7 +31713,7 @@
       "id": "mutato-potato",
       "name": "Mutato Potato",
       "file": "kerro-mutato-potato",
-      "image": "https://kerro.me/thumbs/mutato-potato.webp",
+      "image": "./assets/games/mutato-potato.webp",
       "ranking": 2047,
       "categories": [
         "Skill"
@@ -31728,7 +31728,7 @@
       "id": "mini-rocket",
       "name": "Mini Rocket",
       "file": "kerro-mini-rocket",
-      "image": "https://kerro.me/thumbs/mini-rocket.webp",
+      "image": "./assets/games/mini-rocket.webp",
       "ranking": 2048,
       "categories": [
         "Skill"
@@ -31743,7 +31743,7 @@
       "id": "magnet-master-redux",
       "name": "Magnet Master Redux",
       "file": "kerro-magnet-master-redux",
-      "image": "https://kerro.me/thumbs/magnet-master-redux.webp",
+      "image": "./assets/games/magnet-master-redux.webp",
       "ranking": 2049,
       "categories": [
         "Puzzle"
@@ -31758,7 +31758,7 @@
       "id": "inversion",
       "name": "Inversion",
       "file": "kerro-inversion",
-      "image": "https://kerro.me/thumbs/inversion.webp",
+      "image": "./assets/games/inversion.webp",
       "ranking": 2050,
       "categories": [
         "Skill"
@@ -31773,7 +31773,7 @@
       "id": "dispersal-vectors",
       "name": "Dispersal Vectors",
       "file": "kerro-dispersal-vectors",
-      "image": "https://kerro.me/thumbs/dispersal-vectors.webp",
+      "image": "./assets/games/dispersal-vectors.webp",
       "ranking": 2051,
       "categories": [
         "Skill"
@@ -31788,7 +31788,7 @@
       "id": "cata-catapult",
       "name": "Cata Catapult",
       "file": "kerro-cata-catapult",
-      "image": "https://kerro.me/thumbs/cata-catapult.webp",
+      "image": "./assets/games/cata-catapult.webp",
       "ranking": 2052,
       "categories": [
         "Skill"
@@ -31803,7 +31803,7 @@
       "id": "astro-steve-adventure",
       "name": "Astro Steve Adventure",
       "file": "kerro-astro-steve-adventure",
-      "image": "https://kerro.me/thumbs/astro-steve-adventure.webp",
+      "image": "./assets/games/astro-steve-adventure.webp",
       "ranking": 2053,
       "categories": [
         "Adventure"
@@ -31818,7 +31818,7 @@
       "id": "elephant-rave-2",
       "name": "Elephant Rave 2",
       "file": "kerro-elephant-rave-2",
-      "image": "https://kerro.me/thumbs/elephant-rave-2.webp",
+      "image": "./assets/games/elephant-rave-2.webp",
       "ranking": 2054,
       "categories": [
         "Rhythm"
@@ -31833,7 +31833,7 @@
       "id": "the-designer",
       "name": "The Designer",
       "file": "kerro-the-designer",
-      "image": "https://kerro.me/thumbs/the-designer.webp",
+      "image": "./assets/games/the-designer.webp",
       "ranking": 2055,
       "categories": [
         "Puzzle"
@@ -31848,7 +31848,7 @@
       "id": "stress-chess",
       "name": "Stress Chess",
       "file": "kerro-stress-chess",
-      "image": "https://kerro.me/thumbs/stress-chess.webp",
+      "image": "./assets/games/stress-chess.webp",
       "ranking": 2056,
       "categories": [
         "Puzzle"
@@ -31863,7 +31863,7 @@
       "id": "space-order-mine",
       "name": "Space Order Mine",
       "file": "kerro-space-order-mine",
-      "image": "https://kerro.me/thumbs/space-order-mine.webp",
+      "image": "./assets/games/space-order-mine.webp",
       "ranking": 2057,
       "categories": [
         "Skill"
@@ -31878,7 +31878,7 @@
       "id": "scraplegs",
       "name": "Scraplegs",
       "file": "kerro-scraplegs",
-      "image": "https://kerro.me/thumbs/scraplegs.webp",
+      "image": "./assets/games/scraplegs.webp",
       "ranking": 2058,
       "categories": [
         "Platformer"
@@ -31893,7 +31893,7 @@
       "id": "last-plant-on-earth",
       "name": "Last Plant On Earth",
       "file": "kerro-last-plant-on-earth",
-      "image": "https://kerro.me/thumbs/last-plant-on-earth.webp",
+      "image": "./assets/games/last-plant-on-earth.webp",
       "ranking": 2059,
       "categories": [
         "Skill"
@@ -31908,7 +31908,7 @@
       "id": "gloop",
       "name": "Gloop",
       "file": "kerro-gloop",
-      "image": "https://kerro.me/thumbs/gloop.webp",
+      "image": "./assets/games/gloop.webp",
       "ranking": 2060,
       "categories": [
         "Skill"
@@ -31923,7 +31923,7 @@
       "id": "doubleup",
       "name": "Doubleup",
       "file": "kerro-doubleup",
-      "image": "https://kerro.me/thumbs/doubleup.webp",
+      "image": "./assets/games/doubleup.webp",
       "ranking": 2061,
       "categories": [
         "Skill"
@@ -31938,7 +31938,7 @@
       "id": "toms-trial",
       "name": "Tom's Trial",
       "file": "kerro-toms-trial",
-      "image": "https://kerro.me/thumbs/toms-trial.webp",
+      "image": "./assets/games/tom-s-trial.webp",
       "ranking": 2062,
       "categories": [
         "Skill"
@@ -31953,7 +31953,7 @@
       "id": "jetpack-kiwi",
       "name": "Jetpack Kiwi",
       "file": "kerro-jetpack-kiwi",
-      "image": "https://kerro.me/thumbs/jetpack-kiwi.webp",
+      "image": "./assets/games/jetpack-kiwi.webp",
       "ranking": 2063,
       "categories": [
         "Platformer"
@@ -31968,7 +31968,7 @@
       "id": "a-maniac",
       "name": "A Maniac",
       "file": "kerro-a-maniac",
-      "image": "https://kerro.me/thumbs/a-maniac.webp",
+      "image": "./assets/games/a-maniac.webp",
       "ranking": 2064,
       "categories": [
         "Skill"
@@ -31983,7 +31983,7 @@
       "id": "duck-life-treasure-hunt",
       "name": "Duck Life Treasure Hunt",
       "file": "kerro-duck-life-treasure-hunt",
-      "image": "https://kerro.me/thumbs/duck-life-treasure-hunt.webp",
+      "image": "./assets/games/duck-life-treasure-hunt.webp",
       "ranking": 2065,
       "categories": [
         "Simulation"
@@ -31998,7 +31998,7 @@
       "id": "un-evergreen",
       "name": "Un Evergreen",
       "file": "kerro-un-evergreen",
-      "image": "https://kerro.me/thumbs/un-evergreen.webp",
+      "image": "./assets/games/un-evergreen.webp",
       "ranking": 2066,
       "categories": [
         "Puzzle"
@@ -32013,7 +32013,7 @@
       "id": "super-gauntlet",
       "name": "Super Gauntlet",
       "file": "kerro-super-gauntlet",
-      "image": "https://kerro.me/thumbs/super-gauntlet.webp",
+      "image": "./assets/games/super-gauntlet.webp",
       "ranking": 2067,
       "categories": [
         "Action"
@@ -32028,7 +32028,7 @@
       "id": "mini-magbot",
       "name": "Mini Magbot",
       "file": "kerro-mini-magbot",
-      "image": "https://kerro.me/thumbs/mini-magbot.webp",
+      "image": "./assets/games/mini-magbot.webp",
       "ranking": 2068,
       "categories": [
         "Platformer"
@@ -32043,7 +32043,7 @@
       "id": "driftmania",
       "name": "Driftmania",
       "file": "kerro-driftmania",
-      "image": "https://kerro.me/thumbs/driftmania.webp",
+      "image": "./assets/games/driftmania.webp",
       "ranking": 2069,
       "categories": [
         "Racing"
@@ -32058,7 +32058,7 @@
       "id": "club-tycoon",
       "name": "Club Tycoon",
       "file": "kerro-club-tycoon",
-      "image": "https://kerro.me/thumbs/club-tycoon.webp",
+      "image": "./assets/games/club-tycoon.webp",
       "ranking": 2070,
       "categories": [
         "Idle"
@@ -32073,7 +32073,7 @@
       "id": "blasting-marbles",
       "name": "Blasting Marbles",
       "file": "kerro-blasting-marbles",
-      "image": "https://kerro.me/thumbs/blasting-marbles.webp",
+      "image": "./assets/games/blasting-marbles.webp",
       "ranking": 2071,
       "categories": [
         "Puzzle"
@@ -32088,7 +32088,7 @@
       "id": "resent-client",
       "name": "Resent Client",
       "file": "kerro-resent-client",
-      "image": "https://kerro.me/thumbs/resent-client.webp",
+      "image": "./assets/games/resent-client.webp",
       "ranking": 2072,
       "categories": [
         "Sandbox"
@@ -32103,7 +32103,7 @@
       "id": "athletics-hero",
       "name": "Athletics Hero",
       "file": "kerro-athletics-hero",
-      "image": "https://kerro.me/thumbs/athletics-hero.webp",
+      "image": "./assets/games/athletics-hero.webp",
       "ranking": 2073,
       "categories": [
         "Sports"
@@ -32118,7 +32118,7 @@
       "id": "8bit-fiesta",
       "name": "8bit Fiesta",
       "file": "kerro-8bit-fiesta",
-      "image": "https://kerro.me/thumbs/8bit-fiesta.webp",
+      "image": "./assets/games/8bit-fiesta.webp",
       "ranking": 2074,
       "categories": [
         "Arcade"
@@ -32133,7 +32133,7 @@
       "id": "more-ore",
       "name": "More Ore",
       "file": "kerro-more-ore",
-      "image": "https://kerro.me/thumbs/more-ore.webp",
+      "image": "./assets/games/more-ore.webp",
       "ranking": 2075,
       "categories": [
         "Idle"
@@ -32148,7 +32148,7 @@
       "id": "ping-pong",
       "name": "Ping Pong",
       "file": "kerro-ping-pong",
-      "image": "https://kerro.me/thumbs/ping-pong.webp",
+      "image": "./assets/games/ping-pong.webp",
       "ranking": 2076,
       "categories": [
         "Sports"
@@ -32163,7 +32163,7 @@
       "id": "sketchbook-04",
       "name": "Sketchbook 04",
       "file": "kerro-sketchbook-04",
-      "image": "https://kerro.me/thumbs/sketchbook-04.webp",
+      "image": "./assets/games/sketchbook-04.webp",
       "ranking": 2077,
       "categories": [
         "Sandbox"
@@ -32178,7 +32178,7 @@
       "id": "super-mario-world",
       "name": "Super Mario World",
       "file": "kerro-super-mario-world",
-      "image": "https://kerro.me/thumbs/super-mario-world.webp",
+      "image": "./assets/games/super-mario-world.webp",
       "ranking": 2078,
       "categories": [
         "Platformer"
@@ -32193,7 +32193,7 @@
       "id": "turbo-motor-racer",
       "name": "Turbo Motor Racer",
       "file": "kerro-turbo-motor-racer",
-      "image": "https://kerro.me/thumbs/turbo-motor-racer.webp",
+      "image": "./assets/games/turbo-motor-racer.webp",
       "ranking": 2079,
       "categories": [
         "Racing"
@@ -32208,7 +32208,7 @@
       "id": "tennis-masters",
       "name": "Tennis Masters",
       "file": "kerro-tennis-masters",
-      "image": "https://kerro.me/thumbs/tennis-masters.webp",
+      "image": "./assets/games/tennis-masters.webp",
       "ranking": 2080,
       "categories": [
         "Sports"
@@ -32223,7 +32223,7 @@
       "id": "superbike-heroes",
       "name": "Superbike Heroes",
       "file": "kerro-superbike-heroes",
-      "image": "https://kerro.me/thumbs/superbike-heroes.webp",
+      "image": "./assets/games/superbike-heroes.webp",
       "ranking": 2081,
       "categories": [
         "Driving"
@@ -32238,7 +32238,7 @@
       "id": "volleyball-challenge",
       "name": "Volleyball Challenge",
       "file": "kerro-volleyball-challenge",
-      "image": "https://kerro.me/thumbs/volleyball-challenge.webp",
+      "image": "./assets/games/volleyball-challenge.webp",
       "ranking": 2082,
       "categories": [
         "Sports"
@@ -32253,7 +32253,7 @@
       "id": "pokemon-unbound",
       "name": "Pokemon Unbound",
       "file": "kerro-pokemon-unbound",
-      "image": "https://kerro.me/thumbs/pokemon-unbound.webp",
+      "image": "./assets/games/pokemon-unbound.webp",
       "ranking": 2083,
       "categories": [
         "RPG"
@@ -32268,7 +32268,7 @@
       "id": "big-flappy-tower-tiny-square",
       "name": "Big Flappy Tower Tiny Square",
       "file": "kerro-big-flappy-tower-tiny-square",
-      "image": "https://kerro.me/thumbs/big-flappy-tower-tiny-square.webp",
+      "image": "./assets/games/big-flappy-tower-tiny-square.webp",
       "ranking": 2084,
       "categories": [
         "Platformer"
@@ -32283,7 +32283,7 @@
       "id": "cherry-on-the-ice-cream",
       "name": "Cherry On The Ice Cream",
       "file": "kerro-cherry-on-the-ice-cream",
-      "image": "https://kerro.me/thumbs/cherry-on-the-ice-cream.webp",
+      "image": "./assets/games/cherry-on-the-ice-cream.webp",
       "ranking": 2085,
       "categories": [
         "Puzzle"
@@ -32298,7 +32298,7 @@
       "id": "real-garbage-truck",
       "name": "Real Garbage Truck",
       "file": "kerro-real-garbage-truck",
-      "image": "https://kerro.me/thumbs/real-garbage-truck.webp",
+      "image": "./assets/games/real-garbage-truck.webp",
       "ranking": 2086,
       "categories": [
         "Driving"
@@ -32313,7 +32313,7 @@
       "id": "free-kick-classic",
       "name": "Free Kick Classic",
       "file": "kerro-free-kick-classic",
-      "image": "https://kerro.me/thumbs/free-kick-classic.webp",
+      "image": "./assets/games/free-kick-classic.webp",
       "ranking": 2087,
       "categories": [
         "Sports"
@@ -32328,7 +32328,7 @@
       "id": "jewels-blitz-2",
       "name": "Jewels Blitz 2",
       "file": "kerro-jewels-blitz-2",
-      "image": "https://kerro.me/thumbs/jewels-blitz-2.webp",
+      "image": "./assets/games/jewels-blitz-2.webp",
       "ranking": 2088,
       "categories": [
         "Puzzle"
@@ -32343,7 +32343,7 @@
       "id": "rise-of-neon-square",
       "name": "Rise Of Neon Square",
       "file": "kerro-rise-of-neon-square",
-      "image": "https://kerro.me/thumbs/rise-of-neon-square.webp",
+      "image": "./assets/games/rise-of-neon-square.webp",
       "ranking": 2089,
       "categories": [
         "Platformer"
@@ -32358,7 +32358,7 @@
       "id": "b-side",
       "name": "B-Side",
       "file": "kerro-b-side",
-      "image": "https://kerro.me/thumbs/b-side.webp",
+      "image": "./assets/games/b-side.webp",
       "ranking": 2090,
       "categories": [
         "Skill"
@@ -32373,7 +32373,7 @@
       "id": "baw",
       "name": "Baw",
       "file": "kerro-baw",
-      "image": "https://kerro.me/thumbs/baw.webp",
+      "image": "./assets/games/baw.webp",
       "ranking": 2091,
       "categories": [
         "Skill"
@@ -32388,7 +32388,7 @@
       "id": "pixel-gun-apocalypse-2",
       "name": "Pixel Gun Apocalypse 2",
       "file": "kerro-pixel-gun-apocalypse-2",
-      "image": "https://kerro.me/thumbs/pixel-gun-apocalypse-2.webp",
+      "image": "./assets/games/pixel-gun-apocalypse-2.webp",
       "ranking": 2092,
       "categories": [
         "Shooter"
@@ -32403,7 +32403,7 @@
       "id": "running-fred",
       "name": "Running Fred",
       "file": "kerro-running-fred",
-      "image": "https://kerro.me/thumbs/running-fred.webp",
+      "image": "./assets/games/running-fred.webp",
       "ranking": 2093,
       "categories": [
         "Platformer"
@@ -32418,7 +32418,7 @@
       "id": "skyblock",
       "name": "Skyblock",
       "file": "kerro-skyblock",
-      "image": "https://kerro.me/thumbs/skyblock.webp",
+      "image": "./assets/games/skyblock.webp",
       "ranking": 2094,
       "categories": [
         "Sandbox"
@@ -32433,7 +32433,7 @@
       "id": "president-simulator",
       "name": "President Simulator",
       "file": "kerro-president-simulator",
-      "image": "https://kerro.me/thumbs/president-simulator.webp",
+      "image": "./assets/games/president-simulator.webp",
       "ranking": 2095,
       "categories": [
         "Simulation"
@@ -32448,7 +32448,7 @@
       "id": "rocket-soccer-derby",
       "name": "Rocket Soccer Derby",
       "file": "kerro-rocket-soccer-derby",
-      "image": "https://kerro.me/thumbs/rocket-soccer-derby.webp",
+      "image": "./assets/games/rocket-soccer-derby.webp",
       "ranking": 2096,
       "categories": [
         "Sports"
@@ -32463,7 +32463,7 @@
       "id": "tennis-random",
       "name": "Tennis Random",
       "file": "kerro-tennis-random",
-      "image": "https://kerro.me/thumbs/tennis-random.webp",
+      "image": "./assets/games/tennis-random.webp",
       "ranking": 2097,
       "categories": [
         "Sports"
@@ -32478,7 +32478,7 @@
       "id": "zuck-vs-musk-beatdown",
       "name": "Zuck Vs Musk Beatdown",
       "file": "kerro-zuck-vs-musk-beatdown",
-      "image": "https://kerro.me/thumbs/zuck-vs-musk-beatdown.webp",
+      "image": "./assets/games/zuck-vs-musk-beatdown.webp",
       "ranking": 2098,
       "categories": [
         "Action"
@@ -32493,7 +32493,7 @@
       "id": "ultimate-offroad-simulator",
       "name": "Ultimate Offroad Simulator",
       "file": "kerro-ultimate-offroad-simulator",
-      "image": "https://kerro.me/thumbs/ultimate-offroad-simulator.webp",
+      "image": "./assets/games/ultimate-offroad-simulator.webp",
       "ranking": 2099,
       "categories": [
         "Driving"
@@ -32508,7 +32508,7 @@
       "id": "stickman-boost-2",
       "name": "Stickman Boost 2",
       "file": "kerro-stickman-boost-2",
-      "image": "https://kerro.me/thumbs/stickman-boost-2.webp",
+      "image": "./assets/games/stickman-boost-2.webp",
       "ranking": 2100,
       "categories": [
         "Skill"
@@ -32523,7 +32523,7 @@
       "id": "stick-archers-battle",
       "name": "Stick Archers Battle",
       "file": "kerro-stick-archers-battle",
-      "image": "https://kerro.me/thumbs/stick-archers-battle.webp",
+      "image": "./assets/games/stick-archers-battle.webp",
       "ranking": 2101,
       "categories": [
         "Action"
@@ -32538,7 +32538,7 @@
       "id": "sniper-shot",
       "name": "Sniper Shot",
       "file": "kerro-sniper-shot",
-      "image": "https://kerro.me/thumbs/sniper-shot.webp",
+      "image": "./assets/games/sniper-shot.webp",
       "ranking": 2102,
       "categories": [
         "Shooter"
@@ -32553,7 +32553,7 @@
       "id": "tube-clicker",
       "name": "Tube Clicker",
       "file": "kerro-tube-clicker",
-      "image": "https://kerro.me/thumbs/tube-clicker.webp",
+      "image": "./assets/games/tube-clicker.webp",
       "ranking": 2103,
       "categories": [
         "Idle"
@@ -32568,7 +32568,7 @@
       "id": "islander",
       "name": "Islander",
       "file": "kerro-islander",
-      "image": "https://kerro.me/thumbs/islander.webp",
+      "image": "./assets/games/islander.webp",
       "ranking": 2104,
       "categories": [
         "Puzzle"
@@ -32583,7 +32583,7 @@
       "id": "sink-it",
       "name": "Sink It",
       "file": "kerro-sink-it",
-      "image": "https://kerro.me/thumbs/sink-it.webp",
+      "image": "./assets/games/sink-it.webp",
       "ranking": 2105,
       "categories": [
         "Puzzle"
@@ -32598,7 +32598,7 @@
       "id": "tiny-heist",
       "name": "Tiny Heist",
       "file": "kerro-tiny-heist",
-      "image": "https://kerro.me/thumbs/tiny-heist.webp",
+      "image": "./assets/games/tiny-heist.webp",
       "ranking": 2106,
       "categories": [
         "Puzzle"
@@ -32613,7 +32613,7 @@
       "id": "blumgi-paintball",
       "name": "Blumgi Paintball",
       "file": "kerro-blumgi-paintball",
-      "image": "https://kerro.me/thumbs/blumgi-paintball.webp",
+      "image": "./assets/games/blumgi-paintball.webp",
       "ranking": 2107,
       "categories": [
         "Shooter"
@@ -32628,7 +32628,7 @@
       "id": "badegg-io",
       "name": "Badegg.io",
       "file": "kerro-badegg-io",
-      "image": "https://kerro.me/thumbs/badegg-io.webp",
+      "image": "./assets/games/badegg-io.webp",
       "ranking": 2108,
       "categories": [
         "Multiplayer"
@@ -32643,7 +32643,7 @@
       "id": "cactus-mccoy",
       "name": "Cactus McCoy",
       "file": "kerro-cactus-mccoy",
-      "image": "https://kerro.me/thumbs/cactus-mccoy.webp",
+      "image": "./assets/games/cactus-mccoy.webp",
       "ranking": 2109,
       "categories": [
         "Action"
@@ -32658,7 +32658,7 @@
       "id": "cactus-mccoy-2",
       "name": "Cactus McCoy 2",
       "file": "kerro-cactus-mccoy-2",
-      "image": "https://kerro.me/thumbs/cactus-mccoy-2.webp",
+      "image": "./assets/games/cactus-mccoy-2.webp",
       "ranking": 2110,
       "categories": [
         "Action"
@@ -32673,7 +32673,7 @@
       "id": "conq-io",
       "name": "Conq.io",
       "file": "kerro-conq-io",
-      "image": "https://kerro.me/thumbs/conq-io.webp",
+      "image": "./assets/games/conq-io.webp",
       "ranking": 2111,
       "categories": [
         "Multiplayer"
@@ -32688,7 +32688,7 @@
       "id": "traffic-tour",
       "name": "Traffic Tour",
       "file": "kerro-traffic-tour",
-      "image": "https://kerro.me/thumbs/traffic-tour.webp",
+      "image": "./assets/games/traffic-tour.webp",
       "ranking": 2112,
       "categories": [
         "Driving"
@@ -32703,7 +32703,7 @@
       "id": "quake",
       "name": "Quake",
       "file": "kerro-quake",
-      "image": "https://kerro.me/thumbs/quake.webp",
+      "image": "./assets/games/quake.webp",
       "ranking": 2113,
       "categories": [
         "Shooter"
@@ -32718,7 +32718,7 @@
       "id": "onion-boy",
       "name": "Onion Boy",
       "file": "kerro-onion-boy",
-      "image": "https://kerro.me/thumbs/onion-boy.webp",
+      "image": "./assets/games/onion-boy.webp",
       "ranking": 2114,
       "categories": [
         "Platformer"
@@ -32733,7 +32733,7 @@
       "id": "gunnight",
       "name": "Gunnight",
       "file": "kerro-gunnight",
-      "image": "https://kerro.me/thumbs/gunnight.webp",
+      "image": "./assets/games/gunnight.webp",
       "ranking": 2115,
       "categories": [
         "Shooter"
@@ -32748,7 +32748,7 @@
       "id": "freefall-tournament",
       "name": "Freefall Tournament",
       "file": "kerro-freefall-tournament",
-      "image": "https://kerro.me/thumbs/freefall-tournament.webp",
+      "image": "./assets/games/freefall-tournament.webp",
       "ranking": 2116,
       "categories": [
         "Multiplayer"
@@ -32763,7 +32763,7 @@
       "id": "fighter-aircraft-pilot",
       "name": "Fighter Aircraft Pilot",
       "file": "kerro-fighter-aircraft-pilot",
-      "image": "https://kerro.me/thumbs/fighter-aircraft-pilot.webp",
+      "image": "./assets/games/fighter-aircraft-pilot.webp",
       "ranking": 2117,
       "categories": [
         "Simulation"
@@ -32778,7 +32778,7 @@
       "id": "basket-legend-2020",
       "name": "Basket Legend 2020",
       "file": "kerro-basket-legend-2020",
-      "image": "https://kerro.me/thumbs/basket-legend-2020.webp",
+      "image": "./assets/games/basket-legend-2020.webp",
       "ranking": 2118,
       "categories": [
         "Sports"
@@ -32793,7 +32793,7 @@
       "id": "falling-fox",
       "name": "Falling Fox",
       "file": "kerro-falling-fox",
-      "image": "https://kerro.me/thumbs/falling-fox.webp",
+      "image": "./assets/games/falling-fox.webp",
       "ranking": 2119,
       "categories": [
         "Skill"
@@ -32808,7 +32808,7 @@
       "id": "two-punk-racing",
       "name": "Two Punk Racing",
       "file": "kerro-two-punk-racing",
-      "image": "https://kerro.me/thumbs/two-punk-racing.webp",
+      "image": "./assets/games/two-punk-racing.webp",
       "ranking": 2120,
       "categories": [
         "Racing"
@@ -32823,7 +32823,7 @@
       "id": "tank-io",
       "name": "Tank.io",
       "file": "kerro-tank-io",
-      "image": "https://kerro.me/thumbs/tank-io.webp",
+      "image": "./assets/games/tank-io.webp",
       "ranking": 2121,
       "categories": [
         "Multiplayer"
@@ -32838,7 +32838,7 @@
       "id": "supra-speed-racing-turbo-drift",
       "name": "Supra Speed Racing Turbo Drift",
       "file": "kerro-supra-speed-racing-turbo-drift",
-      "image": "https://kerro.me/thumbs/supra-speed-racing-turbo-drift.webp",
+      "image": "./assets/games/supra-speed-racing-turbo-drift.webp",
       "ranking": 2122,
       "categories": [
         "Racing"
@@ -32853,7 +32853,7 @@
       "id": "sports",
       "name": "Sports",
       "file": "kerro-sports",
-      "image": "https://kerro.me/thumbs/sports.webp",
+      "image": "./assets/games/sports.webp",
       "ranking": 2123,
       "categories": [
         "Sports"
@@ -32868,7 +32868,7 @@
       "id": "pixel-foosball",
       "name": "Pixel Foosball",
       "file": "kerro-pixel-foosball",
-      "image": "https://kerro.me/thumbs/pixel-foosball.webp",
+      "image": "./assets/games/pixel-foosball.webp",
       "ranking": 2124,
       "categories": [
         "Sports"
@@ -32883,7 +32883,7 @@
       "id": "penguin-io",
       "name": "Penguin.io",
       "file": "kerro-penguin-io",
-      "image": "https://kerro.me/thumbs/penguin-io.webp",
+      "image": "./assets/games/penguin-io.webp",
       "ranking": 2125,
       "categories": [
         "Multiplayer"
@@ -32898,7 +32898,7 @@
       "id": "kart-fight-io",
       "name": "Kart Fight.io",
       "file": "kerro-kart-fight-io",
-      "image": "https://kerro.me/thumbs/kart-fight-io.webp",
+      "image": "./assets/games/kart-fight-io.webp",
       "ranking": 2126,
       "categories": [
         "Racing"
@@ -32913,7 +32913,7 @@
       "id": "gungame-shooting-warfare-blocky-gangster",
       "name": "GunGame Shooting Warfare: Blocky Gangster",
       "file": "kerro-gungame-shooting-warfare-blocky-gangster",
-      "image": "https://kerro.me/thumbs/gungame-shooting-warfare-blocky-gangster.webp",
+      "image": "./assets/games/gungame-shooting-warfare-blocky-gangster.webp",
       "ranking": 2127,
       "categories": [
         "Shooter"
@@ -32928,7 +32928,7 @@
       "id": "grab-party-io",
       "name": "Grab Party.io",
       "file": "kerro-grab-party-io",
-      "image": "https://kerro.me/thumbs/grab-party-io.webp",
+      "image": "./assets/games/grab-party-io.webp",
       "ranking": 2128,
       "categories": [
         "Multiplayer"
@@ -32943,7 +32943,7 @@
       "id": "drift",
       "name": "Drift",
       "file": "kerro-drift",
-      "image": "https://kerro.me/thumbs/drift.webp",
+      "image": "./assets/games/drift.webp",
       "ranking": 2129,
       "categories": [
         "Racing"
@@ -32958,7 +32958,7 @@
       "id": "cube-flip",
       "name": "Cube Flip",
       "file": "kerro-cube-flip",
-      "image": "https://kerro.me/thumbs/cube-flip.webp",
+      "image": "./assets/games/cube-flip.webp",
       "ranking": 2130,
       "categories": [
         "Platformer"
@@ -32973,7 +32973,7 @@
       "id": "call-of-ops-2",
       "name": "Call Of Ops 2",
       "file": "kerro-call-of-ops-2",
-      "image": "https://kerro.me/thumbs/call-of-ops-2.webp",
+      "image": "./assets/games/call-of-ops-2.webp",
       "ranking": 2131,
       "categories": [
         "Shooter"
@@ -32988,7 +32988,7 @@
       "id": "basketball-io",
       "name": "Basketball.io",
       "file": "kerro-basketball-io",
-      "image": "https://kerro.me/thumbs/basketball-io.webp",
+      "image": "./assets/games/basketball-io.webp",
       "ranking": 2132,
       "categories": [
         "Sports"
@@ -33003,7 +33003,7 @@
       "id": "ball-mayhem",
       "name": "Ball Mayhem",
       "file": "kerro-ball-mayhem",
-      "image": "https://kerro.me/thumbs/ball-mayhem.webp",
+      "image": "./assets/games/ball-mayhem.webp",
       "ranking": 2133,
       "categories": [
         "Action"
@@ -33018,7 +33018,7 @@
       "id": "two-timin-towers",
       "name": "Two Timin' Towers",
       "file": "kerro-two-timin-towers",
-      "image": "https://kerro.me/thumbs/two-timin-towers.webp",
+      "image": "./assets/games/two-timin-towers.webp",
       "ranking": 2134,
       "categories": [
         "Platformer"
@@ -33033,7 +33033,7 @@
       "id": "slimoban-2",
       "name": "Slimoban 2",
       "file": "kerro-slimoban-2",
-      "image": "https://kerro.me/thumbs/slimoban-2.webp",
+      "image": "./assets/games/slimoban-2.webp",
       "ranking": 2135,
       "categories": [
         "Puzzle"
@@ -33048,7 +33048,7 @@
       "id": "spirit-dungeons",
       "name": "Spirit Dungeons",
       "file": "kerro-spirit-dungeons",
-      "image": "https://kerro.me/thumbs/spirit-dungeons.webp",
+      "image": "./assets/games/spirit-dungeons.webp",
       "ranking": 2136,
       "categories": [
         "RPG"
@@ -33063,7 +33063,7 @@
       "id": "cognite",
       "name": "Cognite",
       "file": "kerro-cognite",
-      "image": "https://kerro.me/thumbs/cognite.webp",
+      "image": "./assets/games/cognite.webp",
       "ranking": 2137,
       "categories": [
         "Puzzle"
@@ -33078,7 +33078,7 @@
       "id": "mutual-destruction",
       "name": "Mutual Destruction",
       "file": "kerro-mutual-destruction",
-      "image": "https://kerro.me/thumbs/mutual-destruction.webp",
+      "image": "./assets/games/mutual-destruction.webp",
       "ranking": 2138,
       "categories": [
         "Skill"
@@ -33093,7 +33093,7 @@
       "id": "keyholder",
       "name": "Keyholder",
       "file": "kerro-keyholder",
-      "image": "https://kerro.me/thumbs/keyholder.webp",
+      "image": "./assets/games/keyholder.webp",
       "ranking": 2139,
       "categories": [
         "Puzzle"
@@ -33108,7 +33108,7 @@
       "id": "escape-kid",
       "name": "Escape Kid",
       "file": "kerro-escape-kid",
-      "image": "https://kerro.me/thumbs/escape-kid.webp",
+      "image": "./assets/games/escape-kid.webp",
       "ranking": 2140,
       "categories": [
         "Adventure"
@@ -33123,7 +33123,7 @@
       "id": "binary",
       "name": "Binary",
       "file": "kerro-binary",
-      "image": "https://kerro.me/thumbs/binary.webp",
+      "image": "./assets/games/binary.webp",
       "ranking": 2141,
       "categories": [
         "Skill"
@@ -33138,7 +33138,7 @@
       "id": "cloudhopper",
       "name": "Cloudhopper",
       "file": "kerro-cloudhopper",
-      "image": "https://kerro.me/thumbs/cloudhopper.webp",
+      "image": "./assets/games/cloudhopper.webp",
       "ranking": 2142,
       "categories": [
         "Platformer"
@@ -33153,7 +33153,7 @@
       "id": "notebook-jam",
       "name": "Notebook Jam",
       "file": "kerro-notebook-jam",
-      "image": "https://kerro.me/thumbs/notebook-jam.webp",
+      "image": "./assets/games/notebook-jam.webp",
       "ranking": 2143,
       "categories": [
         "Skill"
@@ -33168,7 +33168,7 @@
       "id": "sum-lines",
       "name": "Sum Lines",
       "file": "kerro-sum-lines",
-      "image": "https://kerro.me/thumbs/sum-lines.webp",
+      "image": "./assets/games/sum-lines.webp",
       "ranking": 2144,
       "categories": [
         "Puzzle"
@@ -33183,7 +33183,7 @@
       "id": "murder-is-game-over",
       "name": "Murder Is Title Over",
       "file": "kerro-murder-is-game-over",
-      "image": "https://kerro.me/thumbs/murder-is-game-over.webp",
+      "image": "./assets/games/murder-is-title-over.webp",
       "ranking": 2145,
       "categories": [
         "Horror"
@@ -33198,7 +33198,7 @@
       "id": "marcus-osnail",
       "name": "Marcus O'Snail",
       "file": "kerro-marcus-osnail",
-      "image": "https://kerro.me/thumbs/marcus-osnail.webp",
+      "image": "./assets/games/marcus-o-snail.webp",
       "ranking": 2146,
       "categories": [
         "Platformer"
@@ -33213,7 +33213,7 @@
       "id": "in-space",
       "name": "In Space",
       "file": "kerro-in-space",
-      "image": "https://kerro.me/thumbs/in-space.webp",
+      "image": "./assets/games/in-space.webp",
       "ranking": 2147,
       "categories": [
         "Skill"
@@ -33228,7 +33228,7 @@
       "id": "cordovan",
       "name": "Cordovan",
       "file": "kerro-cordovan",
-      "image": "https://kerro.me/thumbs/cordovan.webp",
+      "image": "./assets/games/cordovan.webp",
       "ranking": 2149,
       "categories": [
         "Skill"
@@ -33243,7 +33243,7 @@
       "id": "handle",
       "name": "Handle",
       "file": "kerro-handle",
-      "image": "https://kerro.me/thumbs/handle.webp",
+      "image": "./assets/games/handle.webp",
       "ranking": 2150,
       "categories": [
         "Skill"
@@ -33258,7 +33258,7 @@
       "id": "dungeon-scroller",
       "name": "Dungeon Scroller",
       "file": "kerro-dungeon-scroller",
-      "image": "https://kerro.me/thumbs/dungeon-scroller.webp",
+      "image": "./assets/games/dungeon-scroller.webp",
       "ranking": 2151,
       "categories": [
         "RPG"
@@ -33273,7 +33273,7 @@
       "id": "pixel-shooter",
       "name": "Pixel Shooter",
       "file": "kerro-pixel-shooter",
-      "image": "https://kerro.me/thumbs/pixel-shooter.webp",
+      "image": "./assets/games/pixel-shooter.webp",
       "ranking": 2152,
       "categories": [
         "Shooter"
@@ -33288,7 +33288,7 @@
       "id": "giraffes-volleyball",
       "name": "Giraffes Volleyball",
       "file": "kerro-giraffes-volleyball",
-      "image": "https://kerro.me/thumbs/giraffes-volleyball.webp",
+      "image": "./assets/games/giraffes-volleyball.webp",
       "ranking": 2153,
       "categories": [
         "Sports"
@@ -33303,7 +33303,7 @@
       "id": "slis",
       "name": "Slis",
       "file": "kerro-slis",
-      "image": "https://kerro.me/thumbs/slis.webp",
+      "image": "./assets/games/slis.webp",
       "ranking": 2154,
       "categories": [
         "Skill"
@@ -33318,7 +33318,7 @@
       "id": "oil-race",
       "name": "Oil Race",
       "file": "kerro-oil-race",
-      "image": "https://kerro.me/thumbs/oil-race.webp",
+      "image": "./assets/games/oil-race.webp",
       "ranking": 2155,
       "categories": [
         "Racing"
@@ -33333,7 +33333,7 @@
       "id": "plants-vs-zombies-2-flash",
       "name": "Plants vs. Zombies 2 (Flash)",
       "file": "kerro-plants-vs-zombies-2-flash",
-      "image": "https://kerro.me/thumbs/plants-vs-zombies-2-flash.webp",
+      "image": "./assets/games/plants-vs-zombies-2-flash.webp",
       "ranking": 2156,
       "categories": [
         "Strategy"
@@ -33348,7 +33348,7 @@
       "id": "planet-life",
       "name": "Planet Life",
       "file": "kerro-planet-life",
-      "image": "https://kerro.me/thumbs/planet-life.webp",
+      "image": "./assets/games/planet-life.webp",
       "ranking": 2157,
       "categories": [
         "Simulation"
@@ -33363,7 +33363,7 @@
       "id": "skiing-fred",
       "name": "Skiing Fred",
       "file": "kerro-skiing-fred",
-      "image": "https://kerro.me/thumbs/skiing-fred.webp",
+      "image": "./assets/games/skiing-fred.webp",
       "ranking": 2158,
       "categories": [
         "Sports"
@@ -33378,7 +33378,7 @@
       "id": "specters-of-the-sun",
       "name": "Specters Of The Sun",
       "file": "kerro-specters-of-the-sun",
-      "image": "https://kerro.me/thumbs/specters-of-the-sun.webp",
+      "image": "./assets/games/specters-of-the-sun.webp",
       "ranking": 2159,
       "categories": [
         "Skill"
@@ -33393,7 +33393,7 @@
       "id": "the-last-stand-2",
       "name": "The Last Stand 2",
       "file": "kerro-the-last-stand-2",
-      "image": "https://kerro.me/thumbs/the-last-stand-2.webp",
+      "image": "./assets/games/the-last-stand-2.webp",
       "ranking": 2160,
       "categories": [
         "Shooter"
@@ -33408,7 +33408,7 @@
       "id": "abandoned-2",
       "name": "Abandoned 2: The Forest",
       "file": "kerro-abandoned-2",
-      "image": "https://kerro.me/thumbs/abandoned-2.webp",
+      "image": "./assets/games/abandoned-2-the-forest.webp",
       "ranking": 2161,
       "categories": [
         "Adventure",
@@ -33424,7 +33424,7 @@
       "id": "aground",
       "name": "Aground",
       "file": "kerro-aground",
-      "image": "https://kerro.me/thumbs/aground.webp",
+      "image": "./assets/games/aground.webp",
       "ranking": 2162,
       "categories": [
         "Adventure",
@@ -33440,7 +33440,7 @@
       "id": "amidst-the-sky",
       "name": "Amidst the Sky",
       "file": "kerro-amidst-the-sky",
-      "image": "https://kerro.me/thumbs/amidst-the-sky.webp",
+      "image": "./assets/games/amidst-the-sky.webp",
       "ranking": 2163,
       "categories": [
         "Platformer",
@@ -33456,7 +33456,7 @@
       "id": "brawl-stars-project-laser",
       "name": "Brawl Stars: Project Laser",
       "file": "kerro-brawl-stars-project-laser",
-      "image": "https://kerro.me/thumbs/brawl-stars-project-laser.webp",
+      "image": "./assets/games/brawl-stars-project-laser.webp",
       "ranking": 2164,
       "categories": [
         "Shooter",
@@ -33472,7 +33472,7 @@
       "id": "conways-game-of-life",
       "name": "Conway's Game of Life",
       "file": "kerro-conways-game-of-life",
-      "image": "https://kerro.me/thumbs/conways-game-of-life.webp",
+      "image": "./assets/games/conway-s-game-of-life.webp",
       "ranking": 2165,
       "categories": [
         "Simulation",
@@ -33488,7 +33488,7 @@
       "id": "dune",
       "name": "Dune!",
       "file": "kerro-dune",
-      "image": "https://kerro.me/thumbs/dune.webp",
+      "image": "./assets/games/dune.webp",
       "ranking": 2166,
       "categories": [
         "Arcade",
@@ -33504,7 +33504,7 @@
       "id": "geometry-dash-remastered",
       "name": "Geometry Dash Remastered",
       "file": "kerro-geometry-dash-remastered",
-      "image": "https://kerro.me/thumbs/geometry-dash-remastered.webp",
+      "image": "./assets/games/geometry-dash-remastered.webp",
       "ranking": 2167,
       "categories": [
         "Platformer",
@@ -33520,7 +33520,7 @@
       "id": "geometry-vibes",
       "name": "Geometry Vibes",
       "file": "kerro-geometry-vibes",
-      "image": "https://kerro.me/thumbs/geometry-vibes.webp",
+      "image": "./assets/games/geometry-vibes.webp",
       "ranking": 2168,
       "categories": [
         "Arcade",
@@ -33536,7 +33536,7 @@
       "id": "geometry-vibes-monster",
       "name": "Geometry Vibes Monster",
       "file": "kerro-geometry-vibes-monster",
-      "image": "https://kerro.me/thumbs/geometry-vibes-monster.webp",
+      "image": "./assets/games/geometry-vibes-monster.webp",
       "ranking": 2169,
       "categories": [
         "Arcade",
@@ -33552,7 +33552,7 @@
       "id": "geometry-vibes-x-ball",
       "name": "Geometry Vibes X-Ball",
       "file": "kerro-geometry-vibes-x-ball",
-      "image": "https://kerro.me/thumbs/geometry-vibes-x-ball.webp",
+      "image": "./assets/games/geometry-vibes-x-ball.webp",
       "ranking": 2170,
       "categories": [
         "Arcade",
@@ -33568,7 +33568,7 @@
       "id": "incremancer",
       "name": "Incremancer",
       "file": "kerro-incremancer",
-      "image": "https://kerro.me/thumbs/incremancer.webp",
+      "image": "./assets/games/incremancer.webp",
       "ranking": 2171,
       "categories": [
         "Idle",
@@ -33584,7 +33584,7 @@
       "id": "lion-soldiers-vengeance",
       "name": "Lion Soldier's Vengeance",
       "file": "kerro-lion-soldiers-vengeance",
-      "image": "https://kerro.me/thumbs/lion-soldiers-vengeance.webp",
+      "image": "./assets/games/lion-soldier-s-vengeance.webp",
       "ranking": 2172,
       "categories": [
         "Shooter",
@@ -33600,7 +33600,7 @@
       "id": "n-step-steve-part-1",
       "name": "N Step Steve Part 1",
       "file": "kerro-n-step-steve-part-1",
-      "image": "https://kerro.me/thumbs/n-step-steve-part-1.webp",
+      "image": "./assets/games/n-step-steve-part-1.webp",
       "ranking": 2173,
       "categories": [
         "Puzzle"
@@ -33615,7 +33615,7 @@
       "id": "n-step-steve-part-2",
       "name": "N Step Steve Part 2",
       "file": "kerro-n-step-steve-part-2",
-      "image": "https://kerro.me/thumbs/n-step-steve-part-2.webp",
+      "image": "./assets/games/n-step-steve-part-2.webp",
       "ranking": 2174,
       "categories": [
         "Puzzle"
@@ -33630,7 +33630,7 @@
       "id": "progress-knight-quest",
       "name": "Progress Knight Quest",
       "file": "kerro-progress-knight-quest",
-      "image": "https://kerro.me/thumbs/progress-knight-quest.webp",
+      "image": "./assets/games/progress-knight-quest.webp",
       "ranking": 2175,
       "categories": [
         "Idle",
@@ -33646,7 +33646,7 @@
       "id": "progress-knight-reborn",
       "name": "Progress Knight Reborn",
       "file": "kerro-progress-knight-reborn",
-      "image": "https://kerro.me/thumbs/progress-knight-reborn.webp",
+      "image": "./assets/games/progress-knight-reborn.webp",
       "ranking": 2176,
       "categories": [
         "Idle",
@@ -33662,7 +33662,7 @@
       "id": "pull-of-war",
       "name": "Pull of War",
       "file": "kerro-pull-of-war",
-      "image": "https://kerro.me/thumbs/pull-of-war.webp",
+      "image": "./assets/games/pull-of-war.webp",
       "ranking": 2177,
       "categories": [
         "Idle",
@@ -33678,7 +33678,7 @@
       "id": "reach-the-core",
       "name": "Reach The Core",
       "file": "kerro-reach-the-core",
-      "image": "https://kerro.me/thumbs/reach-the-core.webp",
+      "image": "./assets/games/reach-the-core.webp",
       "ranking": 2178,
       "categories": [
         "Arcade",
@@ -33694,7 +33694,7 @@
       "id": "restless-wing-syndrome",
       "name": "Restless Wing Syndrome",
       "file": "kerro-restless-wing-syndrome",
-      "image": "https://kerro.me/thumbs/restless-wing-syndrome.webp",
+      "image": "./assets/games/restless-wing-syndrome.webp",
       "ranking": 2179,
       "categories": [
         "Platformer"
@@ -33709,7 +33709,7 @@
       "id": "rift-shift",
       "name": "Rift Shift",
       "file": "kerro-rift-shift",
-      "image": "https://kerro.me/thumbs/rift-shift.webp",
+      "image": "./assets/games/rift-shift.webp",
       "ranking": 2180,
       "categories": [
         "Puzzle",
@@ -33725,7 +33725,7 @@
       "id": "rookie-bowman",
       "name": "Rookie Bowman",
       "file": "kerro-rookie-bowman",
-      "image": "https://kerro.me/thumbs/rookie-bowman.webp",
+      "image": "./assets/games/rookie-bowman.webp",
       "ranking": 2181,
       "categories": [
         "Platformer",
@@ -33741,7 +33741,7 @@
       "id": "sabercut",
       "name": "SaberCut",
       "file": "kerro-sabercut",
-      "image": "https://kerro.me/thumbs/sabercut.webp",
+      "image": "./assets/games/sabercut.webp",
       "ranking": 2182,
       "categories": [
         "Action",
@@ -33757,7 +33757,7 @@
       "id": "scuba-bear",
       "name": "Scuba Bear",
       "file": "kerro-scuba-bear",
-      "image": "https://kerro.me/thumbs/scuba-bear.webp",
+      "image": "./assets/games/scuba-bear.webp",
       "ranking": 2183,
       "categories": [
         "Platformer",
@@ -33773,7 +33773,7 @@
       "id": "shadow-fight",
       "name": "Shadow Fights",
       "file": "kerro-shadow-fight",
-      "image": "https://kerro.me/thumbs/shadow-fight.webp",
+      "image": "./assets/games/shadow-fights.webp",
       "ranking": 2184,
       "categories": [
         "Action",
@@ -33789,7 +33789,7 @@
       "id": "slice-master",
       "name": "Slice Master",
       "file": "kerro-slice-master",
-      "image": "https://kerro.me/thumbs/slice-master.webp",
+      "image": "./assets/games/slice-master.webp",
       "ranking": 2185,
       "categories": [
         "Arcade",
@@ -33805,7 +33805,7 @@
       "id": "the-treasure",
       "name": "The Treasure",
       "file": "kerro-the-treasure",
-      "image": "https://kerro.me/thumbs/the-treasure.webp",
+      "image": "./assets/games/the-treasure.webp",
       "ranking": 2186,
       "categories": [
         "Puzzle",
@@ -33821,7 +33821,7 @@
       "id": "tic-tac-what",
       "name": "Tic Tac What?",
       "file": "kerro-tic-tac-what",
-      "image": "https://kerro.me/thumbs/tic-tac-what.webp",
+      "image": "./assets/games/tic-tac-what.webp",
       "ranking": 2187,
       "categories": [
         "Puzzle",
@@ -33837,7 +33837,7 @@
       "id": "trace",
       "name": "Trace",
       "file": "kerro-trace",
-      "image": "https://kerro.me/thumbs/trace.webp",
+      "image": "./assets/games/trace.webp",
       "ranking": 2188,
       "categories": [
         "Puzzle",
@@ -33853,7 +33853,7 @@
       "id": "two-ball-3d",
       "name": "Two Ball 3D",
       "file": "kerro-two-ball-3d",
-      "image": "https://kerro.me/thumbs/two-ball-3d.webp",
+      "image": "./assets/games/two-ball-3d.webp",
       "ranking": 2189,
       "categories": [
         "Arcade",
@@ -33869,7 +33869,7 @@
       "id": "x-trench-run",
       "name": "X Trench Run",
       "file": "kerro-x-trench-run",
-      "image": "https://kerro.me/thumbs/x-trench-run.webp",
+      "image": "./assets/games/x-trench-run.webp",
       "ranking": 2190,
       "categories": [
         "Shooter",
@@ -33885,7 +33885,7 @@
       "id": "bloons",
       "name": "Bloons",
       "file": "kerro-bloons",
-      "image": "https://kerro.me/thumbs/bloons.webp",
+      "image": "./assets/games/bloons.webp",
       "ranking": 2191,
       "categories": [
         "Puzzle"
@@ -33900,7 +33900,7 @@
       "id": "escape-the-car",
       "name": "Escape the Car",
       "file": "kerro-escape-the-car",
-      "image": "https://kerro.me/thumbs/escape-the-car.webp",
+      "image": "./assets/games/escape-the-car.webp",
       "ranking": 2192,
       "categories": [
         "Puzzle"
@@ -33915,7 +33915,7 @@
       "id": "escape-the-closet",
       "name": "Escape the Closet",
       "file": "kerro-escape-the-closet",
-      "image": "https://kerro.me/thumbs/escape-the-closet.webp",
+      "image": "./assets/games/escape-the-closet.webp",
       "ranking": 2193,
       "categories": [
         "Puzzle"
@@ -33930,7 +33930,7 @@
       "id": "escape-the-phonebooth",
       "name": "Escape the Phonebooth",
       "file": "kerro-escape-the-phonebooth",
-      "image": "https://kerro.me/thumbs/escape-the-phonebooth.webp",
+      "image": "./assets/games/escape-the-phonebooth.webp",
       "ranking": 2194,
       "categories": [
         "Puzzle"
@@ -33945,7 +33945,7 @@
       "id": "escape-the-bathroom",
       "name": "Escape the Bathroom",
       "file": "kerro-escape-the-bathroom",
-      "image": "https://kerro.me/thumbs/escape-the-bathroom.webp",
+      "image": "./assets/games/escape-the-bathroom.webp",
       "ranking": 2195,
       "categories": [
         "Puzzle"
@@ -33960,7 +33960,7 @@
       "id": "flash-chess",
       "name": "Flash Chess",
       "file": "kerro-flash-chess",
-      "image": "https://kerro.me/thumbs/flash-chess.webp",
+      "image": "./assets/games/flash-chess.webp",
       "ranking": 2196,
       "categories": [
         "Strategy"
@@ -33975,7 +33975,7 @@
       "id": "ultimate-chess",
       "name": "Ultimate Chess",
       "file": "kerro-ultimate-chess",
-      "image": "https://kerro.me/thumbs/ultimate-chess.webp",
+      "image": "./assets/games/ultimate-chess.webp",
       "ranking": 2197,
       "categories": [
         "Strategy"
@@ -33990,7 +33990,7 @@
       "id": "stick-rpg-complete",
       "name": "Stick RPG Complete",
       "file": "kerro-stick-rpg-complete",
-      "image": "https://kerro.me/thumbs/stick-rpg-complete.webp",
+      "image": "./assets/games/stick-rpg-complete.webp",
       "ranking": 2198,
       "categories": [
         "RPG"
@@ -34005,7 +34005,7 @@
       "id": "submachine",
       "name": "Submachine 1: The Basement",
       "file": "kerro-submachine",
-      "image": "https://kerro.me/thumbs/submachine.webp",
+      "image": "./assets/games/submachine-1-the-basement.webp",
       "ranking": 2199,
       "categories": [
         "Puzzle",
@@ -34021,7 +34021,7 @@
       "id": "submachine-2",
       "name": "Submachine 2: The Lighthouse",
       "file": "kerro-submachine-2",
-      "image": "https://kerro.me/thumbs/submachine-2.webp",
+      "image": "./assets/games/submachine-2-the-lighthouse.webp",
       "ranking": 2200,
       "categories": [
         "Puzzle",
@@ -34037,7 +34037,7 @@
       "id": "submachine-3",
       "name": "Submachine 3: The Loop",
       "file": "kerro-submachine-3",
-      "image": "https://kerro.me/thumbs/submachine-3.webp",
+      "image": "./assets/games/submachine-3-the-loop.webp",
       "ranking": 2201,
       "categories": [
         "Puzzle",
@@ -34053,7 +34053,7 @@
       "id": "submachine-4",
       "name": "Submachine 4: The Lab",
       "file": "kerro-submachine-4",
-      "image": "https://kerro.me/thumbs/submachine-4.webp",
+      "image": "./assets/games/submachine-4-the-lab.webp",
       "ranking": 2202,
       "categories": [
         "Puzzle",
@@ -34069,7 +34069,7 @@
       "id": "submachine-5",
       "name": "Submachine 5: The Root",
       "file": "kerro-submachine-5",
-      "image": "https://kerro.me/thumbs/submachine-5.webp",
+      "image": "./assets/games/submachine-5-the-root.webp",
       "ranking": 2203,
       "categories": [
         "Puzzle",
@@ -34085,7 +34085,7 @@
       "id": "submachine-6",
       "name": "Submachine 6: The Edge",
       "file": "kerro-submachine-6",
-      "image": "https://kerro.me/thumbs/submachine-6.webp",
+      "image": "./assets/games/submachine-6-the-edge.webp",
       "ranking": 2204,
       "categories": [
         "Puzzle",
@@ -34101,7 +34101,7 @@
       "id": "submachine-7",
       "name": "Submachine 7: The Core",
       "file": "kerro-submachine-7",
-      "image": "https://kerro.me/thumbs/submachine-7.webp",
+      "image": "./assets/games/submachine-7-the-core.webp",
       "ranking": 2205,
       "categories": [
         "Puzzle",
