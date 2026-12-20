@@ -10480,107 +10480,135 @@
     {
       "id": "five-nights-at-candys-2",
       "name": "Five Nights at Candy's 2",
-      "file": "kerro-five-nights-at-candys-2",
+      "file": "Five-Nights-At-Candy-S-2",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Five_Nights_at_Freddy%27s.svg/330px-Five_Nights_at_Freddy%27s.svg.png",
       "ranking": 677,
       "categories": [
         "Horror"
       ],
       "added": "",
-      "url": "https://kerro.me/vault94/five-nights-at-candys-2/",
+      "url": "./Games/Five-Nights-At-Candy-S-2/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 132306,
+      "localImportedAt": "2026-12-20T03:49:41.392Z"
     },
     {
       "id": "five-nights-at-freddys",
       "name": "Five Nights At Freddys",
-      "file": "kerro-five-nights-at-freddys",
+      "file": "Five-Nights-At-Freddys",
       "image": "./assets/games/five-nights-at-freddys.webp",
       "ranking": 679,
       "categories": [
         "Horror"
       ],
       "added": "",
-      "url": "https://kerro.me/vault47/five-nights-at-freddys/",
+      "url": "./Games/Five-Nights-At-Freddys/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 81,
+      "localBytes": 1196755,
+      "localImportedAt": "2026-12-20T03:49:44.281Z"
     },
     {
       "id": "five-nights-at-freddys-2",
       "name": "Five Nights At Freddys 2",
-      "file": "kerro-five-nights-at-freddys-2",
+      "file": "Five-Nights-At-Freddys-2",
       "image": "./assets/games/five-nights-at-freddys-2.webp",
       "ranking": 680,
       "categories": [
         "Horror"
       ],
       "added": "",
-      "url": "https://kerro.me/vault72/five-nights-at-freddys-2/",
+      "url": "./Games/Five-Nights-At-Freddys-2/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 8,
+      "localBytes": 516674,
+      "localImportedAt": "2026-12-20T03:49:41.510Z"
     },
     {
       "id": "five-nights-at-freddys-3",
       "name": "Five Nights At Freddys 3",
-      "file": "kerro-five-nights-at-freddys-3",
+      "file": "Five-Nights-At-Freddys-3",
       "image": "https://upload.wikimedia.org/wikipedia/en/thumb/2/2b/FNAF3Artwork.png/330px-FNAF3Artwork.png",
       "ranking": 681,
       "categories": [
         "Horror"
       ],
       "added": "",
-      "url": "https://kerro.me/vault21/five-nights-at-freddys-3/",
+      "url": "./Games/Five-Nights-At-Freddys-3/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 8,
+      "localBytes": 519112,
+      "localImportedAt": "2026-12-20T03:49:41.602Z"
     },
     {
       "id": "five-nights-at-freddys-4",
       "name": "Five Nights At Freddys 4",
-      "file": "kerro-five-nights-at-freddys-4",
+      "file": "Five-Nights-At-Freddys-4",
       "image": "https://upload.wikimedia.org/wikipedia/en/thumb/d/de/FNAF4Artwork.png/330px-FNAF4Artwork.png",
       "ranking": 682,
       "categories": [
         "Horror"
       ],
       "added": "",
-      "url": "https://kerro.me/vault21/five-nights-at-freddys-4/",
+      "url": "./Games/Five-Nights-At-Freddys-4/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 8,
+      "localBytes": 533071,
+      "localImportedAt": "2026-12-20T03:49:41.577Z"
     },
     {
       "id": "five-nights-at-freddys-4-halloween",
       "name": "Five Nights at Freddy's 4: Halloween",
-      "file": "kerro-five-nights-at-freddys-4-halloween",
+      "file": "Five-Nights-At-Freddy-S-4-Halloween",
       "image": "https://upload.wikimedia.org/wikipedia/en/thumb/d/de/FNAF4Artwork.png/330px-FNAF4Artwork.png",
       "ranking": 683,
       "categories": [
         "Horror"
       ],
       "added": "",
-      "url": "https://kerro.me/vault83/five-nights-at-freddys-4-halloween/",
+      "url": "./Games/Five-Nights-At-Freddy-S-4-Halloween/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 8,
+      "localBytes": 533091,
+      "localImportedAt": "2026-12-20T03:49:41.591Z"
     },
     {
       "id": "five-nights-at-freddys-pizza-simulator",
       "name": "Five Nights at Freddy's: Pizza Simulator",
-      "file": "kerro-five-nights-at-freddys-pizza-simulator",
+      "file": "Five-Nights-At-Freddy-S-Pizza-Simulator",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Five_Nights_at_Freddy%27s.svg/330px-Five_Nights_at_Freddy%27s.svg.png",
       "ranking": 684,
       "categories": [
         "Horror"
       ],
       "added": "",
-      "url": "https://kerro.me/vault86/five-nights-at-freddys-pizza-simulator/",
+      "url": "./Games/Five-Nights-At-Freddy-S-Pizza-Simulator/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 8,
+      "localBytes": 458577,
+      "localImportedAt": "2026-12-20T03:49:41.537Z"
     },
     {
       "id": "five-nights-at-freddys-sister-location",
@@ -10595,982 +10623,1243 @@
       "url": "https://genizymath.github.io/iframe/185.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localImportError": "Source did not return an HTML page"
     },
     {
       "id": "five-nights-at-freddys-ultimate-custom-night",
       "name": "Five Nights at Freddy's: Custom Night",
-      "file": "kerro-five-nights-at-freddys-ultimate-custom-night",
+      "file": "Five-Nights-At-Freddy-S-Custom-Night",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Five_Nights_at_Freddy%27s.svg/330px-Five_Nights_at_Freddy%27s.svg.png",
       "ranking": 686,
       "categories": [
         "Horror"
       ],
       "added": "",
-      "url": "https://kerro.me/vault89/five-nights-at-freddys-ultimate-custom-night/",
+      "url": "./Games/Five-Nights-At-Freddy-S-Custom-Night/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 8,
+      "localBytes": 517935,
+      "localImportedAt": "2026-12-20T03:49:41.680Z"
     },
     {
       "id": "five-nights-at-freddys-world",
       "name": "Five Nights at Freddy's: World",
-      "file": "kerro-five-nights-at-freddys-world",
+      "file": "Five-Nights-At-Freddy-S-World",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Five_Nights_at_Freddy%27s.svg/330px-Five_Nights_at_Freddy%27s.svg.png",
       "ranking": 687,
       "categories": [
         "RPG"
       ],
       "added": "",
-      "url": "https://kerro.me/vault22/five-nights-at-freddys-world/",
+      "url": "./Games/Five-Nights-At-Freddy-S-World/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 8,
+      "localBytes": 489766,
+      "localImportedAt": "2026-12-20T03:49:41.603Z"
     },
     {
       "id": "five-nights-at-freddys-world-refreshed",
       "name": "Five Nights at Freddy's: World Refreshed",
-      "file": "kerro-five-nights-at-freddys-world-refreshed",
+      "file": "Five-Nights-At-Freddy-S-World-Refreshed",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Five_Nights_at_Freddy%27s.svg/330px-Five_Nights_at_Freddy%27s.svg.png",
       "ranking": 688,
       "categories": [
         "RPG"
       ],
       "added": "",
-      "url": "https://kerro.me/vault110/five-nights-at-freddys-world-refreshed/",
+      "url": "./Games/Five-Nights-At-Freddy-S-World-Refreshed/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 3,
+      "localBytes": 7551,
+      "localImportedAt": "2026-12-20T03:49:41.615Z"
     },
     {
       "id": "five-nights-at-frickbears-3",
       "name": "Five Nights at Frickbear's 3",
-      "file": "kerro-five-nights-at-frickbears-3",
+      "file": "Five-Nights-At-Frickbear-S-3",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Five_Nights_at_Freddy%27s.svg/330px-Five_Nights_at_Freddy%27s.svg.png",
       "ranking": 689,
       "categories": [
         "Horror"
       ],
       "added": "",
-      "url": "https://kerro.me/vault22/five-nights-at-frickbears-3/",
+      "url": "./Games/Five-Nights-At-Frickbear-S-3/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 7,
+      "localBytes": 491078,
+      "localImportedAt": "2026-12-20T03:49:41.774Z"
     },
     {
       "id": "five-nights-at-last-breath",
       "name": "Five Nights at Last Breath",
-      "file": "kerro-five-nights-at-last-breath",
+      "file": "Five-Nights-At-Last-Breath",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Five_Nights_at_Freddy%27s.svg/330px-Five_Nights_at_Freddy%27s.svg.png",
       "ranking": 690,
       "categories": [
         "Horror"
       ],
       "added": "",
-      "url": "https://kerro.me/vault22/five-nights-at-last-breath/",
+      "url": "./Games/Five-Nights-At-Last-Breath/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 47814,
+      "localImportedAt": "2026-12-20T03:49:41.736Z"
     },
     {
       "id": "five-nights-at-shreks-hotel",
       "name": "Five Nights at Shrek's Hotel",
-      "file": "kerro-five-nights-at-shreks-hotel",
+      "file": "Five-Nights-At-Shrek-S-Hotel",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Five_Nights_at_Freddy%27s.svg/330px-Five_Nights_at_Freddy%27s.svg.png",
       "ranking": 691,
       "categories": [
         "Horror"
       ],
       "added": "",
-      "url": "https://kerro.me/vault23/five-nights-at-shreks-hotel/",
+      "url": "./Games/Five-Nights-At-Shrek-S-Hotel/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 13,
+      "localBytes": 237461,
+      "localImportedAt": "2026-12-20T03:49:42.017Z"
     },
     {
       "id": "five-nights-at-winstons",
       "name": "Five Nights at Winston's",
-      "file": "kerro-five-nights-at-winstons",
+      "file": "Five-Nights-At-Winston-S",
       "image": "./assets/games/five-nights-at-winston-s.webp",
       "ranking": 692,
       "categories": [
         "Horror"
       ],
       "added": "",
-      "url": "https://kerro.me/vault47/five-nights-at-winstons/",
+      "url": "./Games/Five-Nights-At-Winston-S/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 11,
+      "localBytes": 147266,
+      "localImportedAt": "2026-12-20T03:49:41.918Z"
     },
     {
       "id": "flick-goal",
       "name": "Flick Goal",
-      "file": "kerro-flick-goal",
+      "file": "Flick-Goal",
       "image": "./assets/games/flick-goal.webp",
       "ranking": 693,
       "categories": [
         "Arcade"
       ],
       "added": "",
-      "url": "https://kerro.me/vault23/flick-goal/",
+      "url": "./Games/Flick-Goal/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 7,
+      "localBytes": 268406,
+      "localImportedAt": "2026-12-20T03:49:41.791Z"
     },
     {
       "id": "flip-master",
       "name": "Flip Master",
-      "file": "kerro-flip-master",
+      "file": "Flip-Master",
       "image": "./assets/games/flip-master.webp",
       "ranking": 694,
       "categories": [
         "Action"
       ],
       "added": "",
-      "url": "https://kerro.me/vault23/flip-master/",
+      "url": "./Games/Flip-Master/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 7,
+      "localBytes": 234860,
+      "localImportedAt": "2026-12-20T03:49:41.830Z"
     },
     {
       "id": "flying-gorilla-3d",
       "name": "Flying Gorilla 3D",
-      "file": "kerro-flying-gorilla-3d",
+      "file": "Flying-Gorilla-3d",
       "image": "./assets/games/flying-gorilla-3d.webp",
       "ranking": 695,
       "categories": [
         "Action"
       ],
       "added": "",
-      "url": "https://kerro.me/vault23/flying-gorilla-3d/",
+      "url": "./Games/Flying-Gorilla-3d/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 9,
+      "localBytes": 42508,
+      "localImportedAt": "2026-12-20T03:49:41.926Z"
     },
     {
       "id": "fnf-vs-bob-v20-bobs-onslaught",
       "name": "FNF: Bob Onslaught",
-      "file": "kerro-fnf-vs-bob-v20-bobs-onslaught",
+      "file": "Fnf-Bob-Onslaught",
       "image": "./assets/games/fnf-bob-onslaught.webp",
       "ranking": 696,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault23/fnf-vs-bob-v20-bobs-onslaught/",
+      "url": "./Games/Fnf-Bob-Onslaught/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 5866014,
+      "localImportedAt": "2026-12-20T03:49:42.006Z"
     },
     {
       "id": "fnf-vs-hypnos-lullaby-v2",
       "name": "FNF: Hypno's Lullaby v2",
-      "file": "kerro-fnf-vs-hypnos-lullaby-v2",
+      "file": "Fnf-Hypno-S-Lullaby-V2",
       "image": "./assets/games/fnf-hypno-s-lullaby-v2.webp",
       "ranking": 697,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault80/fnf-vs-hypnos-lullaby-v2/",
+      "url": "./Games/Fnf-Hypno-S-Lullaby-V2/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 7,
+      "localBytes": 2928089,
+      "localImportedAt": "2026-12-20T03:49:42.462Z"
     },
     {
       "id": "fnf-vs-pibby-corrupted",
       "name": "FNF: Pibby Corrupted",
-      "file": "kerro-fnf-vs-pibby-corrupted",
+      "file": "Fnf-Pibby-Corrupted",
       "image": "./assets/games/fnf-pibby-corrupted.webp",
       "ranking": 698,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault77/fnf-vs-pibby-corrupted/",
+      "url": "./Games/Fnf-Pibby-Corrupted/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 7,
+      "localBytes": 2821603,
+      "localImportedAt": "2026-12-20T03:49:42.555Z"
     },
     {
       "id": "fnf-vs-sonicexe-3040",
       "name": "FNF vs Sonic.exe 3.0",
-      "file": "kerro-fnf-vs-sonicexe-3040",
+      "file": "Fnf-Vs-Sonic-Exe-3-0",
       "image": "./assets/games/fnf-vs-sonic-exe-3-0.webp",
       "ranking": 699,
       "categories": [
         "Horror"
       ],
       "added": "",
-      "url": "https://kerro.me/vault110/fnf-vs-sonicexe-3040/",
+      "url": "./Games/Fnf-Vs-Sonic-Exe-3-0/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 5,
+      "localBytes": 21942,
+      "localImportedAt": "2026-12-20T03:49:42.402Z"
     },
     {
       "id": "football-bros",
       "name": "Football Bros",
-      "file": "kerro-football-bros",
+      "file": "Football-Bros",
       "image": "./assets/games/football-bros.webp",
       "ranking": 700,
       "categories": [
         "Sports"
       ],
       "added": "",
-      "url": "https://kerro.me/vault24/football-bros/",
+      "url": "./Games/Football-Bros/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 17,
+      "localBytes": 4248987,
+      "localImportedAt": "2026-12-20T03:49:42.598Z"
     },
     {
       "id": "friday-night-funkin-17-bucks-floor-1",
       "name": "FNF: 17 Bucks",
-      "file": "kerro-friday-night-funkin-17-bucks-floor-1",
+      "file": "Fnf-17-Bucks",
       "image": "./assets/games/fnf-17-bucks.webp",
       "ranking": 701,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault24/friday-night-funkin-17-bucks-floor-1/",
+      "url": "./Games/Fnf-17-Bucks/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 5,
+      "localBytes": 3906874,
+      "localImportedAt": "2026-12-20T03:49:42.264Z"
     },
     {
       "id": "friday-night-funkin-akage",
       "name": "FNF: Akage",
-      "file": "kerro-friday-night-funkin-akage",
+      "file": "Fnf-Akage",
       "image": "./assets/games/fnf-akage.webp",
       "ranking": 702,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault24/friday-night-funkin-akage/",
+      "url": "./Games/Fnf-Akage/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 7758227,
+      "localImportedAt": "2026-12-20T03:49:42.375Z"
     },
     {
       "id": "friday-night-funkin-b-sides",
       "name": "FNF: B-Sides",
-      "file": "kerro-friday-night-funkin-b-sides",
+      "file": "Fnf-B-Sides",
       "image": "./assets/games/fnf-b-sides.webp",
       "ranking": 703,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault24/friday-night-funkin-b-sides/",
+      "url": "./Games/Fnf-B-Sides/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 5,
+      "localBytes": 2048684,
+      "localImportedAt": "2026-12-20T03:49:42.217Z"
     },
     {
       "id": "friday-night-funkin-chaos-nightmare--sonic-vs-fleetway",
       "name": "FNF: Sonic vs Fleetway",
-      "file": "kerro-friday-night-funkin-chaos-nightmare--sonic-vs-fleetway",
+      "file": "Fnf-Sonic-Vs-Fleetway",
       "image": "./assets/games/fnf-sonic-vs-fleetway.webp",
       "ranking": 704,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault24/friday-night-funkin-chaos-nightmare--sonic-vs-fleetway/",
+      "url": "./Games/Fnf-Sonic-Vs-Fleetway/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 7,
+      "localBytes": 2494231,
+      "localImportedAt": "2026-12-20T03:49:42.860Z"
     },
     {
       "id": "friday-night-funkin-creepypasta-jp",
       "name": "FNF: Creepypasta JP",
-      "file": "kerro-friday-night-funkin-creepypasta-jp",
+      "file": "Fnf-Creepypasta-Jp",
       "image": "./assets/games/fnf-creepypasta-jp.webp",
       "ranking": 705,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault24/friday-night-funkin-creepypasta-jp/",
+      "url": "./Games/Fnf-Creepypasta-Jp/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 7757184,
+      "localImportedAt": "2026-12-20T03:49:42.662Z"
     },
     {
       "id": "friday-night-funkin-d-sides",
       "name": "FNF: D-Sides",
-      "file": "kerro-friday-night-funkin-d-sides",
+      "file": "Fnf-D-Sides",
       "image": "./assets/games/fnf-d-sides.webp",
       "ranking": 706,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault110/friday-night-funkin-d-sides/",
+      "url": "./Games/Fnf-D-Sides/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 4,
+      "localBytes": 13315,
+      "localImportedAt": "2026-12-20T03:49:42.617Z"
     },
     {
       "id": "friday-night-funkin-darkness-takeover",
       "name": "FNF: Darkness Takeover",
-      "file": "kerro-friday-night-funkin-darkness-takeover",
+      "file": "Fnf-Darkness-Takeover",
       "image": "./assets/games/fnf-darkness-takeover.webp",
       "ranking": 707,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault91/friday-night-funkin-darkness-takeover/",
+      "url": "./Games/Fnf-Darkness-Takeover/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 5,
+      "localBytes": 2878051,
+      "localImportedAt": "2026-12-20T03:49:42.608Z"
     },
     {
       "id": "friday-night-funkin-drop-and-roll-but-playable",
       "name": "FNF: Drop and Roll",
-      "file": "kerro-friday-night-funkin-drop-and-roll-but-playable",
+      "file": "Fnf-Drop-And-Roll",
       "image": "./assets/games/fnf-drop-and-roll.webp",
       "ranking": 708,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault24/friday-night-funkin-drop-and-roll-but-playable/",
+      "url": "./Games/Fnf-Drop-And-Roll/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 3404472,
+      "localImportedAt": "2026-12-20T03:49:42.958Z"
     },
     {
       "id": "friday-night-funkin-fire-in-the-hole-lobotomy-dash-funkin",
       "name": "FNF: Lobotomy Dash",
-      "file": "kerro-friday-night-funkin-fire-in-the-hole-lobotomy-dash-funkin",
+      "file": "Fnf-Lobotomy-Dash",
       "image": "./assets/games/fnf-lobotomy-dash.webp",
       "ranking": 709,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault24/friday-night-funkin-fire-in-the-hole-lobotomy-dash-funkin/",
+      "url": "./Games/Fnf-Lobotomy-Dash/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 2576523,
+      "localImportedAt": "2026-12-20T03:49:42.922Z"
     },
     {
       "id": "friday-night-funkin-heartbreak-havoc-vs-sky-redux",
       "name": "FNF: Sky Redux",
-      "file": "kerro-friday-night-funkin-heartbreak-havoc-vs-sky-redux",
+      "file": "Fnf-Sky-Redux",
       "image": "./assets/games/fnf-sky-redux.webp",
       "ranking": 711,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault24/friday-night-funkin-heartbreak-havoc-vs-sky-redux/",
+      "url": "./Games/Fnf-Sky-Redux/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 7839327,
+      "localImportedAt": "2026-12-20T03:49:43.000Z"
     },
     {
       "id": "friday-night-funkin-hit-single-real",
       "name": "FNF: Hit Single Real",
-      "file": "kerro-friday-night-funkin-hit-single-real",
+      "file": "Fnf-Hit-Single-Real",
       "image": "./assets/games/fnf-hit-single-real.webp",
       "ranking": 712,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault73/friday-night-funkin-hit-single-real/",
+      "url": "./Games/Fnf-Hit-Single-Real/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 4877364,
+      "localImportedAt": "2026-12-20T03:49:42.842Z"
     },
     {
       "id": "friday-night-funkin-indie-cross",
       "name": "FNF: Indie Cross",
-      "file": "kerro-friday-night-funkin-indie-cross",
+      "file": "Fnf-Indie-Cross",
       "image": "./assets/games/fnf-indie-cross.webp",
       "ranking": 713,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault90/friday-night-funkin-indie-cross/",
+      "url": "./Games/Fnf-Indie-Cross/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 2694274,
+      "localImportedAt": "2026-12-20T03:49:42.832Z"
     },
     {
       "id": "friday-night-funkin-jeffys-endless-aethos",
       "name": "FNF: Jeffy's Endless Aethos",
-      "file": "kerro-friday-night-funkin-jeffys-endless-aethos",
+      "file": "Fnf-Jeffy-S-Endless-Aethos",
       "image": "./assets/games/fnf-jeffy-s-endless-aethos.webp",
       "ranking": 714,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault110/friday-night-funkin-jeffys-endless-aethos/",
+      "url": "./Games/Fnf-Jeffy-S-Endless-Aethos/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 4,
+      "localBytes": 12676,
+      "localImportedAt": "2026-12-20T03:49:42.849Z"
     },
     {
       "id": "friday-night-funkin-marios-madness",
       "name": "FNF: Mario's Madness",
-      "file": "kerro-friday-night-funkin-marios-madness",
+      "file": "Fnf-Mario-S-Madness",
       "image": "./assets/games/fnf-mario-s-madness.webp",
       "ranking": 715,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault110/friday-night-funkin-marios-madness/",
+      "url": "./Games/Fnf-Mario-S-Madness/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 5,
+      "localBytes": 29042,
+      "localImportedAt": "2026-12-20T03:49:43.174Z"
     },
     {
       "id": "friday-night-funkin-mistful-crimson-morning-reboot",
       "name": "FNF: Mistful Crimson Morning",
-      "file": "kerro-friday-night-funkin-mistful-crimson-morning-reboot",
+      "file": "Fnf-Mistful-Crimson-Morning",
       "image": "./assets/games/fnf-mistful-crimson-morning.webp",
       "ranking": 716,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault25/friday-night-funkin-mistful-crimson-morning-reboot/",
+      "url": "./Games/Fnf-Mistful-Crimson-Morning/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 4266247,
+      "localImportedAt": "2026-12-20T03:49:43.098Z"
     },
     {
       "id": "friday-night-funkin-neo",
       "name": "FNF: Neo",
-      "file": "kerro-friday-night-funkin-neo",
+      "file": "Fnf-Neo",
       "image": "./assets/games/fnf-neo.webp",
       "ranking": 717,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault25/friday-night-funkin-neo/",
+      "url": "./Games/Fnf-Neo/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 5,
+      "localBytes": 2048684,
+      "localImportedAt": "2026-12-20T03:49:43.002Z"
     },
     {
       "id": "friday-night-funkin-pibby-apocalypse",
       "name": "FNF: Pibby Apocalypse",
-      "file": "kerro-friday-night-funkin-pibby-apocalypse",
+      "file": "Fnf-Pibby-Apocalypse",
       "image": "./assets/games/fnf-pibby-apocalypse.webp",
       "ranking": 718,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault25/friday-night-funkin-pibby-apocalypse/",
+      "url": "./Games/Fnf-Pibby-Apocalypse/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 2801645,
+      "localImportedAt": "2026-12-20T03:49:43.053Z"
     },
     {
       "id": "friday-night-funkin-rev-mixed",
       "name": "FNF: Rev Mixed",
-      "file": "kerro-friday-night-funkin-rev-mixed",
+      "file": "Fnf-Rev-Mixed",
       "image": "./assets/games/fnf-rev-mixed.webp",
       "ranking": 719,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault110/friday-night-funkin-rev-mixed/",
+      "url": "./Games/Fnf-Rev-Mixed/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 4,
+      "localBytes": 12890,
+      "localImportedAt": "2026-12-20T03:49:43.090Z"
     },
     {
       "id": "friday-night-funkin-sarventes-mid-fight-masses",
       "name": "FNF: Sarvente's Mid-Fight",
-      "file": "kerro-friday-night-funkin-sarventes-mid-fight-masses",
+      "file": "Fnf-Sarvente-S-Mid-Fight",
       "image": "./assets/games/fnf-sarvente-s-mid-fight.webp",
       "ranking": 720,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault25/friday-night-funkin-sarventes-mid-fight-masses/",
+      "url": "./Games/Fnf-Sarvente-S-Mid-Fight/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 5,
+      "localBytes": 3641518,
+      "localImportedAt": "2026-12-20T03:49:43.234Z"
     },
     {
       "id": "friday-night-funkin-soft",
       "name": "FNF: Soft",
-      "file": "kerro-friday-night-funkin-soft",
+      "file": "Fnf-Soft",
       "image": "./assets/games/fnf-soft.webp",
       "ranking": 721,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault25/friday-night-funkin-soft/",
+      "url": "./Games/Fnf-Soft/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 7,
+      "localBytes": 5902897,
+      "localImportedAt": "2026-12-20T03:49:44.372Z"
     },
     {
       "id": "friday-night-funkin-sonic-legacy",
       "name": "FNF: Sonic Legacy",
-      "file": "kerro-friday-night-funkin-sonic-legacy",
+      "file": "Fnf-Sonic-Legacy",
       "image": "./assets/games/fnf-sonic-legacy.webp",
       "ranking": 722,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault26/friday-night-funkin-sonic-legacy/",
+      "url": "./Games/Fnf-Sonic-Legacy/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 7,
+      "localBytes": 2596107,
+      "localImportedAt": "2026-12-20T03:49:43.334Z"
     },
     {
       "id": "friday-night-funkin-sunday-night-suicide-rookies-edition",
       "name": "FNF: Sunday Night Suicide",
-      "file": "kerro-friday-night-funkin-sunday-night-suicide-rookies-edition",
+      "file": "Fnf-Sunday-Night-Suicide",
       "image": "./assets/games/fnf-sunday-night-suicide.webp",
       "ranking": 723,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault26/friday-night-funkin-sunday-night-suicide-rookies-edition/",
+      "url": "./Games/Fnf-Sunday-Night-Suicide/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 7,
+      "localBytes": 3419610,
+      "localImportedAt": "2026-12-20T03:49:43.389Z"
     },
     {
       "id": "friday-night-funkin-twiddlefinger",
       "name": "FNF: Twiddlefinger",
-      "file": "kerro-friday-night-funkin-twiddlefinger",
+      "file": "Fnf-Twiddlefinger",
       "image": "./assets/games/fnf-twiddlefinger.webp",
       "ranking": 724,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault26/friday-night-funkin-twiddlefinger/",
+      "url": "./Games/Fnf-Twiddlefinger/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 2694694,
+      "localImportedAt": "2026-12-20T03:49:43.258Z"
     },
     {
       "id": "friday-night-funkin-vs-bopcity",
       "name": "FNF: Vs BopCity",
-      "file": "kerro-friday-night-funkin-vs-bopcity",
+      "file": "Fnf-Vs-Bopcity",
       "image": "./assets/games/fnf-vs-bopcity.webp",
       "ranking": 725,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault110/friday-night-funkin-vs-bopcity/",
+      "url": "./Games/Fnf-Vs-Bopcity/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 4,
+      "localBytes": 13388,
+      "localImportedAt": "2026-12-20T03:49:43.385Z"
     },
     {
       "id": "friday-night-funkin-vs-carol-v2",
       "name": "FNF: Vs Carol v2",
-      "file": "kerro-friday-night-funkin-vs-carol-v2",
+      "file": "Fnf-Vs-Carol-V2",
       "image": "./assets/games/fnf-vs-carol-v2.webp",
       "ranking": 726,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault26/friday-night-funkin-vs-carol-v2/",
+      "url": "./Games/Fnf-Vs-Carol-V2/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 7,
+      "localBytes": 2121340,
+      "localImportedAt": "2026-12-20T03:49:43.555Z"
     },
     {
       "id": "friday-night-funkin-vs-cyber-sensation",
       "name": "FNF: Vs Cyber Sensation",
-      "file": "kerro-friday-night-funkin-vs-cyber-sensation",
+      "file": "Fnf-Vs-Cyber-Sensation",
       "image": "./assets/games/fnf-vs-cyber-sensation.webp",
       "ranking": 727,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault26/friday-night-funkin-vs-cyber-sensation/",
+      "url": "./Games/Fnf-Vs-Cyber-Sensation/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 7,
+      "localBytes": 5443316,
+      "localImportedAt": "2026-12-20T03:49:44.183Z"
     },
     {
       "id": "friday-night-funkin-vs-garcello",
       "name": "FNF: Vs Garcello",
-      "file": "kerro-friday-night-funkin-vs-garcello",
+      "file": "Fnf-Vs-Garcello",
       "image": "./assets/games/fnf-vs-garcello.webp",
       "ranking": 729,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault26/friday-night-funkin-vs-garcello/",
+      "url": "./Games/Fnf-Vs-Garcello/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 5,
+      "localBytes": 6039460,
+      "localImportedAt": "2026-12-20T03:49:43.593Z"
     },
     {
       "id": "friday-night-funkin-vs-hatsune-miku",
       "name": "FNF: Vs Hatsune Miku",
-      "file": "kerro-friday-night-funkin-vs-hatsune-miku",
+      "file": "Fnf-Vs-Hatsune-Miku",
       "image": "./assets/games/fnf-vs-hatsune-miku.webp",
       "ranking": 730,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault26/friday-night-funkin-vs-hatsune-miku/",
+      "url": "./Games/Fnf-Vs-Hatsune-Miku/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 5213631,
+      "localImportedAt": "2026-12-20T03:49:43.593Z"
     },
     {
       "id": "friday-night-funkin-vs-hex",
       "name": "FNF: Vs Hex",
-      "file": "kerro-friday-night-funkin-vs-hex",
+      "file": "Fnf-Vs-Hex",
       "image": "./assets/games/fnf-vs-hex.webp",
       "ranking": 731,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault26/friday-night-funkin-vs-hex/",
+      "url": "./Games/Fnf-Vs-Hex/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 5,
+      "localBytes": 5183283,
+      "localImportedAt": "2026-12-20T03:49:43.635Z"
     },
     {
       "id": "friday-night-funkin-vs-hypno-lullaby",
       "name": "FNF: Vs Hypno's Lullaby",
-      "file": "kerro-friday-night-funkin-vs-hypno-lullaby",
+      "file": "Fnf-Vs-Hypno-S-Lullaby",
       "image": "./assets/games/fnf-vs-hypno-s-lullaby.webp",
       "ranking": 732,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault27/friday-night-funkin-vs-hypno-lullaby/",
+      "url": "./Games/Fnf-Vs-Hypno-S-Lullaby/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 5809467,
+      "localImportedAt": "2026-12-20T03:49:43.611Z"
     },
     {
       "id": "friday-night-funkin-vs-impostor-alternated",
       "name": "FNF: Vs Impostor (Alt)",
-      "file": "kerro-friday-night-funkin-vs-impostor-alternated",
+      "file": "Fnf-Vs-Impostor-Alt",
       "image": "./assets/games/fnf-vs-impostor-alt.webp",
       "ranking": 733,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault27/friday-night-funkin-vs-impostor-alternated/",
+      "url": "./Games/Fnf-Vs-Impostor-Alt/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 7,
+      "localBytes": 3643161,
+      "localImportedAt": "2026-12-20T03:49:43.788Z"
     },
     {
       "id": "friday-night-funkin-vs-impostor-b-sides",
       "name": "FNF: Vs Impostor B-Sides",
-      "file": "kerro-friday-night-funkin-vs-impostor-b-sides",
+      "file": "Fnf-Vs-Impostor-B-Sides",
       "image": "./assets/games/fnf-vs-impostor-b-sides.webp",
       "ranking": 734,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault27/friday-night-funkin-vs-impostor-b-sides/",
+      "url": "./Games/Fnf-Vs-Impostor-B-Sides/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 7,
+      "localBytes": 3592349,
+      "localImportedAt": "2026-12-20T03:49:43.827Z"
     },
     {
       "id": "friday-night-funkin-vs-impostor-v4",
       "name": "FNF: Vs Impostor v4",
-      "file": "kerro-friday-night-funkin-vs-impostor-v4",
+      "file": "Fnf-Vs-Impostor-V4",
       "image": "./assets/games/fnf-vs-impostor-v4.webp",
       "ranking": 735,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault110/friday-night-funkin-vs-impostor-v4/",
+      "url": "./Games/Fnf-Vs-Impostor-V4/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 4,
+      "localBytes": 18411,
+      "localImportedAt": "2026-12-20T03:49:43.779Z"
     },
     {
       "id": "friday-night-funkin-vs-kapi",
       "name": "FNF: Vs Kapi",
-      "file": "kerro-friday-night-funkin-vs-kapi",
+      "file": "Fnf-Vs-Kapi",
       "image": "./assets/games/fnf-vs-kapi.webp",
       "ranking": 736,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault27/friday-night-funkin-vs-kapi/",
+      "url": "./Games/Fnf-Vs-Kapi/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 7,
+      "localBytes": 6069273,
+      "localImportedAt": "2026-12-20T03:49:44.155Z"
     },
     {
       "id": "friday-night-funkin-vs-nonsense",
       "name": "FNF: Vs Nonsense",
-      "file": "kerro-friday-night-funkin-vs-nonsense",
+      "file": "Fnf-Vs-Nonsense",
       "image": "./assets/games/fnf-vs-nonsense.webp",
       "ranking": 737,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault94/friday-night-funkin-vs-nonsense/",
+      "url": "./Games/Fnf-Vs-Nonsense/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 5516582,
+      "localImportedAt": "2026-12-20T03:49:43.851Z"
     },
     {
       "id": "friday-night-funkin-vs-qt",
       "name": "FNF: Vs QT",
-      "file": "kerro-friday-night-funkin-vs-qt",
+      "file": "Fnf-Vs-Qt",
       "image": "./assets/games/fnf-vs-qt.webp",
       "ranking": 738,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault27/friday-night-funkin-vs-qt/",
+      "url": "./Games/Fnf-Vs-Qt/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 5,
+      "localBytes": 3765089,
+      "localImportedAt": "2026-12-20T03:49:44.030Z"
     },
     {
       "id": "friday-night-funkin-vs-shaggy",
       "name": "FNF: Vs Shaggy",
-      "file": "kerro-friday-night-funkin-vs-shaggy",
+      "file": "Fnf-Vs-Shaggy",
       "image": "./assets/games/fnf-vs-shaggy.webp",
       "ranking": 739,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault96/friday-night-funkin-vs-shaggy/",
+      "url": "./Games/Fnf-Vs-Shaggy/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 6085204,
+      "localImportedAt": "2026-12-20T03:49:44.030Z"
     },
     {
       "id": "friday-night-funkin-vs-shucks-v2",
       "name": "FNF: Vs Shucks v2",
-      "file": "kerro-friday-night-funkin-vs-shucks-v2",
+      "file": "Fnf-Vs-Shucks-V2",
       "image": "./assets/games/fnf-vs-shucks-v2.webp",
       "ranking": 740,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault27/friday-night-funkin-vs-shucks-v2/",
+      "url": "./Games/Fnf-Vs-Shucks-V2/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 2272859,
+      "localImportedAt": "2026-12-20T03:49:44.351Z"
     },
     {
       "id": "friday-night-funkin-vs-sky",
       "name": "FNF: Vs Sky",
-      "file": "kerro-friday-night-funkin-vs-sky",
+      "file": "Fnf-Vs-Sky",
       "image": "./assets/games/fnf-vs-sky.webp",
       "ranking": 741,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault27/friday-night-funkin-vs-sky/",
+      "url": "./Games/Fnf-Vs-Sky/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 5,
+      "localBytes": 3678621,
+      "localImportedAt": "2026-12-20T03:49:44.051Z"
     },
     {
       "id": "friday-night-funkin-vs-sunday-remastered-hd",
       "name": "FNF: Vs Sunday Remastered",
-      "file": "kerro-friday-night-funkin-vs-sunday-remastered-hd",
+      "file": "Fnf-Vs-Sunday-Remastered",
       "image": "./assets/games/fnf-vs-sunday-remastered.webp",
       "ranking": 742,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault72/friday-night-funkin-vs-sunday-remastered-hd/",
+      "url": "./Games/Fnf-Vs-Sunday-Remastered/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 4426695,
+      "localImportedAt": "2026-12-20T03:49:44.310Z"
     },
     {
       "id": "friday-night-funkin-vs-tabi",
       "name": "FNF: Vs Tabi",
-      "file": "kerro-friday-night-funkin-vs-tabi",
+      "file": "Fnf-Vs-Tabi",
       "image": "./assets/games/fnf-vs-tabi.webp",
       "ranking": 743,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault28/friday-night-funkin-vs-tabi/",
+      "url": "./Games/Fnf-Vs-Tabi/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 7,
+      "localBytes": 2634646,
+      "localImportedAt": "2026-12-20T03:49:44.318Z"
     },
     {
       "id": "friday-night-funkin-vs-tricky",
       "name": "FNF: Vs Tricky",
-      "file": "kerro-friday-night-funkin-vs-tricky",
+      "file": "Fnf-Vs-Tricky",
       "image": "./assets/games/fnf-vs-tricky.webp",
       "ranking": 744,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault28/friday-night-funkin-vs-tricky/",
+      "url": "./Games/Fnf-Vs-Tricky/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 7,
+      "localBytes": 5359535,
+      "localImportedAt": "2026-12-20T03:49:44.880Z"
     },
     {
       "id": "friday-night-funkin-vs-undertale",
       "name": "FNF: Vs Undertale",
-      "file": "kerro-friday-night-funkin-vs-undertale",
+      "file": "Fnf-Vs-Undertale",
       "image": "./assets/games/fnf-vs-undertale.webp",
       "ranking": 745,
       "categories": [
         "RPG"
       ],
       "added": "",
-      "url": "https://kerro.me/vault95/friday-night-funkin-vs-undertale/",
+      "url": "./Games/Fnf-Vs-Undertale/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 7,
+      "localBytes": 3890583,
+      "localImportedAt": "2026-12-20T03:49:44.438Z"
     },
     {
       "id": "friday-night-funkin-vs-whitty",
       "name": "FNF: Vs Whitty",
-      "file": "kerro-friday-night-funkin-vs-whitty",
+      "file": "Fnf-Vs-Whitty",
       "image": "./assets/games/fnf-vs-whitty.webp",
       "ranking": 746,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault28/friday-night-funkin-vs-whitty/",
+      "url": "./Games/Fnf-Vs-Whitty/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 5,
+      "localBytes": 3634793,
+      "localImportedAt": "2026-12-20T03:49:44.414Z"
     },
     {
       "id": "friday-night-funkin-vs-zardy",
       "name": "FNF: Vs Zardy",
-      "file": "kerro-friday-night-funkin-vs-zardy",
+      "file": "Fnf-Vs-Zardy",
       "image": "./assets/games/fnf-vs-zardy.webp",
       "ranking": 747,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault28/friday-night-funkin-vs-zardy/",
+      "url": "./Games/Fnf-Vs-Zardy/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 5,
+      "localBytes": 2049419,
+      "localImportedAt": "2026-12-20T03:49:44.448Z"
     },
     {
       "id": "friday-night-funkin-wednesdays-infidelity",
       "name": "FNF: Wednesday's Infidelity",
-      "file": "kerro-friday-night-funkin-wednesdays-infidelity",
+      "file": "Fnf-Wednesday-S-Infidelity",
       "image": "./assets/games/fnf-wednesday-s-infidelity.webp",
       "ranking": 748,
       "categories": [
         "Rhythm"
       ],
       "added": "",
-      "url": "https://kerro.me/vault110/friday-night-funkin-wednesdays-infidelity/",
+      "url": "./Games/Fnf-Wednesday-S-Infidelity/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 4,
+      "localBytes": 15118,
+      "localImportedAt": "2026-12-20T03:49:44.512Z"
     },
     {
       "id": "gabriels-awesome-schoolhouse-gash",
       "name": "Gabriel's Awesome Schoolhouse",
-      "file": "kerro-gabriels-awesome-schoolhouse-gash",
+      "file": "Gabriel-S-Awesome-Schoolhouse",
       "image": "./assets/games/gabriel-s-awesome-schoolhouse.webp",
       "ranking": 751,
       "categories": [
         "Action"
       ],
       "added": "",
-      "url": "https://kerro.me/vault110/gabriels-awesome-schoolhouse-gash/",
+      "url": "./Games/Gabriel-S-Awesome-Schoolhouse/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 3,
+      "localBytes": 10451,
+      "localImportedAt": "2026-12-20T03:49:44.497Z"
     },
     {
       "id": "game-inside-a-game-inside-a-game-inside-a-game-inside-a-game-inside-a-game",
       "name": "Title Inside a Title x6",
-      "file": "kerro-game-inside-a-game-inside-a-game-inside-a-game-inside-a-game-inside-a-game",
+      "file": "Title-Inside-A-Title-X6",
       "image": "./assets/games/title-inside-a-title-x6.webp",
       "ranking": 752,
       "categories": [
         "Action"
       ],
       "added": "",
-      "url": "https://kerro.me/vault29/game-inside-a-game-inside-a-game-inside-a-game-inside-a-game-inside-a-game/",
+      "url": "./Games/Title-Inside-A-Title-X6/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 10,
+      "localBytes": 49139,
+      "localImportedAt": "2026-12-20T03:49:44.765Z"
     },
     {
       "id": "generic-fighter-maybe",
       "name": "Generic Fighter Maybe",
-      "file": "kerro-generic-fighter-maybe",
+      "file": "Generic-Fighter-Maybe",
       "image": "./assets/games/generic-fighter-maybe.webp",
       "ranking": 753,
       "categories": [
         "Action"
       ],
       "added": "",
-      "url": "https://kerro.me/vault29/generic-fighter-maybe/",
+      "url": "./Games/Generic-Fighter-Maybe/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 5,
+      "localBytes": 2567910,
+      "localImportedAt": "2026-12-20T03:49:44.554Z"
     },
     {
       "id": "geometry-dash-lite-remake",
       "name": "Geometry Dash Lite Remake",
-      "file": "kerro-geometry-dash-lite-remake",
+      "file": "Geometry-Dash-Lite-Remake",
       "image": "https://cdn.jsdelivr.net/gh/bubbls/UGS-Assets@main/gdlite/image/loading.png",
       "ranking": 754,
       "categories": [
         "Platformer"
       ],
       "added": "",
-      "url": "https://kerro.me/vault29/geometry-dash-lite-remake/",
+      "url": "./Games/Geometry-Dash-Lite-Remake/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 11,
+      "localBytes": 424642,
+      "localImportedAt": "2026-12-20T03:49:44.804Z"
     },
     {
       "id": "getting-over-it-with-bennett-foddy",
@@ -11585,97 +11874,122 @@
       "url": "https://genizymath.github.io/iframe/557.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localImportError": "Source did not return an HTML page"
     },
     {
       "id": "goblin-goopmaxxing",
       "name": "Goblin Goopmaxxing",
-      "file": "kerro-goblin-goopmaxxing",
+      "file": "Goblin-Goopmaxxing",
       "image": "./assets/games/goblin-goopmaxxing.webp",
       "ranking": 758,
       "categories": [
         "Action"
       ],
       "added": "",
-      "url": "https://kerro.me/vault94/goblin-goopmaxxing/",
+      "url": "./Games/Goblin-Goopmaxxing/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 10,
+      "localBytes": 52960,
+      "localImportedAt": "2026-12-20T03:49:44.764Z"
     },
     {
       "id": "gods-flesh",
       "name": "Gods Flesh",
-      "file": "kerro-gods-flesh",
+      "file": "Gods-Flesh",
       "image": "./assets/games/gods-flesh.webp",
       "ranking": 759,
       "categories": [
         "Action"
       ],
       "added": "",
-      "url": "https://kerro.me/vault29/gods-flesh/",
+      "url": "./Games/Gods-Flesh/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 5,
+      "localBytes": 2074024,
+      "localImportedAt": "2026-12-20T03:49:44.657Z"
     },
     {
       "id": "godzilla-daikaiju-battle-royale",
       "name": "Godzilla Daikaiju Battle Royale",
-      "file": "kerro-godzilla-daikaiju-battle-royale",
+      "file": "Godzilla-Daikaiju-Battle-Royale",
       "image": "./assets/games/godzilla-daikaiju-battle-royale.webp",
       "ranking": 760,
       "categories": [
         "Action"
       ],
       "added": "",
-      "url": "https://kerro.me/vault29/godzilla-daikaiju-battle-royale/",
+      "url": "./Games/Godzilla-Daikaiju-Battle-Royale/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 428347,
+      "localImportedAt": "2026-12-20T03:49:44.606Z"
     },
     {
       "id": "going-balls",
       "name": "Going Balls",
-      "file": "kerro-going-balls",
+      "file": "Going-Balls",
       "image": "./assets/games/going-balls.webp",
       "ranking": 761,
       "categories": [
         "Arcade"
       ],
       "added": "",
-      "url": "https://kerro.me/vault110/going-balls/",
+      "url": "./Games/Going-Balls/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 5,
+      "localBytes": 86837,
+      "localImportedAt": "2026-12-20T03:49:44.719Z"
     },
     {
       "id": "google-feud",
       "name": "Google Feud",
-      "file": "kerro-google-feud",
+      "file": "Google-Feud",
       "image": "./assets/games/google-feud.webp",
       "ranking": 763,
       "categories": [
         "Action"
       ],
       "added": "",
-      "url": "https://kerro.me/vault47/google-feud/",
+      "url": "./Games/Google-Feud/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 8,
+      "localBytes": 522162,
+      "localImportedAt": "2026-12-20T03:49:45.911Z"
     },
     {
       "id": "gorilla-tag",
       "name": "Gorilla Tag",
-      "file": "kerro-gorilla-tag",
+      "file": "Gorilla-Tag",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Gorilla_Tag_Logo_Black.svg/330px-Gorilla_Tag_Logo_Black.svg.png",
       "ranking": 764,
       "categories": [
         "Action"
       ],
       "added": "",
-      "url": "https://kerro.me/vault29/gorilla-tag/",
+      "url": "./Games/Gorilla-Tag/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 11,
+      "localBytes": 44638,
+      "localImportedAt": "2026-12-20T03:49:44.880Z"
     },
     {
       "id": "groon-groon-babey",
