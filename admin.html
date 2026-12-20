@@ -148,7 +148,7 @@ th,td,.message{border-bottom-color:#263a2d}.stat em{color:#d9b77a}
 <div class="shell">
   <header class="top"><div class="brand"><span class="mark">S</span> SNOWBALLZ <span class="pill">ADMIN CONSOLE</span></div><a href="./" class="pill" style="text-decoration:none">← Back to site</a></header>
   <section id="login-view" class="panel login">
-    <h1>Admin sign in</h1><p class="sub">This console is restricted to the existing <b>King</b> account.</p>
+    <h1>Admin sign in</h1><p class="sub">Admin access is granted by trusted Snowballz staff badges.</p>
     <form id="login-form">
       <div class="field"><label for="username">USERNAME</label><input id="username" autocomplete="username" maxlength="32" required placeholder="King"></div>
       <div class="field"><label for="password">PASSWORD</label><input id="password" type="password" autocomplete="current-password" required placeholder="Your account password"></div>
@@ -235,6 +235,16 @@ th,td,.message{border-bottom-color:#263a2d}.stat em{color:#d9b77a}
       <div class="suite-page hidden" id="suite-accounts">
         <div class="suite-toolbar"><input id="suite-account-query" placeholder="Enter an exact username…" autocomplete="off"><button class="primary" id="suite-account-find">Look up account</button></div>
         <div id="suite-account-result" class="suite-box">Search for a username to inspect profile and playtime details.</div>
+        <div class="suite-box" id="badge-manager" style="margin-top:12px">
+          <h3>Badge manager</h3><p class="suite-note">Look up an account above to manage its badges. Staff permissions are enforced by Supabase.</p>
+          <div id="badge-manager-target" class="suite-note">No account selected.</div>
+          <div id="badge-manager-list" class="suite-list">Select an account to load its badges.</div>
+          <div class="suite-split" style="margin-top:12px">
+            <div><label class="suite-label" for="custom-badge-name">CREATE CUSTOM BADGE</label><input id="custom-badge-name" maxlength="40" placeholder="Badge name"><label class="suite-label" for="custom-badge-color">BADGE COLOR</label><input id="custom-badge-color" type="color" value="#75b7ff"><button class="primary" id="custom-badge-create" type="button">Create and assign</button></div>
+            <div class="suite-note">Owner and Admin grant full admin-console access. Moderator, Developer and Support receive their respective restricted permission groups.</div>
+          </div>
+          <div class="status" id="badge-manager-status"></div>
+        </div>
       </div>
       <div class="suite-page hidden" id="suite-moderation">
         <div class="suite-split"><div class="suite-box"><h3>Public chat</h3><p>Review the latest public messages and remove content using the moderation controls below.</p><button class="secondary" data-jump="messages-list">Open public chat queue ↓</button></div><div class="suite-box"><h3>Private messages</h3><p>Review private-message records and remove content when necessary.</p><button class="secondary" data-jump="dm-messages-list">Open private message queue ↓</button></div><div class="suite-box"><h3>Account enforcement</h3><p>Find accounts, inspect status, and use the existing Ban / Unban controls.</p><button class="secondary" data-jump="users-body">Open account list ↓</button></div><div class="suite-box"><h3>Server announcements</h3><p>Send a server-wide notice or schedule an event with the existing broadcast tools.</p><button class="secondary" data-jump="announcement-form">Open announcements ↓</button></div></div>
@@ -267,10 +277,7 @@ th,td,.message{border-bottom-color:#263a2d}.stat em{color:#d9b77a}
     var profileResult=await client.from('profiles').select('id,username,display_name').eq('id',session.user.id).maybeSingle();
     if(profileResult.error)throw profileResult.error;
     var profile=profileResult.data;
-    if(!profile||String(profile.username||'').toLowerCase()!=='king'){
-      $('denied-copy').textContent='Signed in as @'+(profile&&profile.username||'unknown')+'. Only the existing King account can open this dashboard.';
-      show('denied');return;
-    }
+    if(!profile){$('denied-copy').textContent='Your Snowballz profile could not be found.';show('denied');return;}
     var check=await client.rpc('snowballz_is_admin');
     if(check.error)throw new Error('Admin SQL setup is missing or incomplete: '+check.error.message);
     if(check.data!==true)throw new Error('Supabase did not verify admin permissions for King.');
@@ -283,7 +290,6 @@ th,td,.message{border-bottom-color:#263a2d}.stat em{color:#d9b77a}
     ev.preventDefault();var btn=$('login-button');btn.disabled=true;showStatus('login-status','Signing in…',false);
     try{
       var username=$('username').value.trim(),password=$('password').value;
-      if(username.toLowerCase()!=='king')throw new Error('Use the King username for admin sign in.');
       var result=await client.auth.signInWithPassword({email:alias(username),password:password});
       if(result.error)throw result.error;
       await verifyAndOpen(result.data.session);
@@ -540,7 +546,7 @@ $('suite-custom-export').addEventListener('click',function(){
 db.auth.getSession().then(async function(r){
  if(!r.data||!r.data.session)return;
  var p=await db.from('profiles').select('username').eq('id',r.data.session.user.id).maybeSingle();
- if(p.error||!p.data||String(p.data.username).toLowerCase()!=='king')return;
+ if(p.error||!p.data)return;
  var a=await db.rpc('snowballz_is_admin');if(a.error||a.data!==true)return;
  loadControl();setInterval(function(){if(!$('dashboard').classList.contains('hidden')&&$('suite-control')&&!$('suite-control').classList.contains('hidden'))loadControl();},30000);
 });
@@ -549,5 +555,53 @@ db.auth.getSession().then(async function(r){
 
 <script src="./snowballz-admin-broadcasts.js"></script>
 <script src="./snowballz-analytics.js"></script>
+
+<script>
+(function(){
+'use strict';
+var URL='https://ltmdfhcbldhyahmranzy.supabase.co',KEY='sb_publishable_9winJmIn8HtwCNBmMgr8IA__5kGpc-e';
+var db=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+var $=function(id){return document.getElementById(id)},selected=null,catalog=[];
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function status(s,bad){$('badge-manager-status').textContent=s||'';$('badge-manager-status').classList.toggle('error',!!bad);}
+async function loadBadges(){
+ if(!selected)return;
+ var r=await Promise.all([
+  db.from('snowballz_badge_catalog').select('badge_key,label,category,color,permission,is_custom').order('category').order('label'),
+  db.from('snowballz_user_badges').select('badge_key').eq('user_id',selected.id)
+ ]);
+ if(r[0].error)throw r[0].error;if(r[1].error)throw r[1].error;
+ catalog=r[0].data||[];var assigned=new Set((r[1].data||[]).map(function(x){return x.badge_key;}));
+ $('badge-manager-target').textContent='Managing badges for @'+selected.username;
+ var groups=['Staff','Community','Achievements','Special','Custom'];
+ $('badge-manager-list').innerHTML=groups.map(function(group){
+  var items=catalog.filter(function(b){return b.category===group;});if(!items.length)return '';
+  return '<div style="margin:10px 0"><b>'+group+'</b><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:7px;margin-top:7px">'+items.map(function(b){
+   return '<label style="display:flex;align-items:center;gap:9px;padding:9px;border:1px solid var(--line);border-radius:9px"><input type="checkbox" data-badge-key="'+esc(b.badge_key)+'" '+(assigned.has(b.badge_key)?'checked':'')+'><span style="color:'+esc(b.color)+'">◆</span><span>'+esc(b.label)+(b.permission?' · access':'')+'</span></label>';
+  }).join('')+'</div></div>';
+ }).join('');
+ $('badge-manager-list').querySelectorAll('input[data-badge-key]').forEach(function(box){box.addEventListener('change',async function(){
+  box.disabled=true;status('Saving badge…',false);
+  try{var q=await db.rpc('snowballz_assign_badge',{p_user_id:selected.id,p_badge_key:box.getAttribute('data-badge-key'),p_grant:box.checked});if(q.error)throw q.error;status('Badge '+(box.checked?'granted.':'removed.'),false);}
+  catch(e){box.checked=!box.checked;status(e.message||'Could not update badge.',true);}
+  finally{box.disabled=false;}
+ });});
+}
+$('suite-account-find').addEventListener('click',async function(){
+ var q=$('suite-account-query').value.trim().replace(/^@/,'').toLowerCase();if(!q)return;
+ try{var r=await db.from('profiles').select('id,username').ilike('username',q).limit(2);if(r.error)throw r.error;if(!r.data||!r.data.length){selected=null;$('badge-manager-target').textContent='No account selected.';$('badge-manager-list').textContent='No matching account.';return;}selected=r.data[0];await loadBadges();}
+ catch(e){status(e.message||'Could not load account badges.',true);}
+});
+$('custom-badge-create').addEventListener('click',async function(){
+ if(!selected){status('Look up an account first.',true);return;}
+ var label=$('custom-badge-name').value.trim();if(!label){status('Enter a custom badge name.',true);return;}
+ var btn=$('custom-badge-create');btn.disabled=true;
+ try{var r=await db.rpc('snowballz_create_custom_badge',{p_label:label,p_color:$('custom-badge-color').value,p_user_id:selected.id});if(r.error)throw r.error;$('custom-badge-name').value='';await loadBadges();status('Custom badge created and assigned.',false);}
+ catch(e){status(e.message||'Could not create custom badge.',true);}
+ finally{btn.disabled=false;}
+});
+})();
+</script>
+
 </body>
 </html>
