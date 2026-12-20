@@ -11,7 +11,7 @@ if (!Array.isArray(catalog.games)) throw new Error('Kerro catalog has no games a
 
 const games = Array.isArray(existing.games) ? existing.games : [];
 const known = new Set(games.map(g => String(g.id || '').toLowerCase()));
-const slug = value => String(value || 'game').normalize('NFKD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80) || 'game';
+const slug = value => String(value || 'game').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80) || 'game';
 const folderName = value => slug(value).split('-').filter(Boolean).map(part => part.charAt(0).toUpperCase() + part.slice(1)).join('-');
 let added = 0;
 let skipped = 0;
@@ -28,7 +28,7 @@ for (let i = 0; i < catalog.games.length; i++) {
     const relative = String(g.path || (id + '/')).replace(/^\/+/, '');
     playUrl = new URL('/vault' + encodeURIComponent(String(g.site)) + '/' + relative, KERRO_ORIGIN).href;
   } else {
-    const relative = String(g.path || (id + '/')).replace(/^\\/+/, '');
+    const relative = String(g.path || (id + '/')).replace(/^\/+/, '');
     playUrl = new URL('/games/' + relative, KERRO_ORIGIN).href;
   }
 
