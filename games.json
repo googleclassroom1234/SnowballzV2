@@ -1410,6 +1410,20 @@
       "url": "https://cdn.jsdelivr.net/gh/freebuisness/html@main/661-fix2.html",
       "author": "Superplus Games",
       "source": "GN Math"
+    },
+    {
+      "id": "gnm-908",
+      "name": "Rocket League",
+      "file": "gnm-908",
+      "image": "https://cdn.jsdelivr.net/gh/freebuisness/covers@main/908.png",
+      "ranking": 139,
+      "categories": [
+        "Sports",
+        "Racing"
+      ],
+      "url": "https://cdn.jsdelivr.net/gh/freebuisness/html@main/908.html",
+      "author": "GN Math",
+      "source": "GN Math"
     }
   ]
 }
