@@ -7029,22 +7029,6 @@ html[data-theme="light"] .shortcut-card:hover {
   background: #f8faf9 !important;
   border-color: #94a3b8 !important;
 }
-.shortcut-card.is-gta-down,
-.shortcut-card.is-down-card {
-  opacity: 0.45 !important;
-  filter: grayscale(0.75) saturate(0.4) !important;
-  cursor: pointer !important;
-}
-.shortcut-card.is-gta-down:hover,
-.shortcut-card.is-down-card:hover {
-  opacity: 0.62 !important;
-  transform: none !important;
-}
-html[data-theme="light"] .shortcut-card.is-gta-down,
-html[data-theme="light"] .shortcut-card.is-down-card {
-  opacity: 0.48 !important;
-  filter: grayscale(0.75) saturate(0.4) !important;
-}
 
 .bar {
   background: #0c1512 !important;
@@ -8772,24 +8756,8 @@ html[data-theme="light"] #settings .setting-control input[type="password"],html[
       <button data-close="" aria-label="Close">×</button>
     </div>
     <div class="pbody" style="padding:1.35rem 1.25rem;text-align:center;">
-      <p style="font-size:.98rem;font-weight:600;margin:0 0 1.15rem;line-height:1.5;">GTA 5 Launchers are down for the rest of December.</p>
-      <button type="button" class="plain" data-close="" style="padding:.5rem 1.25rem;border-radius:10px;font-weight:600;font-size:.88rem;cursor:pointer;">Close</button>
-    </div>
-  </div>
-</div>
-
-<!-- Cork7 Maintenance Modal -->
-<div class="overlay" id="cork7-modal" hidden="" role="dialog" aria-modal="true" aria-labelledby="cork7-modal-title">
-  <div class="panel gta-panel">
-    <div class="phead">
-      <div style="display:flex;align-items:center;gap:.65rem;">
-        <h2 id="cork7-modal-title" style="font-size:1.05rem;margin:0;">Unlocked Cork7</h2>
-      </div>
-      <button data-close="" aria-label="Close">×</button>
-    </div>
-    <div class="pbody" style="padding:1.35rem 1.25rem;text-align:center;">
-      <p style="font-size:.98rem;font-weight:600;margin:0 0 1.15rem;line-height:1.5;">snowballz-v2 Unlocked Cork7 is down for the rest of December for maintenance</p>
-      <button type="button" class="plain" data-close="" style="padding:.5rem 1.25rem;border-radius:10px;font-weight:600;font-size:.88rem;cursor:pointer;">Close</button>
+      <p style="font-size:.98rem;font-weight:600;margin:0 0 1.15rem;line-height:1.5;">Open the official Grand Theft Auto V page.</p>
+      <a class="plain" href="https://www.rockstargames.com/gta-v" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:.5rem 1.25rem;border-radius:10px;font-weight:600;font-size:.88rem;text-decoration:none;">Open GTA 5</a>
     </div>
   </div>
 </div>
@@ -19131,13 +19099,13 @@ document.addEventListener('keydown', function (ev) {
       var isGta = key.includes('gta') || item.url === 'gta5://options';
       var isCork7 = key.includes('cork7') || key.includes('cork 7') || (item.url || '').toLowerCase().includes('cork7');
       var card = document.createElement('div');
-      card.className = 'shortcut-card' + (isGta ? ' is-gta-down' : '') + (isCork7 ? ' is-down-card' : '');
+      card.className = 'shortcut-card';
       card.setAttribute('data-url', item.url);
       card.setAttribute('data-name', item.name);
       card.setAttribute('data-idx', i);
       card.setAttribute('role', 'button');
       card.setAttribute('tabindex', '0');
-      card.setAttribute('title', isGta ? 'GTA 5 Launchers are down for the rest of December.' : (isCork7 ? 'snowballz-v2 Unlocked Cork7 is down for the rest of December for maintenance' : item.name));
+      card.setAttribute('title', item.name);
 
       var iconHtml = SHORTCUT_ICONS[key];
       if (!iconHtml) {
@@ -22164,8 +22132,8 @@ document.addEventListener('keydown', function (ev) {
         return;
       }
       if (name.includes('cork7') || name.includes('cork 7') || (url || '').toLowerCase().includes('cork7')) {
-        var cm = $('cork7-modal');
-        if (cm) cm.hidden = false;
+        if (typeof window.snowballzOpen === 'function') window.snowballzOpen(url);
+        else window.open(url, '_blank', 'noopener');
         return;
       }
       if (typeof window.snowballzOpen === 'function') {
@@ -23152,8 +23120,8 @@ document.addEventListener('keydown', function (ev) {
       return;
     }
     if (name.includes('cork7') || name.includes('cork 7') || (url || '').toLowerCase().includes('cork7')) {
-      var cm = $('cork7-modal');
-      if (cm) cm.hidden = false;
+      if (typeof window.snowballzOpen === 'function') window.snowballzOpen(url);
+      else window.open(url, '_blank', 'noopener');
       return;
     }
     if (!online()) { down(); return; }
