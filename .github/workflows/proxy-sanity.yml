@@ -1,0 +1,27 @@
+name: Proxy syntax checks
+
+on:
+  push:
+    paths:
+      - "proxy-loader.js"
+      - "sw.js"
+      - "ultraviolet/**"
+      - ".github/workflows/proxy-sanity.yml"
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check proxy loader module syntax
+        run: node --input-type=module --check < proxy-loader.js
+      - name: Check service worker syntax
+        run: node --check sw.js
+      - name: Check Ultraviolet scripts
+        run: |
+          for file in ultraviolet/*.js; do
+            node --check "$file"
+          done
