@@ -42,7 +42,7 @@ async function fetchBuffer(url) {
   return { data, type: response.headers.get('content-type') || '' };
 }
 async function archiveGame(game) {
-  const folderName = 'kerro-' + slug(game.id);
+  const folderName = slug(game.name || game.id).split('-').filter(Boolean).map(part => part.charAt(0).toUpperCase() + part.slice(1)).join('-');
   const folder = path.join(GAMES_DIR, folderName);
   const entryUrl = game.url || game.remoteUrl;
   if (!entryUrl) throw new Error('No source URL');
