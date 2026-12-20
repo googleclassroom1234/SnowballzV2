@@ -58,3 +58,5 @@ jobs:
             git commit -m "Vendor Ultraviolet 3.2.10 assets"
             git push origin main
           fi
+
+# Pinned to the final published Ultraviolet 3.x package; see npm package metadata.
