@@ -221,6 +221,7 @@ th,td,.message{border-bottom-color:#263a2d}.stat em{color:#d9b77a}
         <button class="suite-tab" data-suite="games">🎮 Game management</button>
         <button class="suite-tab" data-suite="accounts">♙ Account intelligence</button>
         <button class="suite-tab" data-suite="moderation">⚑ Moderation</button>
+        <button class="suite-tab" data-suite="badges">🏅 Badge manager</button>
         <button class="suite-tab" data-suite="custom">✦ Site customization</button>
       </nav>
       <div class="suite-page" id="suite-control">
@@ -233,15 +234,19 @@ th,td,.message{border-bottom-color:#263a2d}.stat em{color:#d9b77a}
         <div id="suite-game-count" class="suite-note">Loading catalog…</div><div id="suite-game-list" class="suite-game-list"></div>
       </div>
       <div class="suite-page hidden" id="suite-accounts">
-        <div class="suite-toolbar"><input id="suite-account-query" placeholder="Enter an exact username…" autocomplete="off"><button class="primary" id="suite-account-find">Look up account</button></div>
-        <div id="suite-account-result" class="suite-box">Search for a username to inspect profile and playtime details.</div>
-        <div class="suite-box" id="badge-manager" style="margin-top:12px">
-          <h3>Badge manager</h3><p class="suite-note">Look up an account above to manage its badges. Staff permissions are enforced by Supabase.</p>
+        <div class="suite-box"><h3>Account intelligence</h3><p>Use Badge Manager to assign account badges and manage staff access.</p><button class="primary" type="button" data-suite-jump="badges">Open Badge Manager</button></div>
+      </div>
+      <div class="suite-page hidden" id="suite-badges">
+        <div class="suite-box">
+          <h3>Badge Manager</h3>
+          <p class="suite-note">Search for an account, then grant or remove badges. Staff permissions are enforced by Supabase.</p>
+          <div class="suite-toolbar"><input id="suite-account-query" placeholder="Enter an exact username…" autocomplete="off"><button class="primary" id="suite-account-find">Look up account</button></div>
+          <div id="suite-account-result" class="suite-note">No account selected.</div>
           <div id="badge-manager-target" class="suite-note">No account selected.</div>
-          <div id="badge-manager-list" class="suite-list">Select an account to load its badges.</div>
+          <div id="badge-manager-list" class="suite-list">Search for an account to load its badges.</div>
           <div class="suite-split" style="margin-top:12px">
             <div><label class="suite-label" for="custom-badge-name">CREATE CUSTOM BADGE</label><input id="custom-badge-name" maxlength="40" placeholder="Badge name"><label class="suite-label" for="custom-badge-color">BADGE COLOR</label><input id="custom-badge-color" type="color" value="#75b7ff"><button class="primary" id="custom-badge-create" type="button">Create and assign</button></div>
-            <div class="suite-note">Owner and Admin grant full admin-console access. Moderator, Developer and Support receive their respective restricted permission groups.</div>
+            <div class="suite-note">Owner and Admin grant full admin-console access. Moderator, Developer and Support receive their respective permission groups.</div>
           </div>
           <div class="status" id="badge-manager-status"></div>
         </div>
@@ -492,6 +497,7 @@ function status(s,bad){$('suite-status').textContent=s||'';$('suite-status').cla
 function showTab(name){document.querySelectorAll('.suite-tab').forEach(function(b){b.classList.toggle('active',b.dataset.suite===name)});document.querySelectorAll('.suite-page').forEach(function(p){p.classList.toggle('hidden',p.id!=='suite-'+name)});}
 document.querySelectorAll('.suite-tab').forEach(function(b){b.addEventListener('click',function(){showTab(b.dataset.suite);if(b.dataset.suite==='control')loadControl();if(b.dataset.suite==='games')loadGames();});});
 document.querySelectorAll('[data-jump]').forEach(function(b){b.addEventListener('click',function(){var el=$(b.dataset.jump);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.style.outline='2px solid #d9b77a';setTimeout(function(){el.style.outline='';},1400);}})});
+document.querySelectorAll('[data-suite-jump]').forEach(function(b){b.addEventListener('click',function(){showTab(b.getAttribute('data-suite-jump'));});});
 async function loadControl(){
  try{
   var since=new Date(Date.now()-300000).toISOString();
