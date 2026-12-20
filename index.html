@@ -8068,6 +8068,35 @@ html[data-theme="light"] #settings .setting-control input[type="password"],html[
                 <select id="set-engine"><option value="ddg">DuckDuckGo</option><option value="google">Google</option><option value="bing">Bing</option><option value="brave">Brave</option><option value="startpage">Startpage</option><option disabled="">Tor (coming soon)</option></select>
               </div>
             </div>
+            <div class="setting-row" data-search="proxy engine scramjet ultraviolet">
+              <div class="setting-info">
+                <label class="setting-label" for="set-proxy-engine">Proxy engine</label>
+                <p class="settings-inline-status">Choose which proxy engine handles browser tabs.</p>
+              </div>
+              <div class="setting-control">
+                <select id="set-proxy-engine">
+                  <option value="scramjet">Scramjet (recommended)</option>
+                  <option value="ultraviolet">Ultraviolet (legacy)</option>
+                </select>
+              </div>
+            </div>
+            <div class="setting-row" data-search="proxy wisp server connection">
+              <div class="setting-info">
+                <label class="setting-label" for="set-proxy-server">WISP server</label>
+                <p class="settings-inline-status">Automatic tries the available servers in order. Community servers are third-party services.</p>
+              </div>
+              <div class="setting-control">
+                <select id="set-proxy-server">
+                  <option value="auto">Automatic (try servers in order)</option>
+                </select>
+              </div>
+            </div>
+            <div class="setting-row setting-row-stack" data-search="proxy status connection engine">
+              <div class="setting-info">
+                <span class="setting-label">Proxy connection</span>
+                <p class="settings-inline-status" id="set-proxy-status" role="status" aria-live="polite">Checking proxy status…</p>
+              </div>
+            </div>
           </div>
         </section>
 
