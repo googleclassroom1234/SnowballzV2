@@ -7245,17 +7245,31 @@ html[data-theme="light"] #settings .setting-control input[type="password"],html[
   }
   function waitForProxy(){
     var started=Date.now();
-    var maxWait=45000;
+    var maxWait=90000;
+    var initStarted=false;
+    function isProxyReady(){
+      var proxy=window.SnowballzProxy;
+      if(proxy&&typeof proxy.getStatus==='function'){
+        try{return proxy.getStatus().ready===true;}catch(e){}
+      }
+      return document.documentElement.dataset.proxyReady==='true';
+    }
     function check(){
       if(hidden||failed)return;
+      if(isProxyReady()){dismiss();return;}
+
       var engine=window.snowballzEngine;
-      var proxy=window.SnowballzProxy;
-      var ready=!!(document.documentElement.dataset.proxyReady==='true' ||
-        (proxy&&typeof proxy.getStatus==='function'&&proxy.getStatus().ready));
-      if(ready){dismiss();return;}
-      if(engine&&engine.ready&&typeof engine.ready.then==='function'){
-        Promise.resolve(engine.ready).then(function(){if(!failed)dismiss();},function(){notifyFailure();});
+      if(engine&&typeof engine.ensureReady==='function'&&!initStarted){
+        initStarted=true;
+        Promise.resolve().then(function(){return engine.ensureReady();}).then(function(){
+          // Initialization resolving is not enough: verify the actual ready flag.
+          if(isProxyReady())dismiss();
+        }).catch(function(error){
+          console.error('[Snowballz Loader] Proxy initialization failed:',error);
+          notifyFailure();
+        });
       }
+
       if(document.documentElement.dataset.proxyState==='error'){notifyFailure();return;}
       if(Date.now()-started>=maxWait){notifyFailure();return;}
       window.setTimeout(check,150);
