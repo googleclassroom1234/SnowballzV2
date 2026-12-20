@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 
+// Scheduled catalog refresh; archive workflow runs after this importer completes.
 const CATALOG_URL = 'https://kerro.me/games.json';
 const KERRO_ORIGIN = 'https://kerro.me'; // Source catalog credited to Kerro.
 
