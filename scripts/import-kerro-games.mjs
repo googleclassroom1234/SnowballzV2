@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 
 const CATALOG_URL = 'https://kerro.me/games.json';
-const KERRO_ORIGIN = 'https://kerro.me';
+const KERRO_ORIGIN = 'https://kerro.me'; // Source catalog credited to Kerro.
 
 const existing = JSON.parse(await fs.readFile('games.json', 'utf8'));
 const response = await fetch(CATALOG_URL, { headers: { 'user-agent': 'Snowballz-Kerro-Importer/1.0' } });
