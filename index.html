@@ -18120,7 +18120,7 @@ var snowballzCurrentGnm = { id: '', title: 'G@mes', url: '', domain: 'gn-math', 
     if (catalogLoading) return;
     if (catalogLoaded && !force) return;
     if (!force && window.snowballzReadCache) {
-      var cached = window.snowballzReadCache('snowballz.games_json_catalog_v2', 3600000, true);
+      var cached = window.snowballzReadCache('snowballz.games_json_catalog_v3', 3600000, true);
       if (Array.isArray(cached) && cached.length) {
         catalogLoaded = true; allGnmItems = cached; buildSpotlightPool(); syncHeaderState(); applyFilter(); return;
       }
@@ -18146,13 +18146,14 @@ var snowballzCurrentGnm = { id: '', title: 'G@mes', url: '', domain: 'gn-math', 
             featured: Number(game.ranking) <= 12,
             ranking: Number(game.ranking) || index + 1,
             special: Array.isArray(game.categories) ? game.categories : [],
-            added: game.added || ''
+            added: game.added || '',
+            available: game.available !== false
           };
-        }).filter(function (game) { return !!game.file; });
+        }).filter(function (game) { return !!game.file && game.available; });
       })
       .then(function (items) {
         catalogLoading = false; catalogLoaded = true; allGnmItems = items;
-        if (window.snowballzWriteCache && items.length) window.snowballzWriteCache('snowballz.games_json_catalog_v2', items, true);
+        if (window.snowballzWriteCache && items.length) window.snowballzWriteCache('snowballz.games_json_catalog_v3', items, true);
         buildSpotlightPool(); syncHeaderState(); applyFilter();
       })
       .catch(function (error) {
