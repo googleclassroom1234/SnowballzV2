@@ -16,7 +16,7 @@
 <link rel="icon" id="fav" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1.5l12.5 7.25v14.5L16 30.5 3.5 23.25V8.75z' fill='%233367d6'/%3E%3Crect x='10.5' y='12.2' width='11' height='2.6' rx='1.1' fill='%23fff'/%3E%3Crect x='10.5' y='17.2' width='11' height='2.6' rx='1.1' fill='%23fff'/%3E%3C/svg%3E">
 <script src="./bare-mux/bare-mux.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<script type="module" src="./proxy-loader.js?v=20261220-proxy-boot-fix"></script>
+<script type="module" src="./proxy-loader.js"></script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
 <style>
@@ -7203,6 +7203,40 @@ html[data-theme="light"] #settings .setting-control input[type="password"],html[
 #np-privacy-cover .np-footer{font-size:10px;color:#a0a8b2;text-align:center;padding:10px 0 0}
 @media(max-width:760px){#np-privacy-cover .np-wrap{grid-template-columns:1fr}#np-privacy-cover .np-side{display:none}#np-privacy-cover .np-grid{grid-template-columns:1fr}#np-privacy-cover .np-main{padding:22px 15px}#np-privacy-cover .np-welcome{align-items:start;flex-direction:column}#np-privacy-cover .np-term{display:none}}
 @media(max-width:420px){#np-privacy-cover .np-top{padding:0 14px}#np-privacy-cover .np-topright>span:first-child{display:none}#np-privacy-cover .np-card{padding:14px}}</style><style>
+/* Snowballz V2: compact icon-only collapsed sidebar */
+body.sidebar-collapsed #sidebar{width:60px;padding:.65rem .35rem;align-items:center}
+body.sidebar-collapsed #sidebar>*{max-width:100%}
+body.sidebar-collapsed .sb-tabs-section,body.sidebar-collapsed .sb-menu{width:100%;align-items:center}
+body.sidebar-collapsed .sb-menu{gap:.28rem}
+body.sidebar-collapsed .sb-menu-item{width:2.45rem;height:2.45rem;padding:0;justify-content:center;gap:0;margin:0 auto;font-size:0}
+body.sidebar-collapsed .sb-menu-item .sb-label,body.sidebar-collapsed .sb-menu-item .ai-soon-pill,
+body.sidebar-collapsed .sb-folder-header .sb-tab-label,body.sidebar-collapsed .sb-subtab .sb-tab-label,
+body.sidebar-collapsed .sb-subtab-badge{display:none!important}
+body.sidebar-collapsed .sb-menu-icon,body.sidebar-collapsed .sb-folder-icon,body.sidebar-collapsed .sb-subtab-icon{width:1.3rem;height:1.3rem;display:grid;place-items:center;flex:none}
+body.sidebar-collapsed .sb-menu-icon svg,body.sidebar-collapsed .sb-folder-icon svg,body.sidebar-collapsed .sb-subtab-icon svg{width:1.2rem;height:1.2rem}
+body.sidebar-collapsed .sb-subtab{width:2.4rem;height:2.4rem;padding:0;justify-content:center;margin:.12rem auto;border-radius:10px}
+body.sidebar-collapsed .sb-folder-section{width:100%;display:flex;justify-content:center}
+body.sidebar-collapsed .sb-folder-header{width:2.4rem;height:2.4rem;padding:0;justify-content:center}
+body.sidebar-collapsed .sb-spacer{min-height:.5rem}
+body.sidebar-collapsed .sb-tab{width:2.4rem;min-width:2.4rem;padding:0;justify-content:center}
+body.sidebar-collapsed .sb-tab .sb-tab-label,body.sidebar-collapsed .sb-tab .sb-tab-close{display:none!important}
+body.sidebar-collapsed .sb-tab-icon{margin:0}
+body.sidebar-collapsed #sidebar .sb-icon-btn{width:2.35rem;height:2.35rem}
+body.sidebar-collapsed #sidebar .sb-top-bar{width:100%;justify-content:center}
+body.sidebar-collapsed #sidebar .sb-tabs-section{gap:.32rem}
+/* USA 250 celebration theme */
+html[data-theme="usa250"]{color-scheme:dark;--void:#070b18;--panel:#101a30;--edge:rgba(220,230,255,.16);--steel:#b5c4dc;--ink:#f7f8ff;--blue:#d83b4d;--blue-dim:#7b2639;--blue-hi:#f1b84b}
+html[data-theme="usa250"] body{background:radial-gradient(ellipse at 50% -20%,rgba(40,85,160,.3),transparent 58%),#070b18}
+html[data-theme="usa250"] #sidebar{background:linear-gradient(180deg,#101c36,#080e1c 70%);border-right-color:rgba(220,230,255,.16)}
+html[data-theme="usa250"] .sb-tab.active{background:linear-gradient(100deg,#fff 0 34%,#d83b4d 34% 67%,#244c91 67%);color:#101a30}
+html[data-theme="usa250"] .sb-tab.active .sb-tab-icon{color:#101a30}
+html[data-theme="usa250"] .settings-primary-btn,html[data-theme="usa250"] .primary{background:linear-gradient(100deg,#c92f45,#244c91);color:white}
+html[data-theme="usa250"] .settings-swatch-btn.active{outline-color:#f1b84b}
+#snowballz-usa250-fireworks{position:fixed;inset:0;width:100%;height:100%;z-index:9990;pointer-events:none;opacity:0;transition:opacity .35s}
+html[data-theme="usa250"] #snowballz-usa250-fireworks{opacity:1}
+@media(prefers-reduced-motion:reduce){#snowballz-usa250-fireworks{display:none}}
+</style>
+<link rel="stylesheet" href="./assets/america-250.css?v=2">
 </head>
 <body class="sidebar-collapsed">
 
@@ -8141,9 +8175,9 @@ html[data-theme="light"] #settings .setting-control input[type="password"],html[
               <div class="setting-control">
                 <div class="settings-segmented" role="group" aria-label="Theme mode">
                   <button type="button" class="settings-seg-btn active" data-seg-for="theme" data-seg-val="dark" aria-pressed="true">Dark</button>
-                  <button type="button" class="settings-seg-btn" data-seg-for="theme" data-seg-val="light" aria-pressed="false">Light</button>
+                  <button type="button" class="settings-seg-btn" data-seg-for="theme" data-seg-val="light" aria-pressed="false">Light</button><button type="button" class="settings-seg-btn" data-seg-for="theme" data-seg-val="usa250" aria-pressed="false">USA 250</button>
                 </div>
-                <select id="set-theme" hidden="" aria-hidden="true"><option value="dark">Dark (default)</option><option value="light">Light mode</option></select>
+                <select id="set-theme" hidden="" aria-hidden="true"><option value="dark">Dark (default)</option><option value="light">Light mode</option><option value="usa250">America 250</option></select>
               </div>
             </div>
             <div class="setting-row" data-search="panel menu type standard glass blur">
@@ -16148,7 +16182,7 @@ store.remove = store.del;
         g.fillRect(spk.x, spk.y, 1.5, 1.5);
       }
     }
-    var allowWinterSleigh = se === 'snow' && (o.bg === 'stars' || o.bg === 'aurora' || o.bg === 'ice');
+    var allowWinterSleigh = false; // Santa's sleigh retired for the USA 250 eagle flyover.
     updateAndDrawSleigh(t, dt, allowWinterSleigh);
     if (presents.length || giftBursts.length) {
       updateAndDrawPresents(t, dt);
@@ -16344,7 +16378,7 @@ store.remove = store.del;
 
   var hints = [
     "Merry Christmas!",
-    "Tip: Click a falling present from Santa’s sleigh for a surprise",
+    "Tip: Watch for the America 250 eagle flyover and fireworks",
     "Tip: Open Apps in the sidebar for Screen Cloak, Code Lab, Notes & Timer",
     "Tip: Switch between multiple AI models inside snowballz AI",
     "Tip: Music stays playing in a mini-player even when you tab out",
@@ -16826,7 +16860,7 @@ var STATUS_NOTICE = '';
   if (!ACCENTS[cfg.accent]) cfg.accent = 'holiday';
   if (['standard', 'glass'].indexOf(cfg.panel) < 0) cfg.panel = 'standard';
   if (['12', '24', 'off'].indexOf(cfg.clock) < 0) cfg.clock = '12';
-  if (['dark', 'light'].indexOf(cfg.theme) < 0) { cfg.theme = 'dark'; store.set('snowballz.theme', 'dark'); }
+  if (['dark', 'light', 'usa250'].indexOf(cfg.theme) < 0) cfg.theme = 'dark';
   if (['calculator', 'docs', 'classroom', 'offline'].indexOf(cfg.cloakPreset) < 0) cfg.cloakPreset = 'calculator';
   if (typeof cfg.cloakKey !== 'string') cfg.cloakKey = '`';
   if (typeof cfg.cloakPin !== 'string' || !/^\d{3,8}$/.test(cfg.cloakPin)) cfg.cloakPin = '2026';
@@ -17271,7 +17305,7 @@ var STATUS_NOTICE = '';
       if (seg) {
         var key = seg.getAttribute('data-seg-for');
         var val = seg.getAttribute('data-seg-val');
-        if (key === 'theme' && ['dark', 'light'].indexOf(val) >= 0) {
+        if (key === 'theme' && ['dark', 'light', 'usa250'].indexOf(val) >= 0) {
           if ($('set-theme')) $('set-theme').value = val;
           put('theme', val);
         } else if (key === 'panel' && ['standard', 'glass'].indexOf(val) >= 0) {
@@ -31855,6 +31889,76 @@ document.addEventListener('keydown', function (ev) {
       ].join('');
       var safeJs = (codeBuffers.web.js || '').replace(/<\/script>/gi, '<\\/script>');
       var doc = '<!DOCTYPE html><html><head><style>' + (codeBuffers.web.css || '') + '</style>' + bridge + '
+<style id="snowballz-eagle-brand-mark">
+/* Replace the seasonal Santa hat with the site's new eagle mark in every theme. */
+#home .logo-initial .santa-hat{display:none!important}
+#home .logo-initial:after{content:"";display:inline-block;width:.62em;height:.62em;margin-left:-.03em;vertical-align:top;background-repeat:no-repeat;background-size:contain;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23fff8e9' d='M8 57Q22 24 48 27Q61 9 83 18Q71 27 74 39Q91 41 96 55Q80 49 70 58Q54 70 36 61Q23 72 8 57Z'/%3E%3Cpath fill='%23e8bd63' d='M69 39L99 47L72 51Z'/%3E%3Cpath fill='%23173f78' d='M22 53Q44 36 62 45Q48 63 22 53Z'/%3E%3Ccircle cx='78' cy='34' r='2.5' fill='%23070b18'/%3E%3C/svg%3E");filter:drop-shadow(0 2px 5px rgba(0,0,0,.28))}
+html[data-theme="light"] #home .logo-initial:after{filter:brightness(.22) saturate(1.3)}
+</style>
+<style id="snowballz-usa250-masterpiece">
+html[data-theme="usa250"]{color-scheme:dark;--void:#070b18;--panel:#101a30;--edge:rgba(220,230,255,.17);--steel:#aebbd2;--ink:#f8f5ed;--blue:#d83b4d;--blue-dim:#812538;--blue-hi:#f3c96b;--usa-navy:#0a1732;--usa-blue:#173f78;--usa-red:#bd293b;--usa-red-hi:#e34b59;--usa-ivory:#fff8e9;--usa-gold:#e8bd63}
+html[data-theme="usa250"],html[data-theme="usa250"] body{background:#070b18!important;color:#fff8e9!important}
+html[data-theme="usa250"] body{background:radial-gradient(ellipse at 50% -18%,rgba(38,83,151,.28),transparent 54%),radial-gradient(ellipse at 100% 100%,rgba(160,35,54,.13),transparent 42%),linear-gradient(145deg,#080e20,#0a1730 52%,#090d1b)!important}
+html[data-theme="usa250"] #home{background:transparent!important}
+html[data-theme="usa250"] #sidebar{background:linear-gradient(180deg,#14294b,#0b1932 48%,#101324)!important;border-right:1px solid rgba(232,189,99,.32)!important;box-shadow:8px 0 34px rgba(0,0,0,.34),inset -1px 0 rgba(255,255,255,.035)!important}
+html[data-theme="usa250"] .sb-top-bar{border-bottom-color:rgba(232,189,99,.22)!important}
+html[data-theme="usa250"] .sb-icon-btn{color:#d7deeb!important}
+html[data-theme="usa250"] .sb-icon-btn:hover:not(:disabled){color:#fff8e9!important;background:rgba(216,59,77,.2)!important;border-color:rgba(232,189,99,.32)!important}
+html[data-theme="usa250"] .sb-newtab-btn{color:#fff8e9!important;background:linear-gradient(135deg,rgba(189,41,59,.22),rgba(23,63,120,.34))!important;border:1px solid rgba(232,189,99,.28)!important}
+html[data-theme="usa250"] .sb-newtab-btn svg{color:#e8bd63!important}
+html[data-theme="usa250"] .sb-tab,html[data-theme="usa250"] .sb-subtab,html[data-theme="usa250"] .sb-folder-header{color:#c4cee0!important;background:rgba(255,248,233,.035)!important;border-color:rgba(220,230,255,.09)!important}
+html[data-theme="usa250"] .sb-tab:hover,html[data-theme="usa250"] .sb-subtab:hover,html[data-theme="usa250"] .sb-folder-header:hover{color:#fff8e9!important;background:linear-gradient(100deg,rgba(189,41,59,.24),rgba(23,63,120,.28))!important}
+html[data-theme="usa250"] .sb-tab.active{color:#fff8e9!important;background:linear-gradient(105deg,#a92339,#c93445 46%,#173f78)!important;border:1px solid rgba(244,205,124,.44)!important;box-shadow:inset 0 1px rgba(255,255,255,.16),0 5px 18px rgba(117,24,43,.2)!important}
+html[data-theme="usa250"] .sb-tab.active .sb-tab-icon,html[data-theme="usa250"] .sb-tab.active .sb-tab-close{color:#fff8e9!important}
+html[data-theme="usa250"] .panel,html[data-theme="usa250"] .settings-fullscreen-panel,html[data-theme="usa250"] .gta-panel,html[data-theme="usa250"] .settings-section,html[data-theme="usa250"] .setting-row,html[data-theme="usa250"] .log-entry,html[data-theme="usa250"] .gta-opt-card,html[data-theme="usa250"] .shortcut-card,html[data-theme="usa250"] .status,html[data-theme="usa250"] .settings-card,html[data-theme="usa250"] .app-card,html[data-theme="usa250"] .game-card,html[data-theme="usa250"] .profile-card,html[data-theme="usa250"] .chat-panel{background-color:#111d35!important;border-color:rgba(209,221,245,.15)!important;color:#f8f5ed!important}
+html[data-theme="usa250"] .panel,html[data-theme="usa250"] .gta-panel,html[data-theme="usa250"] .settings-fullscreen-panel{background:linear-gradient(145deg,#14223d,#0c162b)!important;box-shadow:0 24px 70px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.045)!important}
+html[data-theme="usa250"] .phead,html[data-theme="usa250"] #settings .phead{background:linear-gradient(100deg,#172d50,#111d35 70%,#24172a)!important;border-bottom:1px solid rgba(232,189,99,.25)!important}
+html[data-theme="usa250"] .pbody,html[data-theme="usa250"] #settings .pbody{color:#e9edf5!important}
+html[data-theme="usa250"] .tabs{border-bottom-color:rgba(232,189,99,.2)!important}
+html[data-theme="usa250"] .tabs button{color:#aebbd2!important}
+html[data-theme="usa250"] .tabs button.on{color:#fff8e9!important;border-bottom-color:#e8bd63!important}
+html[data-theme="usa250"] .settings-group,html[data-theme="usa250"] .settings-section-head,html[data-theme="usa250"] .settings-nav{color:#fff8e9!important;border-color:rgba(232,189,99,.22)!important}
+html[data-theme="usa250"] .settings-nav button,html[data-theme="usa250"] .settings-seg-btn,html[data-theme="usa250"] .plain,html[data-theme="usa250"] .gta-opt-card{color:#e9edf5!important;border-color:rgba(206,220,244,.18)!important;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018))!important}
+html[data-theme="usa250"] .settings-seg-btn.active,html[data-theme="usa250"] .settings-nav button.active,html[data-theme="usa250"] .settings-primary-btn,html[data-theme="usa250"] .primary,html[data-theme="usa250"] .go{color:#fff8e9!important;background:linear-gradient(110deg,#bd293b,#9f2339 48%,#173f78)!important;border:1px solid rgba(244,205,124,.38)!important;box-shadow:0 5px 18px rgba(122,26,46,.2)!important}
+html[data-theme="usa250"] .settings-seg-btn:hover,html[data-theme="usa250"] .plain:hover,html[data-theme="usa250"] .gta-opt-card:hover{color:#fff8e9!important;border-color:rgba(232,189,99,.48)!important;background:linear-gradient(110deg,rgba(189,41,59,.22),rgba(23,63,120,.32))!important}
+html[data-theme="usa250"] input,html[data-theme="usa250"] select,html[data-theme="usa250"] textarea,html[data-theme="usa250"] .field{color:#fff8e9!important;background-color:#09152b!important;border-color:rgba(177,198,231,.25)!important}
+html[data-theme="usa250"] input::placeholder,html[data-theme="usa250"] textarea::placeholder{color:#8495b2!important}
+html[data-theme="usa250"] .field:focus-within,html[data-theme="usa250"] input:focus,html[data-theme="usa250"] select:focus,html[data-theme="usa250"] textarea:focus{border-color:#e8bd63!important;box-shadow:0 0 0 3px rgba(232,189,99,.13)!important}
+html[data-theme="usa250"] .field{background:linear-gradient(110deg,#101d35,#0b1730)!important}
+html[data-theme="usa250"] .field:hover{border-color:rgba(232,189,99,.5)!important;box-shadow:0 0 28px rgba(189,41,59,.13)!important}
+html[data-theme="usa250"] .shortcut-card{background:linear-gradient(150deg,#172744,#101a30)!important;border-color:rgba(204,218,242,.14)!important;color:#fff8e9!important}
+html[data-theme="usa250"] .shortcut-card:hover{background:linear-gradient(145deg,#263b5d,#3b1b31)!important;border-color:rgba(232,189,99,.48)!important;box-shadow:0 10px 28px rgba(0,0,0,.3)!important}
+html[data-theme="usa250"] .shortcut-card .sc-label{color:#c8d3e5!important}
+html[data-theme="usa250"] .shortcut-card:hover .sc-label{color:#fff8e9!important}
+html[data-theme="usa250"] .gta-opt-num{background:linear-gradient(145deg,#a9273c,#173f78)!important;color:#fff8e9!important}
+html[data-theme="usa250"] .gta-opt-text b,html[data-theme="usa250"] .pbody h3,html[data-theme="usa250"] .settings-group{color:#fff8e9!important}
+html[data-theme="usa250"] .gta-opt-text small,html[data-theme="usa250"] .hint,html[data-theme="usa250"] .settings-data-note,html[data-theme="usa250"] .settings-data-status,html[data-theme="usa250"] .tag,html[data-theme="usa250"] .note{color:#aebbd2!important}
+html[data-theme="usa250"] .status{background:rgba(12,25,47,.9)!important;border-color:rgba(232,189,99,.22)!important}
+html[data-theme="usa250"] .status[data-s="up"]{color:#d8e8df!important}
+html[data-theme="usa250"] .status[data-s="up"] .dot{background:#75d7a3!important}
+html[data-theme="usa250"] .status[data-s="down"] .dot{background:#e34b59!important}
+html[data-theme="usa250"] .overlay{background:rgba(3,8,20,.78)!important}
+html[data-theme="usa250"] .toast{background:#291725!important;border-color:rgba(227,75,89,.5)!important;color:#fff0e8!important}
+html[data-theme="usa250"] .log-entry{background:linear-gradient(145deg,#17243c,#101a30)!important}
+html[data-theme="usa250"] .log-entry-tag{color:#f0ca78!important}
+html[data-theme="usa250"] .log-entry-brief,html[data-theme="usa250"] .pbody ul,html[data-theme="usa250"] .pbody dd{color:#c4cee0!important}
+html[data-theme="usa250"] .note{color:#8494b0!important}
+html[data-theme="usa250"] .cog{background:rgba(13,27,51,.9)!important;border-color:rgba(232,189,99,.28)!important;color:#e8bd63!important}
+html[data-theme="usa250"] .cog:hover{color:#fff8e9!important;border-color:#e8bd63!important}
+html[data-theme="usa250"] .sc-soon-pill{background:rgba(189,41,59,.25)!important;color:#ffb6bb!important;border-color:rgba(227,75,89,.5)!important}
+html[data-theme="usa250"] .shortcut-add-card{background:rgba(255,248,233,.035)!important;border-color:rgba(232,189,99,.3)!important;color:#c5d0e2!important}
+html[data-theme="usa250"] .shortcut-add-card:hover{background:rgba(189,41,59,.16)!important;color:#fff8e9!important}
+html[data-theme="usa250"] .sb-divider,html[data-theme="usa250"] hr{border-color:rgba(232,189,99,.18)!important}
+html[data-theme="usa250"] a{color:#f0c76d}
+html[data-theme="usa250"] ::selection{background:rgba(189,41,59,.72);color:#fff8e9}
+html[data-theme="usa250"] #home .mark{color:#fff8e9!important;text-shadow:0 3px 28px rgba(23,63,120,.3)}
+html[data-theme="usa250"] #home .mark b{color:#e8bd63!important}
+html[data-theme="usa250"] #home .logo-initial .santa-hat{display:none!important}
+html[data-theme="usa250"] #home .logo-initial:after{content:"";display:inline-block;width:.62em;height:.62em;margin-left:-.03em;vertical-align:top;background-repeat:no-repeat;background-size:contain;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23fff8e9' d='M8 57Q22 24 48 27Q61 9 83 18Q71 27 74 39Q91 41 96 55Q80 49 70 58Q54 70 36 61Q23 72 8 57Z'/%3E%3Cpath fill='%23e8bd63' d='M69 39L99 47L72 51Z'/%3E%3Cpath fill='%23173f78' d='M22 53Q44 36 62 45Q48 63 22 53Z'/%3E%3Ccircle cx='78' cy='34' r='2.5' fill='%23070b18'/%3E%3C/svg%3E");filter:drop-shadow(0 2px 5px rgba(232,189,99,.4))}
+#snowballz-usa250-fireworks{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity .4s}
+html[data-theme="usa250"] #snowballz-usa250-fireworks{opacity:1}
+@media(prefers-reduced-motion:reduce){#snowballz-usa250-fireworks{display:none!important}}
+</style>
 </head><body>' + (codeBuffers.web.html || '') + '<script>' + safeJs + '<\/script></body></html>';
       if (codelabIframe) codelabIframe.srcdoc = doc;
       if (codelabRunStatus) codelabRunStatus.textContent = 'Web Preview Updated';
@@ -34023,5 +34127,25 @@ document.addEventListener('keydown', function (ev) {
   })();
 
 </script>
-
+<script id="snowballz-usa250-effects">
+(function(){
+'use strict';var root=document.documentElement,c=document.createElement('canvas');c.id='snowballz-usa250-fireworks';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
+var x=c.getContext('2d'),w=0,h=0,d=1,raf=0,rockets=[],sparks=[],eagle=null,nextLaunch=0,nextEagle=0;
+var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,pal=['#e94356','#fff8e9','#2e69b2','#e8bd63','#f6f0df'];
+function resize(){d=Math.min(2,devicePixelRatio||1);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;c.style.width=w+'px';c.style.height=h+'px';x.setTransform(d,0,0,d,0,0)}
+function launch(){var px=w*(.12+Math.random()*.76),ty=h*(.12+Math.random()*.4);rockets.push({x:px,y:h+12,tx:px+(Math.random()-.5)*w*.16,ty:ty,vx:(Math.random()-.5)*1.8,vy:-(6+Math.random()*2.5),col:pal[Math.floor(Math.random()*pal.length)],trail:[],age:0})}
+function burst(px,py,col){var n=58+Math.floor(Math.random()*36),base=Math.random()*Math.PI*2;for(var i=0;i<n;i++){var a=base+Math.PI*2*i/n+(Math.random()-.5)*.09,v=1.1+Math.random()*4.1;sparks.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,drag:.982+Math.random()*.012,gravity:.035+Math.random()*.045,life:0,max:48+Math.random()*40,col:Math.random()<.2?col:pal[Math.floor(Math.random()*pal.length)],size:.8+Math.random()*1.8,phase:Math.random()*6.28})}}
+function drawEagle(t){if(!eagle)return;var p=(t-eagle.start)/eagle.duration;if(p>=1){eagle=null;return}x.save();x.translate(-130+(w+260)*p,h*.24+Math.sin(p*Math.PI*2)*h*.045);x.scale(Math.max(.72,Math.min(1.18,w/1250)),Math.max(.72,Math.min(1.18,w/1250)));var flap=Math.sin(t*.006)*.48;
+function wing(side){x.save();x.scale(side,1);x.rotate(flap);var g=x.createLinearGradient(0,-4,0,42);g.addColorStop(0,'#f7f0df');g.addColorStop(.34,'#5c6472');g.addColorStop(1,'#172338');x.fillStyle=g;x.beginPath();x.moveTo(-2,0);x.quadraticCurveTo(-30,-10,-57,-33);x.quadraticCurveTo(-48,-8,-38,8);x.quadraticCurveTo(-55,4,-72,-7);x.quadraticCurveTo(-58,14,-37,19);x.quadraticCurveTo(-51,18,-62,28);x.quadraticCurveTo(-35,33,-10,15);x.closePath();x.fill();x.strokeStyle='rgba(255,248,233,.34)';x.lineWidth=1.2;for(var k=0;k<4;k++){x.beginPath();x.moveTo(-10-k*3,9+k*2);x.quadraticCurveTo(-30-k*5,13+k*3,-48-k*4,20+k*3);x.stroke()}x.restore()}
+x.globalAlpha=.94;wing(-1);wing(1);x.fillStyle='#f7f0df';x.beginPath();x.moveTo(-12,7);x.lineTo(-43,13);x.lineTo(-30,23);x.lineTo(-8,15);x.closePath();x.fill();var b=x.createLinearGradient(0,-10,0,18);b.addColorStop(0,'#5c6472');b.addColorStop(1,'#172338');x.fillStyle=b;x.beginPath();x.ellipse(0,4,25,11,-.04,0,Math.PI*2);x.fill();x.fillStyle='#fff8e9';x.beginPath();x.moveTo(13,-4);x.quadraticCurveTo(24,-22,39,-17);x.quadraticCurveTo(48,-12,39,-3);x.quadraticCurveTo(29,4,18,8);x.closePath();x.fill();x.fillStyle='#e8bd63';x.beginPath();x.moveTo(38,-15);x.lineTo(55,-10);x.lineTo(42,-5);x.quadraticCurveTo(45,-11,38,-15);x.fill();x.fillStyle='#101522';x.beginPath();x.arc(37,-13,1.8,0,Math.PI*2);x.fill();x.strokeStyle='rgba(255,248,233,.58)';x.lineWidth=1.1;for(var q=0;q<4;q++){x.beginPath();x.moveTo(9+q*3,5);x.quadraticCurveTo(18+q*2,10,24+q,5+q*2);x.stroke()}x.strokeStyle='#e8bd63';x.lineWidth=2;x.lineCap='round';x.beginPath();x.moveTo(-1,13);x.lineTo(2,22);x.lineTo(7,24);x.moveTo(7,12);x.lineTo(10,20);x.lineTo(15,21);x.stroke();x.restore()}
+function frame(t){raf=0;if(root.getAttribute('data-theme')!=='usa250'||reduced||document.hidden)return;x.clearRect(0,0,w,h);if(t>nextLaunch){launch();nextLaunch=t+850+Math.random()*850}
+for(var i=rockets.length-1;i>=0;i--){var r=rockets[i];r.trail.push({x:r.x,y:r.y});if(r.trail.length>8)r.trail.shift();r.x+=r.vx+(r.tx-r.x)*.018;r.y+=r.vy;r.vy+=.045;r.age++;x.globalAlpha=.55;x.strokeStyle=r.col;x.lineWidth=2;x.beginPath();r.trail.forEach(function(a,j){if(!j)x.moveTo(a.x,a.y);else x.lineTo(a.x,a.y)});x.lineTo(r.x,r.y);x.stroke();x.globalAlpha=1;x.fillStyle='#fff8e9';x.beginPath();x.arc(r.x,r.y,2.2,0,Math.PI*2);x.fill();if(r.y<=r.ty||r.vy>-.2||r.age>90){burst(r.x,r.y,r.col);rockets.splice(i,1)}}
+for(var j=sparks.length-1;j>=0;j--){var p=sparks[j];p.x+=p.vx;p.y+=p.vy;p.vx*=p.drag;p.vy=p.vy*p.drag+p.gravity;p.life++;if(p.life>=p.max){sparks.splice(j,1);continue}var f=1-p.life/p.max;x.globalAlpha=f*(.72+.28*Math.sin(p.life*.35+p.phase));x.fillStyle=p.col;x.shadowBlur=8;x.shadowColor=p.col;x.beginPath();x.arc(p.x,p.y,p.size*(.55+f*.45),0,Math.PI*2);x.fill()}
+x.shadowBlur=0;x.globalAlpha=1;if(t>nextEagle&&!eagle){eagle={start:t,duration:10500+Math.random()*2500};nextEagle=t+23000+Math.random()*12000}drawEagle(t);raf=requestAnimationFrame(frame)}
+function stop(){if(raf)cancelAnimationFrame(raf);raf=0;x.clearRect(0,0,w,h);rockets=[];sparks=[];eagle=null}
+function sync(){if(root.getAttribute('data-theme')==='usa250'&&!reduced&&!document.hidden&&!raf){nextLaunch=performance.now()+350;nextEagle=performance.now()+900;raf=requestAnimationFrame(frame)}else if(root.getAttribute('data-theme')!=='usa250'||document.hidden)stop()}
+resize();addEventListener('resize',resize,{passive:true});document.addEventListener('visibilitychange',sync);new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-theme']});sync()
+})();
+</script>
+<script src="./assets/america-250.js?v=2"></script>
 </body><iframe id="google_esf" name="google_esf" src="https://googleads.g.doubleclick.net/pagead/html/r20261217/r20190131/zrt_lookup_fy2021.html" style="display: none;"></iframe></html>
