@@ -54,3 +54,5 @@ for (let i = 0; i < catalog.games.length; i++) {
 
 await fs.writeFile('games.json', JSON.stringify({ ...existing, games }, null, 2) + '\n');
 console.log(`Kerro import complete: added ${added}, skipped ${skipped}, total Snowballz games ${games.length}`);
+
+// Manual refresh trigger: keep this importer duplicate-safe.
