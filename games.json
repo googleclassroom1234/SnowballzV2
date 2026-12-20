@@ -172,6 +172,17 @@
       ]
     },
     {
+      "id": "backyard-baseball",
+      "name": "Backyard Baseball",
+      "file": "Backyard-Baseball",
+      "image": "https://www.hoodamath.com/large/backyardbaseball_300x225.jpg",
+      "ranking": 149,
+      "categories": [
+        "Sports",
+        "Baseball"
+      ]
+    },
+    {
       "id": "bad-parenting",
       "name": "Bad Parenting",
       "file": "Bad-Parenting",
@@ -1081,6 +1092,17 @@
       "ranking": 84,
       "categories": [
         "Driving"
+      ]
+    },
+    {
+      "id": "nba-jam",
+      "name": "NBA Jam",
+      "file": "NBA-Jam",
+      "image": "https://cdn.jsdelivr.net/gh/gn-math/covers@main/900.png",
+      "ranking": 148,
+      "categories": [
+        "Sports",
+        "Basketball"
       ]
     },
     {
