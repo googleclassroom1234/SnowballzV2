@@ -7216,71 +7216,29 @@ html[data-theme="light"] #settings .setting-control input[type="password"],html[
   var loader=document.getElementById('sz-page-loader');
   if(!loader)return;
   var hidden=false;
-  var failed=false;
   function dismiss(){
     if(hidden)return;
     hidden=true;
     loader.classList.add('is-hidden');
     window.setTimeout(function(){if(loader.parentNode)loader.parentNode.removeChild(loader)},420);
   }
-  function notifyFailure(){
-    if(failed)return;
-    failed=true;
+  // The homepage must not wait for the optional proxy engine to become ready.
+  // Start proxy initialization in the background, but always reveal the site.
+  function boot(){
     dismiss();
-    var message='Proxy failed to load. See Settings.';
-    var started=Date.now();
-    (function showWhenReady(){
-      if(typeof window.snowballzToast==='function'){
-        window.snowballzToast(message,'error');
-        return;
-      }
-      if(Date.now()-started<5000){window.setTimeout(showWhenReady,150);return;}
-      var note=document.createElement('div');
-      note.textContent=message;
-      note.setAttribute('role','alert');
-      Object.assign(note.style,{position:'fixed',right:'20px',bottom:'20px',zIndex:'2147483647',padding:'13px 17px',borderRadius:'12px',background:'#24171b',color:'#fff',border:'1px solid #ff4a5c',boxShadow:'0 12px 35px #0008',font:'600 13px Archivo, sans-serif'});
-      document.body.appendChild(note);
-      window.setTimeout(function(){note.remove()},5000);
-    })();
-  }
-  function waitForProxy(){
-    var started=Date.now();
-    var maxWait=90000;
-    var initStarted=false;
-    function isProxyReady(){
-      var proxy=window.SnowballzProxy;
-      if(proxy&&typeof proxy.getStatus==='function'){
-        try{return proxy.getStatus().ready===true;}catch(e){}
-      }
-      return document.documentElement.dataset.proxyReady==='true';
+    var engine=window.snowballzEngine;
+    if(engine&&typeof engine.ensureReady==='function'){
+      Promise.resolve().then(function(){return engine.ensureReady();}).catch(function(error){
+        console.error('[Snowballz Proxy] Background initialization failed:',error);
+      });
     }
-    function check(){
-      if(hidden||failed)return;
-      if(isProxyReady()){dismiss();return;}
-
-      var engine=window.snowballzEngine;
-      if(engine&&typeof engine.ensureReady==='function'&&!initStarted){
-        initStarted=true;
-        Promise.resolve().then(function(){return engine.ensureReady();}).then(function(){
-          // Initialization resolving is not enough: verify the actual ready flag.
-          if(isProxyReady())dismiss();
-        }).catch(function(error){
-          console.error('[Snowballz Loader] Proxy initialization failed:',error);
-          notifyFailure();
-        });
-      }
-
-      if(document.documentElement.dataset.proxyState==='error'){notifyFailure();return;}
-      if(Date.now()-started>=maxWait){notifyFailure();return;}
-      window.setTimeout(check,150);
-    }
-    check();
   }
   if(document.readyState==='loading'){
-    document.addEventListener('DOMContentLoaded',waitForProxy,{once:true});
+    document.addEventListener('DOMContentLoaded',boot,{once:true});
   }else{
-    waitForProxy();
+    boot();
   }
+  window.setTimeout(dismiss,2500);
 })();
 </script>
 
