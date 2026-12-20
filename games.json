@@ -31132,6 +31132,21 @@
       "author": "Kerro",
       "source": "Kerro",
       "sourceUrl": "https://kerro.me/library/"
+    },
+    {
+      "id": "polytrack",
+      "name": "PolyTrack",
+      "file": "Polytrack",
+      "image": "https://kerro.me/thumbs/polytrack.webp",
+      "ranking": 10000,
+      "categories": [
+        "Racing"
+      ],
+      "added": "",
+      "url": "https://kerro.me/games/polytrack/",
+      "author": "Kerro",
+      "source": "Kerro",
+      "sourceUrl": "https://kerro.me/library/"
     }
   ]
 }
