@@ -23812,7 +23812,7 @@ document.addEventListener('keydown', function (ev) {
     if (!list.length) list = ['snowballz User'];
 
     if (singleChatRole) {
-      var roleScale = ['owner', 'admin', 'moderator', 'vip', 'discord member', 'tester', 'beta user', 'snowballz user'];
+      var roleScale = ['owner', 'admin', 'moderator', 'developer', 'support', 'vip', 'og', 'tester', 'beta', 'verified', 'booster', 'snowballz official', 'event winner', 'giveaway winner', 'bug hunter', 'contributor', 'founding member', 'legend', 'veteran', 'dedicated', 'gamer', 'social', 'first steps', 'snowballz user'];
       var ranked = list.map(function (role) {
         var normalized = String(role).toLowerCase();
         if (normalized === 'mod') normalized = 'moderator';
@@ -23822,12 +23822,12 @@ document.addEventListener('keydown', function (ev) {
       }).filter(function (item) { return item.rank >= 0; });
       if (ranked.length) {
         ranked.sort(function (a, b) { return a.rank - b.rank; });
-        list = [ranked[0].role];
-      } else list = [list[0]];
+        list = ranked.slice(0, 2).map(function (item) { return item.role; });
+      } else list = list.slice(0, 2);
     }
 
-    var roleClasses = {'owner':'owner','admin':'admin','moderator':'moderator','mod':'moderator','vip':'vip','discord member':'discord','discord':'discord','tester':'tester','beta user':'beta','beta':'beta','snowballz user':'member','user':'member','official':'official','snowballz official':'official'};
-    var roleLabels = {'owner':'Owner','admin':'Admin','moderator':'Moderator','mod':'Moderator','vip':'VIP','discord member':'Discord','discord':'Discord','tester':'Tester','beta user':'Beta','beta':'Beta','snowballz user':'Member','user':'Member','official':'Official','snowballz official':'Official'};
+    var roleClasses = {'owner':'owner','admin':'admin','moderator':'moderator','mod':'moderator','developer':'developer','support':'support','vip':'vip','og':'og','verified':'verified','booster':'booster','discord member':'discord','discord':'discord','tester':'tester','beta user':'beta','beta':'beta','snowballz user':'member','user':'member','official':'official','snowballz official':'official'};
+    var roleLabels = {'owner':'Owner','admin':'Admin','moderator':'Moderator','mod':'Moderator','developer':'Developer','support':'Support','vip':'VIP','og':'OG','verified':'Verified','booster':'Booster','discord member':'Discord','discord':'Discord','tester':'Tester','beta user':'Beta','beta':'Beta','snowballz user':'Member','user':'Member','official':'Official','snowballz official':'Snowballz Official'};
     var html = '<span class="public-msg-badges-wrap role-badges">';
     list.forEach(function (role) {
       var normalized = String(role).toLowerCase();
@@ -24305,7 +24305,7 @@ document.addEventListener('keydown', function (ev) {
     if (String(m.id || '').indexOf('temp_') === 0) row.id = String(m.id);
 
     var issnowballz = m.username && (m.username === 'snowballz' || m.username.includes('Official'));
-    var isOwner = (m.role === 'owner') || (m.username && m.username.toLowerCase() === 'alex dalbey') || (m.roles && m.roles.some(function (r) { return r.toLowerCase() === 'owner'; }));
+    var isOwner = Array.isArray(m.roles) && m.roles.some(function (r) { return String(r).toLowerCase() === 'owner'; });
     var rolesData = m.roles || m.role;
     if (issnowballz && (!rolesData || (Array.isArray(rolesData) && rolesData.length === 0))) rolesData = ['Official'];
     var badgeHtml = renderRoleBadgesHtml(rolesData, isOwner, true);
