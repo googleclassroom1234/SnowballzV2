@@ -1,0 +1,32 @@
+name: Game catalog integrity
+
+on:
+  push:
+    paths:
+      - 'games.json'
+      - 'Games/**'
+      - 'index.html'
+      - 'scripts/check-game-catalog.mjs'
+      - '.github/workflows/game-catalog-check.yml'
+  pull_request:
+    paths:
+      - 'games.json'
+      - 'Games/**'
+      - 'index.html'
+      - 'scripts/check-game-catalog.mjs'
+      - '.github/workflows/game-catalog-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check every playable game entry
+        run: node scripts/check-game-catalog.mjs
