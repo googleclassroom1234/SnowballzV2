@@ -579,11 +579,14 @@ async function loadBadges(){
  if(r[0].error)throw r[0].error;if(r[1].error)throw r[1].error;
  catalog=r[0].data||[];var assigned=new Set((r[1].data||[]).map(function(x){return x.badge_key;}));
  $('badge-manager-target').textContent='Managing badges for @'+selected.username;
+ $('suite-account-result').textContent='Selected @'+selected.username+' · '+assigned.size+' badges assigned · '+catalog.length+' badges available';
  var groups=['Staff','Community','Achievements','Special','Custom'];
  $('badge-manager-list').innerHTML=groups.map(function(group){
   var items=catalog.filter(function(b){return b.category===group;});if(!items.length)return '';
   return '<div style="margin:10px 0"><b>'+group+'</b><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:7px;margin-top:7px">'+items.map(function(b){
-   return '<label style="display:flex;align-items:center;gap:9px;padding:9px;border:1px solid var(--line);border-radius:9px"><input type="checkbox" data-badge-key="'+esc(b.badge_key)+'" '+(assigned.has(b.badge_key)?'checked':'')+'><span style="color:'+esc(b.color)+'">◆</span><span>'+esc(b.label)+(b.permission?' · access':'')+'</span></label>';
+   var ownerLocked=b.badge_key==='owner';
+   var ownerAllowed=String(selected.username).toLowerCase()==='king';
+   return '<label title="'+(ownerLocked?'Owner is reserved for the King account.':'')+'" style="display:flex;align-items:center;gap:9px;padding:9px;border:1px solid var(--line);border-radius:9px;opacity:'+(ownerLocked&&!ownerAllowed?'.55':'1')+'"><input type="checkbox" data-badge-key="'+esc(b.badge_key)+'" '+(assigned.has(b.badge_key)?'checked':'')+' '+(ownerLocked?'disabled':'')+'><span style="color:'+esc(b.color)+'">◆</span><span>'+esc(b.label)+(b.permission?' · access':'')+'</span></label>';
   }).join('')+'</div></div>';
  }).join('');
  $('badge-manager-list').querySelectorAll('input[data-badge-key]').forEach(function(box){box.addEventListener('change',async function(){
@@ -595,9 +598,10 @@ async function loadBadges(){
 }
 $('suite-account-find').addEventListener('click',async function(){
  var q=$('suite-account-query').value.trim().replace(/^@/,'').toLowerCase();if(!q)return;
- try{var r=await db.from('profiles').select('id,username').ilike('username',q).limit(2);if(r.error)throw r.error;if(!r.data||!r.data.length){selected=null;$('badge-manager-target').textContent='No account selected.';$('badge-manager-list').textContent='No matching account.';return;}selected=r.data[0];await loadBadges();}
+ try{var r=await db.from('profiles').select('id,username').eq('username',q).limit(1);if(r.error)throw r.error;if(!r.data||!r.data.length){selected=null;$('suite-account-result').textContent='No account found for @'+q;$('badge-manager-target').textContent='No account selected.';$('badge-manager-list').textContent='No matching account.';return;}selected=r.data[0];await loadBadges();}
  catch(e){status(e.message||'Could not load account badges.',true);}
 });
+$('suite-account-query').addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();$('suite-account-find').click();}});
 $('custom-badge-create').addEventListener('click',async function(){
  if(!selected){status('Look up an account first.',true);return;}
  var label=$('custom-badge-name').value.trim();if(!label){status('Enter a custom badge name.',true);return;}
