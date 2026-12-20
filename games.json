@@ -1337,10 +1337,14 @@
         "Action"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault2/amazing-rope-police/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault2/amazing-rope-police/",
+      "localDownloaded": true,
+      "localFileCount": 8,
+      "localBytes": 880192,
+      "localImportedAt": "2026-12-20T01:36:18.033Z"
     },
     {
       "id": "ice-dodo",
@@ -1353,10 +1357,14 @@
         "Skill"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault2/ice-dodo/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault2/ice-dodo/",
+      "localDownloaded": true,
+      "localFileCount": 51,
+      "localBytes": 2639278,
+      "localImportedAt": "2026-12-20T01:36:20.828Z"
     },
     {
       "id": "adrenalinechallenge2",
@@ -1369,10 +1377,14 @@
         "Driving"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault2/adrenalinechallenge2/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault2/adrenalinechallenge2/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 139130,
+      "localImportedAt": "2026-12-20T01:36:21.036Z"
     },
     {
       "id": "stickman-hook",
@@ -1385,10 +1397,14 @@
         "Skill"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault2/stickman-hook/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault2/stickman-hook/",
+      "localDownloaded": true,
+      "localFileCount": 7,
+      "localBytes": 1235299,
+      "localImportedAt": "2026-12-20T01:36:21.322Z"
     },
     {
       "id": "crossyroad",
@@ -1400,10 +1416,14 @@
         "Arcade"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault2/crossyroad/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault2/crossyroad/",
+      "localDownloaded": true,
+      "localFileCount": 11,
+      "localBytes": 185249,
+      "localImportedAt": "2026-12-20T01:36:21.639Z"
     },
     {
       "id": "retrobowlcollege",
@@ -1415,10 +1435,14 @@
         "Sports"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault2/retrobowlcollege/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault2/retrobowlcollege/",
+      "localDownloaded": true,
+      "localFileCount": 8,
+      "localBytes": 9127938,
+      "localImportedAt": "2026-12-20T01:36:22.095Z"
     },
     {
       "id": "rocketleague",
@@ -1430,10 +1454,14 @@
         "Sports"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault2/rocketleague/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault2/rocketleague/",
+      "localDownloaded": true,
+      "localFileCount": 7,
+      "localBytes": 31878,
+      "localImportedAt": "2026-12-20T01:36:22.288Z"
     },
     {
       "id": "clash-of-vikings",
@@ -1445,10 +1473,14 @@
         "Strategy"
       ],
       "added": "",
-      "url": "https://kerro.me/vault9/clash-of-vikings/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault9/clash-of-vikings/",
+      "localDownloaded": true,
+      "localFileCount": 13,
+      "localBytes": 845203,
+      "localImportedAt": "2026-12-20T01:36:22.993Z"
     },
     {
       "id": "drifthunters",
