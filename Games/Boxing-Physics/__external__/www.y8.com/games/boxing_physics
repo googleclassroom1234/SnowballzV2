@@ -1,0 +1,1587 @@
+
+
+
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.y8.com/#organization","name":"Y8 Games","url":"https://www.y8.com/","logo":"https://img.y8.com/assets/y8/header-logo-b39e5071cb111465fc5a5aef6496121adfcb414692d067f967434d9d80418afc.svg"},{"@type":"WebSite","@id":"https://www.y8.com/#website","url":"https://www.y8.com/","name":"Y8 Games","publisher":{"@id":"https://www.y8.com/#organization"},"inLanguage":"en"},{"@type":"WebPage","@id":"https://www.y8.com/games/boxing_physics/#webpage","url":"https://www.y8.com/games/boxing_physics","isPartOf":{"@id":"https://www.y8.com/#website"},"about":{"@id":"https://www.y8.com/#organization"},"inLanguage":"en","mainEntity":{"@id":"https://www.y8.com/games/boxing_physics/#game"},"image":{"@type":"ImageObject","url":"https://cdn2.y8.com/cloudimage/405483/file/w380h285_retina_webp-19353f36f0db44b327d7fb7349be86b7.webp","width":"380","height":"285"}},{"@type":"VideoGame","@id":"https://www.y8.com/games/boxing_physics/#game","name":"Boxing Physics","description":"Choose your character and fight until your opponent dies. \r","url":"https://www.y8.com/games/boxing_physics","image":{"@type":"ImageObject","url":"https://cdn2.y8.com/cloudimage/405483/file/w380h285_retina_webp-19353f36f0db44b327d7fb7349be86b7.webp","width":"380","height":"285"},"publisher":{"@id":"https://www.y8.com/#organization"},"operatingSystem":"Any","applicationCategory":"Game","playMode":"MultiPlayer","inLanguage":"en","genre":"Action \u0026 Fighting","keywords":"2 player, Fighting, 1 player, Boxing, Y8 Account, WebGL, Y8 Highscore, Y8 Achievements, Physics, Local Multiplayer, Y8 Cloud Save, Y8 Originals","aggregateRating":{"@type":"AggregateRating","ratingValue":8.1,"ratingCount":1062,"bestRating":10,"worstRating":0},"interactionStatistic":{"@type":"InteractionCounter","interactionType":{"@type":"PlayAction"},"userInteractionCount":1400569}},{"@type":"BreadcrumbList","@id":"https://www.y8.com/games/boxing_physics/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.y8.com/"},{"@type":"ListItem","position":2,"name":"Action and Fighting Games","item":"https://www.y8.com/categories/action_fighting"},{"@type":"ListItem","position":3,"name":"Boxing Physics","item":"https://www.y8.com/games/boxing_physics"}]}]}
+</script>
+
+
+
+<style type="text/css">
+  
+  html.no-touch .item-area {
+    aspect-ratio: 880/580;
+  }
+
+  html.no-touch .item-direct-container, html.no-touch #item-direct-container {
+    aspect-ratio: 880/580;
+  }
+
+    html.no-touch .item-area {
+      height: min(580px, max(300px, calc(100vh - 210px))) !important;
+      max-height: initial !important;
+    }
+
+    @media (min-width: 1024px) {
+      html.no-touch .item-area {
+        height: min(580px, max(300px, calc(100vh - 220px))) !important;
+      }
+    }
+
+    @media (min-width: 1366px) {
+      html.no-touch .item-area {
+        height: min(580px, max(300px, calc(100vh - 240px))) !important;
+      }
+    }
+
+    html.no-touch .fullscreen-mode .item-area {
+      height: 580px !important;
+    }
+
+  html.no-touch .item-container[data-item-supports-resizing="false"] .item-direct-container,
+  html.no-touch .item-container[data-item-supports-resizing="false"] #item-direct-container,
+  html.no-touch #item-container[data-item-supports-resizing="false"] .item-direct-container,
+  html.no-touch #item-container[data-item-supports-resizing="false"] #item-direct-container {
+    width: 880px;
+    height: 580px;
+  }
+  
+  @media (min-width: 768px) {
+  html.touch .item-area {
+    aspect-ratio: 880/580;
+  }
+
+  html.touch .item-direct-container, html.touch #item-direct-container {
+    aspect-ratio: 880/580;
+  }
+
+    html.touch .item-area {
+      height: min(580px, max(300px, calc(100vh - 210px))) !important;
+      max-height: initial !important;
+    }
+
+    @media (min-width: 1024px) {
+      html.touch .item-area {
+        height: min(580px, max(300px, calc(100vh - 220px))) !important;
+      }
+    }
+
+    @media (min-width: 1366px) {
+      html.touch .item-area {
+        height: min(580px, max(300px, calc(100vh - 240px))) !important;
+      }
+    }
+
+    html.touch .fullscreen-mode .item-area {
+      height: 580px !important;
+    }
+
+  html.touch .item-container[data-item-supports-resizing="false"] .item-direct-container,
+  html.touch .item-container[data-item-supports-resizing="false"] #item-direct-container,
+  html.touch #item-container[data-item-supports-resizing="false"] .item-direct-container,
+  html.touch #item-container[data-item-supports-resizing="false"] #item-direct-container {
+    width: 880px;
+    height: 580px;
+  }
+  }
+</style>
+
+
+<div class="row fullscreen-container">
+  <div class="left">
+    <div class="item-area"
+         >
+          <div class="background-under-game" style="background-image: url('https://cdn2.y8.com/cloudimage/405483/file/w380h285_webp-c9e02f66a6afa25c4e902715d9eb153f.webp')"></div>
+          
+          
+          <div class="request-play-game" id="suggest-fullscreen" style='display: none;'>
+  <div class="content">
+      <div class="game-preview">
+        <video disableRemotePlayback playsinline webkit-playsinline autoplay loop muted poster="https://cdn2.y8.com/cloudimage/405483/file/w380h285_webp-c9e02f66a6afa25c4e902715d9eb153f.webp">
+              <source src="https://cdn2.y8.com/cloudvideo/2845/file/av1_4x3-5fe7a305a8e4d90e2b671208ed1a3682.mp4" type="video/mp4; codecs=&quot;av01.0.04M.08&quot;">
+    <source src="https://cdn2.y8.com/cloudvideo/2845/file/h264_4x3-263f79b28ea8969508eeed67f344b567.mp4" type="video/mp4">
+
+          <img src="https://cdn2.y8.com/cloudimage/405483/file/w380h285_webp-c9e02f66a6afa25c4e902715d9eb153f.webp"/>
+        </video>
+      </div>
+    <div class="request-play-game__wrapper">
+      <div class="game-name">Boxing Physics</div>
+      <div class="game-info">
+        <div class="rating">
+  <div class="rating__img"></div>
+  <div class="rating__number">
+    8.1
+  </div>
+</div>
+
+        <span class="sub-infos">1.4M Plays</span>
+      </div>
+
+                <a class="play-game suggest-fullscreen--action" id="play-game" target="_blank" href="#fullscreen">Play in Fullscreen</a>
+
+    </div>
+  </div>
+</div>
+
+          <div class="request-play-game" id="screen-not-compatible" style='display: none;'>
+  <div class="content">
+      <div class="game-preview">
+        <video disableRemotePlayback playsinline webkit-playsinline autoplay loop muted poster="https://cdn2.y8.com/cloudimage/405483/file/w380h285_webp-c9e02f66a6afa25c4e902715d9eb153f.webp">
+              <source src="https://cdn2.y8.com/cloudvideo/2845/file/av1_4x3-5fe7a305a8e4d90e2b671208ed1a3682.mp4" type="video/mp4; codecs=&quot;av01.0.04M.08&quot;">
+    <source src="https://cdn2.y8.com/cloudvideo/2845/file/h264_4x3-263f79b28ea8969508eeed67f344b567.mp4" type="video/mp4">
+
+          <img src="https://cdn2.y8.com/cloudimage/405483/file/w380h285_webp-c9e02f66a6afa25c4e902715d9eb153f.webp"/>
+        </video>
+      </div>
+    <div class="request-play-game__wrapper">
+      <div class="game-name">Boxing Physics</div>
+      <div class="game-info">
+        <div class="rating">
+  <div class="rating__img"></div>
+  <div class="rating__number">
+    8.1
+  </div>
+</div>
+
+        <span class="sub-infos">1.4M Plays</span>
+      </div>
+
+                 <div class="request-play-game__text" id="screen-not-compatible">Your screen is too small to play this game</div>
+
+    </div>
+  </div>
+</div>
+
+
+      <div id="item-container" class="item-container" data-item-height="580" data-item-width="880" data-item-supports-resizing="false" data-item-ratio-tolerant="false" data-maximize="false" data-focus-object="false" data-focus-html5-content="false" data-item-tog-path="/items/101881/tog" data-item-favorites-path="/games/boxing_physics/favorites.js" data-item-loader="Html5Loader" data-flash-links-allowed="false" data-orientation="landscape" data-slug="boxing_physics" async_content="<iframe
+  id='item-direct-container'
+  class='item-direct-container resizable'
+  width='880'
+  height='580'
+  allow='autoplay'
+    allowfullscreen
+  frameBorder='0'
+  scrolling='no'
+  data-src='https://media2.y8.com/y8-studio/unity_webgl_games/u53/boxing_physics_v2/?key=y8&value=default'
+></iframe>
+
+
+" direct_render="false" style="display: none;">
+        <div class="item-spot"></div>
+</div>      <script type="application/json" id="platform-ad-host-config">{"frameUrl":"/games/ad_frames/boxing_physics","adTiming":180}</script>
+
+      
+    </div>
+
+    <div class="game-info-container" id="details">
+      <div class="game-info-container__left">
+        <h1 class="block-title block-title--white">Boxing Physics</h1>
+        <div class="game-info-container__wrapper">
+          <div class="rating">
+  <div class="rating__img"></div>
+  <div class="rating__number">
+    8.1
+  </div>
+</div>
+
+          <span class="sub-infos">1.4M Plays</span>
+        </div>
+      </div>
+
+      <div class="game-info-container__right">
+        <div class="sub-controls">
+          <div class="vote">
+  <div class="display-with-voting-captcha">
+    <div id="voting-captcha-container" class="voting-captcha-container">
+  <div id="inline-badge"></div>
+</div>
+
+  </div>
+
+  <div>
+    <div class="voting-container">
+  <div id="voting-buttons-container" class="voting-buttons-container">
+    <div class="vote-section">
+      <div class="vote-popup"></div>
+      <div class="control-hint control-hint--vote" id="success-overlay">
+        <div class="control-hint__wrap">
+          <span>Thank you, your vote was recorded and will be displayed soon.</span>
+        </div>
+      </div>
+      <div
+         data-item-id="101881"
+         data-success-class="active"
+         id="voting-button-yes"
+         class="button button--dark button--icon-thumbup">
+        <span class="votes-count">857</span>
+        <span class="control-hint">Like</span>
+      </div>
+      <div
+         data-item-id="101881"
+         data-success-class="active"
+         id="voting-button-no"
+         class="button button--dark button--icon-thumbdown">
+        <span class="control-hint">Dislike</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </div>
+</div>
+
+          <div class="fav-part">
+    <button type="button" class="button button--dark button--controls js-game-controls-toggle"
+            aria-label="Game controls"
+            aria-expanded="false"
+            aria-controls="game-controls"
+            data-hint-show="Display Game Controls"
+            data-hint-hide="Hide Game Controls">
+      <span>Game controls</span>
+      <span class="control-hint">Display Game Controls</span>
+    </button>
+
+  <button type="button" class="button button--dark button--share js-share-game"
+          aria-label="Share"
+          data-share-title="Boxing Physics"
+          data-share-url="https://www.y8.com/games/boxing_physics"
+          data-copied-label="Copied!">
+    <span>Share</span>
+    <span class="control-hint">Share</span>
+  </button>
+
+  <div class="button button--dark button--icon-bookmark favorites_add" style="display:none;" rel="nofollow" data-action="add" data-url="/profile/favorited_items" data-item-id="101881">
+    <span>Bookmark</span>
+    <span class="control-hint">Add to bookmarks</span>
+</div>
+  <div class="button button--dark button--icon-bookmark favorite active favorites_remove" style="display:none;" rel="nofollow" data-action="remove" data-url="/profile/favorited_items/101881">
+    <span>Bookmarked</span>
+    <span class="control-hint">Bookmarked</span>
+    <div class="bookmark-message">
+      <div class="bookmark-message__container">
+        Added to your profile bookmarks.
+      </div>
+    </div>
+</div>
+  <button type="button" class="button button--dark button--icon-report js-report-toggle"
+          aria-label="Report"
+          aria-haspopup="dialog"
+          data-report-target="#report-modal-101881">
+    <span>Report</span>
+    <span class="control-hint">Report</span>
+  </button>
+</div>
+
+          
+        </div>
+      </div>
+    </div>
+
+      <div class="box box--game-page game-controls-box js-game-controls" id="game-controls">
+    <button type="button" class="game-controls-box__close js-game-controls-close"
+            aria-label="Close"></button>
+
+    <h2 class="block-title">
+      Game controls
+    </h2>
+
+    <div class="game-controls">
+    <div class="game-controls__section">
+
+        <div class="game-controls__row">
+            <div class="game-controls__row-title">Player 1</div>
+
+          <div class="game-controls__keys">
+              <div class="game-controls__key">
+                  <span class="game-controls__key-icons">
+                    <i class="keyboard-key key-arrow_up"></i>
+                  </span>
+                <span class="game-controls__key-action">Attack</span>
+              </div>
+              <div class="game-controls__key">
+                  <span class="game-controls__key-icons">
+                    <i class="keyboard-key key-arrow_down"></i><i class="keyboard-key key-arrow_up"></i>
+                  </span>
+                <span class="game-controls__key-action">Change Character</span>
+              </div>
+          </div>
+        </div>
+        <div class="game-controls__row">
+            <div class="game-controls__row-title">Player 2</div>
+
+          <div class="game-controls__keys">
+              <div class="game-controls__key">
+                  <span class="game-controls__key-icons">
+                    <i class="keyboard-key key-w"></i>
+                  </span>
+                <span class="game-controls__key-action">Attack</span>
+              </div>
+              <div class="game-controls__key">
+                  <span class="game-controls__key-icons">
+                    <i class="keyboard-key key-w"></i><i class="keyboard-key key-s"></i>
+                  </span>
+                <span class="game-controls__key-action">Change Character</span>
+              </div>
+          </div>
+        </div>
+        <div class="game-controls__row">
+            <div class="game-controls__row-title">Other</div>
+
+          <div class="game-controls__keys">
+              <div class="game-controls__key">
+                  <span class="game-controls__key-icons">
+                    <i class="keyboard-key key-f11"></i>
+                  </span>
+                <span class="game-controls__key-action">Fullscreen (page)</span>
+              </div>
+          </div>
+        </div>
+    </div>
+</div>
+
+  </div>
+
+
+    
+
+
+
+<div id="responsive_banner_below_game" class="ads responsive_banner_below_game" style="min-height: 90px;">
+</div>
+
+
+    <div class="box box--game-page game-description">
+      <h2 class="block-title">
+        Game details
+      </h2>
+      <div class="read-more read-more--game-page">
+        <input type="checkbox" id="read-more-description">
+        <div>
+          
+  <h2 class="game-description__question">What is Boxing Physics about?</h2>
+  <div class="game-description__answer"><p>This boxing game wont be easy to play, just try your best and make a highscore and become a great boxer.</p>
+</div>
+
+  <h2 class="game-description__question">Can we play Boxing Physics on mobile?</h2>
+  <div class="game-description__answer">No, Boxing Physics is designed for desktop play and works best on computers using a keyboard or mouse.</div>
+
+  <h2 class="game-description__question">Is Boxing Physics free to play?</h2>
+  <div class="game-description__answer">Yes, Boxing Physics is free to play on Y8 and runs directly in your browser.</div>
+
+  <h2 class="game-description__question">What games can we try next?</h2>
+  <div class="game-description__answer">Explore more games in our <a href="/tags/2_player">2 player games</a> section and discover popular titles like <a href="https://www.y8.com/games/bongo_beat_down">Bongo Beat Down</a>, <a href="https://www.y8.com/games/toxic_invaders_">Toxic Invaders</a>, <a href="https://www.y8.com/games/shameless_soba_2">Shameless Soba 2</a>, and <a href="https://www.y8.com/games/multi_basketball">Multi Basketball</a> - all available to play instantly on Y8 Games.</div>
+
+        </div>
+        <label for="read-more-description" role="button" class="read-more"><span>Show More</span></label>
+        <label for="read-more-description" role="button" class="read-less"><span>Show Less</span></label>
+      </div>
+      <div class="game-info">
+    <div class="game-info__item">
+      <span class="name">
+        Category:
+      </span>
+      <span class="data">
+        <a title="Action &amp; Fighting" aria-label="Action &amp; Fighting" href="/categories/action_fighting">Action and Fighting Games</a>
+      </span>
+    </div>
+    <div class="game-info__item">
+      <span class="name">
+        Added on
+      </span>
+      <span class="data">
+        09 Feb 2016
+      </span>
+    </div>
+</div>
+
+    </div>
+
+
+    <div class="box box--game-page comments">
+      <div class="comments__top">
+        <div class="block-title">Comments<span class="number-with-dot comments-counter counter">
+            <i class="spinner spinner--comments">
+  <i class="spinner__wrapper">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </i>
+</i>
+
+          </span>
+        </div>
+          <div class="forum-link">
+            <i class="forum">
+              <img src="https://img.y8.com/assets/svg/y8_forum_icon-415394bdb77043e8a654a61105e876ddde336be1225962d8adf3dad6d2b2e26f.svg" width="12" height="12" alt="Forum">
+            </i>
+            <p>
+              Talk to other players at the <a target="_blank" class="sub-link" href="https://forum.y8.com/t/boxing-physics-game/891/1">Boxing Physics forum</a>
+            </p>
+          </div>
+      </div>
+
+      <div id="post-comment-container-top" class="post-comment-container">
+  <form class="idnet-comments-form" action="/ajax/activities" accept-charset="UTF-8" data-remote="true" method="post"><input type="hidden" name="authenticity_token" value="kJBYsuhpbmcDlx1XvWKl5NLH0HYY9Vye9gjjMaJY1TxjtXH4YsQhnLVppuu_p1wIJJVCdq7KraosIiCMefDM0Q" />
+  <div class="disabled-comment-cell  login-to-comment">
+    <div class="post-comment-cell">
+      <p class="text-center"><strong>
+      	Please register or login to post a comment
+      </strong></p>
+      <div class="text-center">
+      	<button class="button button--register idnet-fast-register-link">
+          Register
+        </button>
+      	<button class="button button--login idnet-fast-login-link">
+          Log in
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="post-comment-table" style="display: none;">
+    <div class="post-comment-cell">
+      <input type="text" name="message" id="idnet-comment-text" placeholder="Please register or login to post a comment" class="col-md-11 idnet-comment-text" />
+    </div>
+
+    <div class="post-comment-cell-btn">
+      <input type="submit" name="commit" value="Post" id="submit-comment" class="col-md-1 comment-button" data-disable-with="Post" />
+    </div>
+  </div>
+
+  <input type="hidden" name="item_id" id="item_id" value="101881" />
+</form>
+<div id="post-comment-message-success" class="post-comment-message-success message message-success hidden very-hidden"><span></span></div>
+
+<div id="post-comment-message-error" class="post-comment-message-error message message-error hidden very-hidden"><span></span></div>
+
+<div class="clear"></div>
+
+</div>
+
+<div
+  id='idnet-comments'
+  class='idnet-comments'
+  data-idnet-comments-url="https://account.y8.com/api/v1/json/activities?app_id=4fbb62b133968d57c10041b0&amp;app_namespace=101881"
+  data-idnet-user-comments-url="https://account.y8.com/api/v1/json/profiles/:id/comments?app_namespace=101881">
+  <script id="comment-template" type="text/x-handlebars-template">
+  <div class="idnet-activity idnet-light-theme">
+    <div class="comment-user-content {{^avatars.thumb_url}}comment-w-blank-pic{{/avatars.thumb_url}}">
+      {{#if avatars.thumb_url}}
+        {{#avatars.thumb_url}}
+        <img src="{{this}}" alt="{{@root.nickname}}" class="comment-user-picture" />
+        {{/avatars.thumb_url}}
+        {{^avatars.thumb_url}}
+        <img src="/images/avatar-small.png" alt="{{@root.nickname}}" class="comment-user-picture" />
+        {{/avatars.thumb_url}}
+      {{/if}}
+      <div class="comment-header{{#unless avatars.thumb_url}} comment-no-avatar{{/unless}}">
+        <p><a href="/users/{{author_pid}}/{{nickname}}" target="_blank" class="author" aria-label="{{nickname}}">{{nickname}}</a>&nbsp;<small><span class="timeago" title="{{ created_at }}">{{created_at}}</span></small></p>
+        {{message}}
+      </div>
+      <div class="clear"></div>
+    </div>
+    <div class="clear"></div>
+  </div>
+</script>
+
+  <div class="clear"></div>
+</div>
+
+<div id="idnet-comments-pagination" class="idnet-comments-pagination idnet-light-theme" style='display: none;'></div>
+
+<div class="modal choose-avatar-popup" style="display: none;">
+  <div class="box choose-avatar">
+    <div>
+      <div class="no-avatar"></div>
+    </div>
+    <div class="title">Your account has no avatar</div>
+    <div class="description">
+      To proceed with comment posting, please select temporary avatar:
+    </div>
+    <div class="avatars">
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-1" data-id="1">
+              <img data-src="https://img.y8.com/assets/avatars/male/1-48x48-e7b70373a1323b243c41013c1b94a59a49290351d82a1e9207eba857efefe616.png" class="avatar-preset lazy" id="avatar1" alt="male" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-1" data-id="2">
+              <img data-src="https://img.y8.com/assets/avatars/female/1-48x48-aaa73d820506008cab449f73d37a320da93efae96b1b7665a7b7636468e092f8.png" class="avatar-preset lazy" id="avatar2" alt="female" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-1" data-id="3">
+              <img data-src="https://img.y8.com/assets/avatars/animal/1-48x48-622b924cc64931ca1d8aab5a9223ce875a730ed702b8088a18e97e0a2c138383.png" class="avatar-preset lazy" id="avatar3" alt="animal" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-1" data-id="4">
+              <img data-src="https://img.y8.com/assets/avatars/monster-1/1-48x48-ed9ecc89b2d72f0ecc0b091b761697ede3495954616e8a2f7a57de18deea676a.png" class="avatar-preset lazy" id="avatar4" alt="monster-1" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-1" data-id="5">
+              <img data-src="https://img.y8.com/assets/avatars/monster-2/1-48x48-fa05d737df7e9a1e4555d3dedfcd66b0db0aadb6c0509c34f892f82a2f60fa92.png" class="avatar-preset lazy" id="avatar5" alt="monster-2" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-2" data-id="12">
+              <img data-src="https://img.y8.com/assets/avatars/male/2-48x48-1e80111d0078dc16a2b986987102bcdb8cad32d4b471b8017440c7be039cc0f9.png" class="avatar-preset lazy" id="avatar12" alt="male" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-2" data-id="22">
+              <img data-src="https://img.y8.com/assets/avatars/female/2-48x48-959378509839044ddd275b79c77b746619588036df7efbc2046d9b470d0f4a5a.png" class="avatar-preset lazy" id="avatar22" alt="female" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-2" data-id="32">
+              <img data-src="https://img.y8.com/assets/avatars/animal/2-48x48-6e308a0d142e34ae2ff77650cb7a2a7cdfb9518211760f7cd7ba9aa21783032e.png" class="avatar-preset lazy" id="avatar32" alt="animal" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-2" data-id="42">
+              <img data-src="https://img.y8.com/assets/avatars/monster-1/2-48x48-2fa006dbaf446b6150a68865717cc5b2130d43eb1d0346397abc7863ab8526d9.png" class="avatar-preset lazy" id="avatar42" alt="monster-1" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-2" data-id="52">
+              <img data-src="https://img.y8.com/assets/avatars/monster-2/2-48x48-ae5fab6ee72bb9cdcafe29001697ba3695f797c77be0f31280f2125a6a2f88c6.png" class="avatar-preset lazy" id="avatar52" alt="monster-2" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-3" data-id="13">
+              <img data-src="https://img.y8.com/assets/avatars/male/3-48x48-1b30406c5ebec88e7ad6058ef8dd04cc6e3acabde8c2a8dfeee9b48adf129fcd.png" class="avatar-preset lazy" id="avatar13" alt="male" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-3" data-id="23">
+              <img data-src="https://img.y8.com/assets/avatars/female/3-48x48-0c47e7153236014af3fc6e473696c6c7498dddd1ba58909fa68f6a20cc004605.png" class="avatar-preset lazy" id="avatar23" alt="female" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-3" data-id="33">
+              <img data-src="https://img.y8.com/assets/avatars/animal/3-48x48-d7cae88e7c38229c3907f1ac2c270189d138b602cf99b8d8389bfd5f36fe1782.png" class="avatar-preset lazy" id="avatar33" alt="animal" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-3" data-id="43">
+              <img data-src="https://img.y8.com/assets/avatars/monster-1/3-48x48-20ab08a696a349055a672bf71c505d9a4d152ae2374e003440a539f37c49c1e2.png" class="avatar-preset lazy" id="avatar43" alt="monster-1" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-3" data-id="53">
+              <img data-src="https://img.y8.com/assets/avatars/monster-2/3-48x48-47fa71755d9dbf84fc3bd87668ad08b01c447c3dbdfcfd0fc3b5f53818b3ad34.png" class="avatar-preset lazy" id="avatar53" alt="monster-2" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-4" data-id="14">
+              <img data-src="https://img.y8.com/assets/avatars/male/4-48x48-510be51b7734cba4e0cd73a3ada8630a54d647abe682e33aeaa772d6c1aecdb5.png" class="avatar-preset lazy" id="avatar14" alt="male" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-4" data-id="24">
+              <img data-src="https://img.y8.com/assets/avatars/female/4-48x48-a1e22efac69cf37d95ea49be399a494bcac70ca39a220de71cf9f280729ad707.png" class="avatar-preset lazy" id="avatar24" alt="female" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-4" data-id="34">
+              <img data-src="https://img.y8.com/assets/avatars/animal/4-48x48-63891093f643f570746723f6ab06d6ee95f26ae69a73219ec8bee54ff2519ae6.png" class="avatar-preset lazy" id="avatar34" alt="animal" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-4" data-id="44">
+              <img data-src="https://img.y8.com/assets/avatars/monster-1/4-48x48-f4ce135d1a3b9a7be3b246e4d450a4e2ab0d6c5c9e221274c72ad8233cdbc182.png" class="avatar-preset lazy" id="avatar44" alt="monster-1" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-4" data-id="54">
+              <img data-src="https://img.y8.com/assets/avatars/monster-2/4-48x48-06a372053e49bedde536a41ea2be5f3f81282af5013d78462eedf690dfddc7a4.png" class="avatar-preset lazy" id="avatar54" alt="monster-2" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-5" data-id="15">
+              <img data-src="https://img.y8.com/assets/avatars/male/5-48x48-6f6ddaeb6c6abaf5492e680f913f5ca6504f20f9439e0eeebf7ae8976b49f619.png" class="avatar-preset lazy" id="avatar15" alt="male" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-5" data-id="25">
+              <img data-src="https://img.y8.com/assets/avatars/female/5-48x48-106d6ae7d7783c2b2d655239582fddc8c980e09cd0c6de30c4a3fcbe837a13b5.png" class="avatar-preset lazy" id="avatar25" alt="female" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-5" data-id="35">
+              <img data-src="https://img.y8.com/assets/avatars/animal/5-48x48-bc34732341f45ef0e9b1ebe79070cb9f9a39b1b7e19a3a959f234237919cb4a7.png" class="avatar-preset lazy" id="avatar35" alt="animal" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-5" data-id="45">
+              <img data-src="https://img.y8.com/assets/avatars/monster-1/5-48x48-e0f52e4b835b3c9d74da2dda9e06cc0367060713afdff83e5c443f5edf123e14.png" class="avatar-preset lazy" id="avatar45" alt="monster-1" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-5" data-id="55">
+              <img data-src="https://img.y8.com/assets/avatars/monster-2/5-48x48-08c30a9b5cda0e581373c5d769a1550285f19a6d895aab8dd427d275ee7e0c81.png" class="avatar-preset lazy" id="avatar55" alt="monster-2" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-6" data-id="16">
+              <img data-src="https://img.y8.com/assets/avatars/male/6-48x48-7f26e2f44f4839c4d57ae5bc3e29285b2261ce623c9e24d8b268cd117e045989.png" class="avatar-preset lazy" id="avatar16" alt="male" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-6" data-id="26">
+              <img data-src="https://img.y8.com/assets/avatars/female/6-48x48-d0948ad1526c19010809b148f703f8c5f6c9854a51def8de64c9c34908a916c9.png" class="avatar-preset lazy" id="avatar26" alt="female" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-6" data-id="36">
+              <img data-src="https://img.y8.com/assets/avatars/animal/6-48x48-c205a1467ee9ab301ae412eb6bbe7ded4a0fa79b9ee61d710b47f6f80fb3384f.png" class="avatar-preset lazy" id="avatar36" alt="animal" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-6" data-id="46">
+              <img data-src="https://img.y8.com/assets/avatars/monster-1/6-48x48-126564846dc03eb0420ff930e165d389b3ea080327bd0b78c808ae52e0865383.png" class="avatar-preset lazy" id="avatar46" alt="monster-1" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-6" data-id="56">
+              <img data-src="https://img.y8.com/assets/avatars/monster-2/6-48x48-74aec5b1f9d5b41f49cac9e771c6ea2d987531d5231e59a0a478271044589ffc.png" class="avatar-preset lazy" id="avatar56" alt="monster-2" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-7" data-id="17">
+              <img data-src="https://img.y8.com/assets/avatars/male/7-48x48-2ffe528035b2cf4c85720b264f8ff8a54e2d945ce2fb03f961d966b86a7c33c2.png" class="avatar-preset lazy" id="avatar17" alt="male" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-7" data-id="27">
+              <img data-src="https://img.y8.com/assets/avatars/female/7-48x48-d0c5d4a66a541cea0718b5492cebdbff688ce52e42457a86de62b03921ed6d2e.png" class="avatar-preset lazy" id="avatar27" alt="female" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-7" data-id="37">
+              <img data-src="https://img.y8.com/assets/avatars/animal/7-48x48-dc7bb71cca4932302af21f80461a0b97fd4ccb8d58966bd9fbe4ca87aa248648.png" class="avatar-preset lazy" id="avatar37" alt="animal" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-7" data-id="47">
+              <img data-src="https://img.y8.com/assets/avatars/monster-1/7-48x48-6ea82898442156a4266e2d27bda6cd52120738e75e594ac829207624c4dbbb53.png" class="avatar-preset lazy" id="avatar47" alt="monster-1" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-7" data-id="57">
+              <img data-src="https://img.y8.com/assets/avatars/monster-2/7-48x48-4604ca28a40f95fa065c09b1eab96b4053a1e247835ef7212f9be4f43f386519.png" class="avatar-preset lazy" id="avatar57" alt="monster-2" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-8" data-id="18">
+              <img data-src="https://img.y8.com/assets/avatars/male/8-48x48-ecdd8dd565bef11fd7a4bd96643b52cd4c90477a5b1a5908ce00cc1133847e4d.png" class="avatar-preset lazy" id="avatar18" alt="male" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-8" data-id="28">
+              <img data-src="https://img.y8.com/assets/avatars/female/8-48x48-4af6f13ae5123beeaa5fab0f76ff01418fa8b61a636aa5f7db50afc84cd5568a.png" class="avatar-preset lazy" id="avatar28" alt="female" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-8" data-id="38">
+              <img data-src="https://img.y8.com/assets/avatars/animal/8-48x48-4c72ad09394a92d33c6cfeda8a39072eda987b8f051f104abf97c17d09e458ce.png" class="avatar-preset lazy" id="avatar38" alt="animal" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-8" data-id="48">
+              <img data-src="https://img.y8.com/assets/avatars/monster-1/8-48x48-1a4c1faa5aaae0db86df52e37314908ebb11bfe610754424c43596c590f8e86e.png" class="avatar-preset lazy" id="avatar48" alt="monster-1" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-8" data-id="58">
+              <img data-src="https://img.y8.com/assets/avatars/monster-2/8-48x48-1a8068dd803214926eac3cc96bbbf494fa7addd56076f88070a2cacd0e61f35c.png" class="avatar-preset lazy" id="avatar58" alt="monster-2" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-9" data-id="19">
+              <img data-src="https://img.y8.com/assets/avatars/male/9-48x48-5a7c3869fd8964a3ca2ee97186e1639b01d807f5bf0eb8842874515a7bf4de52.png" class="avatar-preset lazy" id="avatar19" alt="male" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-9" data-id="29">
+              <img data-src="https://img.y8.com/assets/avatars/female/9-48x48-561a3d0717765bb845042f358751226df42de9598282ed00b5f03b95b6b6b5bd.png" class="avatar-preset lazy" id="avatar29" alt="female" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-9" data-id="39">
+              <img data-src="https://img.y8.com/assets/avatars/animal/9-48x48-1368b467cf64e3edeb6d47e8a1752530e1d8a849277fd39f7d6413843a0f87e0.png" class="avatar-preset lazy" id="avatar39" alt="animal" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-9" data-id="49">
+              <img data-src="https://img.y8.com/assets/avatars/monster-1/9-48x48-7b63cb95401ddaf8b95f0c5b64d668fede2f0e4ecba3ff5ba18c3d179fc6e2f9.png" class="avatar-preset lazy" id="avatar49" alt="monster-1" width="48" height="48" src="" />
+            </div>
+          </div>
+          <div class="cell">
+            <div class="avatar-preset-wrapper set-9" data-id="59">
+              <img data-src="https://img.y8.com/assets/avatars/monster-2/9-48x48-a36acb1534a0b3be78a3fe533ee35e78eb4e5d5fc6f86d3cf728dd925c617f1e.png" class="avatar-preset lazy" id="avatar59" alt="monster-2" width="48" height="48" src="" />
+            </div>
+          </div>
+      <div class="cell">
+        <div class="btn-refresh"></div>
+      </div>
+    </div>
+
+    <div class="confirmation">
+      <div class="btn btn-red btn-confirm disabled">Confirm</div>
+      <div class="error">
+        Something went wrong, please try again.
+      </div>
+    </div>
+
+    <div class="or">
+      <div class="line"><span>Or</span></div>
+    </div>
+
+    <div class="btn btn-red btn-upload">
+      Upload on Y8 Account
+    </div>
+    <div class="btn btn-grey btn-close">
+      Cancel
+    </div>
+  </div>
+</div>
+
+
+    </div>
+
+        
+<div class="box box--game-page grid-layout grid-layout--related js-video-grid related-games"
+     data-base-url="/games/boxing_physics/related_games">
+
+  <div class="related-games__nav">
+    <div class="related-games__tabs" role="tablist">
+        <button type="button"
+                role="tab"
+                id="related-games-tab-related"
+                aria-selected="true"
+                tabindex="0"
+                class="related-games__tab related-games__tab--active"
+                data-filter="related"
+                data-all-label="All Related Games"
+                data-all-path="/game/categories/action_fighting">
+          Related
+        </button>
+        <button type="button"
+                role="tab"
+                id="related-games-tab-popular"
+                aria-selected="false"
+                tabindex="-1"
+                class="related-games__tab"
+                data-filter="popular"
+                data-all-label="All Popular Games"
+                data-all-path="/popular/games">
+          Popular
+        </button>
+        <button type="button"
+                role="tab"
+                id="related-games-tab-new"
+                aria-selected="false"
+                tabindex="-1"
+                class="related-games__tab"
+                data-filter="new"
+                data-all-label="All New Games"
+                data-all-path="/new/games">
+          New
+        </button>
+    </div>
+
+    <a class="button button--white button--small-font-size related-games__all related-games__all--nav" href="/game/categories/action_fighting">All Related Games</a>
+  </div>
+
+  <ul class="items-container" role="tabpanel" aria-labelledby="related-games-tab-related" data-infinite-scrolling="false" data-base-url="/games/boxing_physics" id="items_container">
+    
+<li id="item_2685" class="item thumb videobox mobile-disallow grid-column item--related-games" data-item-id="2685" data-label-ids="1 Player,Motorcycle Games,Balancing" data-technologies="[&quot;flash&quot;]" data-av1-movie="https://cdn2.y8.com/cloudvideo/17129/file/av1_4x3-7e39184f1564558e3b4bd73a5074cfc8.mp4" data-mp4-movie="https://cdn2.y8.com/cloudvideo/17129/file/h264_4x3-b39dce7ce247e3cbe18f10931626aa5e.mp4" data-thumb-movie="[]">
+  <a aria-label="Motocross 3" href="https://www.y8.com/games/motocross_3">
+    <input type="hidden" name="for-girls-2685" id="for-girls-2685" value="false" />
+    <span class="item-icon item-icon--ruffle">Ruffle</span>
+
+    <div class="item__thumbarea">
+      <div class="item__microthumb"></div>
+      <div class="item__img-container">
+        <img alt="Motocross 3" class="lazy thumb playable" data-src="https://cdn2.y8.com/cloudimage/145941/file/w180h135_webp-ef8221d7f0332205595b3b51d318cec3.webp" data-srcset="https://cdn2.y8.com/cloudimage/145941/file/w180h135_webp-ef8221d7f0332205595b3b51d318cec3.webp 180w, https://cdn2.y8.com/cloudimage/145941/file/w180h135_retina_webp-41b40750830535776b24430564faae42.webp 360w, https://cdn2.y8.com/cloudimage/145941/file/w380h285_webp-7377864241e98a554eda17a190e44842.webp 380w, https://cdn2.y8.com/cloudimage/145941/file/w380h285_retina_webp-3a562a6423527efb321124c0eafe2918.webp 760w" data-sizes="180px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" />
+      </div>
+    </div>
+
+    <div class="item__infos">
+      <p class="item__title ltr">Motocross 3</p>
+      <span class="item__rating">8.4</span>
+    </div>
+
+</a>
+
+</li>
+<li id="item_19441" class="item thumb videobox mobile-disallow grid-column item--related-games" data-item-id="19441" data-label-ids="1 Player,Flash,Kids,Girl,Love,Coloring,Girls" data-technologies="[&quot;flash&quot;]" data-av1-movie="https://cdn2.y8.com/cloudvideo/29087/file/av1_4x3-bd79438494412af59b85eb461a0ec614.mp4" data-mp4-movie="https://cdn2.y8.com/cloudvideo/29087/file/h264_4x3-e40d6d3445c744623405db006704687c.mp4" data-thumb-movie="[]">
+  <a aria-label="Cupid&#39;s Coloring Book" href="https://www.y8.com/games/cupid_s_coloring_book">
+    <input type="hidden" name="for-girls-19441" id="for-girls-19441" value="true" />
+    <span class="item-icon item-icon--ruffle">Ruffle</span>
+
+    <div class="item__thumbarea">
+      <div class="item__microthumb"></div>
+      <div class="item__img-container">
+        <img alt="Cupid&#39;s Coloring Book" class="lazy thumb playable" data-src="https://cdn2.y8.com/cloudimage/169591/file/w180h135_webp-f46fc05d99a766e9eab7110431e875df.webp" data-srcset="https://cdn2.y8.com/cloudimage/169591/file/w180h135_webp-f46fc05d99a766e9eab7110431e875df.webp 180w, https://cdn2.y8.com/cloudimage/169591/file/w180h135_retina_webp-192a8de5fa63f7a6088de35d29246888.webp 360w, https://cdn2.y8.com/cloudimage/169591/file/w380h285_webp-2769940e1172f5fafd4433a8771bd5f1.webp 380w, https://cdn2.y8.com/cloudimage/169591/file/w380h285_retina_webp-2379414e547f9142b82acd6c068d345e.webp 760w" data-sizes="180px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" />
+      </div>
+    </div>
+
+    <div class="item__infos">
+      <p class="item__title ltr">Cupid&#39;s Coloring Book</p>
+      <span class="item__rating">9.1</span>
+    </div>
+
+</a>
+
+</li>
+<li id="item_49604" class="item thumb videobox mobile-disallow grid-column item--related-games" data-item-id="49604" data-label-ids="2 Player,Flash,Racing,Animal" data-technologies="[&quot;flash&quot;]" data-av1-movie="https://cdn2.y8.com/cloudvideo/6345/file/av1_4x3-89d545d88209b5c357a0e47ccb8b4555.mp4" data-mp4-movie="https://cdn2.y8.com/cloudvideo/6345/file/h264_4x3-361c20c76fd9d318d3d858638624108b.mp4" data-thumb-movie="[]">
+  <a aria-label="Boombastik Sneyl Reys v2" href="https://www.y8.com/games/boombastik_sneyl_reys_v2">
+    <input type="hidden" name="for-girls-49604" id="for-girls-49604" value="false" />
+    <span class="item-icon item-icon--ruffle">Ruffle</span>
+
+    <div class="item__thumbarea">
+      <div class="item__microthumb"></div>
+      <div class="item__img-container">
+        <img alt="Boombastik Sneyl Reys v2" class="lazy thumb playable" data-src="https://cdn2.y8.com/cloudimage/138405/file/w180h135_webp-e6b1e73b86345456ec7f0d8bf1a31a3d.webp" data-srcset="https://cdn2.y8.com/cloudimage/138405/file/w180h135_webp-e6b1e73b86345456ec7f0d8bf1a31a3d.webp 180w, https://cdn2.y8.com/cloudimage/138405/file/w180h135_retina_webp-bf6ee8741946df90c7ae9b8a0a5c8c71.webp 360w, https://cdn2.y8.com/cloudimage/138405/file/w380h285_webp-5b8105f53089d80ac4ae7538387af0c5.webp 380w, https://cdn2.y8.com/cloudimage/138405/file/w380h285_retina_webp-2342968f33a836c910d463632035c553.webp 760w" data-sizes="180px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" />
+      </div>
+    </div>
+
+    <div class="item__infos">
+      <p class="item__title ltr">Boombastik Sneyl Reys v2</p>
+      <span class="item__rating">7.7</span>
+    </div>
+
+</a>
+
+</li>
+<li id="item_77125" class="item thumb videobox mobile-disallow grid-column item--related-games" data-item-id="77125" data-label-ids="1 Player,2 Player,Boxing Games,Fighting,Ninja,Punching,Street Fighting,Flash" data-technologies="[&quot;flash&quot;]" data-av1-movie="https://cdn2.y8.com/cloudvideo/6853/file/av1_4x3-794fa5f8be89ad751592d8f1041ba55f.mp4" data-mp4-movie="https://cdn2.y8.com/cloudvideo/6853/file/h264_4x3-0c9393d0da7907d0cf750c9f122d5485.mp4" data-thumb-movie="[]">
+  <a aria-label="Frantic Ninjas" href="https://www.y8.com/games/frantic_ninjas">
+    <input type="hidden" name="for-girls-77125" id="for-girls-77125" value="false" />
+    <span class="item-icon item-icon--ruffle">Ruffle</span>
+
+    <div class="item__thumbarea">
+      <div class="item__microthumb"></div>
+      <div class="item__img-container">
+        <img alt="Frantic Ninjas" class="lazy thumb playable" data-src="https://cdn2.y8.com/cloudimage/402169/file/w180h135_webp-f276b3652298e0416a4877a09acd341d.webp" data-srcset="https://cdn2.y8.com/cloudimage/402169/file/w180h135_webp-f276b3652298e0416a4877a09acd341d.webp 180w, https://cdn2.y8.com/cloudimage/402169/file/w180h135_retina_webp-5d93c04bc515dc8e55982238279c185d.webp 360w, https://cdn2.y8.com/cloudimage/402169/file/w380h285_webp-40de9bfc08dff147afa8fd7b6f6d26b7.webp 380w, https://cdn2.y8.com/cloudimage/402169/file/w380h285_retina_webp-a4053d7b85c37d1816eb5b21cd32d6be.webp 760w" data-sizes="180px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" />
+      </div>
+    </div>
+
+    <div class="item__infos">
+      <p class="item__title ltr">Frantic Ninjas</p>
+      <span class="item__rating">7.8</span>
+    </div>
+
+</a>
+
+</li>
+<li id="item_145731" class="item thumb videobox mobile-disallow grid-column item--related-games" data-item-id="145731" data-label-ids="1 Player,Blood,Fighting,Gangster,Killing Games,Motorcycle Games,Ninja,Stick,Sword,Violence,Action" data-technologies="[&quot;flash&quot;]" data-av1-movie="https://cdn2.y8.com/cloudvideo/311/file/av1_4x3-b9c01ec5b68fc5ac92f99f8e14996065.mp4" data-mp4-movie="https://cdn2.y8.com/cloudvideo/311/file/h264_4x3-9f3efd036633783ecb98db4128199477.mp4" data-thumb-movie="[]">
+  <a aria-label="Sift Renegade" href="https://www.y8.com/games/sift_renegade">
+    <input type="hidden" name="for-girls-145731" id="for-girls-145731" value="false" />
+    <span class="item-icon item-icon--ruffle">Ruffle</span>
+
+    <div class="item__thumbarea">
+      <div class="item__microthumb"></div>
+      <div class="item__img-container">
+        <img alt="Sift Renegade" class="lazy thumb playable" data-src="https://cdn2.y8.com/cloudimage/197991/file/w180h135_webp-5be9786467dfab829b7040372de65643.webp" data-srcset="https://cdn2.y8.com/cloudimage/197991/file/w180h135_webp-5be9786467dfab829b7040372de65643.webp 180w, https://cdn2.y8.com/cloudimage/197991/file/w180h135_retina_webp-7232bb8d03afff8aadc2df9b9d078fc1.webp 360w, https://cdn2.y8.com/cloudimage/197991/file/w380h285_webp-4f891d96c822e1decadee352c63c19d8.webp 380w, https://cdn2.y8.com/cloudimage/197991/file/w380h285_retina_webp-108355c721e0762a3ffeb39bae6b6218.webp 760w" data-sizes="180px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" />
+      </div>
+    </div>
+
+    <div class="item__infos">
+      <p class="item__title ltr">Sift Renegade</p>
+      <span class="item__rating">7.4</span>
+    </div>
+
+</a>
+
+</li>
+<li id="item_147623" class="item thumb videobox mobile-disallow grid-column item--related-games" data-item-id="147623" data-label-ids="1 Player,2 Player,Gun Games,Y8 Account,Y8 Highscore,Shooting,Sniper,WebGL" data-technologies="[&quot;unity_webgl&quot;]" data-av1-movie="https://cdn2.y8.com/cloudvideo/2173/file/av1_4x3-299cfa20acb549d728633972179f91f7.mp4" data-mp4-movie="https://cdn2.y8.com/cloudvideo/2173/file/h264_4x3-1ed9e3902b33f8978f020361815b82b8.mp4" data-thumb-movie="[]">
+  <a aria-label="Rooftop Snipers" href="https://www.y8.com/games/rooftop_snipers">
+    <input type="hidden" name="for-girls-147623" id="for-girls-147623" value="false" />
+    
+
+    <div class="item__thumbarea">
+      <div class="item__microthumb"></div>
+      <div class="item__img-container">
+        <img alt="Rooftop Snipers" class="lazy thumb playable" data-src="https://cdn2.y8.com/cloudimage/390039/file/w180h135_webp-b7de67d176e6ddafd8b32291e4254f1a.webp" data-srcset="https://cdn2.y8.com/cloudimage/390039/file/w180h135_webp-b7de67d176e6ddafd8b32291e4254f1a.webp 180w, https://cdn2.y8.com/cloudimage/390039/file/w180h135_retina_webp-8faeb2100db124af6b84092366b6de1d.webp 360w, https://cdn2.y8.com/cloudimage/390039/file/w380h285_webp-2c49dd6f423b655a16d44c36a0212c00.webp 380w, https://cdn2.y8.com/cloudimage/390039/file/w380h285_retina_webp-2f0cae1fcf825fcfe8e4c33dab88cdba.webp 760w" data-sizes="180px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" />
+      </div>
+    </div>
+
+    <div class="item__infos">
+      <p class="item__title ltr">Rooftop Snipers</p>
+      <span class="item__rating">8.1</span>
+    </div>
+
+</a>
+
+</li>
+<li id="item_158230" class="item thumb videobox mobile-disallow grid-column item--related-games" data-item-id="158230" data-label-ids="1 Player,2 Player,Shooting,Adventure,Unity3D,WebGL,Action,Killing Games,Purchase Equipment Upgrades,Y8 Account,Y8 Achievements,Y8 Highscore,Y8 Save" data-technologies="[&quot;unity_webgl&quot;]" data-av1-movie="https://cdn2.y8.com/cloudvideo/2369/file/av1_4x3-2e098b9902f25c6cd88b02e0869a0b27.mp4" data-mp4-movie="https://cdn2.y8.com/cloudvideo/2369/file/h264_4x3-900d85783533cc5224d806bfff13665f.mp4" data-thumb-movie="[]">
+  <a aria-label="Getaway Shootout" href="https://www.y8.com/games/getaway_shootout">
+    <input type="hidden" name="for-girls-158230" id="for-girls-158230" value="false" />
+    
+
+    <div class="item__thumbarea">
+      <div class="item__microthumb"></div>
+      <div class="item__img-container">
+        <img alt="Getaway Shootout" class="lazy thumb playable" data-src="https://cdn2.y8.com/cloudimage/403979/file/w180h135_webp-d67cb8c3aa13646039594a1113a2e5bc.webp" data-srcset="https://cdn2.y8.com/cloudimage/403979/file/w180h135_webp-d67cb8c3aa13646039594a1113a2e5bc.webp 180w, https://cdn2.y8.com/cloudimage/403979/file/w180h135_retina_webp-1172db0fd714b8dfa385064f3825a57e.webp 360w, https://cdn2.y8.com/cloudimage/403979/file/w380h285_webp-603d3fa6fdc29c3117017f24cb0e155e.webp 380w, https://cdn2.y8.com/cloudimage/403979/file/w380h285_retina_webp-4782cd2868f7d0864ebfd7af04b3b882.webp 760w" data-sizes="180px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" />
+      </div>
+    </div>
+
+    <div class="item__infos">
+      <p class="item__title ltr">Getaway Shootout</p>
+      <span class="item__rating">8.5</span>
+    </div>
+
+</a>
+
+</li>
+<li id="item_159486" class="item thumb videobox mobile-disallow grid-column item--related-games" data-item-id="159486" data-label-ids="1 Player,Action,Hack and Slash,Free Game,HTML5,Killing Games,Retro,Zombies" data-technologies="[&quot;html5&quot;]" data-av1-movie="https://cdn2.y8.com/cloudvideo/86995/file/av1_4x3-9472f10cb617355ea58b00325c0f3089.mp4" data-mp4-movie="https://cdn2.y8.com/cloudvideo/86995/file/h264_4x3-ab6a7992cc4de53b74546758d02c2da9.mp4" data-thumb-movie="[]">
+  <a aria-label="Zedbeard" href="https://www.y8.com/games/zedbeard">
+    <input type="hidden" name="for-girls-159486" id="for-girls-159486" value="false" />
+    
+
+    <div class="item__thumbarea">
+      <div class="item__microthumb"></div>
+      <div class="item__img-container">
+        <img alt="Zedbeard" class="lazy thumb playable" data-src="https://cdn2.y8.com/cloudimage/102049/file/w180h135_webp-b39b432fd87c8da6a5b044763918d216.webp" data-srcset="https://cdn2.y8.com/cloudimage/102049/file/w180h135_webp-b39b432fd87c8da6a5b044763918d216.webp 180w, https://cdn2.y8.com/cloudimage/102049/file/w180h135_retina_webp-3e933f48a5cdb16ab1a163aa3886634c.webp 360w, https://cdn2.y8.com/cloudimage/102049/file/w380h285_webp-7a9aa1ceeb607cd142a83704ab7319a2.webp 380w, https://cdn2.y8.com/cloudimage/102049/file/w380h285_retina_webp-cf6ea8f43ead4233945cf85647b67f39.webp 760w" data-sizes="180px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" />
+      </div>
+    </div>
+
+    <div class="item__infos">
+      <p class="item__title ltr">Zedbeard</p>
+      <span class="item__rating">5.0</span>
+    </div>
+
+</a>
+
+</li>
+<li id="item_181731" class="item thumb videobox mobile-friendly grid-column item--related-games" data-item-id="181731" data-label-ids="GameDistribution.com,1 Player,2 Player,Android game,Fighting,Gun Games,HTML5,iPad,iPhone,Mobile,Mouse Skill,Ragdoll,Shooting,Touchscreen" data-technologies="[&quot;html5&quot;]" data-av1-movie="https://cdn2.y8.com/cloudvideo/455/file/av1_4x3-eb5a8b30aeb56a365375c7ae4f7037fd.mp4" data-mp4-movie="https://cdn2.y8.com/cloudvideo/455/file/h264_4x3-097fa78d8108bb4c9da76ad819739fd2.mp4" data-thumb-movie="[]">
+  <a aria-label="Drunken Duell" href="https://www.y8.com/games/drunken_duel">
+    <input type="hidden" name="for-girls-181731" id="for-girls-181731" value="false" />
+    
+
+    <div class="item__thumbarea">
+      <div class="item__microthumb"></div>
+      <div class="item__img-container">
+        <img alt="Drunken Duell" class="lazy thumb playable" data-src="https://cdn2.y8.com/cloudimage/342745/file/w180h135_webp-78d0368e04959e245511ff1f37f44673.webp" data-srcset="https://cdn2.y8.com/cloudimage/342745/file/w180h135_webp-78d0368e04959e245511ff1f37f44673.webp 180w, https://cdn2.y8.com/cloudimage/342745/file/w180h135_retina_webp-1c206fa734fcdb153c36ae747c556598.webp 360w, https://cdn2.y8.com/cloudimage/342745/file/w380h285_webp-fdf5406b09dbbe00b053ff36d13486b9.webp 380w, https://cdn2.y8.com/cloudimage/342745/file/w380h285_retina_webp-e47321f4bd873b49b397ee1b2f45c064.webp 760w" data-sizes="180px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" />
+      </div>
+    </div>
+
+    <div class="item__infos">
+      <p class="item__title ltr">Drunken Duell</p>
+      <span class="item__rating">7.1</span>
+    </div>
+
+</a>
+
+</li>
+<li id="item_183789" class="item thumb videobox mobile-disallow grid-column item--related-games" data-item-id="183789" data-label-ids="1 Player,Evade,Graveyard,HTML5,Mouse Skill,Shooting,Survival Horror,Undead,Zombies,Blood,Cowboy" data-technologies="[&quot;html5&quot;]" data-av1-movie="https://cdn2.y8.com/cloudvideo/38003/file/av1_4x3-84109178ccb928f92acbda899b5f5d57.mp4" data-mp4-movie="https://cdn2.y8.com/cloudvideo/38003/file/h264_4x3-f29d0cab79fd17ed1ef5a4d79ab39e5e.mp4" data-thumb-movie="[]">
+  <a aria-label="Shooting Cell" href="https://www.y8.com/games/shooting_cell">
+    <input type="hidden" name="for-girls-183789" id="for-girls-183789" value="false" />
+    
+
+    <div class="item__thumbarea">
+      <div class="item__microthumb"></div>
+      <div class="item__img-container">
+        <img alt="Shooting Cell" class="lazy thumb playable" data-src="https://cdn2.y8.com/cloudimage/82547/file/w180h135_webp-44b1ce053de5f1ba6139a5b247936842.webp" data-srcset="https://cdn2.y8.com/cloudimage/82547/file/w180h135_webp-44b1ce053de5f1ba6139a5b247936842.webp 180w, https://cdn2.y8.com/cloudimage/82547/file/w180h135_retina_webp-4ddb30896999313e670256073792179c.webp 360w, https://cdn2.y8.com/cloudimage/82547/file/w380h285_webp-2d7c40e0bf724bc5b92c6befc57acc49.webp 380w, https://cdn2.y8.com/cloudimage/82547/file/w380h285_retina_webp-6b3879bca039654273e7d4bbe83ecaf7.webp 760w" data-sizes="180px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" />
+      </div>
+    </div>
+
+    <div class="item__infos">
+      <p class="item__title ltr">Shooting Cell</p>
+      <span class="item__rating">7.2</span>
+    </div>
+
+</a>
+
+</li>
+<li id="item_188226" class="item thumb videobox mobile-friendly grid-column item--related-games" data-item-id="188226" data-label-ids="1 Player,2 Player,Boxing Games,Drunk,Fun,HTML5,Sports,Touchscreen,Android game,Mobile,Ragdoll,iPad,iPhone,GameDistribution.com,Fighting" data-technologies="[&quot;html5&quot;]" data-av1-movie="https://cdn2.y8.com/cloudvideo/109/file/av1_4x3-35cdefbb949a275adfb6bc93765570ec.mp4" data-mp4-movie="https://cdn2.y8.com/cloudvideo/109/file/h264_4x3-769c29ddf5036f8505029ea33f226fe8.mp4" data-thumb-movie="[]">
+  <a aria-label="Drunken Boxing" href="https://www.y8.com/games/drunken_boxing">
+    <input type="hidden" name="for-girls-188226" id="for-girls-188226" value="false" />
+    
+
+    <div class="item__thumbarea">
+      <div class="item__microthumb"></div>
+      <div class="item__img-container">
+        <img alt="Drunken Boxing" class="lazy thumb playable" data-src="https://cdn2.y8.com/cloudimage/11423/file/w180h135_webp-5e5a0b4eb06ccc742a3fa1a64c3be4d1.webp" data-srcset="https://cdn2.y8.com/cloudimage/11423/file/w180h135_webp-5e5a0b4eb06ccc742a3fa1a64c3be4d1.webp 180w, https://cdn2.y8.com/cloudimage/11423/file/w180h135_retina_webp-024acc00d50a8a13f5e6a1892093d653.webp 360w, https://cdn2.y8.com/cloudimage/11423/file/w380h285_webp-f4139d5da66b270f65b8a652d61527fb.webp 380w, https://cdn2.y8.com/cloudimage/11423/file/w380h285_retina_webp-37d2d7b3961d6546da27b0ba4dedc5b5.webp 760w" data-sizes="180px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" />
+      </div>
+    </div>
+
+    <div class="item__infos">
+      <p class="item__title ltr">Drunken Boxing</p>
+      <span class="item__rating">6.5</span>
+    </div>
+
+</a>
+
+</li>
+<li id="item_197542" class="item thumb videobox mobile-disallow grid-column item--related-games" data-item-id="197542" data-label-ids="GameDistribution.com,1 Player,2 Player,3D,Fighting,Punching,Unity3D,WebGL,Drunk" data-technologies="[&quot;unity_webgl&quot;]" data-av1-movie="https://cdn2.y8.com/cloudvideo/647/file/av1_4x3-1e4c1332cf4e85f7d1244b8f06b36e7f.mp4" data-mp4-movie="https://cdn2.y8.com/cloudvideo/647/file/h264_4x3-a9556576107f6aa875835373f45213c9.mp4" data-thumb-movie="[]">
+  <a aria-label="Drunken Slap Wars!" href="https://www.y8.com/games/drunken_slap_wars_">
+    <input type="hidden" name="for-girls-197542" id="for-girls-197542" value="false" />
+    
+
+    <div class="item__thumbarea">
+      <div class="item__microthumb"></div>
+      <div class="item__img-container">
+        <img alt="Drunken Slap Wars!" class="lazy thumb playable" data-src="https://cdn2.y8.com/cloudimage/36351/file/w180h135_webp-c290336ff2e7fc925850b089d42fe302.webp" data-srcset="https://cdn2.y8.com/cloudimage/36351/file/w180h135_webp-c290336ff2e7fc925850b089d42fe302.webp 180w, https://cdn2.y8.com/cloudimage/36351/file/w180h135_retina_webp-d642b6ece287043c26de6f4997df0891.webp 360w, https://cdn2.y8.com/cloudimage/36351/file/w380h285_webp-51220e1e2bc6b5163fcbf220e5d9152d.webp 380w, https://cdn2.y8.com/cloudimage/36351/file/w380h285_retina_webp-9a4fae031a27a092b89aae32de04d4a7.webp 760w" data-sizes="180px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" />
+      </div>
+    </div>
+
+    <div class="item__infos">
+      <p class="item__title ltr">Drunken Slap Wars!</p>
+      <span class="item__rating">6.4</span>
+    </div>
+
+</a>
+
+</li>
+<li id="item_402" class="item thumb videobox mobile-disallow grid-column item--related-games" data-item-id="402" data-label-ids="Fighting,1 Player,Flash,Action,Sports,Boxing Games" data-technologies="[&quot;flash&quot;]" data-av1-movie="https://cdn2.y8.com/cloudvideo/1835/file/av1_4x3-d5f41908e96b9af821e2ae2c7ac77184.mp4" data-mp4-movie="https://cdn2.y8.com/cloudvideo/1835/file/h264_4x3-53c585a64f32a34e452659170c91145a.mp4" data-thumb-movie="[]">
+  <a aria-label="2D Knock-Out" href="https://www.y8.com/games/2d_knock_out">
+    <input type="hidden" name="for-girls-402" id="for-girls-402" value="false" />
+    <span class="item-icon item-icon--ruffle">Ruffle</span>
+
+    <div class="item__thumbarea">
+      <div class="item__microthumb"></div>
+      <div class="item__img-container">
+        <img alt="2D Knock-Out" class="lazy thumb playable" data-src="https://cdn2.y8.com/cloudimage/402433/file/w180h135_webp-e0e613dc08d0b09add6aefd25c29d8f0.webp" data-srcset="https://cdn2.y8.com/cloudimage/402433/file/w180h135_webp-e0e613dc08d0b09add6aefd25c29d8f0.webp 180w, https://cdn2.y8.com/cloudimage/402433/file/w180h135_retina_webp-89e6b595ef62b9241f6287f213f98fee.webp 360w, https://cdn2.y8.com/cloudimage/402433/file/w380h285_webp-d722dc9e8daef2fb19bdec124cf0e180.webp 380w, https://cdn2.y8.com/cloudimage/402433/file/w380h285_retina_webp-a22232682ac4eb8020cb1e64293399fc.webp 760w" data-sizes="180px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" />
+      </div>
+    </div>
+
+    <div class="item__infos">
+      <p class="item__title ltr">2D Knock-Out</p>
+      <span class="item__rating">8.5</span>
+    </div>
+
+</a>
+
+</li>
+<li id="item_1487" class="item thumb videobox mobile-disallow grid-column item--related-games" data-item-id="1487" data-label-ids="Fighting,1 Player,Boxing Games,Punching" data-technologies="[&quot;flash&quot;]" data-av1-movie="https://cdn2.y8.com/cloudvideo/2287/file/av1_4x3-b7608d8507444d3561728fda45d06ea4.mp4" data-mp4-movie="https://cdn2.y8.com/cloudvideo/2287/file/h264_4x3-43ef46f8b50a8701e0adadcb395a7949.mp4" data-thumb-movie="[]">
+  <a aria-label="Boxing 2 x 2" href="https://www.y8.com/games/boxing_2_x_2">
+    <input type="hidden" name="for-girls-1487" id="for-girls-1487" value="false" />
+    <span class="item-icon item-icon--ruffle">Ruffle</span>
+
+    <div class="item__thumbarea">
+      <div class="item__microthumb"></div>
+      <div class="item__img-container">
+        <img alt="Boxing 2 x 2" class="lazy thumb playable" data-src="https://cdn2.y8.com/cloudimage/144767/file/w180h135_webp-a34f8df7affe61cff6cacb69589b7a38.webp" data-srcset="https://cdn2.y8.com/cloudimage/144767/file/w180h135_webp-a34f8df7affe61cff6cacb69589b7a38.webp 180w, https://cdn2.y8.com/cloudimage/144767/file/w180h135_retina_webp-9f651e6e244b9f4b532666287dcfa18e.webp 360w, https://cdn2.y8.com/cloudimage/144767/file/w380h285_webp-aa7e9b0e1c2219203cd123a1c877a496.webp 380w, https://cdn2.y8.com/cloudimage/144767/file/w380h285_retina_webp-ded419d29654dc3f2d0e2de265fd1438.webp 760w" data-sizes="180px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" />
+      </div>
+    </div>
+
+    <div class="item__infos">
+      <p class="item__title ltr">Boxing 2 x 2</p>
+      <span class="item__rating">7.6</span>
+    </div>
+
+</a>
+
+</li>
+<li id="item_2774" class="item thumb videobox mobile-disallow grid-column item--related-games" data-item-id="2774" data-label-ids="Arcade,Fighting,1 Player,Flash,Beat &#39;Em Up,Boxing Games,Side Scrolling,Pixel Art" data-technologies="[&quot;flash&quot;]" data-av1-movie="https://cdn2.y8.com/cloudvideo/13485/file/av1_4x3-7218138ba07bd1187aad4588f024d977.mp4" data-mp4-movie="https://cdn2.y8.com/cloudvideo/13485/file/h264_4x3-3c5bfe3efcc4ccb5ff77365781fadfb9.mp4" data-thumb-movie="[]">
+  <a aria-label="Ivan Drago — Justice Enforcer" href="https://www.y8.com/games/ivan_drago">
+    <input type="hidden" name="for-girls-2774" id="for-girls-2774" value="false" />
+    <span class="item-icon item-icon--ruffle">Ruffle</span>
+
+    <div class="item__thumbarea">
+      <div class="item__microthumb"></div>
+      <div class="item__img-container">
+        <img alt="Ivan Drago — Justice Enforcer" class="lazy thumb playable" data-src="https://cdn2.y8.com/cloudimage/411951/file/w180h135_webp-5a5dcd60d7ceabf7c80b41a15dac5f81.webp" data-srcset="https://cdn2.y8.com/cloudimage/411951/file/w180h135_webp-5a5dcd60d7ceabf7c80b41a15dac5f81.webp 180w, https://cdn2.y8.com/cloudimage/411951/file/w180h135_retina_webp-3b00b3ce3443af076715f8961dcc02f0.webp 360w, https://cdn2.y8.com/cloudimage/411951/file/w380h285_webp-64d1da741f985506fa36c0cb69a9e68d.webp 380w, https://cdn2.y8.com/cloudimage/411951/file/w380h285_retina_webp-f2c7d29cbaa1d4820d4e66b796b4f760.webp 760w" data-sizes="180px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" />
+      </div>
+    </div>
+
+    <div class="item__infos">
+      <p class="item__title ltr">Ivan Drago — Justice Enforcer</p>
+      <span class="item__rating">8.4</span>
+    </div>
+
+</a>
+
+</li>
+<li id="item_3508" class="item thumb videobox mobile-disallow grid-column item--related-games" data-item-id="3508" data-label-ids="2 Player,Fighting,1 Player,Action,Sports,Punching,Boxing Games" data-technologies="[&quot;flash&quot;]" data-av1-movie="https://cdn2.y8.com/cloudvideo/2387/file/av1_4x3-c2ad5a0d505ff1c837421d951471a2a2.mp4" data-mp4-movie="https://cdn2.y8.com/cloudvideo/2387/file/h264_4x3-4b6bd21c0a6b4c15d14aea7dcc14817c.mp4" data-thumb-movie="[]">
+  <a aria-label="Hot Blood Boxing" href="https://www.y8.com/games/hot_blood_boxing">
+    <input type="hidden" name="for-girls-3508" id="for-girls-3508" value="false" />
+    <span class="item-icon item-icon--ruffle">Ruffle</span>
+
+    <div class="item__thumbarea">
+      <div class="item__microthumb"></div>
+      <div class="item__img-container">
+        <img alt="Hot Blood Boxing" class="lazy thumb playable" data-src="https://cdn2.y8.com/cloudimage/146947/file/w180h135_webp-977864c29959448d2b529bb629f41f87.webp" data-srcset="https://cdn2.y8.com/cloudimage/146947/file/w180h135_webp-977864c29959448d2b529bb629f41f87.webp 180w, https://cdn2.y8.com/cloudimage/146947/file/w180h135_retina_webp-a8a8d87f152639a92caf9c2c723aaedb.webp 360w, https://cdn2.y8.com/cloudimage/146947/file/w380h285_webp-e25ec4c997ee7eee5a26721a8680ce43.webp 380w, https://cdn2.y8.com/cloudimage/146947/file/w380h285_retina_webp-2b7f5e1912b9ad759efafde1ac0c3675.webp 760w" data-sizes="180px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" />
+      </div>
+    </div>
+
+    <div class="item__infos">
+      <p class="item__title ltr">Hot Blood Boxing</p>
+      <span class="item__rating">8.3</span>
+    </div>
+
+</a>
+
+</li>
+<li id="item_4127" class="item thumb videobox mobile-disallow grid-column item--related-games" data-item-id="4127" data-label-ids="1 Player,Action,Sports,Blood,Gore,Killing Games,Terrorist,Punching,Boxing Games,Funny,Violence" data-technologies="[&quot;flash&quot;]" data-av1-movie="https://cdn2.y8.com/cloudvideo/3615/file/av1_4x3-467f9dd21778ab1a42f579f963f6fa3b.mp4" data-mp4-movie="https://cdn2.y8.com/cloudvideo/3615/file/h264_4x3-0eb5ec6bf2de8a69c4ab2ebb793153fb.mp4" data-thumb-movie="[]">
+  <a aria-label="Osama Sissy Fight" href="https://www.y8.com/games/osama_sissy_fight">
+    <input type="hidden" name="for-girls-4127" id="for-girls-4127" value="false" />
+    <span class="item-icon item-icon--ruffle">Ruffle</span>
+
+    <div class="item__thumbarea">
+      <div class="item__microthumb"></div>
+      <div class="item__img-container">
+        <img alt="Osama Sissy Fight" class="lazy thumb playable" data-src="https://cdn2.y8.com/cloudimage/147685/file/w180h135_webp-b53112e26da6fb0e22ab3e071a58cddb.webp" data-srcset="https://cdn2.y8.com/cloudimage/147685/file/w180h135_webp-b53112e26da6fb0e22ab3e071a58cddb.webp 180w, https://cdn2.y8.com/cloudimage/147685/file/w180h135_retina_webp-61b1eaf4d45c2f15c8b394666287f000.webp 360w, https://cdn2.y8.com/cloudimage/147685/file/w380h285_webp-f0b17160c394eee07ed4d1ea390ab49a.webp 380w, https://cdn2.y8.com/cloudimage/147685/file/w380h285_retina_webp-e52144b2827d8259661d225fb7929f54.webp 760w" data-sizes="180px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" />
+      </div>
+    </div>
+
+    <div class="item__infos">
+      <p class="item__title ltr">Osama Sissy Fight</p>
+      <span class="item__rating">8.1</span>
+    </div>
+
+</a>
+
+</li>
+<li id="item_5046" class="item thumb videobox mobile-disallow grid-column item--related-games" data-item-id="5046" data-label-ids="Fighting,1 Player,Flash,Punching,Boxing Games,Funny,Celebrity" data-technologies="[&quot;flash&quot;]" data-av1-movie="https://cdn2.y8.com/cloudvideo/8161/file/av1_4x3-5143d848ee987dd73be4851b33c84c2d.mp4" data-mp4-movie="https://cdn2.y8.com/cloudvideo/8161/file/h264_4x3-c9edc634f92855468068645878ec0f0d.mp4" data-thumb-movie="[]">
+  <a aria-label="Celebrity Smackdown" href="https://www.y8.com/games/celebrity_smackdown">
+    <input type="hidden" name="for-girls-5046" id="for-girls-5046" value="false" />
+    <span class="item-icon item-icon--ruffle">Ruffle</span>
+
+    <div class="item__thumbarea">
+      <div class="item__microthumb"></div>
+      <div class="item__img-container">
+        <img alt="Celebrity Smackdown" class="lazy thumb playable" data-src="https://cdn2.y8.com/cloudimage/148903/file/w180h135_webp-5aa641975bcc373db606c5d53b335976.webp" data-srcset="https://cdn2.y8.com/cloudimage/148903/file/w180h135_webp-5aa641975bcc373db606c5d53b335976.webp 180w, https://cdn2.y8.com/cloudimage/148903/file/w180h135_retina_webp-ed8f20862259f92120154d4cd5f3431e.webp 360w, https://cdn2.y8.com/cloudimage/148903/file/w380h285_webp-2c38db7bd3c15bb2d56596840a44dcbf.webp 380w, https://cdn2.y8.com/cloudimage/148903/file/w380h285_retina_webp-9bede99e8052b050c0cc76d19cc2eecb.webp 760w" data-sizes="180px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" />
+      </div>
+    </div>
+
+    <div class="item__infos">
+      <p class="item__title ltr">Celebrity Smackdown</p>
+      <span class="item__rating">8.1</span>
+    </div>
+
+</a>
+
+</li>
+<li id="item_5307" class="item thumb videobox mobile-disallow grid-column item--related-games" data-item-id="5307" data-label-ids="Fighting,1 Player,Action,Sports,Punching,Boxing Games" data-technologies="[&quot;flash&quot;]" data-av1-movie="https://cdn2.y8.com/cloudvideo/3271/file/av1_4x3-7b877d215943c2d19c03fc88469bc04a.mp4" data-mp4-movie="https://cdn2.y8.com/cloudvideo/3271/file/h264_4x3-328e43ee39e5b9b8fef7c9297490ece2.mp4" data-thumb-movie="[]">
+  <a aria-label="Sidering Knockout" href="https://www.y8.com/games/sidering_knockout">
+    <input type="hidden" name="for-girls-5307" id="for-girls-5307" value="false" />
+    <span class="item-icon item-icon--ruffle">Ruffle</span>
+
+    <div class="item__thumbarea">
+      <div class="item__microthumb"></div>
+      <div class="item__img-container">
+        <img alt="Sidering Knockout" class="lazy thumb playable" data-src="https://cdn2.y8.com/cloudimage/149239/file/w180h135_webp-c959c3a2e67e05f8358de495fb19af54.webp" data-srcset="https://cdn2.y8.com/cloudimage/149239/file/w180h135_webp-c959c3a2e67e05f8358de495fb19af54.webp 180w, https://cdn2.y8.com/cloudimage/149239/file/w180h135_retina_webp-08390afea154cfe07043aaf01644a9f4.webp 360w, https://cdn2.y8.com/cloudimage/149239/file/w380h285_webp-44a23de2448a41b59d17ff5e83d9c6d2.webp 380w, https://cdn2.y8.com/cloudimage/149239/file/w380h285_retina_webp-94c12d478984051604e8811ec88f80f3.webp 760w" data-sizes="180px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" />
+      </div>
+    </div>
+
+    <div class="item__infos">
+      <p class="item__title ltr">Sidering Knockout</p>
+      <span class="item__rating">8.8</span>
+    </div>
+
+</a>
+
+</li>
+<li id="item_6440" class="item thumb videobox mobile-disallow grid-column item--related-games" data-item-id="6440" data-label-ids="Fighting,1 Player,Flash,Action,Punching,Boxing Games,Funny,Christmas,Celebrity" data-technologies="[&quot;flash&quot;]" data-av1-movie="https://cdn2.y8.com/cloudvideo/8371/file/av1_4x3-3f56f16c35ce27152979c2be0180c4e8.mp4" data-mp4-movie="https://cdn2.y8.com/cloudvideo/8371/file/h264_4x3-8b7fefbbda8bf5afea47238f84a93225.mp4" data-thumb-movie="[]">
+  <a aria-label="Celebrity Smackdown 4" href="https://www.y8.com/games/celebrity_smackdown_4">
+    <input type="hidden" name="for-girls-6440" id="for-girls-6440" value="false" />
+    <span class="item-icon item-icon--ruffle">Ruffle</span>
+
+    <div class="item__thumbarea">
+      <div class="item__microthumb"></div>
+      <div class="item__img-container">
+        <img alt="Celebrity Smackdown 4" class="lazy thumb playable" data-src="https://cdn2.y8.com/cloudimage/383171/file/w180h135_webp-b7e0c8c0989677a0ab45ebb653638e0a.webp" data-srcset="https://cdn2.y8.com/cloudimage/383171/file/w180h135_webp-b7e0c8c0989677a0ab45ebb653638e0a.webp 180w, https://cdn2.y8.com/cloudimage/383171/file/w180h135_retina_webp-2d5fab1f4f49366f25ed678e2e5c0495.webp 360w, https://cdn2.y8.com/cloudimage/383171/file/w380h285_webp-4d5fda161d63c12a326fa164dbda3bdd.webp 380w, https://cdn2.y8.com/cloudimage/383171/file/w380h285_retina_webp-976818dc8928b59c030e9fde55f541ca.webp 760w" data-sizes="180px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" />
+      </div>
+    </div>
+
+    <div class="item__infos">
+      <p class="item__title ltr">Celebrity Smackdown 4</p>
+      <span class="item__rating">7.6</span>
+    </div>
+
+</a>
+
+</li>
+<li id="item_6522" class="item thumb videobox mobile-disallow grid-column item--related-games" data-item-id="6522" data-label-ids="Fighting,1 Player,Flash,Action,Sports,Punching,Boxing Games" data-technologies="[&quot;flash&quot;]" data-av1-movie="https://cdn2.y8.com/cloudvideo/16535/file/av1_4x3-18bf55cae9a7eaf90912bf642986b09a.mp4" data-mp4-movie="https://cdn2.y8.com/cloudvideo/16535/file/h264_4x3-abadd1b246a44b9154bac0c1d10162de.mp4" data-thumb-movie="[]">
+  <a aria-label="The Fighter Practice" href="https://www.y8.com/games/the_fighter_practice">
+    <input type="hidden" name="for-girls-6522" id="for-girls-6522" value="false" />
+    <span class="item-icon item-icon--ruffle">Ruffle</span>
+
+    <div class="item__thumbarea">
+      <div class="item__microthumb"></div>
+      <div class="item__img-container">
+        <img alt="The Fighter Practice" class="lazy thumb playable" data-src="https://cdn2.y8.com/cloudimage/404705/file/w180h135_webp-13eb9cf988ac51b00ae87ab6ce860db8.webp" data-srcset="https://cdn2.y8.com/cloudimage/404705/file/w180h135_webp-13eb9cf988ac51b00ae87ab6ce860db8.webp 180w, https://cdn2.y8.com/cloudimage/404705/file/w180h135_retina_webp-605603eea13d6a2689fddd57481b1942.webp 360w, https://cdn2.y8.com/cloudimage/404705/file/w380h285_webp-58bae54836561b7a22a3d2604fbf813c.webp 380w, https://cdn2.y8.com/cloudimage/404705/file/w380h285_retina_webp-d8b17216356f34445e5846c84a2e6e32.webp 760w" data-sizes="180px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" />
+      </div>
+    </div>
+
+    <div class="item__infos">
+      <p class="item__title ltr">The Fighter Practice</p>
+      <span class="item__rating">8.4</span>
+    </div>
+
+</a>
+
+</li>
+<li id="item_17711" class="item thumb videobox mobile-disallow grid-column item--related-games" data-item-id="17711" data-label-ids="Fighting,1 Player,Action,Sports,Punching,Boxing Games,Blood,Gore,Violence" data-technologies="[&quot;flash&quot;]" data-av1-movie="https://cdn2.y8.com/cloudvideo/269/file/av1_4x3-6ba7179d1072115325179aba573b1a29.mp4" data-mp4-movie="https://cdn2.y8.com/cloudvideo/269/file/h264_4x3-4a5f8da5352dacb4f1d365490cb624b2.mp4" data-thumb-movie="[]">
+  <a aria-label="Celebrity Bash" href="https://www.y8.com/games/celebrity_bash">
+    <input type="hidden" name="for-girls-17711" id="for-girls-17711" value="false" />
+    <span class="item-icon item-icon--ruffle">Ruffle</span>
+
+    <div class="item__thumbarea">
+      <div class="item__microthumb"></div>
+      <div class="item__img-container">
+        <img alt="Celebrity Bash" class="lazy thumb playable" data-src="https://cdn2.y8.com/cloudimage/167269/file/w180h135_webp-c0ade2eb29c93ad54db686dc8e29016a.webp" data-srcset="https://cdn2.y8.com/cloudimage/167269/file/w180h135_webp-c0ade2eb29c93ad54db686dc8e29016a.webp 180w, https://cdn2.y8.com/cloudimage/167269/file/w180h135_retina_webp-16e6c23566f01b1b880534d21273764f.webp 360w, https://cdn2.y8.com/cloudimage/167269/file/w380h285_webp-15c621935a407e9406564f48f6cfec15.webp 380w, https://cdn2.y8.com/cloudimage/167269/file/w380h285_retina_webp-b144d568649b2ea66d0b7ac175b5afd5.webp 760w" data-sizes="180px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" />
+      </div>
+    </div>
+
+    <div class="item__infos">
+      <p class="item__title ltr">Celebrity Bash</p>
+      <span class="item__rating">7.8</span>
+    </div>
+
+</a>
+
+</li>
+<li id="item_24855" class="item thumb videobox mobile-disallow grid-column item--related-games" data-item-id="24855" data-label-ids="Fighting,1 Player,Action,Blood,Boxing Games,Wrestling" data-technologies="[&quot;flash&quot;]" data-av1-movie="https://cdn2.y8.com/cloudvideo/21789/file/av1_4x3-d3cdace8544d8b0ae6ada56b5271d697.mp4" data-mp4-movie="https://cdn2.y8.com/cloudvideo/21789/file/h264_4x3-1f375ad13218560f0ffba345c367a7a0.mp4" data-thumb-movie="[]">
+  <a aria-label="Smash Boxing" href="https://www.y8.com/games/smash_boxing">
+    <input type="hidden" name="for-girls-24855" id="for-girls-24855" value="false" />
+    <span class="item-icon item-icon--ruffle">Ruffle</span>
+
+    <div class="item__thumbarea">
+      <div class="item__microthumb"></div>
+      <div class="item__img-container">
+        <img alt="Smash Boxing" class="lazy thumb playable" data-src="https://cdn2.y8.com/cloudimage/416937/file/w180h135_webp-9ac42a302cc6b75df5f562d4598b6838.webp" data-srcset="https://cdn2.y8.com/cloudimage/416937/file/w180h135_webp-9ac42a302cc6b75df5f562d4598b6838.webp 180w, https://cdn2.y8.com/cloudimage/416937/file/w180h135_retina_webp-cdeaa7843ec2a5250fa0814f31f48ee0.webp 360w, https://cdn2.y8.com/cloudimage/416937/file/w380h285_webp-d6105b4fb8db417072e009891c23e029.webp 380w, https://cdn2.y8.com/cloudimage/416937/file/w380h285_retina_webp-354e953ce2076f8c7c53ae9fc287b62b.webp 760w" data-sizes="180px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" />
+      </div>
+    </div>
+
+    <div class="item__infos">
+      <p class="item__title ltr">Smash Boxing</p>
+      <span class="item__rating">8.4</span>
+    </div>
+
+</a>
+
+</li>
+<li id="item_32290" class="item thumb videobox mobile-disallow grid-column item--related-games" data-item-id="32290" data-label-ids="Fighting,1 Player,Gore,Boxing Games,Violence,Punching,Newgrounds" data-technologies="[&quot;flash&quot;]" data-av1-movie="https://cdn2.y8.com/cloudvideo/799/file/av1_4x3-cd78dcf4770c1bad7131442a083b7375.mp4" data-mp4-movie="https://cdn2.y8.com/cloudvideo/799/file/h264_4x3-f1e494cc11784522c3a95f0ecb339b21.mp4" data-thumb-movie="[]">
+  <a aria-label="The Jersey Situation" href="https://www.y8.com/games/the_jersey_situation">
+    <input type="hidden" name="for-girls-32290" id="for-girls-32290" value="false" />
+    <span class="item-icon item-icon--ruffle">Ruffle</span>
+
+    <div class="item__thumbarea">
+      <div class="item__microthumb"></div>
+      <div class="item__img-container">
+        <img alt="The Jersey Situation" class="lazy thumb playable" data-src="https://cdn2.y8.com/cloudimage/342603/file/w180h135_webp-2abbf4c5694203b9c615563b86492458.webp" data-srcset="https://cdn2.y8.com/cloudimage/342603/file/w180h135_webp-2abbf4c5694203b9c615563b86492458.webp 180w, https://cdn2.y8.com/cloudimage/342603/file/w180h135_retina_webp-e594186f99000be7ea4352213ad17695.webp 360w, https://cdn2.y8.com/cloudimage/342603/file/w380h285_webp-6e754bfc3f17a6d016d501514d27ba61.webp 380w, https://cdn2.y8.com/cloudimage/342603/file/w380h285_retina_webp-2e6a65bfe06bb86c94da5c1da82a4fbb.webp 760w" data-sizes="180px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" />
+      </div>
+    </div>
+
+    <div class="item__infos">
+      <p class="item__title ltr">The Jersey Situation</p>
+      <span class="item__rating">8.1</span>
+    </div>
+
+</a>
+
+</li>
+
+</ul>
+  <div class="related-games__footer">
+    <button type="button"
+            class="button button--white button--small-font-size related-games__show-more"
+            >
+      Show More
+    </button>
+
+    <a class="button button--white button--small-font-size related-games__all related-games__all--footer" href="/game/categories/action_fighting">All Related Games</a>
+  </div>
+</div>
+
+  </div>
+
+  <div class="right">
+
+    
+
+
+
+<div id="responsive_ad_aside_game_1" class="ads responsive_ad_aside_game_1" style="min-width: 300px; min-height: 250px;">
+</div>
+
+    
+
+
+
+<div id="responsive_ad_aside_game_2" class="ads responsive_ad_aside_game_2" style="min-width: 300px; min-height: 600px;">
+</div>
+
+      <div class="box walkthrough hidden-xs">
+    <div class="walkthrough__icon">
+      <a href="/animation/boxing_physics_walkthrough" target="_blank">
+        <img data-src="https://img.y8.com/assets/y8/play-button-3cc9f80cc6e5b369b0eae3ecc348cea198a66391c43c5a7b12b93dfb6935aa92.png" class="lazy play-button" alt="play button" src="" />
+        <img alt="Boxing Physics Walkthrough" class="walkthrough-thumb" src="https://img.y8.com/cloud/v2-y8-thumbs-video-thumbnails-001/277186/s180x135_video_thumbnail.jpg" width="180" height="135" />
+      </a>
+    </div>
+    <div class="walkthrough__info">
+      <div class="walkthrough__title">
+        <a href="/animation/boxing_physics_walkthrough" target="_blank">
+          Boxing Physics Walkthrough
+        </a>
+      </div>
+      <p class="walkthrough__text">Stuck? See how to complete the game.</p>
+    </div>
+  </div>
+
+
+    
+
+    
+
+    
+
+    <div class="box box--game-page tags">
+      <div class="block-title">
+        Tags
+      </div>
+      <div class="tags-list tags-list--show"><a class="tag-item" title="1 player" aria-label="1 player" href="/tags/1_player"><i class="tag-icons tag-icons--games tag-icons--1_player"></i><p>1 player</p></a><a class="tag-item" title="2 player" aria-label="2 player" href="/tags/2_player"><i class="tag-icons tag-icons--games tag-icons--2_player"></i><p>2 player</p></a><a class="tag-item" title="Boxing" aria-label="Boxing" href="/tags/boxing"><i class="tag-icons tag-icons--games tag-icons--boxing"></i><p>Boxing</p></a><a class="tag-item" title="Fighting" aria-label="Fighting" href="/tags/fighting"><i class="tag-icons tag-icons--games tag-icons--fighting"></i><p>Fighting</p></a><a class="tag-item" title="Local Multiplayer" aria-label="Local Multiplayer" href="/tags/local_multiplayer"><i class="tag-icons tag-icons--games tag-icons--local_multiplayer"></i><p>Local Multiplayer</p></a><a class="tag-item" title="Physics" aria-label="Physics" href="/tags/physics"><i class="tag-icons tag-icons--games tag-icons--physics"></i><p>Physics</p></a><a class="tag-item" title="WebGL" aria-label="WebGL" href="/tags/webgl"><i class="tag-icons tag-icons--games tag-icons--webgl"></i><p>WebGL</p></a><a class="tag-item" title="Y8 Account" aria-label="Y8 Account" href="/tags/y8_account"><i class="tag-icons tag-icons--games tag-icons--y8_account"></i><p>Y8 Account</p></a><a class="tag-item" title="Y8 Achievements" aria-label="Y8 Achievements" href="/tags/y8_achievements"><i class="tag-icons tag-icons--games tag-icons--y8_achievements"></i><p>Y8 Achievements</p></a><a class="tag-item" title="Y8 Cloud Save" aria-label="Y8 Cloud Save" href="/tags/y8_cloud_save"><i class="tag-icons tag-icons--games tag-icons--y8_cloud_save"></i><p>Y8 Cloud Save</p></a><a class="tag-item" title="Y8 Highscore" aria-label="Y8 Highscore" href="/tags/y8_highscore"><i class="tag-icons tag-icons--games tag-icons--y8_highscore"></i><p>Y8 Highscore</p></a><a class="tag-item" title="Y8 Originals" aria-label="Y8 Originals" href="/tags/y8_originals"><i class="tag-icons tag-icons--games tag-icons--y8_originals"></i><p>Y8 Originals</p></a></div>
+    </div>
+
+      <div class="box box--game-page idnet-leaderboard hidden-xs">
+
+        <div class="idnet-leaderboard__title">
+          <div class="block-title">
+            Leaderboard
+          </div>
+          <div class="powered-by">
+            Powered by
+            <span class="y8-account-name"><a target="_blank" href="https://account.y8.com">Y8 Account</a></span>
+          </div>
+        </div>
+
+        <div class="leaderboard-list">
+          <div class='js-idnet-leaderboard-instance' data-load-avatars="true" data-visible-pages="3" data-per-page="5" data-default-avatar="https://img.y8.com/assets/y8/default_avatar-d594c7c6e605201898e1dadf838c38d27e4ca38361edcff4022d4fab84368136.png">
+            <script class="js-leaderboard-template" type="text/x-handlebars-template">
+  <a class="member" href="/users/{{playerid}}/{{playername}}" target="_blank" data-playerid="{{playerid}}">
+    <div class="number">{{rank}}</div>
+    <img class="avatar" src="{{imageurl}}" />
+    <div class="text">
+      <span class="name">{{playername}}</span>
+      <br />
+      <span class="points"><b>{{points}}</b> points</span>
+    </div>
+  </a>
+</script>
+
+          </div>
+          <div class='modal idnet-leaderboard-popup' style="display:none;">
+  <div class="box idnet-leaderboard-popup-inner">
+    <h5>High Scores</h5>
+    <div class="leaderboard-powered y8-account-name">
+      <a target="_blank" href="https://account.y8.com">Y8 Account</a>
+    </div>
+    <div class="close close-leaderboard">
+      <img alt="Close Leaderboard" src="https://img.y8.com/assets/close-popup-224828fc1d15c569686dcaf3becd013ff96a17bba95b40694223d1d5b46421ee.png" />
+    </div>
+    <div class="leaderboard-filter-box" align="center"><select name="filter" id="filter"><option value="alltime">All time</option>
+<option value="last30days">Past 30 days</option>
+<option value="last7days">Past 7 days</option>
+<option value="today">Today</option>
+<option value="newest">Newest</option></select></div>
+    <div class="idnet-leaderboard-body"></div>
+    <div class="js-idnet-leaderboard-pagination idnet-leaderboard-pagination idnet-pagination idnet-light-theme"></div>
+  </div>
+</div>
+
+        </div>
+
+        <div class="show-button more">
+          <div class="idnet-leaderboard-popup-toggle">
+            Show more
+            <i class="icon-angle-down"></i>
+          </div>
+        </div>
+      </div>
+
+      <a title="Y8 Highscore Games" class="high-scores-games" href="/tags/y8_highscore">
+        <div class="high-scores-games__title">
+          All Games with High Scores
+        </div>
+</a>
+      <div class="box box--game-page achievements hidden-xs">
+        <div class="block-title block-title--flush">Achievements</div>
+        <div class="achievements__list">
+          <div class="white-box-bg idnet-achievements">
+  <p class="title">
+    Boxing Physics &ndash;
+    <span>
+      achievements (
+      <span class="y8-account-name"><a target="_blank" href="https://account.y8.com">Y8 Account</a></span>
+      powered)
+    </span> &ndash;
+    <a target="_blank" href="/tags/y8_achievements">View all Y8&#39;s games with achievements</a>
+    <img data-src="https://img.y8.com/assets/spinner-5f5b271a335601ed1f03c9ea4af9e708517e8fa4977229307ca47e02b5ab84a3.gif" align="top" class="lazy achievements-loader" alt="Loading..." src="" />
+  </p>
+
+  <div id="achitem-popup" class="achitem-popup" style="display:none;">
+  <div id="achitem-difficulty" class="achitem-difficulty"></div>
+  <div id="achitem-title" class="achitem-title"></div>
+  <div id="achitem-desc" class="achitem-desc"></div>
+  <div id="achitem-awarded" class="achitem-awarded"></div>
+</div>
+
+<div id='idnet-achievements' class="achievements-groupe">
+  <script id="achievements-template" type="text/x-handlebars-template">
+  <div class="achitem" data-achtitle="{{achievement}}" data-achdesc="{{description}}" data-achdifficulty="{{difficulty}}" data-achawarded="{{awarded}}">
+    <img src="https://cdn3.y8.com/achievements/5697ed1cbbddbdbd5000210d/{{icon}}" {{#unless player}}class="disabled"{{/unless}}>
+  </div>
+</script>
+
+  <div class="clear"></div>
+</div>
+
+<div id="idnet-achievements-pagination" class="idnet-achievements-pagination idnet-pagination idnet-light-theme"></div>
+
+<div class="clear"></div>
+
+</div>
+
+        </div>
+      </div>
+
+      <div class="promo-banner promo-banner--embed-game item-embed-toggle hidden-xs" data-item-id="101881">
+  <div class="promo-banner__title">
+    Add this game to your web page
+  </div>
+
+  <div class="promo-banner__subtitle">
+    By embedding the simple code line
+  </div>
+</div>
+<div class="modal item-embed-popup" style="display:none;" id="item-embed-popup-101881">
+    <div class="box embed">
+  <div class="title">Add this game to your web page</div>
+  <div class="embed-pic">
+    <a target="_blank" rel="noreferrer" href="https://www.y8.com/games/boxing_physics"><img srcset="https://cdn2.y8.com/cloudimage/405483/file/w180h135_webp-599cf1c5e6bb1ae792fbfcd5f6129b0f.webp 180w, https://cdn2.y8.com/cloudimage/405483/file/w180h135_retina_webp-c67dcbcd2e1eaeddc3989f5c05c183e3.webp 360w, https://cdn2.y8.com/cloudimage/405483/file/w380h285_webp-c9e02f66a6afa25c4e902715d9eb153f.webp 380w, https://cdn2.y8.com/cloudimage/405483/file/w380h285_retina_webp-19353f36f0db44b327d7fb7349be86b7.webp 760w" sizes="180px" alt="Boxing Physics" class="thumb playable" src="https://cdn2.y8.com/cloudimage/405483/file/w180h135_webp-599cf1c5e6bb1ae792fbfcd5f6129b0f.webp" /><div class='name'>Boxing Physics</div><div class='link'>Play Now!</div></a>
+  </div>
+
+    <div class="textarea-title iframe-embed">iFrame Embed</div>
+    <textarea id="embed-text"><iframe src="https://y8.com/embed/boxing_physics" scrolling="no" style="width: 880px; height: 580px; border: 0; margin: 0; padding: 0;"> </iframe></textarea>
+
+  <div class="btn btn-grey btn-close">Close</div>
+  <span class="copy-msg"></span>
+</div>
+
+</div>
+
+
+      <div class="box game-series" >
+        <div class="game-series-list">
+          <div class="block-title block-title--small block-title--sentence">
+            <a id="series" name="series"></a>
+            PART OF A SERIES:
+            <span class="block-title__series-name">Boxing Physics</span>
+          </div>
+
+          <div class="grid-layout grid-layout--series js-video-grid">
+            <ul class="items-container" id="items_container" data-base-url="/games/boxing_physics">
+              
+<li id="item_107602" class="item thumb videobox grid-column item--series-games" data-item-id="107602" data-label-ids="Y8 Account,Y8 Achievements,Y8 Highscore,Y8 Save,Physics,Sports,Unity3D,WebGL,1 Player,2 Player,Boxing Games,Fun,Fighting,Series,Y8 Original" data-technologies="[&quot;unity_webgl&quot;]" data-av1-movie="https://cdn2.y8.com/cloudvideo/471/file/av1_4x3-2383b24e60689992678e289549175cb1.mp4" data-mp4-movie="https://cdn2.y8.com/cloudvideo/471/file/h264_4x3-2f4d5ccc305d86cab1ffd4518d4e9e92.mp4" data-thumb-movie="[]">
+  <a href="https://www.y8.com/games/boxing_physics_rio_update">
+    <div class="item__thumbarea">
+      <div class="item__microthumb"></div>
+      <div class="item__img-container">
+        <img alt="Boxing Physics Rio Update" class="lazy thumb playable" data-src="https://cdn2.y8.com/cloudimage/405951/file/w180h135_webp-be5e0020372924a99596a8031d5ef589.webp" data-srcset="https://cdn2.y8.com/cloudimage/405951/file/w180h135_webp-be5e0020372924a99596a8031d5ef589.webp 180w, https://cdn2.y8.com/cloudimage/405951/file/w180h135_retina_webp-20c918795f7cc32378834e4ee9cfdee5.webp 360w, https://cdn2.y8.com/cloudimage/405951/file/w380h285_webp-f3adfc910ac47c738da1d134b949ff00.webp 380w, https://cdn2.y8.com/cloudimage/405951/file/w380h285_retina_webp-41d72b941c07aa65660a16cb16a5b690.webp 760w" data-sizes="180px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" />
+      </div>
+    </div>
+    <div class="item__infos">
+      <p class="item__title ltr">Boxing Physics Rio Update</p>
+    </div>
+</a></li>
+</ul>          </div>
+        </div>
+
+        <div class="show-button more" style="display: none;">
+  <a href="#series">
+    More
+    <i class="icon-angle-down"></i>
+  </a>
+</div>
+
+<div class="show-button less" style="display: none;">
+  <a href="#series">
+    Less
+    <i class="icon-angle-up"></i>
+  </a>
+</div>
+
+      </div>
+  </div>
+</div>
+
+<div class="custom-modal custom-modal--report" id="report-modal-101881"
+     role="dialog" aria-modal="true" aria-labelledby="report-modal-title-101881"
+     style="display: none;">
+  <div class="custom-modal__container">
+    <button type="button" class="custom-modal__close js-report-close"
+            aria-label="Close"></button>
+
+    <div class="js-report-intro">
+      <p class="custom-modal__title" id="report-modal-title-101881">Report</p>
+      <p class="custom-modal__subtitle">Please, report if you find any bug, legal issue or harmful content.</p>
+    </div>
+
+    <form class="report-form js-report-form"
+          data-report-url="/items/boxing_physics/report"
+          data-item-id="101881">
+      <label class="report-form__label" for="report-issue-101881">
+        Choose issue type
+      </label>
+
+      <div class="report-form__select">
+        <select id="report-issue-101881" name="issue_type" class="js-report-type" required>
+          <option value="" selected disabled>Not selected</option>
+          <option value="bug">Bug</option>
+          <option value="legal">Legal</option>
+          <option value="harmful">Harmful</option>
+        </select>
+      </div>
+
+      <input type="email" id="report-email-101881" name="email"
+             class="report-form__input report-form__input--email js-report-email"
+             maxlength="255" autocomplete="email" style="display: none;" disabled
+             aria-label="Your email"
+             placeholder="Your email (required)">
+
+      <textarea id="report-message-101881" name="message" class="report-form__input js-report-message" rows="4" maxlength="5000" required
+                aria-label="Message"
+                placeholder="Describe the issue in detail…"></textarea>
+
+      <p class="report-form__error js-report-error" role="alert" style="display: none;"
+         data-error="Your report could not be sent. Please try again."
+         data-throttled="You have sent too many reports. Please try again in an hour."
+         data-email="Please enter a valid email address."></p>
+
+      <div class="report-form__actions">
+        <button type="submit" class="button button--black js-report-submit" disabled>
+          Submit
+        </button>
+        <button type="button" class="button button--white js-report-close">
+          Cancel
+        </button>
+      </div>
+    </form>
+    <div id="report-turnstile-101881"></div>
+    <div class="report-success js-report-success" role="status" tabindex="-1" style="display: none;">
+      <span class="report-success__icon" aria-hidden="true"></span>
+      <p class="report-success__message">Report successfully sent!</p>
+      <button type="button" class="button button--black js-report-close">
+        Continue
+      </button>
+    </div>
+  </div>
+</div>
+

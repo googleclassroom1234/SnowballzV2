@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+
+<html lang="en-us">
+<head><script src="./__external__/kerro.me/js/game-ready_033ea8ef.js"></script>
+<script src="./__external__/kerro.me/js/mimicry.js"></script>
+<meta charset="utf-8"/>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<title>Unity WebGL Player | NGU Idle</title>
+<script src="./Build/UnityLoader.js"></script>
+<script src="./Build/ag.js"></script>
+<script>
+      var gameInstance = UnityLoader.instantiate("gameContainer", "Build/AG.json");	  
+     var ag = null;
+	  try { document.domain = "armorgames.com"; } catch (e) {}
+	  
+	(function (){
+    document.addEventListener("DOMContentLoaded", function(event) {
+        var agiChecks = 0;
+        function checkForAGI() {
+            if (agiChecks > 1000) return;
+
+				try {
+					if (typeof parent.agi !== 'undefined') {
+						ag = new ArmorGames({
+							user_id: parent.apiAuth.user_id,
+							auth_token: parent.apiAuth.auth_token,
+							game_id: parent.apiAuth.game_id,
+							api_key: '215EFBF4-9868-4918-ABA9-17A58D1C4695',
+							agi: parent.agi
+							//env: 'stage'
+						});
+												
+						 ag.authenticateUser().then(function(user) {
+						 gameInstance.SendMessage('AGAPI', 'onUserID', user.uid);
+						 gameInstance.SendMessage('AGAPI', 'onUserName', user.username);
+						 });
+						 
+						  ag.setPurchaseHandler(function(pEvent) {
+						if (pEvent.type == 'completePurchase') {
+							//console.log('compelted purchase');
+							gameInstance.SendMessage('AGAPI', 'consumeAnyOutstandingItems');
+							} else {
+						console.log('cancelled purchase.');
+							gameInstance.SendMessage('AGAPI', 'onPurchaseFailure');
+						}
+						});
+						
+					} else {
+						agiChecks++;
+						window.setTimeout(checkForAGI, 250);
+					}
+				} catch(err) {
+					agiChecks++;
+					window.setTimeout(checkForAGI, 250);
+				}
+			}
+			checkForAGI();
+		});
+	})();
+	  
+	  
+		function startBudgetAP() {	
+		if (ag == null) {		
+			gameInstance.SendMessage('AGAPI', 'onGuestPurchase');
+		 } else {
+			 ag.authenticateUser().then(function(user) {
+				 gameInstance.SendMessage('AGAPI', 'onUserID', user.uid);
+				gameInstance.SendMessage('AGAPI', 'onUserName', user.username);			
+				ag.showStorefront('ni-budget_ap_pack:1');				
+				},
+					function(user) {					
+			 gameInstance.SendMessage('AGAPI', 'onGuestPurchase');}
+						);
+			}	
+		}
+		
+		function startLittleAP() {	
+	 if (ag == null) {		
+			gameInstance.SendMessage('AGAPI', 'onGuestPurchase');
+		 } else {
+			 ag.authenticateUser().then(function(user) {
+				 gameInstance.SendMessage('AGAPI', 'onUserID', user.uid);
+				gameInstance.SendMessage('AGAPI', 'onUserName', user.username);			
+				ag.showStorefront('ni-little_ap_pack:1');				
+				},
+					function(user) {					
+			 gameInstance.SendMessage('AGAPI', 'onGuestPurchase');}
+						);
+			}
+		}
+		
+		 function startSmallAP() {	
+	 if (ag == null) {		
+			gameInstance.SendMessage('AGAPI', 'onGuestPurchase');
+		 } else {
+			 ag.authenticateUser().then(function(user) {
+				 gameInstance.SendMessage('AGAPI', 'onUserID', user.uid);
+				gameInstance.SendMessage('AGAPI', 'onUserName', user.username);			
+				ag.showStorefront('ni-small_ap_pack:1');				
+				},
+					function(user) {					
+			 gameInstance.SendMessage('AGAPI', 'onGuestPurchase');}
+						);
+			}
+		}
+		
+		 function startMediumAP() {	
+	 if (ag == null) {		
+			gameInstance.SendMessage('AGAPI', 'onGuestPurchase');
+		 } else {
+			 ag.authenticateUser().then(function(user) {
+				 gameInstance.SendMessage('AGAPI', 'onUserID', user.uid);
+				gameInstance.SendMessage('AGAPI', 'onUserName', user.username);			
+				ag.showStorefront('ni-medium_ap_pack:1');				
+				},
+					function(user) {					
+			 gameInstance.SendMessage('AGAPI', 'onGuestPurchase');}
+						);
+			}
+		}
+		
+		
+		
+		 function startLargeAP() {	
+	   if (ag == null) {		
+			gameInstance.SendMessage('AGAPI', 'onGuestPurchase');
+		 } else {
+			 ag.authenticateUser().then(function(user) {
+				 gameInstance.SendMessage('AGAPI', 'onUserID', user.uid);
+				gameInstance.SendMessage('AGAPI', 'onUserName', user.username);			
+				ag.showStorefront('ni-large_ap_pack:1');				
+				},
+					function(user) {					
+			 gameInstance.SendMessage('AGAPI', 'onGuestPurchase');}
+						);
+			}
+		}
+		
+		 function startHugeAP() {	
+	   if (ag == null) {		
+			gameInstance.SendMessage('AGAPI', 'onGuestPurchase');
+		 } else {
+			 ag.authenticateUser().then(function(user) {
+				 gameInstance.SendMessage('AGAPI', 'onUserID', user.uid);
+				gameInstance.SendMessage('AGAPI', 'onUserName', user.username);			
+				ag.showStorefront('ni-huge_ap_pack:1');				
+				},
+					function(user) {					
+			 gameInstance.SendMessage('AGAPI', 'onGuestPurchase');}
+						);
+			}
+		}
+		
+		 function startNewbAP() {	
+	   if (ag == null) {		
+			gameInstance.SendMessage('AGAPI', 'onGuestPurchase');
+		 } else {
+			 ag.authenticateUser().then(function(user) {
+				 gameInstance.SendMessage('AGAPI', 'onUserID', user.uid);
+				gameInstance.SendMessage('AGAPI', 'onUserName', user.username);			
+				ag.showStorefront('ni-stupid_newb_pack:1');				
+				},
+					function(user) {					
+			 gameInstance.SendMessage('AGAPI', 'onGuestPurchase');}
+						);
+			}
+		} 
+		
+		function startAscendedAP() {	
+	   if (ag == null) {		
+			gameInstance.SendMessage('AGAPI', 'onGuestPurchase');
+		 } else {
+			 ag.authenticateUser().then(function(user) {
+				 gameInstance.SendMessage('AGAPI', 'onUserID', user.uid);
+				gameInstance.SendMessage('AGAPI', 'onUserName', user.username);			
+				ag.showStorefront('ni-ascended_newbie_pack:1');				
+				},
+					function(user) {					
+			 gameInstance.SendMessage('AGAPI', 'onGuestPurchase');}
+						);
+			}
+		}
+	
+		
+			
+		function consumeAnyOutstandingItems() {
+		 ag.retrievePurchases().then(function(response) {
+                for(var index in response) {				
+                    if(response[index].purchase.data !== 'false' && response[index].purchase.data > 0) {
+					var amount = response[index].purchase.data;	
+							ag.consume(response[index].product.sku, 1).then(function(result) {
+								//console.log(result.purchase.data);
+								if (result.purchase.data < amount){
+									gameInstance.SendMessage('AGAPI', 'consumePurchase', result.product.sku);
+									consumeAnyOutstandingItems();									
+								}
+							});
+						return;							
+                    }
+                }				
+				gameInstance.SendMessage('AGAPI', 'displayMultiPack');
+            });
+		}
+	  
+    </script>
+</head>
+<body>
+<div id="gameContainer" style="width: 960px; height: 600px; margin: auto"></div>
+</body>
+</html>
