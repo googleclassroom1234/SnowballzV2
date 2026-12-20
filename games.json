@@ -1799,7 +1799,7 @@
     {
       "id": "badtimesimulator",
       "name": "Bad Time Simulator",
-      "file": "kerro-badtimesimulator",
+      "file": "Bad-Time-Simulator",
       "image": "https://kerro.me/thumbs/badtimesimulator.webp",
       "ranking": 32,
       "categories": [
@@ -1807,10 +1807,14 @@
         "Skill"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault2/badtimesimulator/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault2/badtimesimulator/",
+      "localDownloaded": true,
+      "localFileCount": 9,
+      "localBytes": 344247,
+      "localImportedAt": "2026-12-20T02:02:44.903Z"
     },
     {
       "id": "blocky-snakes",
@@ -1825,42 +1829,51 @@
       "url": "https://kerro.me/vault63/blocky-snakes/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localImportError": "Source did not return an HTML page"
     },
     {
       "id": "fifa-10",
       "name": "Fifa 10",
-      "file": "kerro-fifa-10",
+      "file": "Fifa-10",
       "image": "https://kerro.me/thumbs/fifa-10.webp",
       "ranking": 34,
       "categories": [
         "Action"
       ],
       "added": "",
-      "url": "https://kerro.me/vault109/fifa-10/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault109/fifa-10/",
+      "localDownloaded": true,
+      "localFileCount": 5,
+      "localBytes": 23911,
+      "localImportedAt": "2026-12-20T02:02:44.658Z"
     },
     {
       "id": "2drocketleague",
       "name": "2D Rocket League",
-      "file": "kerro-2drocketleague",
+      "file": "2d-Rocket-League",
       "image": "https://kerro.me/thumbs/2drocketleague.webp",
       "ranking": 35,
       "categories": [
         "Sports"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault2/2drocketleague/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault2/2drocketleague/",
+      "localDownloaded": true,
+      "localFileCount": 24,
+      "localBytes": 3316128,
+      "localImportedAt": "2026-12-20T02:02:46.016Z"
     },
     {
       "id": "flappyplane",
       "name": "Flappy Plane",
-      "file": "kerro-flappyplane",
+      "file": "Flappy-Plane",
       "image": "https://kerro.me/thumbs/flappyplane.webp",
       "ranking": 37,
       "categories": [
@@ -1868,15 +1881,19 @@
         "Skill"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault2/flappyplane/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault2/flappyplane/",
+      "localDownloaded": true,
+      "localFileCount": 24,
+      "localBytes": 354759,
+      "localImportedAt": "2026-12-20T02:02:45.604Z"
     },
     {
       "id": "1v1lol",
       "name": "1v1.LOL",
-      "file": "kerro-1v1lol",
+      "file": "1v1-Lol",
       "image": "https://kerro.me/thumbs/1v1lol.webp",
       "ranking": 39,
       "categories": [
@@ -1884,15 +1901,19 @@
         "Shooter"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault2/1v1lol/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault2/1v1lol/",
+      "localDownloaded": true,
+      "localFileCount": 27,
+      "localBytes": 1282424,
+      "localImportedAt": "2026-12-20T02:02:46.066Z"
     },
     {
       "id": "awesometanks2",
       "name": "Awesome Tanks 2",
-      "file": "kerro-awesometanks2",
+      "file": "Awesome-Tanks-2",
       "image": "https://kerro.me/thumbs/awesometanks2.webp",
       "ranking": 40,
       "categories": [
@@ -1900,40 +1921,52 @@
         "Shooter"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault2/awesometanks2/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault2/awesometanks2/",
+      "localDownloaded": true,
+      "localFileCount": 8,
+      "localBytes": 1817290,
+      "localImportedAt": "2026-12-20T02:02:45.060Z"
     },
     {
       "id": "60sburgerrun",
       "name": "60s Burger Run",
-      "file": "kerro-60sburgerrun",
+      "file": "60s-Burger-Run",
       "image": "https://kerro.me/thumbs/60sburgerrun.webp",
       "ranking": 41,
       "categories": [
         "Arcade"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault2/60sburgerrun/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault2/60sburgerrun/",
+      "localDownloaded": true,
+      "localFileCount": 12,
+      "localBytes": 861413,
+      "localImportedAt": "2026-12-20T02:02:45.178Z"
     },
     {
       "id": "vex7",
       "name": "Vex 7",
-      "file": "kerro-vex7",
+      "file": "Vex-7",
       "image": "https://kerro.me/thumbs/vex7.webp",
       "ranking": 42,
       "categories": [
         "Platformer"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault2/vex7/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault2/vex7/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 227240,
+      "localImportedAt": "2026-12-20T02:02:45.128Z"
     },
     {
       "id": "minesweeper",
@@ -1948,12 +1981,13 @@
       "url": "https://kerro.me/vault2/minesweeper/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localImportError": "Source did not return an HTML page"
     },
     {
       "id": "timeshooter2",
       "name": "Time Shooter 2",
-      "file": "kerro-timeshooter2",
+      "file": "Time-Shooter-2",
       "image": "https://kerro.me/thumbs/timeshooter2.webp",
       "ranking": 44,
       "categories": [
@@ -1961,15 +1995,19 @@
         "Shooter"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault2/timeshooter2/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault2/timeshooter2/",
+      "localDownloaded": true,
+      "localFileCount": 7,
+      "localBytes": 26348,
+      "localImportedAt": "2026-12-20T02:02:45.302Z"
     },
     {
       "id": "1v1space",
       "name": "1v1 Space",
-      "file": "kerro-1v1space",
+      "file": "1v1-Space",
       "image": "https://kerro.me/thumbs/1v1space.webp",
       "ranking": 46,
       "categories": [
@@ -1977,30 +2015,38 @@
         "Shooter"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault2/1v1space/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault2/1v1space/",
+      "localDownloaded": true,
+      "localFileCount": 4,
+      "localBytes": 12799,
+      "localImportedAt": "2026-12-20T02:02:45.392Z"
     },
     {
       "id": "8ball",
       "name": "8 Ball Pool",
-      "file": "kerro-8ball",
+      "file": "8-Ball-Pool",
       "image": "https://kerro.me/thumbs/8ball.webp",
       "ranking": 47,
       "categories": [
         "Sports"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault2/8ball/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault2/8ball/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 905161,
+      "localImportedAt": "2026-12-20T02:02:45.408Z"
     },
     {
       "id": "draw-the-hill",
       "name": "Draw the Hill",
-      "file": "kerro-draw-the-hill",
+      "file": "Draw-The-Hill",
       "image": "https://kerro.me/thumbs/draw-the-hill.webp",
       "ranking": 48,
       "categories": [
@@ -2008,45 +2054,57 @@
         "Driving"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault2/draw-the-hill/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault2/draw-the-hill/",
+      "localDownloaded": true,
+      "localFileCount": 13,
+      "localBytes": 917355,
+      "localImportedAt": "2026-12-20T02:02:46.121Z"
     },
     {
       "id": "thisistheonlylevel2",
       "name": "This Is The Only Level 2",
-      "file": "kerro-thisistheonlylevel2",
+      "file": "This-Is-The-Only-Level-2",
       "image": "https://kerro.me/thumbs/thisistheonlylevel2.webp",
       "ranking": 49,
       "categories": [
         "Platformer"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault2/thisistheonlylevel2/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault2/thisistheonlylevel2/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 696093,
+      "localImportedAt": "2026-12-20T02:02:45.723Z"
     },
     {
       "id": "blackjack",
       "name": "Blackjack",
-      "file": "kerro-blackjack",
+      "file": "Blackjack",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/BlackJackGame.jpg/330px-BlackJackGame.jpg",
       "ranking": 50,
       "categories": [
         "Action"
       ],
       "added": "",
-      "url": "https://kerro.me/vault9/blackjack/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault9/blackjack/",
+      "localDownloaded": true,
+      "localFileCount": 63,
+      "localBytes": 7451561,
+      "localImportedAt": "2026-12-20T02:02:47.156Z"
     },
     {
       "id": "geometrydash",
       "name": "Geometry Dash",
-      "file": "kerro-geometrydash",
+      "file": "Geometry-Dash",
       "image": "https://kerro.me/thumbs/geometrydash.webp",
       "ranking": 51,
       "categories": [
@@ -2054,60 +2112,76 @@
         "Skill"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault2/geometrydash/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault2/geometrydash/",
+      "localDownloaded": true,
+      "localFileCount": 5,
+      "localBytes": 7658825,
+      "localImportedAt": "2026-12-20T02:02:45.958Z"
     },
     {
       "id": "1on1soccer",
       "name": "1 on 1 Soccer",
-      "file": "kerro-1on1soccer",
+      "file": "1-On-1-Soccer",
       "image": "https://kerro.me/thumbs/1on1soccer.webp",
       "ranking": 53,
       "categories": [
         "Sports"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault2/1on1soccer/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault2/1on1soccer/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 696144,
+      "localImportedAt": "2026-12-20T02:02:46.241Z"
     },
     {
       "id": "basketball-frvr",
       "name": "Basketball Frvr",
-      "file": "kerro-basketball-frvr",
+      "file": "Basketball-Frvr",
       "image": "https://kerro.me/thumbs/basketball-frvr.webp",
       "ranking": 54,
       "categories": [
         "Sports"
       ],
       "added": "",
-      "url": "https://kerro.me/vault9/basketball-frvr/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault9/basketball-frvr/",
+      "localDownloaded": true,
+      "localFileCount": 7,
+      "localBytes": 2677668,
+      "localImportedAt": "2026-12-20T02:02:46.530Z"
     },
     {
       "id": "basket-battle",
       "name": "Basket Battle",
-      "file": "kerro-basket-battle",
+      "file": "Basket-Battle",
       "image": "https://kerro.me/thumbs/basket-battle.webp",
       "ranking": 55,
       "categories": [
         "Sports"
       ],
       "added": "",
-      "url": "https://kerro.me/vault9/basket-battle/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault9/basket-battle/",
+      "localDownloaded": true,
+      "localFileCount": 10,
+      "localBytes": 85547,
+      "localImportedAt": "2026-12-20T02:02:46.417Z"
     },
     {
       "id": "adventure-drivers",
       "name": "Adventure Drivers",
-      "file": "kerro-adventure-drivers",
+      "file": "Adventure-Drivers",
       "image": "https://kerro.me/thumbs/adventure-drivers.webp",
       "ranking": 56,
       "categories": [
@@ -2115,15 +2189,19 @@
         "Driving"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault2/adventure-drivers/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault2/adventure-drivers/",
+      "localDownloaded": true,
+      "localFileCount": 10,
+      "localBytes": 2231100,
+      "localImportedAt": "2026-12-20T02:02:46.534Z"
     },
     {
       "id": "slope-ball",
       "name": "Slope Ball",
-      "file": "kerro-slope-ball",
+      "file": "Slope-Ball",
       "image": "https://kerro.me/thumbs/slope-ball.webp",
       "ranking": 57,
       "categories": [
@@ -2131,40 +2209,52 @@
         "Skill"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault2/slope-ball/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault2/slope-ball/",
+      "localDownloaded": true,
+      "localFileCount": 11,
+      "localBytes": 2178453,
+      "localImportedAt": "2026-12-20T02:02:46.555Z"
     },
     {
       "id": "fivenightsatepsteins",
       "name": "\"Five Nights at Epstein's\"",
-      "file": "kerro-fivenightsatepsteins",
+      "file": "Five-Nights-At-Epstein-S",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Five_Nights_at_Freddy%27s.svg/330px-Five_Nights_at_Freddy%27s.svg.png",
       "ranking": 58,
       "categories": [
         "Horror"
       ],
       "added": "2026-05-13",
-      "url": "https://kerro.me/vault2/fivenightsatepsteins/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault2/fivenightsatepsteins/",
+      "localDownloaded": true,
+      "localFileCount": 14,
+      "localBytes": 1068728,
+      "localImportedAt": "2026-12-20T02:02:46.891Z"
     },
     {
       "id": "slime-rancher",
       "name": "Slime Rancher",
-      "file": "kerro-slime-rancher",
+      "file": "Slime-Rancher",
       "image": "https://kerro.me/thumbs/slime-rancher.webp",
       "ranking": 59,
       "categories": [
         "Simulation"
       ],
       "added": "",
-      "url": "https://kerro.me/vault9/slime-rancher/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "remoteUrl": "https://kerro.me/vault9/slime-rancher/",
+      "localDownloaded": true,
+      "localFileCount": 18,
+      "localBytes": 1836779,
+      "localImportedAt": "2026-12-20T02:02:47.201Z"
     },
     {
       "id": "russiancardriver",
