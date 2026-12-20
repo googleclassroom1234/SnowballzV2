@@ -107,3 +107,29 @@ grant execute on function public.snowballz_create_custom_badge(text,text,uuid) t
 insert into public.snowballz_user_badges(user_id,badge_key)
 select id,'owner' from public.profiles where lower(username)='king'
 on conflict(user_id,badge_key) do nothing;
+
+-- Keep the legacy role table in sync so older RLS policies also recognize staff.
+insert into public.user_roles(user_id, role)
+select id, 'admin' from public.profiles where lower(username)='king'
+on conflict (user_id) do update set role='admin';
+
+-- The Owner badge is reserved for the existing King account.
+delete from public.snowballz_user_badges ub
+using public.profiles p
+where ub.user_id=p.id and lower(p.username)<>'king' and ub.badge_key='owner';
+
+-- Keep older policies that call is_admin() aligned with badge-based permissions.
+create or replace function public.is_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1 from public.user_roles
+    where user_id = auth.uid() and role = 'admin'
+  ) or public.snowballz_is_admin();
+$$;
+revoke all on function public.is_admin() from public;
+grant execute on function public.is_admin() to authenticated;
