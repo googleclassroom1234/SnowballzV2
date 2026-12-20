@@ -1,6 +1,10 @@
 name: Archive Kerro game files
 
 on:
+  push:
+    paths:
+      - 'scripts/archive-kerro-games.mjs'
+      - '.github/workflows/archive-kerro-games.yml'
   workflow_dispatch:
     inputs:
       batch_size:
