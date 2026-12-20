@@ -397,15 +397,38 @@
       throw new Error("Unknown proxy engine");
     }
     if (engineName === activeEngine && ready) return getStatus();
+
+    const previousEngine = activeEngine;
     const previousUrl = activeFrame?.dataset?.proxyUrl || null;
     activeEngine = engineName;
     try { localStorage.setItem("snowballz.proxy.engine", engineName); } catch (_) {}
     ready = false;
     initialization = null;
     controller = null;
-    const result = await initialize();
-    if (previousUrl && activeFrame) await navigate(previousUrl);
-    return result;
+    connection = null;
+    activeWisp = null;
+
+    try {
+      const result = await initialize();
+      if (previousUrl && activeFrame) await navigate(previousUrl);
+      return result;
+    } catch (error) {
+      // Keep the working engine available if the selected engine cannot start.
+      activeEngine = previousEngine;
+      try { localStorage.setItem("snowballz.proxy.engine", previousEngine); } catch (_) {}
+      ready = false;
+      initialization = null;
+      controller = null;
+      connection = null;
+      activeWisp = null;
+      try {
+        await initialize();
+        if (previousUrl && activeFrame) await navigate(previousUrl);
+      } catch (fallbackError) {
+        console.error("[Snowballz Proxy] Could not restore previous engine:", fallbackError);
+      }
+      throw error;
+    }
   }
 
   async function setServer(server) {
