@@ -17903,6 +17903,13 @@ var snowballzCurrentGnm = { id: '', title: 'G@mes', url: '', domain: 'gn-math', 
   }
 
   function showLibraryView() {
+    if (isPlayingGnm && activePlayUrl) {
+      window.__snowballzPausedGame = {
+        id: String(snowballzCurrentGnm.id || ''),
+        title: snowballzCurrentGnm.title || 'Game',
+        url: activePlayUrl
+      };
+    }
     if (window.snowballzGameSaves && window.snowballzGameSaves.stop) {
       window.snowballzGameSaves.stop().catch(function (e) { console.warn('[Snowballz saves] Could not finish save on game exit:', e.message || e); });
     }
@@ -17918,9 +17925,7 @@ var snowballzCurrentGnm = { id: '', title: 'G@mes', url: '', domain: 'gn-math', 
     var stageEl = $('gnmath-player-stage');
     var loaderEl = $('gnmath-player-loader');
     var frame = $('nite-gnm-frame');
-    if (frame) {
-      try { frame.src = 'about:blank'; } catch (e) {}
-    }
+    if (frame) frame.style.display = 'none';
     if (loaderEl) loaderEl.hidden = true;
     if (stageEl) {
       stageEl.classList.remove('fs-hud-visible');
@@ -18250,21 +18255,30 @@ var snowballzCurrentGnm = { id: '', title: 'G@mes', url: '', domain: 'gn-math', 
 
     if (host) {
       var oldFrame = $('nite-gnm-frame');
-      if (oldFrame && oldFrame.parentNode) oldFrame.parentNode.removeChild(oldFrame);
-      var newFrame = document.createElement('iframe');
-      newFrame.id = 'nite-gnm-frame';
-      newFrame.title = snowballzCurrentGnm.title;
-      newFrame.allow = 'fullscreen; autoplay; gamepad; clipboard-read; clipboard-write; picture-in-picture';
-      newFrame.allowFullscreen = true;
-      newFrame.addEventListener('load', function () {
+      var pausedGame = window.__snowballzPausedGame;
+      var resumePaused = !!(pausedGame && pausedGame.id === resolvedId && pausedGame.url === activePlayUrl && oldFrame);
+      if (resumePaused) {
+        oldFrame.style.display = '';
+        window.__snowballzPausedGame = null;
         if (loaderEl) loaderEl.hidden = true;
-        if (loaderHideTimer) { clearTimeout(loaderHideTimer); loaderHideTimer = null; }
-      });
-      host.appendChild(newFrame);
-      newFrame.src = activePlayUrl;
-      loaderHideTimer = setTimeout(function () {
-        if (loaderEl) loaderEl.hidden = true;
-      }, 2800);
+      } else {
+        window.__snowballzPausedGame = null;
+        if (oldFrame && oldFrame.parentNode) oldFrame.parentNode.removeChild(oldFrame);
+        var newFrame = document.createElement('iframe');
+        newFrame.id = 'nite-gnm-frame';
+        newFrame.title = snowballzCurrentGnm.title;
+        newFrame.allow = 'fullscreen; autoplay; gamepad; clipboard-read; clipboard-write; picture-in-picture';
+        newFrame.allowFullscreen = true;
+        newFrame.addEventListener('load', function () {
+          if (loaderEl) loaderEl.hidden = true;
+          if (loaderHideTimer) { clearTimeout(loaderHideTimer); loaderHideTimer = null; }
+        });
+        host.appendChild(newFrame);
+        newFrame.src = activePlayUrl;
+        loaderHideTimer = setTimeout(function () {
+          if (loaderEl) loaderEl.hidden = true;
+        }, 2800);
+      }
     }
 
     syncHeaderState();
