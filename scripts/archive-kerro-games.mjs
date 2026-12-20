@@ -4,7 +4,7 @@ import crypto from 'node:crypto';
 
 const ROOT = process.cwd();
 const GAMES_DIR = path.join(ROOT, 'Games');
-const BATCH_SIZE = Math.max(1, Math.min(30, Number(process.env.BATCH_SIZE || 24)));
+const BATCH_SIZE = Math.max(1, Math.min(100, Number(process.env.BATCH_SIZE || 100)));
 const CONCURRENCY = Math.max(1, Math.min(8, Number(process.env.CONCURRENCY || 6)));
 const MAX_GAME_BYTES = 30 * 1024 * 1024;
 const MAX_FILE_BYTES = 20 * 1024 * 1024;
@@ -50,9 +50,8 @@ async function archiveCover(game, folderName) {
   const targetDir = path.join(ROOT, 'assets', 'games');
   await fs.mkdir(targetDir, { recursive: true });
 
-  // Move an already-downloaded cover into the shared Snowballz game-artwork folder.
-  if (!/^https?:\\/\\//i.test(raw)) {
-    const localPath = path.resolve(ROOT, raw.replace(/^\\.\\//, ''));
+  if (!raw.startsWith('http://') && !raw.startsWith('https://')) {
+    const localPath = path.resolve(ROOT, raw.startsWith('./') ? raw.slice(2) : raw);
     if (raw.startsWith('./Games/') && localPath.startsWith(GAMES_DIR + path.sep)) {
       try {
         const ext = path.extname(localPath) || '.png';
@@ -69,13 +68,14 @@ async function archiveCover(game, folderName) {
 
   let parsed;
   try { parsed = new URL(raw); } catch { delete game.img; return; }
-  if (!/(^|\\.)kerro\\.me$/i.test(parsed.hostname)) { delete game.img; return; }
+  const host = parsed.hostname.toLowerCase();
+  if (host !== 'kerro.me' && !host.endsWith('.kerro.me')) { delete game.img; return; }
 
   try {
     const result = await fetchBuffer(raw);
     if (!result.type.startsWith('image/')) throw new Error('Cover URL did not return an image');
     const extFromType = ({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','image/avif':'avif'})[result.type.split(';')[0]] || '';
-    const extFromUrl = path.extname(parsed.pathname).replace(/^\\./, '').toLowerCase();
+    const extFromUrl = path.extname(parsed.pathname).slice(1).toLowerCase();
     const ext = /^(jpg|jpeg|png|webp|gif|avif)$/.test(extFromUrl) ? extFromUrl : (extFromType || 'png');
     const filename = imageName + '.' + ext;
     await fs.writeFile(path.join(targetDir, filename), result.data);
