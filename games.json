@@ -38414,7 +38414,7 @@
     {
       "id": "submachine-2",
       "name": "Submachine 2: The Lighthouse",
-      "file": "kerro-submachine-2",
+      "file": "Submachine-2-The-Lighthouse",
       "image": "./assets/games/submachine-2-the-lighthouse.webp",
       "ranking": 2200,
       "categories": [
@@ -38422,15 +38422,19 @@
         "Adventure"
       ],
       "added": "2026-12-03",
-      "url": "https://kerro.me/vault8/flash/?swf=submachine2.swf",
+      "url": "./Games/Submachine-2-The-Lighthouse/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 105240,
+      "localImportedAt": "2026-12-20T12:40:51.715Z"
     },
     {
       "id": "submachine-3",
       "name": "Submachine 3: The Loop",
-      "file": "kerro-submachine-3",
+      "file": "Submachine-3-The-Loop",
       "image": "./assets/games/submachine-3-the-loop.webp",
       "ranking": 2201,
       "categories": [
@@ -38438,15 +38442,19 @@
         "Adventure"
       ],
       "added": "2026-12-03",
-      "url": "https://kerro.me/vault8/flash/?swf=submachine3.swf",
+      "url": "./Games/Submachine-3-The-Loop/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 105240,
+      "localImportedAt": "2026-12-20T12:40:52.425Z"
     },
     {
       "id": "submachine-4",
       "name": "Submachine 4: The Lab",
-      "file": "kerro-submachine-4",
+      "file": "Submachine-4-The-Lab",
       "image": "./assets/games/submachine-4-the-lab.webp",
       "ranking": 2202,
       "categories": [
@@ -38454,15 +38462,19 @@
         "Adventure"
       ],
       "added": "2026-12-03",
-      "url": "https://kerro.me/vault8/flash/?swf=submachine4.swf",
+      "url": "./Games/Submachine-4-The-Lab/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 105240,
+      "localImportedAt": "2026-12-20T12:40:52.405Z"
     },
     {
       "id": "submachine-5",
       "name": "Submachine 5: The Root",
-      "file": "kerro-submachine-5",
+      "file": "Submachine-5-The-Root",
       "image": "./assets/games/submachine-5-the-root.webp",
       "ranking": 2203,
       "categories": [
@@ -38470,15 +38482,19 @@
         "Adventure"
       ],
       "added": "2026-12-03",
-      "url": "https://kerro.me/vault8/flash/?swf=submachine5.swf",
+      "url": "./Games/Submachine-5-The-Root/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 105240,
+      "localImportedAt": "2026-12-20T12:40:54.828Z"
     },
     {
       "id": "submachine-6",
       "name": "Submachine 6: The Edge",
-      "file": "kerro-submachine-6",
+      "file": "Submachine-6-The-Edge",
       "image": "./assets/games/submachine-6-the-edge.webp",
       "ranking": 2204,
       "categories": [
@@ -38486,15 +38502,19 @@
         "Adventure"
       ],
       "added": "2026-12-03",
-      "url": "https://kerro.me/vault8/flash/?swf=submachine6.swf",
+      "url": "./Games/Submachine-6-The-Edge/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 105240,
+      "localImportedAt": "2026-12-20T12:40:54.904Z"
     },
     {
       "id": "submachine-7",
       "name": "Submachine 7: The Core",
-      "file": "kerro-submachine-7",
+      "file": "Submachine-7-The-Core",
       "image": "./assets/games/submachine-7-the-core.webp",
       "ranking": 2205,
       "categories": [
@@ -38502,15 +38522,19 @@
         "Adventure"
       ],
       "added": "2026-12-03",
-      "url": "https://kerro.me/vault8/flash/?swf=submachine7.swf",
+      "url": "./Games/Submachine-7-The-Core/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 105240,
+      "localImportedAt": "2026-12-20T12:40:54.841Z"
     },
     {
       "id": "submachine-8",
       "name": "Submachine 8: The Plan",
-      "file": "kerro-submachine-8",
+      "file": "Submachine-8-The-Plan",
       "image": "./assets/games/submachine-8-the-plan.webp",
       "ranking": 2206,
       "categories": [
@@ -38518,15 +38542,19 @@
         "Adventure"
       ],
       "added": "2026-12-03",
-      "url": "https://kerro.me/vault8/flash/?swf=submachine8.swf",
+      "url": "./Games/Submachine-8-The-Plan/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 105240,
+      "localImportedAt": "2026-12-20T12:40:52.578Z"
     },
     {
       "id": "submachine-9",
       "name": "Submachine 9: The Temple",
-      "file": "kerro-submachine-9",
+      "file": "Submachine-9-The-Temple",
       "image": "./assets/games/submachine-9-the-temple.webp",
       "ranking": 2207,
       "categories": [
@@ -38534,15 +38562,19 @@
         "Adventure"
       ],
       "added": "2026-12-03",
-      "url": "https://kerro.me/vault8/flash/?swf=submachine9.swf",
+      "url": "./Games/Submachine-9-The-Temple/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 105240,
+      "localImportedAt": "2026-12-20T12:40:52.682Z"
     },
     {
       "id": "submachine-10",
       "name": "Submachine 10: The Exit",
-      "file": "kerro-submachine-10",
+      "file": "Submachine-10-The-Exit",
       "image": "./assets/games/submachine-10-the-exit.webp",
       "ranking": 2208,
       "categories": [
@@ -38550,15 +38582,19 @@
         "Adventure"
       ],
       "added": "2026-12-03",
-      "url": "https://kerro.me/vault8/flash/?swf=submachine10.swf",
+      "url": "./Games/Submachine-10-The-Exit/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 105240,
+      "localImportedAt": "2026-12-20T12:40:52.756Z"
     },
     {
       "id": "submachine-0",
       "name": "Submachine Zero: Ancient Adventure",
-      "file": "kerro-submachine-0",
+      "file": "Submachine-Zero-Ancient-Adventure",
       "image": "./assets/games/submachine-zero-ancient-adventure.webp",
       "ranking": 2209,
       "categories": [
@@ -38566,15 +38602,19 @@
         "Adventure"
       ],
       "added": "2026-12-03",
-      "url": "https://kerro.me/vault8/flash/?swf=submachine0.swf",
+      "url": "./Games/Submachine-Zero-Ancient-Adventure/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 105240,
+      "localImportedAt": "2026-12-20T12:40:54.822Z"
     },
     {
       "id": "submachine-32-chambers",
       "name": "Submachine: 32 Chambers",
-      "file": "kerro-submachine-32-chambers",
+      "file": "Submachine-32-Chambers",
       "image": "./assets/games/submachine-32-chambers.webp",
       "ranking": 2210,
       "categories": [
@@ -38582,15 +38622,19 @@
         "Adventure"
       ],
       "added": "2026-12-03",
-      "url": "https://kerro.me/vault8/flash/?swf=submachine32chambers.swf",
+      "url": "./Games/Submachine-32-Chambers/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 105240,
+      "localImportedAt": "2026-12-20T12:40:54.817Z"
     },
     {
       "id": "submachine-flf",
       "name": "Submachine: Future Loop Foundation",
-      "file": "kerro-submachine-flf",
+      "file": "Submachine-Future-Loop-Foundation",
       "image": "./assets/games/submachine-future-loop-foundation.webp",
       "ranking": 2211,
       "categories": [
@@ -38598,30 +38642,38 @@
         "Adventure"
       ],
       "added": "2026-12-03",
-      "url": "https://kerro.me/vault8/flash/?swf=submachineflf.swf",
+      "url": "./Games/Submachine-Future-Loop-Foundation/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 105240,
+      "localImportedAt": "2026-12-20T12:40:54.878Z"
     },
     {
       "id": "doge-miner-2",
       "name": "Doge Miner 2",
-      "file": "kerro-doge-miner-2",
+      "file": "Doge-Miner-2",
       "image": "./assets/games/doge-miner-2.webp",
       "ranking": 2212,
       "categories": [
         "Idle"
       ],
       "added": "2026-12-03",
-      "url": "https://kerro.me/vault110/doge-miner-2/",
+      "url": "./Games/Doge-Miner-2/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 11,
+      "localBytes": 1614211,
+      "localImportedAt": "2026-12-20T12:40:58.295Z"
     },
     {
       "id": "doodle-cricket",
       "name": "Doodle Cricket",
-      "file": "kerro-doodle-cricket",
+      "file": "Doodle-Cricket",
       "image": "./assets/games/doodle-cricket.webp",
       "ranking": 2213,
       "categories": [
@@ -38629,15 +38681,19 @@
         "Arcade"
       ],
       "added": "2026-12-03",
-      "url": "https://kerro.me/vault110/doodle-cricket/",
+      "url": "./Games/Doodle-Cricket/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 13,
+      "localBytes": 801174,
+      "localImportedAt": "2026-12-20T12:40:58.539Z"
     },
     {
       "id": "awesome-pirates",
       "name": "Awesome Pirates",
-      "file": "kerro-awesome-pirates",
+      "file": "Awesome-Pirates",
       "image": "./assets/games/awesome-pirates.webp",
       "ranking": 2214,
       "categories": [
@@ -38645,15 +38701,19 @@
         "Shooter"
       ],
       "added": "2026-12-03",
-      "url": "https://kerro.me/vault8/flash2/?swf=awesomepirates.swf",
+      "url": "./Games/Awesome-Pirates/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 705154,
+      "localImportedAt": "2026-12-20T12:40:56.993Z"
     },
     {
       "id": "shell-shockers",
       "name": "Shell Shockers",
-      "file": "kerro-shell-shockers",
+      "file": "Shell-Shockers",
       "image": "./assets/games/shell-shockers.webp",
       "ranking": 2215,
       "categories": [
@@ -38661,45 +38721,57 @@
         "Multiplayer"
       ],
       "added": "2026-12-03",
-      "url": "https://shellshock.io/",
+      "url": "./Games/Shell-Shockers/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 53,
+      "localBytes": 3406880,
+      "localImportedAt": "2026-12-20T12:40:59.122Z"
     },
     {
       "id": "the-last-stand",
       "name": "The Last Stand",
-      "file": "kerro-the-last-stand",
+      "file": "The-Last-Stand",
       "image": "./assets/games/the-last-stand.webp",
       "ranking": 2216,
       "categories": [
         "Shooter"
       ],
       "added": "2026-12-03",
-      "url": "https://kerro.me/vault8/flash/?swf=thelaststand.swf",
+      "url": "./Games/The-Last-Stand/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 105240,
+      "localImportedAt": "2026-12-20T12:40:57.036Z"
     },
     {
       "id": "tasty-planet",
       "name": "Tasty Planet",
-      "file": "kerro-tasty-planet",
+      "file": "Tasty-Planet",
       "image": "./assets/games/tasty-planet.webp",
       "ranking": 2217,
       "categories": [
         "Arcade"
       ],
       "added": "2026-12-03",
-      "url": "https://kerro.me/vault8/flash2/?swf=tastyplanet.swf",
+      "url": "./Games/Tasty-Planet/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 705154,
+      "localImportedAt": "2026-12-20T12:40:57.360Z"
     },
     {
       "id": "dont-splash",
       "name": "Don't Splash",
-      "file": "kerro-dont-splash",
+      "file": "Don-T-Splash",
       "image": "./assets/games/don-t-splash.webp",
       "ranking": 2218,
       "categories": [
@@ -38707,10 +38779,14 @@
         "Platformer"
       ],
       "added": "2026-12-03",
-      "url": "https://kerro.me/vault110/dont-splash/",
+      "url": "./Games/Don-T-Splash/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 71,
+      "localBytes": 12348543,
+      "localImportedAt": "2026-12-20T12:41:04.776Z"
     },
     {
       "id": "chicken-wars",
@@ -38726,12 +38802,13 @@
       "url": "https://kerro.me/vault110/chicken-wars/",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localImportError": "File too large (27568759 bytes): https://kerro.me/vault110/chicken-wars/"
     },
     {
       "id": "chicken-wars-merge-guns",
       "name": "Chicken Wars: Merge Guns",
-      "file": "kerro-chicken-wars-merge-guns",
+      "file": "Chicken-Wars-Merge-Guns",
       "image": "./assets/games/chicken-wars-merge-guns.webp",
       "ranking": 2220,
       "categories": [
@@ -38739,10 +38816,14 @@
         "Shooter"
       ],
       "added": "2026-12-03",
-      "url": "https://kerro.me/vault110/chicken-wars-merge-guns/",
+      "url": "./Games/Chicken-Wars-Merge-Guns/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 6,
+      "localBytes": 228827,
+      "localImportedAt": "2026-12-20T12:40:58.215Z"
     },
     {
       "id": "polytrack",
@@ -38754,10 +38835,14 @@
         "Racing"
       ],
       "added": "",
-      "url": "https://kerro.me/games/polytrack/",
+      "url": "./Games/Polytrack/index.html",
       "author": "Kerro",
       "source": "Kerro",
-      "sourceUrl": "https://kerro.me/library/"
+      "sourceUrl": "https://kerro.me/library/",
+      "localDownloaded": true,
+      "localFileCount": 20,
+      "localBytes": 2116811,
+      "localImportedAt": "2026-12-20T12:40:58.266Z"
     }
   ]
 }
