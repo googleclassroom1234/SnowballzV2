@@ -52,8 +52,12 @@
       win.open = function(url, target, features) {
         const destination = url == null ? "about:blank" : String(url);
         const userGesture = !!win.navigator.userActivation?.isActive;
-        if (blocked(destination) || (!userGesture && (!url || destination === "about:blank"))) {
-          console.info("[Snowballz Guard] Blocked an advertising popup.");
+        const embeddedFrame = win !== window;
+        // Never allow blank-window popunders from embedded games. The game iframe
+        // sandbox also blocks popups at the browser boundary.
+        if (blocked(destination) || (embeddedFrame && destination === "about:blank") ||
+            (!userGesture && (!url || destination === "about:blank"))) {
+          console.info("[Snowballz Guard] Blocked an advertising popup:", destination);
           return null;
         }
         return originalOpen.call(win, url, target, features);
