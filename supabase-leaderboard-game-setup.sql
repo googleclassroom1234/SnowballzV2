@@ -186,6 +186,8 @@ grant execute on function public.snowballz_leaderboard_weekly_playtime() to anon
 
 -- Keep the legacy duration_seconds field synchronized with session timestamps.
 -- Some older leaderboard consumers aggregate duration_seconds instead of timestamps.
+alter table public.play_sessions add column if not exists duration_seconds integer not null default 0;
+
 create or replace function public.snowballz_sync_play_session_duration()
 returns trigger
 language plpgsql
