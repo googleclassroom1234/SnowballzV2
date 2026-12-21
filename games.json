@@ -1435,6 +1435,15 @@
       "categories": [
         "Arcade"
       ]
+    },
+    {
+      "id": "fnf",
+      "name": "Friday Night Funkin'",
+      "file": "FNF",
+      "ranking": 150,
+      "categories": [
+        "Rhythm"
+      ]
     }
   ]
 }
