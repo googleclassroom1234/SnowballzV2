@@ -4,7 +4,7 @@
       "id": "1v1.lol",
       "name": "1v1.lol",
       "file": "1v1.lol",
-      "image": "assets/games/1v1.lol.png",
+      "image": "assets/games/1v1-lol.webp",
       "ranking": 1,
       "categories": [
         "Shooter"
@@ -24,7 +24,7 @@
       "id": "3d-bowling",
       "name": "3D Bowling",
       "file": "3D-Bowling",
-      "image": "https://cdn.jsdelivr.net/gh/gn-math/covers@main/320.png",
+      "image": "assets/games/3d-bowling.webp",
       "categories": [
         "Sports"
       ],
@@ -34,7 +34,7 @@
       "id": "8-ball-pool",
       "name": "8 Ball Pool",
       "file": "8-Ball-Pool",
-      "image": "https://cdn.jsdelivr.net/gh/gn-math/covers@main/115.png",
+      "image": "assets/games/8-ball-pool.webp",
       "categories": [
         "Sports"
       ],
@@ -246,7 +246,7 @@
       "id": "basket-battle",
       "name": "Basket Battle",
       "file": "Basket-Battle",
-      "image": "https://cdn.jsdelivr.net/gh/gn-math/covers@main/25.png",
+      "image": "assets/games/basket-battle.webp",
       "categories": [
         "Sports"
       ],
@@ -276,7 +276,7 @@
       "id": "basketball-frvr",
       "name": "Basketball FRVR",
       "file": "Basketball-FRVR",
-      "image": "https://cdn.jsdelivr.net/gh/gn-math/covers@main/28.png",
+      "image": "assets/games/basketball-frvr.webp",
       "categories": [
         "Sports"
       ],
@@ -306,7 +306,7 @@
       "id": "bit-planes",
       "name": "Bit Planes",
       "file": "Bit-Planes",
-      "image": "assets/games/bit-planes.png",
+      "image": "assets/games/bitplanes.webp",
       "ranking": 27,
       "categories": [
         "Arcade"
@@ -316,7 +316,7 @@
       "id": "bit-life",
       "name": "BitLife",
       "file": "Bit-Life",
-      "image": "assets/games/bit-life.png",
+      "image": "assets/games/bitlife.webp",
       "ranking": 26,
       "categories": [
         "Simulation"
@@ -346,7 +346,7 @@
       "id": "boxing-random",
       "name": "Boxing Random",
       "file": "Boxing-Random",
-      "image": "https://cdn.jsdelivr.net/gh/gn-math/covers@main/77.png",
+      "image": "assets/games/boxing-random.webp",
       "categories": [
         "Sports"
       ],
@@ -386,7 +386,7 @@
       "id": "cannon-basketball",
       "name": "Cannon Basketball",
       "file": "Cannon-Basketball",
-      "image": "https://cdn.jsdelivr.net/gh/gn-math/covers@main/79.png",
+      "image": "assets/games/cannon-basketball.webp",
       "categories": [
         "Sports"
       ],
@@ -396,7 +396,7 @@
       "id": "cannon-basketball-2",
       "name": "Cannon Basketball 2",
       "file": "Cannon-Basketball-2",
-      "image": "https://cdn.jsdelivr.net/gh/gn-math/covers@main/80.png",
+      "image": "assets/games/cannon-basketball-2.webp",
       "categories": [
         "Sports"
       ],
@@ -446,7 +446,7 @@
       "id": "core-ball",
       "name": "Core Ball",
       "file": "Core-Ball",
-      "image": "assets/games/core-ball.png",
+      "image": "assets/games/coreball.webp",
       "ranking": 37,
       "categories": [
         "Arcade"
@@ -467,7 +467,7 @@
       "id": "crossy-road",
       "name": "Crossy Road",
       "file": "Crossy-Road",
-      "image": "assets/games/crossy-road.png",
+      "image": "assets/games/crossy-road.webp",
       "ranking": 38,
       "categories": [
         "Arcade"
@@ -477,7 +477,7 @@
       "id": "csgo-clicker",
       "name": "CSGO Clicker",
       "file": "Csgo-Clicker",
-      "image": "assets/games/csgo-clicker.png",
+      "image": "assets/games/csgo-clicker.webp",
       "ranking": 39,
       "categories": [
         "Idle"
@@ -517,7 +517,7 @@
       "id": "drift-hunters",
       "name": "Drift Hunters",
       "file": "Drift-Hunters",
-      "image": "assets/games/drift-hunters.png",
+      "image": "assets/games/drift-hunters.webp",
       "ranking": 43,
       "categories": [
         "Driving"
@@ -717,7 +717,7 @@
       "id": "google-baseball",
       "name": "Google Baseball",
       "file": "Google-Baseball",
-      "image": "https://cdn.jsdelivr.net/gh/gn-math/covers@main/257.png",
+      "image": "assets/games/google-baseball.webp",
       "categories": [
         "Sports"
       ],
@@ -821,7 +821,7 @@
       "id": "jetpack-joyride",
       "name": "Jetpack Joyride",
       "file": "Jetpack-Joyride",
-      "image": "assets/games/jetpack-joyride.png",
+      "image": "assets/games/jetpack-joyride.webp",
       "ranking": 70,
       "categories": [
         "Arcade"
@@ -1038,7 +1038,7 @@
       "id": "motox3m2",
       "name": "MotoX3m 2",
       "file": "MotoX3m2",
-      "image": "assets/games/motox3m2.png",
+      "image": "assets/games/moto-x3m-2.webp",
       "ranking": 87,
       "categories": [
         "Driving"
@@ -1048,7 +1048,7 @@
       "id": "motox3m3",
       "name": "MotoX3m 3",
       "file": "MotoX3m3",
-      "image": "assets/games/motox3m3.png",
+      "image": "assets/games/moto-x3m-3.webp",
       "ranking": 88,
       "categories": [
         "Driving"
@@ -1058,7 +1058,7 @@
       "id": "motox3m-pool-party",
       "name": "MotoX3m Pool Party",
       "file": "MotoX3m-Pool-Party",
-      "image": "assets/games/motox3m-pool-party.png",
+      "image": "assets/games/moto-x3m-pool-party.webp",
       "ranking": 89,
       "categories": [
         "Driving"
@@ -1339,7 +1339,7 @@
       "id": "retro-bowl-college",
       "name": "Retro Bowl College",
       "file": "Retro-Bowl-College",
-      "image": "assets/games/retro-bowl-college.png",
+      "image": "assets/games/retro-bowl-college.webp",
       "ranking": 114,
       "categories": [
         "Sports"
@@ -1377,7 +1377,7 @@
       "id": "run-3",
       "name": "Run 3",
       "file": "Run-3",
-      "image": "assets/games/run-3.png",
+      "image": "assets/games/run-3.webp",
       "ranking": 115,
       "categories": [
         "Platformer"
@@ -1407,7 +1407,7 @@
       "id": "slope-2",
       "name": "Slope 2",
       "file": "Slope-2",
-      "image": "",
+      "image": "assets/games/slope-2.webp",
       "ranking": 123,
       "categories": [
         "Arcade"
@@ -1427,7 +1427,7 @@
       "id": "snow-rider-3d",
       "name": "Snow Rider 3D",
       "file": "Snow-Rider-3D",
-      "image": "assets/games/snow-rider-3d.png",
+      "image": "assets/games/snow-rider-3d.webp",
       "ranking": 118,
       "categories": [
         "Racing"
