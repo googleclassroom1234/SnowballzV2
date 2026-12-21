@@ -11453,34 +11453,38 @@ html.reduced-motion .cl-bulb,html.reduced-motion .cl-shift,html.reduced-motion .
   $('game-list').querySelectorAll('[data-game-id]').forEach(function(button){button.addEventListener('click',function(){selectedGame=button.getAttribute('data-game-id');load();});});
  }
  async function loadGames(){
+  console.info('[Snowballz Leaderboard] Loading all-games leaderboard…');
   showGamesPanel();$('table-caption').textContent='Every Snowballz game, ranked by total playtime';$('period-status').textContent='All games · Most playtime';
   $('game-list').innerHTML='<div class="lb-state"><div class="lb-spinner"></div>Loading game playtime…</div>';
   try{
    var api=window.snowballzCloudChat;if(!api)throw new Error('Snowballz cloud services are still starting. Refresh in a moment.');
-   var result=await api.api('/api/leaderboards/games','GET');renderGames(result.entries||[]);
-  }catch(e){$('game-list').innerHTML='<div class="lb-state lb-game-empty">'+esc(e.message||'Could not load game rankings.')+'</div>';}
+   var result=await api.api('/api/leaderboards/games','GET');console.info('[Snowballz Leaderboard] ✅ All-games leaderboard loaded:',(result.entries||[]).length,'games');renderGames(result.entries||[]);
+  }catch(e){console.error('[Snowballz Leaderboard] ❌ All-games leaderboard failed:',e);$('game-list').innerHTML='<div class="lb-state lb-game-empty">'+esc(e.message||'Could not load game rankings.')+'</div>'; }
  }
  async function load(){
+  console.info('[Snowballz Leaderboard] Loading section:',period,selectedGame?'game='+selectedGame:'');
   if(period==='games'&&!selectedGame){await loadGames();return;}
   if(period==='games'&&selectedGame){
    showPlayersPanel();setLoading();var chosen=games.find(function(g){return String(g.id)===String(selectedGame);});
    $('table-caption').textContent='Top players in '+(chosen?chosen.name:selectedGame);$('period-status').textContent='Game players · Supabase';
-   try{var api=window.snowballzCloudChat;if(!api)throw new Error('Snowballz cloud services are still starting. Refresh in a moment.');var result=await api.api('/api/leaderboards/game/'+encodeURIComponent(selectedGame),'GET');render(result.entries||[]);}
-   catch(e){$('entries').innerHTML='<div class="lb-state">'+esc(e.message||'Could not load game rankings.')+'</div>';}
+   try{var api=window.snowballzCloudChat;if(!api)throw new Error('Snowballz cloud services are still starting. Refresh in a moment.');var result=await api.api('/api/leaderboards/game/'+encodeURIComponent(selectedGame),'GET');console.info('[Snowballz Leaderboard] ✅ Game leaderboard loaded:',selectedGame,(result.entries||[]).length,'players');render(result.entries||[]);}
+   catch(e){console.error('[Snowballz Leaderboard] ❌ Game leaderboard failed:',e);$('entries').innerHTML='<div class="lb-state">'+esc(e.message||'Could not load game rankings.')+'</div>';}
    return;
   }
   showPlayersPanel();$('games-back').hidden=true;setLoading();
   try{
    var api=window.snowballzCloudChat;if(!api)throw new Error('Snowballz cloud services are still starting. Refresh in a moment.');
    var result=await api.api(period==='weekly'?'/api/leaderboards/weekly':'/api/leaderboards/playtime','GET');
+   console.info('[Snowballz Leaderboard] ✅ '+(period==='weekly'?'Weekly':'All-time')+' leaderboard loaded:',(result.entries||[]).length,'players');
    $('table-caption').textContent=period==='weekly'?'Top players by playtime this week':'Top players by total tracked playtime';
    $('period-status').textContent=period==='weekly'?'This week · Supabase':'All-time rankings · Supabase';render(result.entries||[]);
-  }catch(e){$('entries').innerHTML='<div class="lb-state">'+esc(e.message||'Could not load rankings.')+'</div>';}
+  }catch(e){console.error('[Snowballz Leaderboard] ❌ Player leaderboard failed:',e);$('entries').innerHTML='<div class="lb-state">'+esc(e.message||'Could not load rankings.')+'</div>';}
  }
  function choose(next){period=next;selectedGame=null;document.querySelectorAll('[data-period]').forEach(b=>b.classList.toggle('active',b.dataset.period===period));load();}
  document.querySelectorAll('[data-period]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.period)));
  $('games-back').addEventListener('click',function(){selectedGame=null;load();});
- fetch('./games.json').then(r=>r.json()).then(data=>{games=(data.games||data||[]).slice().sort((a,b)=>(a.name||a.id).localeCompare(b.name||b.id));load();}).catch(function(){games=[];load();});
+ console.info('[Snowballz Leaderboard] 🚀 Page script started. Waiting for games catalog and Supabase API…');
+ fetch('./games.json').then(r=>{if(!r.ok)throw new Error('games.json HTTP '+r.status);return r.json();}).then(data=>{games=(data.games||data||[]).slice().sort((a,b)=>(a.name||a.id).localeCompare(b.name||b.id));console.info('[Snowballz Leaderboard] ✅ Games catalog loaded:',games.length,'entries');load();}).catch(function(err){console.error('[Snowballz Leaderboard] ⚠️ Games catalog failed; continuing with tracked game IDs:',err);games=[];load();});
  window.addEventListener('snowballz-auth-changed',e=>{var u=e.detail&&e.detail.user;if(u){$('auth-card').innerHTML='<div><strong>Playing as @'+esc(u.username)+'</strong><p>Your recorded sessions count toward these rankings.</p></div><a href="./index.html">Back to games</a>'; }});
  load();
 })();;
