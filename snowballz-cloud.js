@@ -793,6 +793,7 @@
   var activePlayStartedAt = null;
   var playSessionTimer = null;
   var playSessionBusy = false;
+  var playSessionGeneration = 0;
 
   function playSessionElapsedSeconds() {
     return activePlayStartedAt ? Math.max(0, Math.floor((Date.now() - Date.parse(activePlayStartedAt)) / 1000)) : 0;
@@ -801,18 +802,21 @@
   async function updatePlaySession() {
     if (!activePlaySessionId || playSessionBusy) return;
     playSessionBusy = true;
+    var sessionId = activePlaySessionId;
+    var gameId = activePlayGameId;
     try {
-      var sessionId = activePlaySessionId;
       var result = await client.from('play_sessions')
         .update({ ended_at: new Date().toISOString() })
         .eq('id', sessionId)
         .eq('user_id', user && user.id)
-        .select('id,game_id,started_at,ended_at')
+        .select('id,game_id,started_at,ended_at,duration_seconds')
         .maybeSingle();
       if (result.error) throw result.error;
       if (!result.data) throw new Error('No session row was updated. Check play_sessions RLS policies and user_id.');
-      console.info('[Snowballz playtime] ✓ Heartbeat saved to Supabase', {
-        game: activePlayGameId, sessionId: sessionId, elapsedSeconds: playSessionElapsedSeconds()
+      console.info('[Snowballz playtime] ✓ HEARTBEAT SAVED', {
+        game: gameId, sessionId: sessionId,
+        storedSeconds: Number(result.data.duration_seconds || 0),
+        elapsedSeconds: playSessionElapsedSeconds()
       });
     } catch (e) {
       console.error('[Snowballz playtime] ✗ HEARTBEAT FAILED — playtime may stop increasing:', e.message || e, e);
@@ -821,7 +825,7 @@
     }
   }
 
-  async function stopPlaySession() {
+  async function finishActivePlaySession() {
     if (playSessionTimer) { clearInterval(playSessionTimer); playSessionTimer = null; }
     var sessionId = activePlaySessionId;
     var gameId = activePlayGameId;
@@ -835,61 +839,83 @@
         .update({ ended_at: new Date().toISOString() })
         .eq('id', sessionId)
         .eq('user_id', user.id)
-        .select('id,game_id,started_at,ended_at')
+        .select('id,game_id,started_at,ended_at,duration_seconds')
         .maybeSingle();
       if (result.error) throw result.error;
       if (!result.data) throw new Error('No session row was finalized. Check play_sessions RLS policies and user_id.');
-      console.info('[Snowballz playtime] ✓ SESSION SAVED / ENDED', {
-        game: gameId, sessionId: sessionId, elapsedSeconds: elapsed, row: result.data
+      console.info('[Snowballz playtime] ✓ SESSION FINALIZED IN SUPABASE', {
+        game: gameId, sessionId: sessionId,
+        storedSeconds: Number(result.data.duration_seconds || 0),
+        elapsedSeconds: elapsed, row: result.data
       });
     } catch (e) {
       console.error('[Snowballz playtime] ✗ COULD NOT SAVE SESSION END:', e.message || e, e);
     }
   }
 
+  async function stopPlaySession() {
+    // Invalidate any pending start request so a fast game exit cannot leave a ghost session.
+    playSessionGeneration++;
+    await finishActivePlaySession();
+  }
+
   async function startPlaySession(gameId) {
     var id = String(gameId || '').trim().slice(0, 120);
+    var requestGeneration = ++playSessionGeneration;
     console.info('[Snowballz playtime] Start requested for game:', id || '(missing ID)');
     try {
       if (!id) throw new Error('A game ID is required to track playtime.');
-      await stopPlaySession();
+      await finishActivePlaySession();
       var signedInUser = await ensureSignedInCloudUser();
+      if (requestGeneration !== playSessionGeneration) {
+        console.info('[Snowballz playtime] Start cancelled because the game was exited before authentication completed.');
+        return { success: false, cancelled: true };
+      }
       console.info('[Snowballz playtime] Auth confirmed; inserting session for user:', signedInUser.id);
       var startedAt = new Date().toISOString();
       var inserted = await client.from('play_sessions')
         .insert({ user_id: signedInUser.id, game_id: id, started_at: startedAt, ended_at: startedAt })
-        .select('id,game_id,user_id,started_at,ended_at')
+        .select('id,game_id,user_id,started_at,ended_at,duration_seconds')
         .single();
       if (inserted.error) throw inserted.error;
       if (!inserted.data || !inserted.data.id) throw new Error('Supabase did not return the inserted play_sessions row.');
+      if (requestGeneration !== playSessionGeneration) {
+        await client.from('play_sessions').update({ ended_at: new Date().toISOString() })
+          .eq('id', inserted.data.id).eq('user_id', signedInUser.id);
+        console.info('[Snowballz playtime] Inserted session was immediately finalized because the game was already exited:', inserted.data.id);
+        return { success: false, cancelled: true };
+      }
       activePlaySessionId = inserted.data.id;
       activePlayGameId = id;
       activePlayStartedAt = inserted.data.started_at || startedAt;
       playSessionTimer = window.setInterval(updatePlaySession, 30000);
       console.info('[Snowballz playtime] ✓ SESSION INSERTED IN SUPABASE — counting started', {
         game: id, sessionId: activePlaySessionId, userId: signedInUser.id, startedAt: activePlayStartedAt,
-        heartbeatEverySeconds: 30, row: inserted.data
+        heartbeatEverySeconds: 30, storedSeconds: Number(inserted.data.duration_seconds || 0), row: inserted.data
       });
       return { success: true, sessionId: activePlaySessionId };
     } catch (e) {
-      console.error('[Snowballz playtime] ✗ TRACKING DID NOT START:', e.message || e, e);
+      if (requestGeneration === playSessionGeneration) {
+        console.error('[Snowballz playtime] ✗ TRACKING DID NOT START:', e.message || e, e);
+      }
       throw e;
     }
   }
 
   window.addEventListener('pagehide', function () {
-    // Best effort only: the regular 30-second heartbeat keeps the stored end time current.
+    // Best effort only: the regular heartbeat and DB trigger keep stored duration current.
     if (activePlaySessionId && user) {
       var sessionId = activePlaySessionId;
       client.from('play_sessions').update({ ended_at: new Date().toISOString() })
         .eq('id', sessionId).eq('user_id', user.id)
+        .select('id,duration_seconds')
+        .maybeSingle()
         .then(function (result) {
           if (result.error) console.error('[Snowballz playtime] ✗ Page-close save failed:', result.error.message || result.error);
-          else console.info('[Snowballz playtime] ✓ Page-close timestamp sent for session:', sessionId);
+          else console.info('[Snowballz playtime] ✓ Page-close timestamp saved:', result.data || sessionId);
         });
     }
   });
-
   window.snowballzCloudChat = {
     handles: function (endpoint) {
       return typeof endpoint === 'string' && (endpoint.indexOf('/api/public-messages') === 0 || endpoint.indexOf('/api/friends') === 0 || endpoint.indexOf('/api/messages/') === 0 || endpoint.indexOf('/api/chat/notifications') === 0 || endpoint.indexOf('/api/chat/media') === 0 || endpoint.indexOf('/api/chat/reactions/') === 0 || endpoint.indexOf('/api/leaderboards/') === 0 || endpoint === '/api/profiles' || endpoint.indexOf('/api/profiles/') === 0 || endpoint === '/api/users/me/bio' || /^\/api\/users\/profile(?:\?|$)/.test(endpoint) || /^\/api\/users\/\d+\/profile(?:\?|$)/.test(endpoint));
