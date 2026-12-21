@@ -182,3 +182,80 @@ as $$
   limit 100;
 $$;
 grant execute on function public.snowballz_leaderboard_weekly_playtime() to anon, authenticated;
+
+
+-- Keep the legacy duration_seconds field synchronized with session timestamps.
+-- Some older leaderboard consumers aggregate duration_seconds instead of timestamps.
+create or replace function public.snowballz_sync_play_session_duration()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+declare
+  v_end timestamptz;
+begin
+  if new.started_at is null then
+    new.duration_seconds := 0;
+    return new;
+  end if;
+  v_end := coalesce(new.ended_at, now());
+  new.duration_seconds := least(
+    14400,
+    greatest(0, floor(extract(epoch from (v_end - new.started_at)))::integer)
+  );
+  return new;
+end;
+$$;
+
+drop trigger if exists snowballz_sync_play_session_duration on public.play_sessions;
+create trigger snowballz_sync_play_session_duration
+before insert or update of started_at, ended_at
+on public.play_sessions
+for each row execute function public.snowballz_sync_play_session_duration();
+
+update public.play_sessions
+set duration_seconds = least(
+  14400,
+  greatest(0, floor(extract(epoch from (coalesce(ended_at, now()) - started_at)))::integer)
+)
+where started_at is not null
+  and duration_seconds is distinct from least(
+    14400,
+    greatest(0, floor(extract(epoch from (coalesce(ended_at, now()) - started_at)))::integer)
+  );
+
+create or replace function public.get_leaderboard(
+  p_period text default 'all',
+  p_game_id text default null,
+  p_limit integer default 50
+)
+returns table(user_id uuid, username text, total_seconds bigint)
+language sql
+stable
+security invoker
+set search_path = ''
+as $function$
+  select
+    ps.user_id,
+    p.username,
+    sum(least(
+      14400::numeric,
+      greatest(0::numeric, extract(epoch from (
+        least(coalesce(ps.ended_at, now()), ps.started_at + interval '4 hours')
+        - ps.started_at
+      )))
+    ))::bigint as total_seconds
+  from public.play_sessions ps
+  join public.profiles p on p.id = ps.user_id
+  where ps.started_at is not null
+    and (p_game_id is null or ps.game_id = p_game_id)
+    and (
+      p_period = 'all'
+      or (p_period = 'week' and ps.started_at >= date_trunc('week', now()))
+      or (p_period = 'day' and ps.started_at >= date_trunc('day', now()))
+    )
+  group by ps.user_id, p.username
+  order by total_seconds desc
+  limit least(greatest(coalesce(p_limit, 50), 1), 100);
+$function$;
+grant execute on function public.get_leaderboard(text, text, integer) to anon, authenticated;
