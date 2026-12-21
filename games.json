@@ -406,7 +406,6 @@
       "id": "chat-bot-ai",
       "name": "Chat Bot AI (A.I GPT)",
       "file": "Chat-Bot-AI-(A.I-GPT)",
-      "image": "assets/games/chat-bot-ai.png",
       "ranking": 34,
       "categories": [
         "Other"
@@ -416,7 +415,6 @@
       "id": "clover-pit",
       "name": "Clover Pit",
       "file": "Clover-Pit",
-      "image": "assets/games/clover-pit.png",
       "ranking": 35,
       "categories": [
         "Puzzle"
@@ -513,7 +511,6 @@
       "id": "drive-mad",
       "name": "Drive Mad",
       "file": "drive-mad",
-      "image": "assets/games/drive-mad.png",
       "ranking": 44,
       "categories": [
         "Driving"
@@ -541,7 +538,6 @@
       "id": "fears-to-fathom-home-alone",
       "name": "Fears to Fathom: Home Alone",
       "file": "Fears-To-Fathom:-Home-Alone",
-      "image": "assets/games/fears-to-fathom-home-alone.png",
       "ranking": 47,
       "categories": [
         "Horror"
@@ -587,7 +583,6 @@
       "id": "fnaf-4",
       "name": "FNAF 4",
       "file": "FNAF-4",
-      "image": "assets/games/fnaf-4.png",
       "ranking": 52,
       "categories": [
         "Horror"
@@ -624,7 +619,6 @@
       "id": "form",
       "name": "Form",
       "file": "Form",
-      "image": "assets/games/form.png",
       "ranking": 56,
       "categories": [
         "Puzzle"
@@ -634,7 +628,6 @@
       "id": "geometry-dash",
       "name": "Geometry Dash",
       "file": "Geometry-Dash",
-      "image": "assets/games/geometry-dash.png",
       "ranking": 57,
       "categories": [
         "Platformer"
@@ -700,7 +693,6 @@
       "id": "grand-theft-auto-vice-city",
       "name": "GTA Vice City",
       "file": "grand-theft-auto-vice-city",
-      "image": "assets/games/grand-theft-auto-vice-city.png",
       "ranking": 129,
       "categories": [
         "Sandbox",
@@ -712,7 +704,6 @@
       "id": "hide-n-seek",
       "name": "Hide n Seek",
       "file": "Hide-N-Seek",
-      "image": "assets/games/hide-n-seek.png",
       "ranking": 63,
       "categories": [
         "Multiplayer"
@@ -734,7 +725,6 @@
       "id": "hole-io",
       "name": "Hole.io",
       "file": "Hole.Io",
-      "image": "assets/games/hole-io.png",
       "ranking": 66,
       "categories": [
         "Arcade"
@@ -1022,7 +1012,6 @@
       "id": "motox3m-spooky-land",
       "name": "MotoX3m Spooky Land",
       "file": "MotoX3m-Spooky-Land",
-      "image": "assets/games/motox3m-spooky-land.png",
       "ranking": 90,
       "categories": [
         "Driving"
@@ -1124,7 +1113,6 @@
       "id": "papas-donuteria",
       "name": "Papa’s Donuteria",
       "file": "Papa’s-Donuteria",
-      "image": "assets/games/papas-donuteria.png",
       "ranking": 99,
       "categories": [
         "Cooking"
@@ -1179,7 +1167,6 @@
       "id": "papas-scooperia",
       "name": "Papa’s Scooperia",
       "file": "Papa’s-Scooperia",
-      "image": "assets/games/papas-scooperia.png",
       "ranking": 105,
       "categories": [
         "Cooking"
@@ -1216,7 +1203,6 @@
       "id": "paper-io",
       "name": "Paper.io",
       "file": "Paper.Io",
-      "image": "assets/games/paper-io.png",
       "ranking": 109,
       "categories": [
         "Arcade"
@@ -1235,7 +1221,6 @@
       "id": "poly-track",
       "name": "Poly Track",
       "file": "Poly-Track",
-      "image": "assets/games/Poly-Track.png",
       "ranking": 131,
       "categories": [
         "Racing"
@@ -1320,7 +1305,6 @@
       "id": "slither-io",
       "name": "Slither.io",
       "file": "Slither.Io",
-      "image": "assets/games/slither-io.png",
       "ranking": 116,
       "categories": [
         "Multiplayer"
@@ -1368,7 +1352,6 @@
       "id": "snowball-io",
       "name": "Snowball.io",
       "file": "Snowball.Io",
-      "image": "assets/games/snowball-io.png",
       "ranking": 119,
       "categories": [
         "Multiplayer"
@@ -1439,7 +1422,6 @@
       "id": "tiny-fishing",
       "name": "Tiny Fishing",
       "file": "Tiny-Fishing",
-      "image": "assets/games/tiny-fishing.png",
       "ranking": 127,
       "categories": [
         "Simulation"
