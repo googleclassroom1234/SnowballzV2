@@ -14452,7 +14452,7 @@ html.reduced-motion *::after {
           <div class="gnm-spinner"></div>
           <span id="gnmath-player-loader-text">Loading G@me…</span>
         </div>
-        <iframe id="nite-gnm-frame" src="about:blank" title="G@me Player" allow="fullscreen; autoplay; clipboard-read; clipboard-write; picture-in-picture" allowfullscreen=""></iframe>
+        <iframe id="nite-gnm-frame" src="about:blank" title="G@me Player" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-pointer-lock allow-downloads allow-presentation" allow="fullscreen; autoplay; clipboard-read; clipboard-write; picture-in-picture" allowfullscreen=""></iframe>
       </div>
     </div>
   </div>
@@ -18226,6 +18226,9 @@ var snowballzCurrentGnm = { id: '', title: 'G@mes', url: '', domain: 'gn-math', 
         var newFrame = document.createElement('iframe');
         newFrame.id = 'nite-gnm-frame';
         newFrame.title = snowballzCurrentGnm.title;
+        // Sandbox game embeds without allow-popups or top-navigation: this blocks
+        // pop-under/ad tabs while retaining normal game scripts, storage and fullscreen.
+        newFrame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-modals allow-pointer-lock allow-downloads allow-presentation');
         newFrame.allow = 'fullscreen; autoplay; gamepad; clipboard-read; clipboard-write; picture-in-picture';
         newFrame.allowFullscreen = true;
         newFrame.addEventListener('load', function () {
