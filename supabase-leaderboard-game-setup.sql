@@ -114,3 +114,71 @@ begin
   end if;
 end;
 $$;
+
+
+-- Restore the all-games leaderboard data expected by the current Snowballz UI.
+-- This uses the same play_sessions aggregation as the legacy sz_leaderboard_all()
+-- implementation, while also returning session counts for the newer game cards.
+create or replace function public.snowballz_leaderboard_games_playtime()
+returns table(game_id text, total_seconds bigint, players_count bigint, sessions_count bigint)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select
+    ps.game_id,
+    sum(greatest(0, extract(epoch from (
+      least(coalesce(ps.ended_at, now()), ps.started_at + interval '4 hours')
+      - ps.started_at
+    ))))::bigint as total_seconds,
+    count(distinct ps.user_id)::bigint as players_count,
+    count(*)::bigint as sessions_count
+  from public.play_sessions ps
+  where ps.game_id is not null
+    and ps.started_at is not null
+  group by ps.game_id
+  order by total_seconds desc, ps.game_id asc
+  limit 500;
+$$;
+grant execute on function public.snowballz_leaderboard_games_playtime() to anon, authenticated;
+
+-- Calculate the weekly leaderboard in the site's local week (America/Chicago),
+-- rather than the database server's UTC week boundary.
+create or replace function public.snowballz_leaderboard_weekly_playtime()
+returns table(rank bigint, username text, display_name text, total_seconds bigint, games_played bigint)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  with bounds as (
+    select date_trunc('week', now() at time zone 'America/Chicago')
+           at time zone 'America/Chicago' as week_start
+  ),
+  totals as (
+    select
+      ps.user_id,
+      sum(greatest(0, extract(epoch from (
+        least(coalesce(ps.ended_at, now()), ps.started_at + interval '4 hours')
+        - greatest(ps.started_at, b.week_start)
+      ))))::bigint as total_seconds,
+      count(distinct ps.game_id)::bigint as games_played
+    from public.play_sessions ps
+    cross join bounds b
+    where ps.started_at < now()
+      and coalesce(ps.ended_at, now()) > b.week_start
+    group by ps.user_id
+  )
+  select
+    row_number() over(order by t.total_seconds desc),
+    p.username,
+    p.display_name,
+    t.total_seconds,
+    t.games_played
+  from totals t
+  join public.profiles p on p.id = t.user_id
+  order by t.total_seconds desc
+  limit 100;
+$$;
+grant execute on function public.snowballz_leaderboard_weekly_playtime() to anon, authenticated;
