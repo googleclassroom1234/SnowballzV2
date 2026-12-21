@@ -11427,9 +11427,9 @@ html.reduced-motion .cl-bulb,html.reduced-motion .cl-shift,html.reduced-motion .
 <script>
 (function(){
  'use strict';
- var $=id=>document.getElementById(id), period='all', games=[], selectedGame=null;
+ var $=id=>document.getElementById(id), period='all', games=[], selectedGame=null, lastLoadAt=0;
  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
- function duration(n){n=Math.max(0,Number(n)||0);var h=Math.floor(n/3600),m=Math.floor(n%3600/60);return h? h+'h '+m+'m':m+'m';}
+ function duration(n){n=Math.max(0,Math.floor(Number(n)||0));var h=Math.floor(n/3600),m=Math.floor(n%3600/60),s=n%60;if(h)return h+'h '+String(m).padStart(2,'0')+'m';if(m)return m+'m '+s+'s';return s+'s';}
  function setLoading(){ $('entries').innerHTML='<div class="lb-state"><div class="lb-spinner"></div>Loading rankings…</div>'; }
  function render(rows){
   if(!rows||!rows.length){$('entries').innerHTML='<div class="lb-state">No playtime has been recorded here yet. Be the first to make the leaderboard!</div>';return;}
@@ -11462,6 +11462,7 @@ html.reduced-motion .cl-bulb,html.reduced-motion .cl-shift,html.reduced-motion .
   }catch(e){console.error('[Snowballz Leaderboard] ❌ All-games leaderboard failed:',e);$('game-list').innerHTML='<div class="lb-state lb-game-empty">'+esc(e.message||'Could not load game rankings.')+'</div>'; }
  }
  async function load(){
+  lastLoadAt=Date.now();
   console.info('[Snowballz Leaderboard] Loading section:',period,selectedGame?'game='+selectedGame:'');
   if(period==='games'&&!selectedGame){await loadGames();return;}
   if(period==='games'&&selectedGame){
@@ -11486,7 +11487,9 @@ html.reduced-motion .cl-bulb,html.reduced-motion .cl-shift,html.reduced-motion .
  console.info('[Snowballz Leaderboard] 🚀 Page script started. Waiting for games catalog and Supabase API…');
  fetch('./games.json').then(r=>{if(!r.ok)throw new Error('games.json HTTP '+r.status);return r.json();}).then(data=>{games=(data.games||data||[]).slice().sort((a,b)=>(a.name||a.id).localeCompare(b.name||b.id));console.info('[Snowballz Leaderboard] ✅ Games catalog loaded:',games.length,'entries');load();}).catch(function(err){console.error('[Snowballz Leaderboard] ⚠️ Games catalog failed; continuing with tracked game IDs:',err);games=[];load();});
  window.addEventListener('snowballz-auth-changed',e=>{var u=e.detail&&e.detail.user;if(u){$('auth-card').innerHTML='<div><strong>Playing as @'+esc(u.username)+'</strong><p>Your recorded sessions count toward these rankings.</p></div><a href="./index.html">Back to games</a>'; }});
- load();
+ // Refresh the visible leaderboard as heartbeat updates arrive; show seconds so short sessions visibly move.
+ window.setInterval(function(){if(!document.hidden&&Date.now()-lastLoadAt>=25000){console.info('[Snowballz Leaderboard] Auto-refreshing live playtime…');load();}},30000);
+ document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-lastLoadAt>=25000)load();});
 })();;
 </script>
 
