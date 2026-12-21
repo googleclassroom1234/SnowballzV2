@@ -11438,8 +11438,12 @@ html.reduced-motion .cl-bulb,html.reduced-motion .cl-shift,html.reduced-motion .
  function showGamesPanel(){ $('games-panel').hidden=false;$('player-table').hidden=true;$('games-back').hidden=true; }
  function showPlayersPanel(){ $('games-panel').hidden=true;$('player-table').hidden=false;$('games-back').hidden=false; }
  function renderGames(stats){
-  var byId={};(stats||[]).forEach(function(s){byId[String(s.gameId)]=s;});
-  var rows=games.map(function(g){var s=byId[String(g.id)]||{};return {id:String(g.id),name:g.name||g.id,image:g.image||'',totalSeconds:Number(s.totalSeconds||0),playersCount:Number(s.playersCount||0),sessionsCount:Number(s.sessionsCount||0)};});
+  var byId={},catalogById={};
+  (stats||[]).forEach(function(s){byId[String(s.gameId)]=s;});
+  (games||[]).forEach(function(g){catalogById[String(g.id)]=g;});
+  /* Keep every catalog title, but also include played IDs missing from games.json. */
+  var allIds=Array.from(new Set((games||[]).map(function(g){return String(g.id);}).concat(Object.keys(byId))));
+  var rows=allIds.map(function(id){var g=catalogById[id]||{id:id,name:id,image:''};var s=byId[id]||{};return {id:id,name:g.name||id,image:g.image||'',totalSeconds:Number(s.totalSeconds||0),playersCount:Number(s.playersCount||0),sessionsCount:Number(s.sessionsCount||0)};});
   rows.sort(function(a,b){return b.totalSeconds-a.totalSeconds||a.name.localeCompare(b.name);});
   $('game-list').innerHTML=rows.length?rows.map(function(g){
    var fallback=(g.name||'?').trim().charAt(0).toUpperCase();var art=g.image?'<img src="./'+esc(g.image)+'" alt="" loading="lazy">':esc(fallback);
