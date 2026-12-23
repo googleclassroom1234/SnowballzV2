@@ -561,7 +561,12 @@
 
     back,
     forward,
-    reload
+    reload,
+
+    // Keep the compatibility API in sync with the public proxy status API.
+    onStatus(callback) {
+      return window.SnowballzProxy.onStatus(callback);
+    }
   };
 
   Object.defineProperty(engine, "ready", {
@@ -630,10 +635,18 @@
     }
 
     if (status) {
-      onStatus(info => {
-        if (info.state === "ready") status.textContent =
-          (info.detail?.engine || activeEngine) + " · connected to " + (info.activeWisp || "WISP");
-        else if (info.state === "error") status.textContent = "Proxy failed to load. See Settings.";
+      status.textContent = "Starting proxy…";
+      engine.onStatus(info => {
+        if (info.state === "ready") {
+          status.textContent =
+            (info.detail?.engine || activeEngine) + " · connected to " + (info.activeWisp || "WISP");
+        } else if (info.state === "error") {
+          status.textContent = "Proxy failed to load. See Settings.";
+        } else if (info.state === "connecting" || info.state === "registering-service-worker") {
+          status.textContent = "Connecting to proxy…";
+        } else if (info.state === "server-failed") {
+          status.textContent = "Trying another WISP server…";
+        }
       });
     }
   }
