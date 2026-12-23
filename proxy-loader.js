@@ -62,7 +62,7 @@
     const worker = navigator.serviceWorker?.controller;
     if (!worker) return false;
     try {
-      worker.postMessage("keepalive");
+      worker.postMessage({ type: "snowballz-keepalive" });
       return true;
     } catch (error) {
       console.warn("[Snowballz Proxy] Worker keepalive failed:", error);
