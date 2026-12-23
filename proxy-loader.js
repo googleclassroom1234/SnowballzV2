@@ -15,10 +15,16 @@
     // Prefer Snowballz's own WISP endpoint first; it was previously confirmed
     // active in the live site. Public endpoints remain as fallbacks.
     wispServers: [
-      // Keep the list short and dependable: Snowballz's own WISP first,
-      // with Anura as the fallback instead of cycling through stale endpoints.
+      // Try the hosted Snowballz endpoint first, then several independent
+      // public WISP endpoints. A WebSocket handshake is tested before choosing
+      // a server so a sleeping/offline endpoint cannot silently break browsing.
       "wss://snowballzv2.onrender.com/",
-      "wss://anura.pro/wisp/"
+      "wss://anura.pro/wisp/",
+      "wss://backend.crllect.dev/wisp/",
+      "wss://us-east.wisp.q13x.com/",
+      "wss://eu-central.wisp.q13x.com/",
+      "wss://se-asia.wisp.q13x.com/",
+      "wss://wisp.mercurywork.shop/"
     ],
 
     transport: "libcurl",
@@ -144,6 +150,38 @@
     }
   }
 
+  // A successful setTransport() only configures Bare-Mux; it does not
+  // prove that the remote WISP endpoint accepts WebSocket connections.
+  // Probe first so we can skip offline/sleeping servers before declaring ready.
+  function probeWisp(server, timeoutMs = 4500) {
+    return new Promise((resolve, reject) => {
+      let socket;
+      let settled = false;
+      const finish = (ok, error) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        if (socket) {
+          socket.onopen = socket.onerror = socket.onclose = null;
+          try { socket.close(); } catch (_) {}
+        }
+        if (ok) resolve(true);
+        else reject(error || new Error("WISP WebSocket connection timed out: " + server));
+      };
+      const timer = setTimeout(() => finish(false), timeoutMs);
+      try {
+        socket = new WebSocket(server);
+        socket.onopen = () => finish(true);
+        socket.onerror = () => finish(false, new Error("WISP WebSocket connection failed: " + server));
+        socket.onclose = event => {
+          if (!settled) finish(false, new Error("WISP closed before connecting (" + event.code + "): " + server));
+        };
+      } catch (error) {
+        finish(false, error);
+      }
+    });
+  }
+
   async function initialize() {
     if (ready) return window.SnowballzProxy;
     if (initialization) return initialization;
@@ -232,6 +270,7 @@
       for (const server of orderedServers) {
         try {
           report("connecting", { server });
+          await probeWisp(server);
 
           await connection.setTransport(
             PATH("transport/" + CONFIG.transport + ".mjs"),
@@ -471,6 +510,7 @@
     if (!CONFIG.wispServers.includes(server)) throw new Error("Unknown WISP server");
     if (!ready || !connection) await initialize();
     report("switching-server", { server });
+    await probeWisp(server);
     await connection.setTransport(PATH("transport/" + CONFIG.transport + ".mjs"), [{ wisp: server }]);
     activeWisp = server;
     try { localStorage.setItem("snowballz.proxy.server", server); } catch (_) {}
@@ -559,8 +599,13 @@
 
     if (serverSelect) {
       const labels = [
-        "Snowballz Render (recommended)",
-        "Anura (fallback)"
+        "Snowballz Render",
+        "Anura",
+        "Crllect Backend",
+        "Q13x US East",
+        "Q13x Europe",
+        "Q13x Southeast Asia",
+        "Mercury Workshop"
       ];
       serverSelect.innerHTML = '<option value="auto">Automatic (try servers in order)</option>' +
         CONFIG.wispServers.map((server, index) =>
