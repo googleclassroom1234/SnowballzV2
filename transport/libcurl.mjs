@@ -2550,7 +2550,7 @@ var _2atodz = function() {
     return window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
   }, DB_NAME: () => {
     return "EM_FS_" + window.location.pathname;
-  }, DB_VERSION: 20, DB_STORE_NAME: "FILE_DATA", saveFilesToDB: (paths, onload, onerror) => {
+  }, DB_VERSION: 21, DB_STORE_NAME: "FILE_DATA", saveFilesToDB: (paths, onload, onerror) => {
     onload = onload || (() => {
     });
     onerror = onerror || (() => {
@@ -2564,7 +2564,9 @@ var _2atodz = function() {
     openRequest.onupgradeneeded = () => {
       out("creating db");
       var db = openRequest.result;
-      db.createObjectStore(FS.DB_STORE_NAME);
+      if (!db.objectStoreNames.contains(FS.DB_STORE_NAME)) {
+        db.createObjectStore(FS.DB_STORE_NAME);
+      }
     };
     openRequest.onsuccess = () => {
       var db = openRequest.result;
@@ -2600,7 +2602,12 @@ var _2atodz = function() {
     } catch (e) {
       return onerror(e);
     }
-    openRequest.onupgradeneeded = onerror;
+    openRequest.onupgradeneeded = () => {
+      var db = openRequest.result;
+      if (!db.objectStoreNames.contains(FS.DB_STORE_NAME)) {
+        db.createObjectStore(FS.DB_STORE_NAME);
+      }
+    };
     openRequest.onsuccess = () => {
       var db = openRequest.result;
       try {
