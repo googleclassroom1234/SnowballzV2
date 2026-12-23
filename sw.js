@@ -1,3 +1,4 @@
+// Snowballz proxy worker schema refresh: 2026-12-22-v3
 // Keep normal Snowballz pages and game assets completely independent
 // from proxy initialization. Only requests under /scramjet/ use Scramjet.
 // Ultraviolet's legacy /service/ route is loaded only when requested.
