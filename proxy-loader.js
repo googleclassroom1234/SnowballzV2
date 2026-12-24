@@ -80,7 +80,18 @@
       navigator.serviceWorker.addEventListener("controllerchange", pingServiceWorker);
       window.addEventListener("pageshow", pingServiceWorker);
       document.addEventListener("visibilitychange", () => {
-        if (!document.hidden) pingServiceWorker();
+        if (document.hidden) return;
+        pingServiceWorker();
+        if (!ready && !recoveryRunning) {
+          startWithRetry();
+        } else if (ready && activeWisp && !recoveryRunning) {
+          probeWisp(activeWisp, 7000).catch(error => {
+            console.warn("[Snowballz Proxy] WISP failed after tab became active:", error);
+            recoverProxy("tab-resumed").catch(err =>
+              console.error("[Snowballz Proxy] Resume recovery failed:", err)
+            );
+          });
+        }
       });
       keepAliveBound = true;
     }
@@ -474,6 +485,11 @@
       report("recovered", { server: activeWisp, reason });
     } catch (error) {
       report("recovery-failed", { reason, message: error.message });
+      // Keep trying even when every WISP is temporarily unavailable.
+      if (startupRetryTimer !== null) clearTimeout(startupRetryTimer);
+      const delay = startupRetryDelay;
+      startupRetryDelay = Math.min(startupRetryDelay * 2, 60000);
+      startupRetryTimer = setTimeout(startWithRetry, delay);
       throw error;
     } finally {
       recoveryRunning = false;
