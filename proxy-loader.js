@@ -12,19 +12,16 @@
   const CONFIG = {
     prefix: BASE.pathname + "scramjet/",
 
-    // Prefer Snowballz's own WISP endpoint first; it was previously confirmed
-    // active in the live site. Public endpoints remain as fallbacks.
+    // Community endpoints are tried first. The Snowballz Render server is
+    // deliberately last so it remains an emergency fallback, not the primary.
     wispServers: [
-      // Try the hosted Snowballz endpoint first, then several independent
-      // public WISP endpoints. A WebSocket handshake is tested before choosing
-      // a server so a sleeping/offline endpoint cannot silently break browsing.
-      "wss://snowballzv2.onrender.com/",
       "wss://anura.pro/wisp/",
       "wss://backend.crllect.dev/wisp/",
       "wss://us-east.wisp.q13x.com/",
       "wss://eu-central.wisp.q13x.com/",
       "wss://se-asia.wisp.q13x.com/",
-      "wss://wisp.mercurywork.shop/"
+      "wss://wisp.mercurywork.shop/",
+      "wss://snowballzv2.onrender.com/"
     ],
 
     transport: "libcurl",
@@ -54,6 +51,10 @@
   let loadCallback = null;
   let keepAliveInterval = null;
   let keepAliveBound = false;
+  let healthInterval = null;
+  let recoveryRunning = false;
+  let startupRetryTimer = null;
+  let startupRetryDelay = 5000;
 
   // Scramjet's worker can be terminated by the browser while idle. Its
   // route table is in worker memory, so a 15s message keeps it warm and
@@ -294,9 +295,11 @@
       }
 
       ready = true;
+      startupRetryDelay = 5000;
       document.documentElement.dataset.proxyReady = "true";
 
       report("ready", { server: activeWisp, engine: activeEngine });
+      startHealthMonitor();
 
       return window.SnowballzProxy;
     })();
@@ -455,12 +458,45 @@
     }
   }
 
-  async function reconnect() {
-    ready = false;
-    initialization = null;
-    activeWisp = null;
+  async function recoverProxy(reason = "connection-check") {
+    if (recoveryRunning) return;
+    recoveryRunning = true;
+    const previousUrl = activeFrame?.dataset?.proxyUrl || null;
+    report("recovering", { reason, previousServer: activeWisp });
+    try {
+      ready = false;
+      document.documentElement.dataset.proxyReady = "false";
+      initialization = null;
+      activeWisp = null;
+      connection = null;
+      await initialize();
+      if (previousUrl && activeFrame) await navigate(previousUrl);
+      report("recovered", { server: activeWisp, reason });
+    } catch (error) {
+      report("recovery-failed", { reason, message: error.message });
+      throw error;
+    } finally {
+      recoveryRunning = false;
+    }
+  }
 
-    return initialize();
+  function startHealthMonitor() {
+    if (healthInterval !== null) clearInterval(healthInterval);
+    healthInterval = setInterval(async () => {
+      if (!ready || !activeWisp || recoveryRunning || document.hidden) return;
+      try {
+        await probeWisp(activeWisp, 7000);
+      } catch (error) {
+        console.warn("[Snowballz Proxy] Active WISP health check failed:", error);
+        recoverProxy("active-wisp-unreachable").catch(err =>
+          console.error("[Snowballz Proxy] Automatic recovery failed:", err)
+        );
+      }
+    }, 45000);
+  }
+
+  async function reconnect() {
+    return recoverProxy("manual-reconnect");
   }
 
   async function setEngine(engineName) {
@@ -604,18 +640,18 @@
 
     if (serverSelect) {
       const labels = [
-        "Snowballz Render",
         "Anura",
         "Crllect Backend",
         "Q13x US East",
         "Q13x Europe",
         "Q13x Southeast Asia",
-        "Mercury Workshop"
+        "Mercury Workshop",
+        "Snowballz Render"
       ];
       serverSelect.innerHTML = '<option value="auto">Automatic (try servers in order)</option>' +
         CONFIG.wispServers.map((server, index) =>
           '<option value="' + server.replace(/&/g, "&amp;").replace(/"/g, "&quot;") + '">' +
-          labels[index] + (index === 0 ? " · own server" : " · community") + '</option>'
+          labels[index] + (index === CONFIG.wispServers.length - 1 ? " · own server · last fallback" : " · community") + '</option>'
         ).join("");
       let saved = "auto";
       try { saved = localStorage.getItem("snowballz.proxy.server") || "auto"; } catch (_) {}
@@ -657,8 +693,36 @@
     bindSettingsControls();
   }
 
-  // Start the proxy.
-  initialize().catch(error => {
-    console.error("[Snowballz Proxy] Startup failed:", error);
+  // Start the proxy and keep retrying if startup fails. Backoff is capped
+  // at one minute so a temporarily sleeping or unavailable WISP is retried.
+  function startWithRetry() {
+    initialize().then(() => {
+      startupRetryDelay = 5000;
+      if (startupRetryTimer !== null) {
+        clearTimeout(startupRetryTimer);
+        startupRetryTimer = null;
+      }
+    }).catch(error => {
+      console.error("[Snowballz Proxy] Startup failed; retrying:", error);
+      if (startupRetryTimer !== null) clearTimeout(startupRetryTimer);
+      const delay = startupRetryDelay;
+      startupRetryDelay = Math.min(startupRetryDelay * 2, 60000);
+      startupRetryTimer = setTimeout(startWithRetry, delay);
+    });
+  }
+
+  window.addEventListener("online", () => {
+    if (!ready && !recoveryRunning) startWithRetry();
+    else if (ready && !recoveryRunning) {
+      recoverProxy("network-online").catch(error =>
+        console.error("[Snowballz Proxy] Online recovery failed:", error)
+      );
+    }
   });
+
+  window.addEventListener("pageshow", () => {
+    if (!ready && !recoveryRunning) startWithRetry();
+  });
+
+  startWithRetry();
 })();
